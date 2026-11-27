@@ -20,7 +20,7 @@
 
 - Stesura di ulteriori 20 casi d'uso nel documento _Analisi dei Requisiti_;
 
-- Realizzazione iniziale dei primi diagrammi UML relativi ai casi d'uso;
+- Realizzazione dei primi diagrammi UML relativi ai casi d'uso;
 
 - Incontro con l'azienda in data 2026-11-27.
 
