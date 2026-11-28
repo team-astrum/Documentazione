@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio"),
   approvazione: " ",
   changelog: (
+    (ver: "0.10.2", data: "2026-11-28", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"", desc: "Modifiche post verbale esterno con Sanmarco Informatica da UC10 a UC17, rimozione di UC18 e modifiche da UC48 a UC54."),
     (ver: "0.10.1", data: "2026-11-27", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"", desc: "Modifiche post verbale esterno con Sanmarco Informatica: rimozione casi d'uso relativi alle modifiche dell'anagrafica mittenti (da UC28 a UC31"),
     (ver: "0.10.0", data: "2026-11-27", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"", desc: "Stesura Casi d'Uso relativi alle regole d'azione da UC39 a UC45"),
     (ver: "0.9.1", data: "2026-11-27", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"", desc: "Modifiche post verbale esterno con Sanmarco Informatica a UC1, UC2, UC6, UC7, UC8 (e sottocasi), UC9 (e sottocasi), UC10, UC55, UC56, UC64, UC65 e UC66."),
@@ -577,17 +578,17 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC10 - Impostazione frequenza di controllo del canale di comunicazione
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:* 
-  - l'amministratore è autenticato nell'interfaccia web-based ed è almeno configurato un canale di comunicazione (Mail, WhatsApp).
+  - l'amministratore aziendale è autenticato nell'interfaccia web-based ed è almeno configurato un canale di comunicazione (Mail, WhatsApp).
 - *Postcondizioni:* 
   - la frequenza di monitoraggio dei canali di comunicazione è configurata nel sistema e applicata dallo Scheduler.
-- *Trigger:* l'amministratore ha la possibilità di impostare o modificare la frequenza di controllo di un canale specifico.
+- *Trigger:* l'amministratore aziendale ha la possibilità di impostare o modificare la frequenza di controllo di un canale specifico.
 - *Scenario principale:* 
-  + L'amministratore accede alla sezione di configurazione dei canali e seleziona il canale desiderato.
-  + L'amministratore inserisce il valore relativo alla frequenza di controllo (intervallo di polling per il monitoraggio).
-  + L'amministratore conferma il salvataggio del parametro.
+  + L'amministratore aziendale accede alla sezione di configurazione dei canali e seleziona il canale desiderato.
+  + L'amministratore aziendale inserisce il valore relativo alla frequenza di controllo (intervallo di polling per il monitoraggio).
+  + L'amministratore aziendale conferma il salvataggio del parametro.
   + L'applicativo verifica la validità del valore inserito e aggiorna la configurazione del canale.
 - *Scenari alternativi:* 
   - Valore inserito non valido: se il valore di frequenza inserito non rispetta i limiti consentiti, il sistema annulla il salvataggio e mostra un messaggio di errore. 
@@ -596,36 +597,36 @@ Quelli individuati sono:
 - *Estensioni:* UC17
 
 === UC11 - Modifica configurazione canale di comunicazione
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:* 
-  - l'amministratore è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione. 
+  - l'amministratore aziendale è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione. 
 - *Postcondizioni:* 
   - i parametri aggiornati del canale (es. credenziali, #G("host"), percorso o cartella monitorata) sono presenti nel database.
-- *Trigger:* l'amministratore seleziona un canale esistente e avvia la procedura di modifica dei suoi parametri.
+- *Trigger:* l'amministratore aziendale seleziona un canale esistente e avvia la procedura di modifica dei suoi parametri.
 - *Scenario principale:* 
-   + L'amministratore visualizza il dettaglio del canale e attiva la modalità di modifica.
-   + L'amministratore aggiorna uno o più campi di configurazione (credenziali, cartella da modificare o frequenza).
-   + L'amministratore salva le modifiche.
+   + L'amministratore aziendale visualizza il dettaglio del canale e attiva la modalità di modifica.
+   + L'amministratore aziendale aggiorna uno o più campi di configurazione (credenziali, cartella da modificare o frequenza).
+   + L'amministratore aziendale salva le modifiche.
    + L'applicativo valida la completezza e correttezza formale dei dati inseriti e registra la nuova configurazione.
 - *Scenari alternativi:* 
    - Configurazione inserita non valida: se mancano campi obbligatori o i dati non sono validi, l'applicativo blocca il salvataggio della configurazione e notifica l'errore.
-   - Annullamento: l'amministratore annulla l'operazione prima di salvare, l'applicativo ripristina i valori precedenti senza apportare modifiche. 
+   - Annullamento: l'amministratore aziendale annulla l'operazione prima di salvare, l'applicativo ripristina i valori precedenti senza apportare modifiche. 
 - *Inclusioni:* UC10
 - *Estensioni:* UC17
 - *Specializzazioni:* -
 
 === UC12 - Attivazione del canale di comunicazione
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:* 
- - l'amministratore è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione che si trova nello stato "disattivato". 
+ - l'amministratore aziendale è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione che si trova nello stato "disattivato". 
 - *Postcondizioni:* 
  - lo stato del canale passa ad "attivo" e lo Scheduler avvia il monitoraggio periodico.
-- *Trigger:* l'amministratore seleziona il comando di attivazione su un canale disattivo.
+- *Trigger:* l'amministratore aziendale seleziona il comando di attivazione su un canale disattivo.
 - *Scenario principale:* 
-   + L'amministratore individua un canale disattivo nella lista dei canali configurati nell'applicativo.
-   + L'amministratore seleziona l'opzione di attivazione del canale.
+   + L'amministratore aziendale individua un canale disattivo nella lista dei canali configurati nell'applicativo.
+   + L'amministratore aziendale seleziona l'opzione di attivazione del canale.
    + L'applicativo verifica la validità della configurazione e aggiorna lo stato del canale ad "attivo".
 - *Scenari alternativi:* 
    - Configurazione incompleta: se il canale non possiede tutti i parametri validi, l'applicativo impedisce l'attivazione e mostra un errore.
@@ -634,16 +635,16 @@ Quelli individuati sono:
 - *Estensioni:* UC17
 
 === UC13 - Disattivazione del canale di comunicazione 
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:* 
- - l'amministratore è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione che attualmente è in stato "attivo". 
+ - l'amministratore aziendale è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione che attualmente è in stato "attivo". 
 - *Postcondizioni:* 
  - lo stato del canale passa a "disattivo" e lo Scheduler sospende il monitoraggio periodico.
-- *Trigger:* l'amministratore seleziona il comando di disattivazione su un canale attivo.
+- *Trigger:* l'amministratore aziendale seleziona il comando di disattivazione su un canale attivo.
 - *Scenario principale:* 
-   + L'amministratore individua un canale attivo nella lista dei canali configurati nell'applicativo.
-   + L'amministratore seleziona l'opzione di disattivazione del canale.
+   + L'amministratore aziendale individua un canale attivo nella lista dei canali configurati nell'applicativo.
+   + L'amministratore aziendale seleziona l'opzione di disattivazione del canale.
    + L'applicativo imposta lo stato su "disattivo" e interrompe la ricezione di nuove richieste da quel canale.
 - *Scenari alternativi:* - 
 - *Inclusioni:* -
@@ -651,34 +652,34 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC14 - Eliminazione del canale di comunicazione 
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:* 
-  - l'amministratore è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione. 
+  - l'amministratore aziendale è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione. 
 - *Postcondizioni:* 
   - il canale di comunicazione selezionato viene rimosso definitivamente dall'applicativo.
-- *Trigger:* l'amministratore seleziona l'azione di eliminazione di un canale.
+- *Trigger:* l'amministratore aziendale seleziona l'azione di eliminazione di un canale.
 - *Scenario principale:* 
-   + L'amministratore seleziona il canale da eliminare.
+   + L'amministratore aziendale seleziona il canale da eliminare.
    + L'applicativo chiede, attraverso un banner, la conferma dell'eliminazione del canale scelto.
-   + L'amministratore conferma l'eliminazione del canale selezionato.
+   + L'amministratore aziendale conferma l'eliminazione del canale selezionato.
    + L'applicativo rimuove definitivamente la configurazione del canale eliminato.
 - *Scenari alternativi:* 
-   - Annullamento: l'amministratore rifiuta o chiude il banner di conferma; l'operazione viene interrotta.
+   - Annullamento: l'amministratore aziendale rifiuta o chiude il banner di conferma; l'operazione viene interrotta.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 === UC15 - Connessione al canale di comunicazione 
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* Mail, WhatsApp
 - *Precondizioni:* 
-  - l'amministratore è autenticato nell'interfaccia web-based ed ha inserito i parametri di configurazione del canale.
+  - l'amministratore aziendale è autenticato nell'interfaccia web-based ed ha inserito i parametri di configurazione del canale.
 - *Postcondizioni:* 
-  - l'amministratore riceve riscontro immediato sull'esito della connettività verso il servizio esterno.
-- *Trigger:* l'amministratore imposta "attivo" il canale e viene avviata la connessione.
+  - l'amministratore aziendale riceve riscontro immediato sull'esito della connettività verso il servizio esterno.
+- *Trigger:* l'amministratore aziendale imposta "attivo" il canale e viene avviata la connessione.
 - *Scenario principale:* 
-   + L'amministratore attiva un canale di comunicazione configurato nell'applicativo.
+   + L'amministratore aziendale attiva un canale di comunicazione configurato nell'applicativo.
    + L'applicativo tenta la connessione al canale selezionato attraverso i parametri configurati.
    + La connessione ha esito positivo e l'applicativo mostra un messaggio di successo.
 - *Scenari alternativi:* 
@@ -689,12 +690,12 @@ Quelli individuati sono:
 - *Estensioni:* UC16, UC17
 
 === UC16 - Connessione al canale di comunicazione non riuscita
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* Mail, WhatsApp
 - *Precondizioni:* 
   - è stato avviato un tentativo di connessione e il servizio esterno ha restituito un errore.
 - *Postcondizioni:* 
-  - l'amministratore viene informato del fallimento della connessione attraverso un banner di errore.
+  - l'amministratore aziendale viene informato del fallimento della connessione attraverso un banner di errore.
 - *Trigger:* rilevamento di un errore di rete o di autenticazione durante il tentativo di connessione.
 - *Scenario principale:* 
    + L'applicativo intercetta l'errore restituito dal canale esterno.
@@ -721,38 +722,19 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC18 - Associazione canale a tenant
-- *#G("Attore") principale:* Amministratore 
-- *Attori secondari:* -
-- *Precondizioni:* 
-  - l'amministratore è autenticato nell'interfaccia web-based ed esiste almeno un canale di comunicazione configurato e almeno un tenant registrato.
-- *Postcondizioni:* 
-  - il canale risulta collegato al tenant scelto, garantendo l'isolamento logico delle richieste. 
-- *Trigger:* l'amministratore seleziona il tenant di riferimento per un canale.
-- *Scenario principale:* 
-   + L'amministratore accede alla configurazione del canale.
-   + L'amministratore seleziona il tenant desiderato dall'elenco disponibile.
-   + L'amministratore conferma il salvataggio dell'associazione.
-   + L'applicativo memorizza il legame tra canale e tenant nel database.
-- *Scenari alternativi:* 
-   - Nessun tenant disponibile: se non esistono tenant registrati, l'amministratore deve prima crearne uno.
-- *Inclusioni:* -
-- *Estensioni:* -
-- *Specializzazioni:* -
-
 === UC19 - Creazione del tenant
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore di piattaforma
 - *Attori secondari:* -
 - *Precondizioni:* 
-  - l'amministratore è autenticato nell'interfaccia amministrativa.
+  - l'amministratore di piattaforma è autenticato all'interno del servizio di cloud computing.
 - *Postcondizioni:* 
-  - un nuovo tenant con spazio logico isolato viene registrato nel database.
-- *Trigger:* l'amministratore avvia la procedura di creazione di un nuovo tenant.
+  - viene creato un nuovo tenant con spazio logico isolato.
+- *Trigger:* l'amministratore di piattaforma avvia la procedura di creazione di un nuovo tenant.
 - *Scenario principale:* 
-   + L'amministratore accede alla sezione dei tenant e seleziona la creazione di un nuovo elemento.
-   + L'amministratore inserisce il nome identificativo del tenant.
-   + L'amministratore conferma la creazione del tenant.
-   + L'applicativo verifica l'unicità del nome, memorizza il nuovo tenant e mostra un messaggio di successo.
+   + L'amministratore di piattaforma accede alla sezione dei tenant e seleziona la creazione di un nuovo elemento.
+   + L'amministratore di piattaforma inserisce il nome identificativo del tenant per il specifico cliente.
+   + L'amministratore di piattaforma conferma la creazione del tenant per il cliente in questione.
+   + Il servizio di cloud computing verifica l'unicità del nome, memorizza il nuovo tenant e mostra un messaggio di successo.
 - *Scenari alternativi:* 
    - Nome tenant già esistente: se il nome del tenant è già presente all'interno dell'applicativo, l'operazione viene bloccata e viene mostrato un messaggio di errore.
 - *Inclusioni:* -
@@ -1139,8 +1121,8 @@ Quelli individuati sono:
   + Il mittente invia la mail tramite il proprio client/server di posta.
   + Il canale mail riceve e rende disponibile il messaggio.
 - *Scenari alternativi:*
-  - E-mail con soli allegati: Il mittente lascia vuoto il corpo del messaggio e invia esclusivamente uno o più allegati (UC48.2).
-  - E-mail senza allegati: Il mittente invia esclusivamente il testo del messaggio (UC48.1) senza allegare file.
+  - Mail con soli allegati: Il mittente lascia vuoto il corpo del messaggio e invia esclusivamente uno o più allegati (UC48.2).
+  - Mail senza allegati: Il mittente invia esclusivamente il testo del messaggio (UC48.1) senza allegare file.
 - *Inclusioni:* UC48.1
 - *Estensioni:* UC48.2
 - *Specializzazioni:* -
@@ -1258,61 +1240,61 @@ Quelli individuati sono:
 
 
 === UC52 - Acquisizione del mittente
-- *#G("Attore") principale:* Applicativo - AIRA
-- *Attori secondari:* Canale Mail, Canale WhatsApp
+- *#G("Attore") principale:* Canale Mail, Canale WhatsApp
+- *Attori secondari:*-
 - *Precondizioni:*
-  - L'applicativo ha rilevato una nuova richiesta in ingresso su un canale attivo e la richiesta non è già stata acquisita in precedenza.
+  - Il canale esterno (Mail o WhatsApp) è attivo e ha ricevuto una nuova richiesta.
 - *Postcondizioni:*
-  - Il mittente è estratto e associato alla corrispondente anagrafica cliente e al relativo tenant. 
-  - La richiesta prosegue l'elaborazione isolata nel contesto del tenant identificato.
-- *Trigger:* rilevamento di una nuova richiesta non duplicata nella pipeline di elaborazione.
+  - Il mittente è identificato tramite l'anagrafica.
+  - La richiesta è associata al tenant, mantenendo l'isolamento logico dei dati.
+- *Trigger:* arrivo di una nuova richiesta sul canale esterno (Mail o WhatsApp) che fa partire il flusso di acquisizione e analisi.
 - *Scenario principale:*
-  + L'applicativo estrae dai metadati della richiesta l'identificativo del mittente (indirizzo mail o numero di telefono WhatsApp).
-  + L'applicativo ricerca l'identificativo estratto nell'anagrafica clienti interna.
-  + L'applicativo individua l'anagrafica corrispondente e recupera il tenant di appartenenza del cliente.
-  + L'applicativo associa la richiesta all'anagrafica e al tenant identificati, garantendo l'isolamento logico dei dati per le fasi successive.
+  + Il canale Mail o canale WhatsApp riceve una nuova richiesta e avvia il processo di acquisizione.
+  + Viene estratto l'identificativo del mittente (indirizzo mail o numero WhatsApp) dal messaggio ricevuto.
+  + Il sistema verifica l'identificativo nell'anagrafica censita.
+  + La richiesta viene associata all'anagrafica cliente e al tenant per proseguire l'elaborazione nel contesto corretto.
 - *Scenari alternativi:* 
-  - Mittente non riconosciuto o non autorizzato: se l'indirizzo mail o il numero WhatsApp non corrisponde ad alcuna anagrafica censita, l'applicativo interrompe l'elaborazione, scarta la richiesta e registra l'evento nei log (UC55).
+  - Mittente non riconosciuto o non autorizzato: se l'indirizzo mail o il numero WhatsApp non corrisponde ad alcuna anagrafica censita, l'applicativo interrompe l'elaborazione e attraverso un banner di notifica segnala l'errore all'utente e lo registra nei log (UC55).
 - *Inclusioni:* -
 - *Estensioni:* UC55
 - *Specializzazioni:* -
 
 === UC53 - Acquisizione del testo del messaggio
-- *#G("Attore") principale:* Applicativo - AIRA
-- *Attori secondari:* Canale Mail, Canale WhatsApp
+- *#G("Attore") principale:* Canale Mail, Canale WhatsApp
+- *Attori secondari:* 
 - *Precondizioni:*
-  - Una nuova richiesta è stata rilevata (UC51), non è duplicata (UC56) e il mittente è stato identificato e associato a un tenant (UC52).
+  - Il canale esterno ha ricevuto una nuova richiesta e il mittente è stato identificato.
 - *Postcondizioni:*
-  - Il contenuto testuale del messaggio è estratto, normalizzato e salvato nel database associato alla richiesta.
-- *Trigger:* completamento dell'identificazione del mittente e del tenant (UC52).
+  - Il testo del messaggio è acquisito, salvato con la richiesta e reso disponibile ai servizi di analisi/elaborazione semantica.
+- *Trigger:* arrivo/prosecuzione di una richiesta con contenuto testuale dal canale esterno dopo l'identificazione del mittente.
 - *Scenario principale:*
-  + L'applicativo legge il corpo testuale della richiesta dal canale di provenienza (corpo della mail o testo del messaggio WhatsApp).
-  + L'applicativo ripulisce ed estrae il testo in chiaro.
-  + L'applicativo memorizza il contenuto testuale originale e il testo estratto nel database relazionale.
+  + Il canale mail o canale WhatsApp espone il contenuto testuale della richiesta e fa avanzare il flusso di analisi.
+  + Viene letto ed estratto il testo del messaggio (corpo mail o testo WhatsApp).   
+  + Il testo acquisito viene salvato insieme alla richiesta e passato al servizio successivo.
 - *Scenari alternativi:* 
-  - Messaggio privo di testo: se la richiesta è costituita esclusivamente da una nota vocale o da file allegati senza corpo testuale, l'applicativo registra l'assenza di testo diretto e passa all'acquisizione ed elaborazione degli allegati. (UC54, UC57).
+  - Messaggio privo di testo: se il messaggio non contiene testo diretto (es. solo nota vocale o allegati), il flusso prosegue verso l'acquisizione e l'elaborazione degli allegati/contenuti multimodali. (UC54, UC57)
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 === UC54 - Acquisizione degli allegati 
-- *#G("Attore") principale:* Applicativo - AIRA
-- *Attori secondari:* Canale Mail, Canale WhatsApp
+- *#G("Attore") principale:* Canale Mail, Canale WhatsApp
+- *Attori secondari:* Servizio OCR, Servizio STT
 - *Precondizioni:*
-  - La richiesta rilevata proviene da un mittente autorizzato e contiene uno o più allegati.
+  - Il canale esterno ha ricevuto una richiesta contenente allegati o file multimediali e il mittente è stato identificato. (UC52)
 - *Postcondizioni:*
-  - Gli allegati validi sono scaricati, cifrati e salvati con riferimento alla richiesta, pronti per i moduli di estrazione.
-- *Trigger:* rilevamento di file allegati o contenuti multimediali all'interno della richiesta acquisita.
+  - Gli allegati validi sono acquisiti, salvati in forma cifrata e inoltrati ai servizi dedicati all'estrazione del contenuto.
+- *Trigger:* arrivo di una richiesta con allegati o file multimediali sul canale esterno che fa partire l'analisi degli allegati.
 - *Scenario principale:*
-  + L'applicativo individua gli allegati associati alla richiesta.
-  + Per ciascun allegato, l'applicativo verifica che il formato del file rientri tra quelli supportati e che la dimensione non superi il limite massimo consentito.
-  + L'applicativo scarica i file dal canale e li salva in forma cifrata, collegandoli al record della richiesta nel database.
-  + L'applicativo instrada ciascun allegato verso lo specifico caso d'uso di estrazione del contenuto.
+  + Il canale Mail o canale WhatsApp rende disponibili gli allegati associati alla richiesta e avvia la fase di acquisizione allegati.
+  + Per ciascun allegato, viene verificato che il formato del file rientri tra quelli supportati e che la dimensione non superi il limite massimo consentito.
+  + Gli allegati validi vengono acquisiti e salvati collegandoli alla richiesta.
+  + Gli allegati vengono inviati ai rispettivi servizi di elaborazione (STT per audio/vocali, OCR/visione per immagini, estrazione per PDF) per lavorare sul contenuto estratto.
 - *Scenari alternativi:* 
-  - Formato allegato non supportato:se un allegato ha un'estensione non gestita, l'applicativo lo ignora, registra una segnalazione nei log e prosegue l'elaborazione del resto della richiesta senza bloccarla.
-  - Dimensione allegato eccessiva: se un allegato supera la soglia massima configurata, l'applicativo non lo acquisisce, registra l'avviso nei log e continua a elaborare eventuali altri allegati validi o il testo.
+  - Formato allegato non supportato:se un allegato ha un'estensione non gestita, l'applicativo lo ignora, segnala l'errore all'utente e lo registra nei log, successivamente prosegue l'elaborazione restante della richiesta senza bloccarla.
+  - Dimensione allegato eccessiva: se un allegato supera la soglia massima configurata, l'applicativo non lo acquisisce, segnala l'errore all'utente e lo registra nei log, successivamente continua ad elaborare eventuali altri allegati validi o il testo.
 - *Inclusioni:* -
-- *Estensioni:* -
+- *Estensioni:* UC62, UC63
 - *Specializzazioni:* -
 
 === UC55 - Mittente non riconosciuto o non autorizzato
@@ -1485,56 +1467,52 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC61 - Interpretazione visiva di etichette e cataloghi
-- *#G("Attore") principale:* Applicativo - AIRA
-- *Attori secondari:* OCR
+- *#G("Attore") principale:* Canale Mail, Canale WhatsApp
+- *Attori secondari:* Servizio OCR
 - *Precondizioni:*
-  - Una richiesta non duplicata proveniente da un mittente identificato è in fase di elaborazione e contiene un allegato visivo (es. immagine o foto di etichetta o catalogo) acquisito tramite UC54.
+  - Una richiesta arrivata dal canale include un'immagine relativa a un'etichetta o a un catalogo, acquisita tramite UC54 con formato e dimensione validi.
 - *Postcondizioni:*
-  - Le informazioni visive estratte dall'etichetta o dalla foto di catalogo (es. codici, descrizioni, riferimenti prodotto) sono rese disponibili in forma testuale/strutturata per le fasi successive di classificazione ed estrazione entità.
-- *Trigger:* rilevamento di un allegato visivo (etichetta o foto di catalogo) da interpretare visivamente nell'ambito della pipeline di elaborazione.
+  - Le informazioni visive estratte dall'etichetta o dal catalogo sono rese disponibili per l'elaborazione successiva (estrazione entità e mappatura articoli).
+- *Trigger:* arrivo/elaborazione di un'immagine di etichetta o catalogo estratta dalla richiesta del canale che fa attivare l'analisi visiva.
 - *Scenario principale:*
-  + L'applicativo individua l'allegato visivo (etichetta o foto di catalogo) associato alla richiesta in elaborazione.
-  + L'applicativo invia l'allegato al servizio di OCR configurato.
-  + Il servizio OCR analizza l'immagine e interpreta elementi visivi come etichette, foto di cataloghi e riferimenti di prodotto.
-  + L'applicativo acquisisce il risultato dell'interpretazione visiva e lo rende disponibile alle fasi successive della pipeline (estrazione delle entità e mappatura sui codici articolo del catalogo).
+  + Il flusso attivato dalla richiesta con allegato visivo invia l'immagine (etichetta o catalogo) al Servizio OCR.
+  + Il servizio OCR analizza l'immagine e interpreta elementi visivi, codici o descrizioni presenti su etichette e cataloghi.
+  + Il risultato dell'interpretazione visiva viene acquisito e passato ai servizi successivi (estrazione entità e mappatura codici articolo).
 - *Scenari alternativi:* 
-  - Formato o dimensione non validi: se l'allegato non è supportato o eccede la dimensione consentita, l'applicativo lo ignora, registra una segnalazione nei log e prosegue l'elaborazione del resto della richiesta senza bloccarla.
-  - Interpretazione non riuscita o parziale: se l'immagine è illeggibile o il modello non riesce a interpretare il contenuto visivo, l'applicativo registra l'esito/anomalia nei log e prosegue con eventuali altri contenuti disponibili o gestisce lo stato della richiesta.
+  - Interpretazione non riuscita: se il servizio di visione non riesce a interpretare l'immagine, l'errore viene registrato nei log e l'elaborazione prosegue.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 === UC62 - Formato allegato non supportato
-- *#G("Attore") principale:* Applicativo - AIRA
+- *#G("Attore") principale:* Canale Mail, Canale WhatsApp
 - *Attori secondari:* -
 - *Precondizioni:*
-  - Durante l'acquisizione o la lettura degli allegati di una richiesta, l'applicativo incontra un file allegato (UC54).
+  - Il canale ha fornito una richiesta con allegati e il sistema sta verificando/acquisendo gli allegati (UC54).
 - *Postcondizioni:*
-  - L'allegato con formato non supportato viene escluso dall'estrazione multimodale, l'anomalia è segnalata/registrata nei log e l'elaborazione del resto della richiesta prosegue senza interruzioni.
-- *Trigger:* l'applicativo rileva che un allegato ha un formato (estensione o tipo file) non compreso tra quelli supportati.
-- *Scenario principale:*
-  + L'applicativo verifica il formato dell'allegato durante la fase di acquisizione (UC54).
-  + L'applicativo rileva che il formato del file non è supportato.
-  + L'applicativo segnala l'allegato non supportato e registra l'evento nei log.
-  + L'applicativo prosegue l'elaborazione del testo e degli eventuali altri allegati validi della richiesta senza interrompere la pipeline di lavorazione.
+  - L'allegato con formato non supportato viene escluso dall'estrazione multimodale, l'anomalia viene registrata nei log e l'elaborazione del resto della richiesta prosegue senza interruzioni.
+- *Trigger:* rilevamento di un allegato con formato non supportato durante l'acquisizione avviata dalla richiesta sul canale. 
+- *Scenario principale:*  
+  + Durante la verifica degli allegati della richiesta (UC54), viene rilevato un file con formato non supportato.
+  + L'anomalia viene segnalata e registrata nei log.
+  + L'elaborazione del testo e degli eventuali allegati validi prosegue verso i servizi dedicati senza interrompere il flusso dell'elaborazione della richiesta.
 - *Scenari alternativi:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 === UC63 - Dimensione allegato eccessiva
-- *#G("Attore") principale:* Applicativo - AIRA
+- *#G("Attore") principale:* Canale Mail, Canale WhatsApp
 - *Attori secondari:* -
 - *Precondizioni:*
-  - Durante l'acquisizione o la lettura degli allegati di una richiesta, l'applicativo esamina un file allegato (UC54).
+  - Il canale ha fornito una richiesta con allegati e il sistema sta controllando gli allegati. (UC54)
 - *Postcondizioni:*
-  - L'allegato che supera la dimensione massima consentita non viene elaborato, l'anomalia viene segnalata e registrata nei log e l'elaborazione del resto della richiesta continua senza bloccarsi.
-- *Trigger:* l'applicativo rileva che la dimensione di un allegato supera la soglia massima configurata.
+  - L'allegato troppo grande viene escluso dall'elaborazione, l'anomalia è registrata nei log e l'analisi del restante della richiesta continua.
+- *Trigger:* rilevamento di un allegato che supera la dimensione massima consentita durante l'acquisizione avviata dalla richiesta sul canale.
 - *Scenario principale:*
-  + L'applicativo controlla la dimensione dell'allegato durante la fase di acquisizione (UC54).
-  + L'applicativo rileva che la dimensione del file eccede il limite massimo consentito.
-  + L'applicativo segnala l'allegato con dimensione eccessiva e l'evento viene registrato nei log.
-  + L'applicativo prosegue l'elaborazione del resto della richiesta (testo e altri allegati validi) senza interrompere il flusso di lavoro.
+  + Durante il controllo degli allegati della richiesta (UC54), viene rilevato che un file supera la dimensione massima consentita. (UC54)
+  + L'anomalia viene segnalata e registrata nei log.
+  + L'elaborazione del resto della richiesta prosegue verso i servizi dedicati senza bloccare il processo.
 - *Scenari alternativi:* - 
 - *Inclusioni:* -
 - *Estensioni:* -
