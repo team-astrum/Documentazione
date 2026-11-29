@@ -9,8 +9,8 @@
   approvazione: " ",
   changelog: (
     (ver: "0.10.2", data: "2026-11-28", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Modifiche post verbale esterno con Sanmarco Informatica da UC10 a UC17, rimozione di UC18 e modifiche da UC48 a UC54."),
-    (ver: "0.10.1", data: "2026-11-27", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Modifiche post verbale esterno con Sanmarco Informatica: rimozione casi d'uso relativi alle modifiche dell'anagrafica mittenti (da UC28 a UC31"),
-    (ver: "0.10.0", data: "2026-11-27", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"", desc: "Stesura Casi d'Uso relativi alle regole d'azione da UC39 a UC45"),
+    (ver: "0.10.1", data: "2026-11-27", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Modifiche post verbale esterno con Sanmarco Informatica: rimozione casi d'uso relativi alle modifiche dell'anagrafica mittenti (da UC28 a UC31)"),
+    (ver: "0.10.0", data: "2026-11-27", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Stesura Casi d'Uso relativi alle regole d'azione da UC39 a UC45"),
     (ver: "0.9.1", data: "2026-11-27", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Modifiche post verbale esterno con Sanmarco Informatica a UC1, UC2, UC6, UC7, UC8 (e sottocasi), UC9 (e sottocasi), UC10, UC55, UC56, UC64, UC65 e UC66."),
     (ver: "0.9.0", data: "2026-11-26", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Stesura casi d'uso da UC55 a UC60 insieme a UC64, UC65 e UC66."),
     (ver: "0.8.0", data: "2026-11-26", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Stesura Casi d'Uso da UC61 a UC63"),
