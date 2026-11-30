@@ -13,6 +13,7 @@
   redattore: "Samuele Gobbi",
   verificatore: "",
   changelog: (
+    (ver: "0.0.2", data: "2026-12-01", autore: "Samuele Gobbi", ruolo: "Amministratore", verificatore: "", desc: "Correzione refuso e aggiunta ulteriore azione da intraprendere nella tabella."),
     (ver: "0.0.1", data: "2026-11-30", autore: "Samuele Gobbi", ruolo: "Amministratore", verificatore: "", desc: "Stesura Iniziale Documento."),
   )
 )
