@@ -17,14 +17,6 @@
   )
 )
 
-Tolta branch protection dal develop
-Aggiornato ruleset due repo
-Risolto conflitto
-allineato main
-cambio ruoli
-diario di bordo
-
-
 = Introduzione
 Il presente documento attesta che in data 2026-11-27 il gruppo si è incontrato per discutere i punti all'interno dell'ordine del giorno.\
 
