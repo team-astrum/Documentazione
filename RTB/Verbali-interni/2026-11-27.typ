@@ -83,5 +83,6 @@ Le decisioni intraprese durante la riunione sono le seguenti:
 = Azioni da intraprendere
 #azioni(
   [Ultimazione stesura analisi dei requisiti], [Gianluca Bacco, Matteo De Col, Filippo De Guio, Samuele Gobbi], [-], [2026-12-11],
-  [Aggiornamento valori cruscotto riferiti ad S2], [Gianluca Brotto], [\#15], [2026-12-04]
+  [Aggiornamento valori cruscotto riferiti ad S2], [Gianluca Brotto], [\#15], [2026-12-04],
+  [Implementazione flusso gestione verbali esterni firmati], [Gianluca Brotto], [\#45], [2026-12-04],
 )
