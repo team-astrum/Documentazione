@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio"),
   approvazione: " ",
   changelog: (
+    (ver: "0.10.3", data: "2026-11-30", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore."),
     (ver: "0.10.2", data: "2026-11-28", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"", desc: "Modifiche post verbale esterno con Sanmarco Informatica da UC10 a UC17, rimozione di UC18 e modifiche da UC48 a UC54."),
     (ver: "0.10.1", data: "2026-11-27", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"", desc: "Modifiche post verbale esterno con Sanmarco Informatica: rimozione casi d'uso relativi alle modifiche dell'anagrafica mittenti (da UC28 a UC31"),
     (ver: "0.10.0", data: "2026-11-27", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"", desc: "Stesura Casi d'Uso relativi alle regole d'azione da UC39 a UC45"),
@@ -144,7 +145,9 @@ Quelli individuati sono:
   
 - *Canale e-mail:* casella di posta elettronica esterna monitorata dal sistema per l'acquisizione delle richieste (testo e allegati). Può essere utilizzata anche per l'invio delle risposte automatiche al mittente.
 - *Canale WhatsApp:* servizio di messaggistica esterno, monitorato dal sistema per l'acquisizione delle richieste (testuali e vocali). Può essere utilizzato anche per l'invio delle risposte automatiche al mittente.
-- *Servizio #G("LLM (Large Language Model)"):* esegue l'interpretazione semantica. Riceve il testo da interpretare e restituisce le informazioni strutturate corrispondenti (tipologia della richiesta, entità rilevate, intenzione principale)
+- *Servizio #G("LLM (Large Language Model)"):* esegue l'interpretazione semantica. Riceve il testo da interpretare e restituisce le informazioni strutturate corrispondenti (tipologia della richiesta, entità rilevate, intenzione principale).
+- *Servizio #G("OCR (Optical Character Recognition)"):* esegue l'interpretazione delle immagini. Riceve le immagini/scansioni da interpretare e restituisce le informazioni, in formato comprensibile al modello di elaborazione, presenti all'interno dei documenti.
+- *Servizio #G("STT (Speech-to-Text)"):* esegue l'interpretazione dei file audio. Riceve la risorsa audio da interpretare e restituisce il contenuto, in formato comprensibile al modello di elaborazione.
 - *Sistema gestionale di destinazione* (#G("B2B (Business-to-Business)"), #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"), ticketing): riceve i dati validati tramite #G("API REST", def: "Interfaccia di programmazione che permette a due applicazioni di comunicare tra loro tramite internet usando lo stesso protocollo del web: HTTP.").
 
 
@@ -165,14 +168,14 @@ Quelli individuati sono:
   - L'utente non ha attualmente una #G("sessione", def: "Intervallo di tempo in cui un utente interagisce con un sito web o un'applicazione, dall'accesso fino all'uscita o alla scadenza.") autenticata attiva.
 - *Postcondizioni:*
   - L'utente è autenticato nel sistema (#G("sessione") attiva associata a un #G("token", def: "Una stringa di dati crittografata che viene rilasciata da un server dopo il login dell'utente; permette all'utente di navigare tra diverse pagine o servizi senza dover reinserire ogni volta le proprie credenziali.") valido).
-  - Il sistema ha caricato i permessi necessari associati alla figura di che ha effettuato il login (amministratore azienda o di piattaforma); l'utente viene quindi reindirizzato all'interfaccia amministrativa con le proprie funzionalità attive.
+  - Il sistema ha caricato i permessi necessari associati alla figura di che ha effettuato il login (amministratore aziendale, di piattaforma o operatore); l'utente viene quindi reindirizzato all'interfaccia amministrativa con le proprie funzionalità attive.
 - *Trigger:* L'utente non autenticato effettua l'accesso all'interfaccia web-based AIRA inserendo e-mail e password.
 - *Scenario principale:*
   + Il sistema mostra all'utente la pagina di autenticazione dove è possibile inserire e-mail e password.
   + L'utente non autenticato inserisce la propria e-mail (include UC1.1).
   + L'utente non autenticato inserisce la propria password (include UC1.2) e invia il modulo di accesso.
   + Il sistema verifica che l'e-mail esista, l'account associato sia attivo e che la password corrisponda alle credenziali memorizzate.
-  + Il sistema associa alla #G("sessione") sessione il ruolo dell'utente (amministratore aziendale o di piattaforma) e, per i ruoli aziendali, il contesto del relativo #G("tenant") di appartenenza, abilitando le sole funzionalità e i soli dati consentiti (isolamento multi-#G("tenant")).
+  + Il sistema associa alla #G("sessione") il ruolo dell'utente (amministratore aziendale, di piattaforma o operatore) e, per i ruoli aziendali, il contesto del relativo #G("tenant") di appartenenza, abilitando le sole funzionalità e i soli dati consentiti (isolamento multi-#G("tenant")).
   + L'operazione appena eseguita dall'utente genera una riga inerente all'operazione di accesso andato a buon fine all'interno del file di log dedicato (non esiste salvataggio in chiaro dei campi e-mail e password).
 - *Scenari alternativi:*
   - Campi obbligatori mancanti: prima dell'invio dei dati e-mail e password, se mancanti, il sistema segnala i campi mancanti all'utente non autenticato e lo invita a completarli, tornando al passo 2.
@@ -508,7 +511,7 @@ Quelli individuati sono:
 #figure(
   image("AdR-assets/uc9+uc17.svg"),
   caption: [
-    Diagramma per UC9, UC9.1, UC9.2, UC9.3 e UC17.
+    Diagramma per UC9, UC9.1, UC9.2 e UC17.
   ],
 )
 - *#G("Attore") principale:* Amministratore aziendale
@@ -1283,7 +1286,7 @@ Quelli individuati sono:
 - *Precondizioni:*
   - Il canale esterno ha ricevuto una richiesta contenente allegati o file multimediali e il mittente è stato identificato. (UC52)
 - *Postcondizioni:*
-  - Gli allegati validi sono acquisiti, salvati in forma cifrata e inoltrati ai servizi dedicati all'estrazione del contenuto.
+  - Gli allegati validi sono acquisiti, salvati in forma protetta e inoltrati ai servizi dedicati all'estrazione del contenuto.
 - *Trigger:* arrivo di una richiesta con allegati o file multimediali sul canale esterno che fa partire l'analisi degli allegati.
 - *Scenario principale:*
   + Il canale Mail o canale WhatsApp rende disponibili gli allegati associati alla richiesta e avvia la fase di acquisizione allegati.
@@ -1331,7 +1334,7 @@ Quelli individuati sono:
   - Il canale di ingresso ha reso disponibile un messaggio (rilevato dal polling periodico per e-mail o notificato via webhook per WhatsApp) nell'ambito di UC51.
   - Il sistema ha rilevato che il messaggio corrisponde a una richiesta già acquisita in precedenza, in base allo stesso identificativo univoco oppure allo stesso contenuto inviato dal medesimo mittente a breve distanza temporale.
 - *Postcondizioni:*
-  - La richiesta duplicata viene scartata e non viene salvato come nuova richiesta né elaborata nuovamente dalla pipeline.
+  - La richiesta duplicata viene scartata e non viene salvata come nuova richiesta né elaborata nuovamente dalla pipeline.
   - I dati e lo stato della richiesta originale già acquisita rimangono inalterati.
   - L'evento di scarto per duplicazione è registrato nei log di sistema (UC79).
 - *Trigger:* durante l'acquisizione di un nuovo messaggio (UC51), la verifica di duplicazione rileva una corrispondenza con una richiesta già presente nel sistema.
@@ -1347,7 +1350,7 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC57 - Trascrizione di nota vocale o file audio
+=== UC57 - Trascrizione di nota vocale
 - *#G("Attore") principale:* Canale esterno (WhatsApp)
 - *Attori secondari:* Servizio #G("STT (Speech-to-Text)")
 - *Precondizioni:*
@@ -1356,24 +1359,22 @@ Quelli individuati sono:
   - Il motore #G("STT (Speech-to-Text)") configurato è abilitato nel sistema.
 - *Postcondizioni:*
   - Il contenuto audio è stato trascritto in formato testuale.
-  - Il testo trascritto è associato alla richiesta corrente e salvato in forma protetta, pronto per essere combinato con l'eventuale testo del messaggio ed elaborato dal servizio di #G("LLM (Large Language Model)"), nonché consultato nel dettaglio della richiesta (UC82).
+  - Il testo trascritto è associato alla richiesta corrente e salvato in forma protetta, pronto per essere elaborato dal servizio di #G("LLM (Large Language Model)"), nonché consultato nel dettaglio della richiesta (UC82).
   - La richiesta rimane nello stato di elaborazione e l'avvenuta trascrizione è registrata nei log di sistema (UC79).
 - *Trigger:* durante la fase di estrazione dei contenuti multimodali della pipeline, il sistema rileva che la richiesta acquisita contiene una nota vocale da convertire in testo.
 - *Scenario principale:*
-  + Il sistema individua la nota vocale associato alla richiesta in stato di elaborazione.
+  + Il sistema individua la nota vocale associata alla richiesta in stato di elaborazione.
   + Il sistema verifica che la dimensione dell'audio rispetti i vincoli supportati.
   + Il sistema invia il flusso audio al motore #G("STT (Speech-to-Text)") configurato, specificando gli eventuali parametri di elaborazione previsti (e.g. lingua italiana).
   + Il sistema ottiene il testo trascritto e lo unisce in modo strutturato all'eventuale testo già estratto dal corpo del messaggio (UC53).
   + Il sistema salva la trascrizione associandola alla richiesta (in forma protetta) e registra il completamento della fase di trascrizione nei log applicativi (UC79).
 - *Scenari alternativi:*
-  - Dimensione messaggio audio eccessiva: se l'audio supera la dimensione massima consentita, il sistema non avvia la trascrizione e attiva rispettivamente UC63.
-  - Motore #G("STT (Speech-to-Text)") non disponibile, errore tecnico o timeout: se il servizio #G("STT (Speech-to-Text)") esterno non è raggiungibile, va in timeout o restituisce un errore tecnico, il sistema attiva l'estensione UC58.
-  - Audio corrotto, muto o incomprensibile: se l'audio è danneggiato, privo di parlato riconoscibile o produce una trascrizione vuota/non utilizzabile, il sistema attiva l'estensione UC58.
+  - Motore #G("STT (Speech-to-Text)") non disponibile, errore tecnico o timeout: se il servizio #G("STT (Speech-to-Text)") esterno non è raggiungibile, va in timeout o restituisce un errore tecnico, il sistema attiva UC58.
+  - Nota vocale muta, corrotta o incomprensibile: se l'audio è danneggiato, privo di parlato riconoscibile o produce una trascrizione vuota/non utilizzabile, il sistema attiva UC58.
 - *Inclusioni:*
   - UC79 - Registrazione evento nei log.
 - *Estensioni:*
   - UC58 - Trascrizione non riuscita.
-  - UC63 - Dimensione allegato eccessiva.
 - *Specializzazioni:* -
 
 === UC58 - Trascrizione non riuscita
@@ -1392,7 +1393,7 @@ Quelli individuati sono:
   + Il sistema aggiorna lo stato della richiesta impostandolo su errore e mantiene i riferimenti al contenuto originale acquisito.
   + Il sistema registra nei log applicativi l'evento di errore di trascrizione con i metadati necessari, rendendolo consultabile dall'interfaccia amministrativa.
 - *Scenari alternativi:*
-  - Invio risposta automatica di errore al mittente: qualora la funzionalità opzionale di risposta automatica al mittente sia abilitata e il fallimento sia dovuto a un file audio corrotto o incomprensibile, il sistema attiva UC99 sullo stesso canale di ricezione.
+  - Invio risposta automatica di errore al mittente: qualora la funzionalità opzionale di risposta automatica al mittente sia abilitata e il fallimento sia dovuto a nota vocale corrotta o incomprensibile, il sistema attiva UC99 sullo stesso canale di ricezione.
   - Errore tecnico durante il salvataggio dello stato o la registrazione del log: se fallisce la persistenza su database dello stato o la scrittura del log, il sistema registra un errore critico sul log, garantendo che la richiesta non venga inoltrata in modo parziale ai sistemi target.
 - *Inclusioni:*
   - UC79 - Registrazione evento nei log.
@@ -1421,7 +1422,7 @@ Quelli individuati sono:
 - *Scenari alternativi:*
   - Formato immagine non supportato o dimensione eccessiva: se il file immagine presenta un formato non supportato oppure supera la dimensione massima consentita, il sistema non esegue il motore #G("OCR (Optical Character Recognition)") e attiva UC62 e UC63.
   - Motore #G("OCR (Optical Character Recognition)") non disponibile, errore tecnico o timeout: se il servizio #G("OCR (Optical Character Recognition)") esterno non è raggiungibile, va in timeout o il modulo genera un errore tecnico, il sistema registra l'errore nei log (UC79) e aggiorna lo stato della richiesta in errore.
-  - Immagine corrotta, illeggibile o prima di testo riconoscibile: se il file immagine è danneggiato o il motore #G("OCR (Optical Character Recognition)") non estrae alcun testo leggibile:
+  - Immagine corrotta, illeggibile o primv di testo riconoscibile: se il file immagine è danneggiato o il motore #G("OCR (Optical Character Recognition)") non estrae alcun testo leggibile:
     - se la richiesta contiene già un corpo testuale valido (UC53) o altri allegati estratti con successo, il sistema registra nei log l'avviso sull'immagine non leggibile (UC79) e prosegue l'elaborazione sul contenuto disponibile;
     - se l'immagine era l'unica fonte informativa utile della richiesta, il sistema imposta lo stato su errore, registra l'errore nei log (UC79) ed eventualmente attiva UC99.
   - Presenza di più immagini o pagine scansionate: se la richiesta contiene più allegati immagine (o più pagine scansionate di un PDF), il sistema ripete i passi 2-4 per ciascuna immagine valida e concatena ordinatamente i testi estratti nella stessa richiesta.
@@ -1441,7 +1442,7 @@ Quelli individuati sono:
   - La richiesta si trova nello stato di elaborazione.
 - *Postcondizioni:*
   - Il contenuto testuale del documento PDF è stato estratto, avvalendosi eventualmente di UC59 in caso di documento scansionato.
-  - Il testo estratto e il documento PDF originale sono associati alla richiesta e salvati in forma cifrata, pronti per l'elaborazione semantica tramite servizio #G("LLM (Large Language Model)") e per la consultazione nel dettaglio richiesta (UC82).
+  - Il testo estratto e il documento PDF originale sono associati alla richiesta e salvati in forma protetta, pronti per l'elaborazione semantica tramite servizio #G("LLM (Large Language Model)") e per la consultazione nel dettaglio richiesta (UC82).
   - La richiesta rimane nello stato di elaborazione e l'avvenuta estrazione è registrata nei log di sistema (UC79).
 - *Trigger:* durante la fase di estrazione dei contenuti multimodali della pipeline, il sistema rileva un allegato PDF da cui estrarre il testo.
 - *Scenario principale:*
@@ -1449,9 +1450,9 @@ Quelli individuati sono:
   + Il sistema verifica che il file sia un documento PDF integro/valido e che la sua dimensione rispetti il limite massimo configurato.
   + Il sistema analizza il contenuto del PDF ed estrae il testo digitale nativo presente nelle pagine del documento, rispettandone l'ordine.
   + Il sistema verifica che il testo estratto sia significativo e lo integra in modo ordinato con l'eventuale testo già estratto dal corpo del messaggio (UC53) o da altri allegati.
-  + Il sistema salva il testo estratto e conserva l'allegato PDF originale in forma cifrata, registrando il completamento dell'estrazione nei log applicativi (UC79).
+  + Il sistema salva il testo estratto e conserva l'allegato PDF originale in forma protetta, registrando il completamento dell'estrazione nei log applicativi (UC79).
 - *Scenari alternativi:*
-  - File non valido o dimensione eccessiva: se l'allegato non è un file PDF valido (e.g. estensione incoerente o formato non supportato) oppure supera la dimensione massima consentita, il sistema non avvia l'estrazione e attiva rispettivamente UC62 o UC63.
+  - File non valido o dimensione eccessiva: se l'allegato non è un file PDF valido (e.g. estensione incoerente o formato non supportato) oppure supera la dimensione massima consentita, il sistema non avvia l'estrazione e attiva rispettivamente UC62 e UC63.
   - PDF scansionato o ibrido (privo di testo digitale nativo su una o più pagine): se il parser rileva che il PDF (in tutto o in parte) è composto da immagini scansionate prive di strato testuale estraibile, il sistema estrae le immagini delle pagine interessate e attiva UC59 per ricavarne il testo, proseguendo poi al passo 4.
   - PDF corrotto, protetto da password o privo di testo estraibile: se il PDF risulta danneggiato, protetto da password o illeggibile anche tramite #G("OCR (Optical Character Recognition)"):
     - se la richiesta contiene già un corpo testuale valido (UC53) o altri allegati estratti con successo, il sistema registra nei log l'avviso relativo al PDF non elaborabile (UC79) e prosegue l'elaborazione sul contenuto rimanente;
@@ -1510,7 +1511,7 @@ Quelli individuati sono:
   - L'allegato troppo grande viene escluso dall'elaborazione, l'anomalia è registrata nei log e l'analisi del restante della richiesta continua.
 - *Trigger:* rilevamento di un allegato che supera la dimensione massima consentita durante l'acquisizione avviata dalla richiesta sul canale.
 - *Scenario principale:*
-  + Durante il controllo degli allegati della richiesta (UC54), viene rilevato che un file supera la dimensione massima consentita. (UC54)
+  + Durante il controllo degli allegati della richiesta (UC54), viene rilevato che un file supera la dimensione massima consentita.
   + L'anomalia viene segnalata e registrata nei log.
   + L'elaborazione del resto della richiesta prosegue verso i servizi dedicati senza bloccare il processo.
 - *Scenari alternativi:* - 
@@ -1533,7 +1534,7 @@ Quelli individuati sono:
 - *Scenario principale:*
   + Il sistema assembla il testo complessivo della richiesta (corpo del messaggio ed eventuali testi estratti da audio, immagini o PDF), insieme all'elenco delle tipologie di richiesta riconosciute dal sistema.
   + Il sistema avvia la richiesta di classificazione al servizio #G("LLM (Large Language Model)") attraverso l'interfaccia modulare.
-  + Il servizio #G("LLM (Large Language Model)") interpreta semanticamente il contenuto e restituisce la tipologia individuata tra quelle supportate (classificando come "ticket di assistenza" anche le e-mail semplici prive di altre intenzioni specifiche) insieme al relativo livello di confidenza del modello.
+  + Il servizio #G("LLM (Large Language Model)") interpreta semanticamente il contenuto e restituisce la tipologia individuata tra quelle supportate (classificando come "ticket di assistenza" anche le e-mail semplici prive di altre intenzioni specifiche se configurato dall'amministratore aziendale) insieme al relativo livello di confidenza del modello.
   + Il sistema verifica che la tipologia restituita appartenga all'insieme delle tipologie valide, la associa alla richiesta corrente (mantenuta in stato di elaborazione) unitamente al livello di confidenza e registra l'evento di classificazione nei log applicativi (UC79).
 - *Scenari alternativi:*
   - Servizio #G("LLM (Large Language Model)") non disponibile, timeout o risposta malformata: se il servizio #G("LLM (Large Language Model)") non è raggiungibile, supera il timeout configurato oppure restituisce un output tecnicamente non interpretabile, il sistema imposta lo stato della richiesta in errore, registra l'errore nei log (UC79) e non procede verso UC66.
@@ -1554,7 +1555,7 @@ Quelli individuati sono:
   - Il servizio #G("LLM (Large Language Model)") ha completato l'analisi senza errori tecnici di comunicazione, ma non è riuscito a ricondurre il contenuto ad alcuna delle tipologie previste (o ha prodotto una classificazione ambigua/non valida) oppure restituisce una classificazione con livello di confidenza inferiore alla soglia minima accettabile (qualora configurata).
 - *Postcondizioni:*
   - La richiesta non viene inoltrata automaticamente verso alcun applicativo target con una tipologia incerta o errata.
-  - Lo studio della richiesta è registrato in stato di errore (marcata come tipologia non elaborata per tipologia non determinabile), conservando il contenuto originale protetto per eventuale consultazione (UC82) o rielaborazione (UC83) (salvo ripiego su "ticket di assistenza").
+  - Lo stato della richiesta è registrato in stato di errore (marcata come tipologia non elaborata per tipologia non determinabile), conservando il contenuto originale protetto per eventuale consultazione (UC82) o rielaborazione (UC83) ("ticket di assistenza" come opzione di default se abilitata dall'amministratore aziendale).
   - L'evento e la motivazione sono registrati nei log di sistema (UC79) e resi visibili nella dashboard amministrativa.
 - *Trigger:* Durante UC64 il sistema rileva che la classificazione restituita dal servizio #G("LLM (Large Language Model)") non individua alcuna tipologia valida tra quelle configurate oppure restituisce una classificazione con livello di confidenza inferiore alla soglia minima accettabile (qualora configurata).
 - *Scenario principale:*
@@ -1563,7 +1564,7 @@ Quelli individuati sono:
   + Il sistema registra l'evento nei log applicativi specificando i metadati necessari con motivazione (tipologia non determinabile) (UC79), rendendolo consultabile dall'amministratore aziendale.
 - *Scenari alternativi:*
   - Applicazione della tipologia di ripiego su "ticket di assistenza": qualora la configurazione applicativa preveda il ticket di assistenza come tipologia di ripiego per richieste non classificabili, il sistema assegna alla richiesta la tipologia "ticket di assistenza", registra nei log il ricorso alla tipologia di ripiego (UC79) e prosegue verso UC66 per verificare la presenza dei dati minimi (passando comunque allo stato di errore solo qualora manchino i dati minimi del ticket).
-  - Invio alla coda di validazione manuale: qualora la funzionalità opzionale di validazione umana sia abilitata, anziché impostare lo stato in errore, il sistema lo stato da validare e accoda la richiesta affinché l'operatore possa assegnare manualmente la tipologia o scartarla.
+  - Invio alla coda di validazione manuale: qualora la funzionalità opzionale di validazione umana sia abilitata, anziché impostare lo stato in errore, il sistema registra lo stato da validare e accoda la richiesta affinché l'operatore possa assegnare manualmente la tipologia o scartarla.
   - Invio risposta automatica di errore al mittente: qualora la funzionalità opzionale di notifica automatica al mittente sia abilitata e la richiesta non venga recuperata all'interno degli scenari alternativi precedenti, il sistema attiva UC99 sullo stesso canale di arrivo.
   - Errore tecnico durante il salvataggio dello stato o del log: se fallisce la persistenza su database dello stato o la scrittura del log, il sistema emette un errore critico sul canale diagnostico di sistema, garantendo che la richiesta non venga inoltrata a sistemi target.
 - *Inclusioni:*
