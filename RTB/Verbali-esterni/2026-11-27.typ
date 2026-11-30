@@ -11,9 +11,9 @@
   assenti: ("Gianluca Bacco", "Corrado Bacco"),
   responsabile: "Gianluca Bacco",
   redattore: "Samuele Gobbi",
-  verificatore: "",
+  verificatore: "Corrado Bacco",
   changelog: (
-    (ver: "0.0.1", data: "2026-11-30", autore: "Samuele Gobbi", ruolo: "Redattore", verificatore: "", desc: "Creazione e stesura verbale."),
+    (ver: "0.0.1", data: "2026-11-30", autore: "Samuele Gobbi", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Creazione e stesura verbale."),
   )
 )
 
