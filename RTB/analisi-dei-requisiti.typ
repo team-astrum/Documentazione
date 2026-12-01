@@ -4,7 +4,7 @@
   titolo: "Analisi dei Requisiti",
   status: "Da approvare", // Oppure "Approvato"
   utilizzo: "Interno", // Oppure "Esterno"
-  redazione: ("Filippo De Guio", "Matteo De Col", "Gianluca Bacco"),
+  redazione: ("Corrado Bacco", "Gianluca Brotto", "Thomas Morettin", "Filippo De Guio", "Matteo De Col", "Gianluca Bacco"),
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio"),
   approvazione: " ",
   changelog: (
