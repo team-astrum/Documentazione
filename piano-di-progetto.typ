@@ -7,7 +7,8 @@
   redazione: ("Corrado Bacco",),
   verifica: ("Samuele Gobbi", "Gianluca Brotto"),
   approvazione: "",
-  changelog: ( 
+  changelog: 
+    (ver: "0.2.0", data: "2026-12-01", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Aggiunta secondo sprint."),
     (ver: "0.1.2", data: "2026-11-18", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Gianluca Brotto", desc: "Ulteriore correzione del documento."),
     (ver: "0.1.1", data: "2026-11-17", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Gianluca Brotto", desc: "Correzione del documento."),
     (ver: "0.1.0", data: "2026-11-14", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Gianluca Brotto", desc: "Completamento parziale del documento."),
