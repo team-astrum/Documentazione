@@ -7,7 +7,7 @@
   redazione: ("Corrado Bacco",),
   verifica: ("Samuele Gobbi", "Gianluca Brotto"),
   approvazione: "",
-  changelog: (
+  changelog: ( 
     (ver: "0.1.2", data: "2026-11-18", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Gianluca Brotto", desc: "Ulteriore correzione del documento."),
     (ver: "0.1.1", data: "2026-11-17", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Gianluca Brotto", desc: "Correzione del documento."),
     (ver: "0.1.0", data: "2026-11-14", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Gianluca Brotto", desc: "Completamento parziale del documento."),
@@ -337,28 +337,6 @@ Questa sezione descrive come il gruppo organizza, monitora e valuta quanto svolt
 
 Al termine di ogni *sprint* viene redatta la programmazione e la previsione dello sprint successivo, definendo le attività e i task da svolgere.
 
-== Sprint 1
-Inizio: 2026-11-04 \
-Fine: 2026-11-13
-
-Questo primo *sprint* ha lo scopo di avviare lo studio delle varie tecnologie necessarie nel progetto didattico e iniziare una prima stesura dei documenti *Piano di Progetto* e *Analisi dei Requisiti*.
-
-=== Compiti da svolgere
-Il gruppo ha individuato i seguenti compiti da svolgere:
-- Studio iniziale delle tecnologie necessarie per la realizzazione del prodotto finale;
-- Stesura iniziale del *Piano di Progetto* da parte del responsabile;
-- Stesura iniziale dell'*Analisi dei Requisiti* da parte degli analisti.
-
-=== Compiti svolti
-Il gruppo ha svolto con successo i seguenti compiti:
-- Studio iniziale delle tecnologie necessarie per la realizzazione del prodotto finale;
-- Stesura iniziale del *Piano di Progetto* da parte del responsabile;
-- Stesura iniziale dell'*Analisi dei Requisiti* da parte degli analisti.
-
-=== Retrospettiva
-Il gruppo ha svolto, come previsto, la *Sprint Retrospective* in data 2026-11-14. I task previsti sono stati completati correttamente. Nel gruppo _Astrum_ è presente una forte coesione tra i membri e si evidenzia un sentimento di tranquillità rispetto all'avanzamento del progetto e alla suddivisione delle attività da svolgere.
-#pagebreak()
-=== Consuntivo di periodo
 Nelle tabelle di conteggio delle risorse utilizzate e rimanenti verranno utilizzati degli acronimi per descrivere i diversi ruoli: 
 
 - *RE*: Responsabile
@@ -367,8 +345,52 @@ Nelle tabelle di conteggio delle risorse utilizzate e rimanenti verranno utilizz
 - *PG*: Progettista
 - *PM*: Programmatore
 - *VE*: Verificatore
+
+== Sprint 1
+Inizio: 2026-11-04 \
+Fine: 2026-11-13
+
+Questo primo *sprint* ha lo scopo di avviare lo studio delle varie tecnologie necessarie nel progetto didattico e iniziare una prima stesura dei documenti *Piano di Progetto* e *Analisi dei Requisiti*.
+#pagebreak()
+=== Compiti da svolgere
+Il gruppo ha individuato i seguenti compiti da svolgere:
+- Studio iniziale delle tecnologie necessarie per la realizzazione del prodotto finale;
+- Stesura iniziale del *Piano di Progetto* da parte del responsabile;
+- Stesura iniziale dell'*Analisi dei Requisiti* da parte degli analisti.
+
+==== Preventivo risorse da utilizzare
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    align: (col, row) => if col == 0 { left } else { center },
+    inset: 4.5pt,
+    stroke: 0.3pt + gray.lighten(50%),
+    
+    table.header(
+      [*Nome*], [*RE*], [*AM*], [*AN*], 
+      [*PG*], [*PM*], [*VE*], [*Totale*]
+    ),
+    
+    "Corrado Bacco", "3", "-", "-", "-", "-", "-", [*3*],
+    "Gianluca Bacco", "-", "-", "2", "-", "-", "-", [*2*],
+    "Gianluca Brotto", "-", "-", "-", "-", "-", "4", [*4*],
+    "Matteo De Col", "-", "-", "2", "-", "-", "-", [*2*],
+    "Filippo De Guio", "-", "-", "2", "-", "-", "-", [*2*],
+    "Samuele Gobbi", "-", "-", "-", "-", "-", "3", [*3*],
+    "Thomas Morettin", "-", "5", "-", "-", "-", "-", [*5*],
+    
+    table.footer([*TOTALE*], [*3*], [*5*], [*6*], [*0*], [*0*], [*7*], [*21*]),
+  ),
+  caption: [Sprint 1 - Risorse da utilizzare]
+)
 \
-==== Risorse utilizzate
+=== Compiti svolti
+Il gruppo ha svolto con successo i seguenti compiti:
+- Studio iniziale delle tecnologie necessarie per la realizzazione del prodotto finale;
+- Stesura iniziale del *Piano di Progetto* da parte del responsabile;
+- Stesura iniziale dell'*Analisi dei Requisiti* da parte degli analisti.
+
+==== Consuntivo di periodo
 #figure(
   table(
     columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
@@ -394,7 +416,7 @@ Nelle tabelle di conteggio delle risorse utilizzate e rimanenti verranno utilizz
   caption: [Sprint 1 - Risorse utilizzate]
 )
 \
-=== Preventivo a finire
+\
 ==== Aggiornamento ore rimanenti 
 #figure(
   table(
@@ -412,16 +434,15 @@ Nelle tabelle di conteggio delle risorse utilizzate e rimanenti verranno utilizz
     "Gianluca Bacco", "-", "-", "2", "-", "-", "-", [*93*],
     "Gianluca Brotto", "-", "-", "-", "-", "-", "4", [*91*],
     "Matteo De Col", "-", "-", "2", "-", "-", "-", [*93*],
-    "Filippo De Guio", "-", "-", "3", "-", "-", "-", [*92*],
+    "Filippo De Guio", "-", "-", "3(+1)", "-", "-", "-", [*92*],
     "Samuele Gobbi", "-", "-", "-", "-", "-", "3", [*92*],
-    "Thomas Morettin", "-", "6", "-", "-", "-", "-", [*89*],
+    "Thomas Morettin", "-", "6(+1)", "-", "-", "-", "-", [*89*],
     
     table.footer([*TOTALE*], [*3*], [*6*], [*7*], [*0*], [*0*], [*7*], [*642*]),
   ),
   caption: [Sprint 1 - Aggiornamento ore rimanenti]
 )
 
-#pagebreak()
 ==== Aggiornamento costi
 Nella tabella di aggiornamento dei costi i valori indicati tra parentesi fanno riferimento alle risorse utilizzate nello sprint analizzato.
 
@@ -446,3 +467,166 @@ Nella tabella di aggiornamento dei costi i valori indicati tra parentesi fanno r
   ),
   caption: [Sprint 1 - Aggiornamento costi]
 )
+
+=== Retrospettiva
+Il gruppo ha svolto, come previsto, la *Sprint Retrospective* in data 2026-11-14. I task previsti sono stati completati correttamente. Nel gruppo _Astrum_ è presente una forte coesione tra i membri e si evidenzia un sentimento di tranquillità rispetto all'avanzamento del progetto e alla suddivisione delle attività da svolgere.
+#pagebreak()
+== Sprint 2
+Inizio: 2026-11-14 \
+Fine: 2026-11-27
+
+Questo secondo *sprint* ha lo scopo di continuare lo studio delle varie tecnologie e l' *Analisi dei Requisiti*. 
+=== Compiti da svolgere
+Il gruppo ha individuato i seguenti compiti da svolgere:
+- Continuazione studio delle tecnologie necessarie per la realizzazione del prodotto finale;
+- Continuazione dell'*Analisi dei Requisiti* da parte degli analisti.
+
+==== Preventivo risorse da utilizzare
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    align: (col, row) => if col == 0 { left } else { center },
+    inset: 4.5pt,
+    stroke: 0.3pt + gray.lighten(50%),
+    
+    table.header(
+      [*Nome*], [*RE*], [*AM*], [*AN*], 
+      [*PG*], [*PM*], [*VE*], [*Totale*]
+    ),
+    
+    "Corrado Bacco", "-", "-", "10", "-", "-", "-", [*10*],
+    "Gianluca Bacco", "2", "-", "-", "-", "-", "-", [*2*],
+    "Gianluca Brotto", "-", "-", "10", "-", "-", "", [*10*],
+    "Matteo De Col", "-", "-", "-", "-", "-", "2", [*2*],
+    "Filippo De Guio", "-", "-", "-", "-", "-", "2", [*2*],
+    "Samuele Gobbi", "-", "3", "-", "-", "-", "-", [*3*],
+    "Thomas Morettin", "-", "", "10", "-", "-", "-", [*10*],
+    
+    table.footer([*TOTALE*], [*2*], [*3*], [*30*], [*0*], [*0*], [*4*], [*39*]),
+  ),
+  caption: [Sprint 2 - Risorse da utilizzare]
+)
+\
+=== Compiti svolti
+- Continuazione studio delle tecnologie necessarie per la realizzazione del prodotto finale;
+- Continuazione dell'*Analisi dei Requisiti* da parte degli analisti.
+
+==== Consuntivo di periodo
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    align: (col, row) => if col == 0 { left } else { center },
+    inset: 4.5pt,
+    stroke: 0.3pt + gray.lighten(50%),
+    
+    table.header(
+      [*Nome*], [*RE*], [*AM*], [*AN*], 
+      [*PG*], [*PM*], [*VE*], [*Totale*]
+    ),
+        
+    "Corrado Bacco", "-", "-", "12", "-", "-", "-", [*12*],
+    "Gianluca Bacco", "2", "-", "-", "-", "-", "-", [*2*],
+    "Gianluca Brotto", "-", "-", "13", "-", "-", "", [*13*],
+    "Matteo De Col", "-", "-", "-", "-", "-", "4", [*4*],
+    "Filippo De Guio", "-", "-", "-", "-", "-", "3", [*3*],
+    "Samuele Gobbi", "-", "3", "-", "-", "-", "-", [*3*],
+    "Thomas Morettin", "-", "", "12", "-", "-", "-", [*12*],
+    
+    table.footer([*TOTALE*], [*2*], [*3*], [*37*], [*0*], [*0*], [*7*], [*49*]),
+  ),
+  caption: [Sprint 2 - Risorse utilizzate]
+)
+\
+\
+
+=== Aggiornamento ore rimanenti 
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    align: (col, row) => if col == 0 { left } else { center },
+    inset: 4.5pt,
+    stroke: 0.3pt + gray.lighten(50%),
+    
+    table.header(
+      [*Nome*], [*RE*], [*AM*], [*AN*], 
+      [*PG*], [*PM*], [*VE*], [*Totale*]
+    ),
+    
+    "Corrado Bacco", "-", "-", "12(+2)", "-", "-", "-", [*80*],
+    "Gianluca Bacco", "2", "-", "-", "-", "-", "-", [*91*],
+    "Gianluca Brotto", "-", "-", "13(+3)", "-", "-", "-", [*78*],
+    "Matteo De Col", "-", "-", "-", "-", "-", "4(+2)", [*89*],
+    "Filippo De Guio", "-", "-", "-", "-", "-", "3(+1)", [*89*],
+    "Samuele Gobbi", "-", "3", "-", "-", "-", "-", [*89*],
+    "Thomas Morettin", "-", "-", "12(+2)", "-", "-", "-", [*77*],
+    
+    table.footer([*TOTALE*], [*2*], [*3*], [*37*], [*0*], [*0*], [*7*], [*593*]),
+  ),
+  caption: [Sprint 2 - Aggiornamento ore rimanenti]
+)
+
+==== Aggiornamento costi
+Nella tabella di aggiornamento dei costi i valori indicati tra parentesi fanno riferimento alle risorse utilizzate nello sprint analizzato.
+
+#figure(
+  table(
+    columns: (1fr, 1fr, 1fr),
+    inset: 10pt,
+    stroke: 0.5pt + deco-line,
+    align: (col, _) => if col == 0 { left } else { center },
+    table.header(
+      [*Ruolo*], [*Ore rimanenti*], [*Budget rimanente*]
+    ),
+    [Responsabile], [50 (-2)], [1.500€ (-60€)],
+    [Amministratore], [46 (-3)], [920€ (-60€)],
+    [Analista], [26 (-37)], [650€ (-925€)],
+    [Progettista], [100], [2.500€],
+    [Programmatore], [195], [2.925€],
+    [Verificatore], [176 (-7)], [2.640€ (-105€)],
+    table.footer(
+      table.cell(align: right)[*TOTALE*], [*593 (-49)*], [*11.135€ (-1150€)*]
+    ),
+  ),
+  caption: [Sprint 2 - Aggiornamento costi]
+)
+
+=== Retrospettiva
+Il gruppo ha svolto, come previsto, la *Sprint Retrospective* in data 2026-11-27. I task previsti sono stati completati correttamente e non sono emersi problemi critici.
+
+== Sprint 3
+Inizio: 2026-11-127 \
+Fine: 2026-12-11
+
+Questo terzo *sprint* ha lo scopo di continuare lo studio delle varie tecnologie, l' *Analisi dei Requisiti* e la stesura iniziale del *Piano di Qualifica*. 
+=== Compiti da svolgere
+Il gruppo ha individuato i seguenti compiti da svolgere:
+- Continuazione studio delle tecnologie necessarie per la realizzazione del prodotto finale;
+- Continuazione dell'*Analisi dei Requisiti* da parte degli analisti.
+- Stesura iniziale del *Piano di Qualifica* da parte dei .
+
+==== Preventivo risorse da utilizzare
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    align: (col, row) => if col == 0 { left } else { center },
+    inset: 4.5pt,
+    stroke: 0.3pt + gray.lighten(50%),
+    
+    table.header(
+      [*Nome*], [*RE*], [*AM*], [*AN*], 
+      [*PG*], [*PM*], [*VE*], [*Totale*]
+    ),
+    
+    "Corrado Bacco", "-", "-", "", "-", "-", "3", [*3*],
+    "Gianluca Bacco", "-", "-", "7", "-", "-", "-", [*7*],
+    "Gianluca Brotto", "4", "1", "-", "-", "-", "", [*5*],
+    "Matteo De Col", "-", "-", "7", "-", "-", "-", [*7*],
+    "Filippo De Guio", "-", "-", "7", "-", "-", "-", [*7*],
+    "Samuele Gobbi", "-", "-", "7", "-", "-", "-", [*7*],
+    "Thomas Morettin", "-", "", "-", "-", "-", "3", [*3*],
+    
+    table.footer([*TOTALE*], [*4*], [*1*], [*28*], [*0*], [*0*], [*6*], [*39*]),
+  ),
+  caption: [Sprint 3 - Risorse da utilizzare]
+)
+\
