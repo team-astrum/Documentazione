@@ -11,10 +11,10 @@
   assenti: ("Corrado Bacco", "Filippo De Guio"),
   responsabile: "Gianluca Bacco",
   redattore: "Samuele Gobbi",
-  verificatore: "",
+  verificatore: "Thomas Morettin",
   changelog: (
-    (ver: "0.0.2", data: "2026-12-01", autore: "Samuele Gobbi", ruolo: "Amministratore", verificatore: "", desc: "Correzione refuso e aggiunta ulteriore azione da intraprendere nella tabella."),
-    (ver: "0.0.1", data: "2026-11-30", autore: "Samuele Gobbi", ruolo: "Amministratore", verificatore: "", desc: "Stesura Iniziale Documento."),
+    (ver: "0.0.2", data: "2026-12-01", autore: "Samuele Gobbi", ruolo: "Amministratore", verificatore: "Thomas Morettin", desc: "Correzione refuso e aggiunta ulteriore azione da intraprendere nella tabella."),
+    (ver: "0.0.1", data: "2026-11-30", autore: "Samuele Gobbi", ruolo: "Amministratore", verificatore: "Thomas Morettin", desc: "Stesura Iniziale Documento."),
   )
 )
 
