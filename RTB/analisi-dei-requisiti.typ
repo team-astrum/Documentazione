@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio"),
   approvazione: " ",
   changelog: (
+    (ver: "0.10.7", data: "2026-12-01", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"", desc: "Ulteriori modifiche suggerite dal verificatore."),
     (ver: "0.10.6", data: "2026-12-01", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"", desc: "Correzione UC19"),
     (ver: "0.10.5", data: "2026-12-01", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore."),
     (ver: "0.10.4", data: "2026-12-01", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore."),
@@ -65,13 +66,13 @@ Il contenuto della presente analisi è indirizzato alle seguenti figure di proge
 - *Verificatori*: come base per la progettazione dei test di unità, di integrazione e delle procedure di collaudo.
 
 == Prospettiva del prodotto
-Il sistema AIRA (AI Requests Automation) si propone come un motore middleware multimodale guidato dall'Intelligenza Artificiale, progettato per automatizzare la ricezione, l'estrazione semantica e l'esecuzione di richieste aziendali #G("B2B (Business-to-Business)", def: "Modello commerciale e di scambio dati in cui le transazioni economiche, le comunicazioni e la condivisione di informazioni avvengono esclusivamente tra aziende o operatori commerciali, anziché tra un'azienda e il consumatore finale.") destinate ai sistemi #G("ERP (Enterprise Resource Planning)", def: "Sistema software di gestione integrata che centralizza e automatizza i principali processi operativi e amministrativi di un'azienda."), #G("CRM (Customer Relationship Management)", def: "Sistema software utilizzato per gestire le interazioni con i clienti per l'ottimizzazione dei processi aziendali."), o portali #G("B2B (Business-to-Business)").
+Il sistema AIRA (AI Requests Automation) si propone come un motore middleware multimodale guidato dall'Intelligenza Artificiale, progettato per automatizzare la ricezione, l'estrazione semantica e l'esecuzione di richieste aziendali #G("B2B (Business-to-Business)", def: "Modello commerciale e di scambio dati in cui le transazioni economiche, le comunicazioni e la condivisione di informazioni avvengono esclusivamente tra aziende o operatori commerciali, anziché tra un'azienda e il consumatore finale.") destinate ai sistemi #G("ERP (Enterprise Resource Planning)", def: "Sistema software di gestione integrata che centralizza e automatizza i principali processi operativi e amministrativi di un'azienda."), #G("CRM (Customer Relationship Management)", def: "Sistema software utilizzato per gestire le interazioni con i clienti per l'ottimizzazione dei processi aziendali."), o portali B2B.
 
 La piattaforma acquisisce ed elabora automaticamente flussi informativi non strutturati provenienti da canali eterogenei (e-mail con allegati PDF, note vocali, messaggi testuali, filesystem ed etichette scansionate).
 
 Attraverso una pipeline modulare basata su modelli di visione artificiale, #G("OCR (Optical Character Recognition)", def: "Tecnologia di riconoscimento ottico dei caratteri che trasforma immagini, scansioni di documenti cartacei o file PDF in testo digitale codificato."), #G("Speech-to-Text", def: "Tecnologia di conversione del parlato in testo scritto."), e modelli linguistici (#G("LLM (Large Language Model)", def: "Modello Linguistico di grandi dimensioni che può generare testo coerente e contestualmente rilevante.")), AIRA riconosce l'intenzione del messaggio ed estrae le entità rilevanti, convertendole in payload strutturati (#G("JSON (JavaScript Object Notation)") o  #G("record", def: "Singola riga di una tabella di un database relazionale che raggruppa un insieme di dati correlati relativi a una specifica entità.") di #G("database", def: "Struttura dati utilizzata per organizzare e memorizzare informazioni in modo sistematico e accessibile.")).
 
-L'architettura garantisce sicurezza multi-#G("tenant", def: "Spazio di lavoro creato dall'amministratore dell'azienda proprietaria dell'applicativo per organizzare i dati della singola azienda. Idealmente il tenant viene creato all'interno dei servizi di AWS e permette a ciascun amministratore aziendale di lavorare in ambiente isolato.") e include un'interfaccia di amministrazione in Angular per la gestione dei canali e il monitoraggio dei log.
+L'architettura garantisce sicurezza multi-#G("tenant", def: "Spazio di lavoro creato dall'amministratore dell'azienda proprietaria dell'applicativo per organizzare i dati della singola azienda. Idealmente lo spazio viene creato all'interno dei servizi di AWS e permette a ciascun amministratore aziendale di lavorare in ambiente isolato.") e include un'interfaccia di amministrazione in Angular per la gestione dei canali e il monitoraggio dei log.
 
 L'obiettivo primario è l'abbattimento dell'operatività manuale a basso valore aggiunto, la minimizzazione dei tempi di evasione e l'azzeramento degli errori di trascrizione nei processi aziendali.
 
@@ -142,9 +143,9 @@ Quelli individuati sono:
 
 - *Utente non autenticato:* soggetto che tenta di accedere all'interfaccia amministrativa prima di aver effettuato l'autenticazione.
 - *Utente autenticato:* soggetto che si è autenticato al sistema. Per garantire un accesso differenziato si specializza nei seguenti profili:
-  - *Amministratore di piattaforma:* utente con privilegi globali a livello di sistema (cross-#G("tenant")). Gestisce il ciclo di vita dei #G("tenant") (creazione, modifica ed eliminazione) e la configurazione globale dell'infrastruttura.
-  - *Amministratore aziendale:* utente associato a uno specifico #G("tenant"). Configura i canali attivi, importa e consulta l'anagrafica dei mittenti, definisce le regole operative, consulta le richieste e lo storico dei log e gestisce la persistenza locale dei dati relativi al proprio #G("tenant").
-  - *Operatore:* utente associato a uno specifico #G("tenant") che si occupa della consultazione delle richieste e dell'eventuale validazione manuale delle stesse.
+  - *Amministratore di piattaforma:* utente con privilegi globali a livello di sistema (cross-#G("tenant")). Gestisce il ciclo di vita dei tenant (creazione, modifica ed eliminazione) e la configurazione globale dell'infrastruttura.
+  - *Amministratore aziendale:* utente associato a uno specifico tenant. Configura i canali attivi, importa e consulta l'anagrafica dei mittenti, definisce le regole operative, consulta le richieste e lo storico dei log e gestisce la persistenza locale dei dati relativi al proprio tenant.
+  - *Operatore:* utente associato a uno specifico tenant che si occupa della consultazione delle richieste e dell'eventuale validazione manuale delle stesse.
   
 - *Canale e-mail:* casella di posta elettronica esterna monitorata dal sistema per l'acquisizione delle richieste (testo e allegati). Può essere utilizzata anche per l'invio delle risposte automatiche al mittente.
 - *Canale WhatsApp:* servizio di messaggistica esterno, monitorato dal sistema per l'acquisizione delle richieste (testuali e vocali). Può essere utilizzato anche per l'invio delle risposte automatiche al mittente.
@@ -170,7 +171,7 @@ Quelli individuati sono:
   - L'utente dispone di un account valido e già registrato all'interno del sistema.
   - L'utente non ha attualmente una #G("sessione", def: "Intervallo di tempo in cui un utente interagisce con un sito web o un'applicazione, dall'accesso fino all'uscita o alla scadenza.") autenticata attiva.
 - *Postcondizioni:*
-  - L'utente è autenticato nel sistema (#G("sessione") attiva associata a un #G("token", def: "Una stringa di dati crittografata che viene rilasciata da un server dopo il login dell'utente; permette all'utente di navigare tra diverse pagine o servizi senza dover reinserire ogni volta le proprie credenziali.") valido).
+  - L'utente è autenticato nel sistema (sessione attiva associata a un #G("token", def: "Una stringa di dati crittografata che viene rilasciata da un server dopo il login dell'utente; permette all'utente di navigare tra diverse pagine o servizi senza dover reinserire ogni volta le proprie credenziali.") valido).
   - Il sistema ha caricato i permessi necessari associati alla figura di che ha effettuato il login (amministratore aziendale, di piattaforma o operatore); l'utente viene quindi reindirizzato all'interfaccia amministrativa con le proprie funzionalità attive.
 - *Trigger:* L'utente non autenticato effettua l'accesso all'interfaccia web-based AIRA inserendo e-mail e password.
 - *Scenario principale:*
@@ -178,12 +179,12 @@ Quelli individuati sono:
   + L'utente non autenticato inserisce la propria e-mail (include UC1.1).
   + L'utente non autenticato inserisce la propria password (include UC1.2) e invia il modulo di accesso.
   + Il sistema verifica che l'e-mail esista, l'account associato sia attivo e che la password corrisponda alle credenziali memorizzate.
-  + Il sistema associa alla #G("sessione") il ruolo dell'utente (amministratore aziendale, di piattaforma o operatore) e, per i ruoli aziendali, il contesto del relativo #G("tenant") di appartenenza, abilitando le sole funzionalità e i soli dati consentiti (isolamento multi-#G("tenant")).
+  + Il sistema associa alla sessione il ruolo dell'utente (amministratore aziendale, di piattaforma o operatore) e, per i ruoli aziendali, il contesto del relativo tenant di appartenenza, abilitando le sole funzionalità e i soli dati consentiti (isolamento multi-tenant).
   + L'operazione appena eseguita dall'utente genera una riga inerente all'operazione di accesso andato a buon fine all'interno del file di log dedicato (non esiste salvataggio in chiaro dei campi e-mail e password).
 - *Scenari alternativi:*
   - Campi obbligatori mancanti: prima dell'invio dei dati e-mail e password, se mancanti, il sistema segnala i campi mancanti all'utente non autenticato e lo invita a completarli, tornando al passo 2.
   - Credenziali errate o account non riconosciuto: il sistema non autentica l'utente ed estende UC2 (mostrando un messaggio di errore generico rispettando il principio di "secure by default & by design"); il sistema riprende dal passo 1.
-  - Utente già autenticato (accesso diretto): se l'utente possiede già una #G("sessione") aperta per il proprio ruolo, il sistema aggira il form di accesso e mostra direttamente l'interfaccia dedicata.
+  - Utente già autenticato (accesso diretto): se l'utente possiede già una sessione aperta per il proprio ruolo, il sistema aggira il form di accesso e mostra direttamente l'interfaccia dedicata.
   - Account o origine temporaneamente bloccati: Se al momento del tentativo di accesso risulta attivo un blocco temporaneo dovuto a precedenti tentativi falliti (UC2), il Sistema rifiuta l'autenticazione anche in presenza di credenziali corrette, mantiene l'utente non autenticato e segnala che l'accesso è temporaneamente sospeso fino allo scadere dell'intervallo previsto.
 - *Inclusioni:*
   - UC1.1 - Inserimento e-mail.
@@ -241,11 +242,11 @@ Quelli individuati sono:
   - L'utente non autenticato visualizza un messaggio di errore informativo e resta nella schermata di autenticazione, pronto per un nuovo tentativo tramite UC1.
 - *Trigger:* Il flusso di UC1 raggiunge il passo 4 e la validazione ha esito negativo.
 - *Scenario principale:*
-  + Il sistema interrompe la procedura di accesso avviata in UC1, impedendo la creazione della #G("sessione") e l'emissione del #G("token") di autenticazione.
+  + Il sistema interrompe la procedura di accesso avviata in UC1, impedendo la creazione della sessione e l'emissione del token di autenticazione.
   + Il sistema predispone un messaggio di errore generico che segnala l'invalidità delle credenziali, senza specificare quale campo sia errato (rispettando il principio "secure by default & by design").
   + Il sistema mostra il messaggio di errore nell'interfaccia di autenticazione.
   + L'operazione appena eseguita dall'utente genera una riga inerente all'operazione di accesso negato del file di log dedicato (non esiste salvataggio in chiaro dei campi e-mail e password).
-  + Il sistema, dopo l'accettazione dell'errore da parte dell'utente non autenticato, resetta i campi e mantiene l'#G("attore") principale nella schermata di accesso per consentire ulteriori tentativi.
+  + Il sistema, dopo l'accettazione dell'errore da parte dell'utente non autenticato, resetta i campi e mantiene l'attore principale nella schermata di accesso per consentire ulteriori tentativi.
   + Qualora sia stata raggiunta la soglia massima di tentativi consecutivi errati, ulteriori tentativi di accesso risultano temporaneamente bloccati per l'intervallo di tempo configurato.
 - *Scenari alternativi:* 
   - Superamento della soglia massima di tentativi falliti: Se il tentativo corrente comporta il raggiungimento del numero massimo configurato di tentativi consecutivi non riusciti (es. 3-4 tentativi nell'intervallo monitorato), il Sistema attiva un blocco temporaneo dell'accesso per la durata prestabilita (minuti/ore configurati) e mostra un messaggio che informa l'utente della sospensione temporanea, impedendo nuovi tentativi di accesso fino al termine del blocco.
@@ -259,16 +260,16 @@ Quelli individuati sono:
 - *Precondizioni:*
   - L'utente autenticato dispone di una #G("sessione") attiva nell'interfaccia amministrativa web-based AIRA (associata ad un #G("token") di accesso).
 - *Postcondizioni:*
-  - La #G("sessione") dell'utente è terminata e il relativo #G("token") di accesso è invalidato.
-  - I dati di #G("sessione") locali sul client sono stati rimossi e l'utente torna nello stato di utente non autenticato.
-  - L'interfaccia visualizza nuovamente la schermata di autenticazione per UC1 ed eventuali richieste successive verso risorse protette con il #G("token") precedente vengono rifiutate.
+  - La sessione dell'utente è terminata e il relativo token di accesso è invalidato.
+  - I dati di sessione locali sul client sono stati rimossi e l'utente torna nello stato di utente non autenticato.
+  - L'interfaccia visualizza nuovamente la schermata di autenticazione per UC1 ed eventuali richieste successive verso risorse protette con il token precedente vengono rifiutate.
 - *Trigger:* l'utente autenticato seleziona l'apposito comando di disconnessione nell'interfaccia amministrativa.
 - *Scenario principale:*
   + L'utente autenticato seleziona il comando di logout dall'interfaccia amministrativa web-based AIRA.
-  + Il sistema riceve la richiesta di disconnessione, termina la #G("sessione") corrente e invalida il #G("token") di autenticazione associato (lato server rispettando il principio "secure by default & by design").
-  + Il sistema elimina i riferimenti alla #G("sessione") sul client e reindirizza l'utente alla pagina di autenticazione per UC1.
+  + Il sistema riceve la richiesta di disconnessione, termina la sessione corrente e invalida il token di autenticazione associato (lato server rispettando il principio "secure by default & by design").
+  + Il sistema elimina i riferimenti alla sessione sul client e reindirizza l'utente alla pagina di autenticazione per UC1.
 - *Scenari alternativi:*
-  - #G("Token") o #G("sessione") già scaduti: se al momento della richiesta il #G("token") di accesso risulta già scaduto o non più valido, il sistema rimuove comunque eventuali riferimenti residui della #G("sessione") lato client e reindirizza l'utente alla pagina di autenticazione per UC1, segnalando con un errore che la #G("sessione") è già terminata.
+  - Token o sessione già scaduti: se al momento della richiesta il token di accesso risulta già scaduto o non più valido, il sistema rimuove comunque eventuali riferimenti residui della sessione lato client e reindirizza l'utente alla pagina di autenticazione per UC1, segnalando con un errore che la sessione è già terminata.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -293,14 +294,14 @@ Quelli individuati sono:
   + Il sistema presenta il modulo per la modifica della password richiedendo l'inserimento della password attuale e di quella nuova.
   + L'utente autenticato inserisce la vecchia password (include UC4.1).
   + L'utente autenticato inserisce la nuova password (include UC4.2) e invia la richiesta di modifica.
-  + Il sistema verifica la validità della #G("sessione"), controlla che la vecchia password corrisponda a quella attualmente memorizzata per l'utente e verifica che la nuova password rispetti i criteri di validità previsti.
+  + Il sistema verifica la validità della sessione, controlla che la vecchia password corrisponda a quella attualmente memorizzata per l'utente e verifica che la nuova password rispetti i criteri di validità previsti.
   + Il sistema memorizza la nuova password mediante hashing con salt sostituendo la precedente e visualizza un messaggio di conferma dell'avvenuto aggiornamento.
 - *Scenari alternativi:*
   - Campi obbligatori mancanti: se uno o più campi richiesti risultano vuoti al momento dell'invio, il sistema evidenzia i campi mancanti, impedisce l'invio e invita l'utente a completarli, tornando al passo 3.
   - Annullamento dell'operazione: se l'utente annulla l'operazione o chiude il modulo prima di confermare, il sistema interrompe la procedura mantenendo invariata la password attuale.
   - Vecchia password non corretta: se la vecchia password inserita non corrisponde a quella registrata per l'account, il sistema annulla la modifica e attiva l'estensione UC5, riprendendo dal passo 2.
   - Nuova password non valida o uguale alla precedente: se la nuova password non soddisfa i requisiti minimi di sicurezza previsti oppure coincide con la vecchia password, il sistema non applica la modifica, mostra un messaggio esplicativo sui requisiti richiesti e invita l'utente a inserirne una diversa, tornando al passo 4.
-  - #G("Sessione") scaduta durante la procedura: se al momento della verifica il #G("token") di #G("sessione") risulta scaduto, il sistema rifiuta l'operazione senza modificare la password e reindirizza l'utente alla pagina di autenticazione per UC1.
+  - Sessione scaduta durante la procedura: se al momento della verifica il token di sessione risulta scaduto, il sistema rifiuta l'operazione senza modificare la password e reindirizza l'utente alla pagina di autenticazione per UC1.
 - *Inclusioni:*
   - UC4.1 - Inserimento vecchia password.
   - UC4.2 - Inserimento nuova password.
@@ -376,15 +377,15 @@ Quelli individuati sono:
 - *Postcondizioni:*
   - L'amministratore aziendale visualizza l'elenco aggiornato di tutti i canali di ingresso configurati nel sistema, completo di tipologia, nome e stato (attivo/disattivo) per ciascun canale.
   - Lo stato dei dati e delle configurazioni nel sistema rimane invariato (operazione di sola lettura).
-- *Trigger:* l'amministratore aziendale seleziona la sezione dedicata alla gestione dei canali dal menu dell'interfaccia amministrativa, legata al proprio #G("tenant").
+- *Trigger:* l'amministratore aziendale seleziona la sezione dedicata alla gestione dei canali dal menu dell'interfaccia amministrativa, legata al proprio tenant.
 - *Scenario principale:*
   + L'amministratore aziendale seleziona la sezione di gestione dei canali nell'interfaccia amministrativa web-based AIRA.
-  + Il sistema verifica la validità della #G("sessione") e i permessi del ruolo amministratore aziendale, quindi recupera l'elenco dei canali in ingresso configurati.
-  + Il sistema visualizza la lista dei canali (relativi al #G("tenant") di appartenenza aziendale) mostrando, per ciascuno di essi, la tipologia (e-mail, WhatsApp), il nome identificativo, lo stato corrente (attivo/disattivo) e il #G("tenant") associato, rendendo disponibili le azioni di consultazione e gestione previste.
+  + Il sistema verifica la validità della sessione e i permessi del ruolo amministratore aziendale, quindi recupera l'elenco dei canali in ingresso configurati.
+  + Il sistema visualizza la lista dei canali (relativi al tenant di appartenenza aziendale) mostrando, per ciascuno di essi, la tipologia (e-mail, WhatsApp), il nome identificativo, lo stato corrente (attivo/disattivo) e il tenant associato, rendendo disponibili le azioni di consultazione e gestione previste.
 - *Scenari alternativi:*
   - Nessun canale configurato (lista vuota): se nel sistema non risulta ancora configurato alcun canale in ingresso, il sistema visualizza una vista vuota con un messaggio informativo che segnala l'assenza dei canali configurati.
   - Errore nel caricamento della lista: se si verifica un errore interno durante il recupero dei canali configurati, il sistema mostra un messaggio di errore informativo all'amministratore aziendale e registra l'evento nei log di sistema.
-  - #G("Sessione") scaduta o permessi insufficienti: se al momento della richiesta la #G("sessione") è scaduta o l'utente non dispone dei permessi di amministratore aziendale, il sistema nega l'accesso ai dati (reindirizzando l'utente a UC1 in caso di #G("sessione") scaduta).
+  - Sessione scaduta o permessi insufficienti: se al momento della richiesta la sessione è scaduta o l'utente non dispone dei permessi di amministratore aziendale, il sistema nega l'accesso ai dati (reindirizzando l'utente a UC1 in caso di sessione scaduta).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -400,14 +401,14 @@ Quelli individuati sono:
   - Lo stato dei dati e delle configurazioni nel sistema rimane invariato (operazione di sola lettura).
 - *Trigger:* l'amministratore aziendale seleziona un canale specifico dalla lista dei canali per aprirne la scheda di dettaglio.
 - *Scenario principale:*
-  + L'amministratore aziendale seleziona un canale dalla lista dei canali (interna al #G("tenant") aziendale) per aprirne la scheda di dettaglio.
-  + Il sistema verifica la validità della #G("sessione"), i permessi del ruolo amministratore aziendale e recupera dal repository delle configurazioni tutti i dati del canale selezionato.
-  + Il sistema visualizza le informazioni generali del canale (nome identificativo, tipologia, stato attivo/disattivo, frequenza di controllo, #G("tenant") associato, data/ora dell'ultimo controllo eseguito dallo scheduler ed esito) e i parametri specifici della relativa tipologia (e.g. per e-mail #G("host", def: "Dispositivo o un sistema connesso a una rete che invia, riceve o ospita dati e servizi, identificato in genere da un indirizzo IP."), porta e cartella monitorata; per WhatsApp il numero aziendale), mantenendo mascherate eventuali credenziali o #G("token") di accesso.
+  + L'amministratore aziendale seleziona un canale dalla lista dei canali (interna al tenant aziendale) per aprirne la scheda di dettaglio.
+  + Il sistema verifica la validità della sessione, i permessi del ruolo amministratore aziendale e recupera dal repository delle configurazioni tutti i dati del canale selezionato.
+  + Il sistema visualizza le informazioni generali del canale (nome identificativo, tipologia, stato attivo/disattivo, frequenza di controllo, tenant associato, data/ora dell'ultimo controllo eseguito dallo scheduler ed esito) e i parametri specifici della relativa tipologia (e.g. per e-mail #G("host", def: "Dispositivo o un sistema connesso a una rete che invia, riceve o ospita dati e servizi, identificato in genere da un indirizzo IP."), porta e cartella monitorata; per WhatsApp il numero aziendale), mantenendo mascherate eventuali credenziali o token di accesso.
   - Il sistema rende disponibili nella schermata i comandi per le eventuali operazioni di gestione sul canale (modifica, attivazione/disattivazione, test di connessione ed eliminazione).
 - *Scenari alternativi:*
   - Canale non trovato: se il canale selezionato non risulta presente nel sistema (e.g. perché eliminato in precedenza o richiamato tramite riferimento non valido), il sistema mostra un messaggio di errore informativo e consente di tornare alla lista dei canali.
   - Errore nel recupero del dettaglio: se si verifica un errore interno durante la lettura della configurazione del canale, il sistema mostra un messaggio di errore informativo all'amministratore aziendale e registra l'anomalia nei log di sistema.
-  - #G("Sessione") scaduta o permessi insufficienti: se al momento della richiesta il #G("token") di #G("sessione") è scaduto o l'utente non possiede i permessi di amministratore aziendale, il sistema blocca la visualizzazione dei dati (reindirizzando a UC1 in caso di #G("sessione") scaduta).
+  - Sessione scaduta o permessi insufficienti: se al momento della richiesta il token di sessione è scaduto o l'utente non possiede i permessi di amministratore aziendale, il sistema blocca la visualizzazione dei dati (reindirizzando a UC1 in caso di sessione scaduta).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -435,15 +436,15 @@ Quelli individuati sono:
   + L'amministratore aziendale inserisce #G("host") e porta del server di posta (include UC8.1).
   + L'amministratore aziendale inserisce le credenziali di accesso alla casella (include UC8.2).
   + L'amministratore aziendale indica la cartella della casella da monitorare (include UC8.3, confermando eventualmente il valore predefinito e.g. _inbox_) e invia il modulo per il salvataggio.
-  + Il sistema verifica la validità della #G("sessione") e i permessi del ruolo, controlla la completezza e la validità formale dei parametri inseriti, memorizza le credenziali in forma protetta e salva la nuova configurazione, in stato disattivo, del canale e-mail.
+  + Il sistema verifica la validità della sessione e i permessi del ruolo, controlla la completezza e la validità formale dei parametri inseriti, memorizza le credenziali in forma protetta e salva la nuova configurazione, in stato disattivo, del canale e-mail.
   + Il sistema mostra un messaggio di conferma dell'avvenuta aggiunta e aggiorna la lista dei canali.
 - *Scenari alternativi:*
   - Annullamento dell'operazione: se l'amministratore aziendale annulla l'operazione prima dell'invio, il sistema interrompe la procedura senza salvare alcuna configurazione e torna alla vista precedente.
   - Configurazione incompleta o non valida: se mancano campi obbligatori oppure uno o più parametri risultano formalmente non validi (e.g. porta fuori intervallo o #G("host") malformato), il sistema impedisce il salvataggio e attiva UC17, permettendo all'amministratore aziendale di correggere i dati dal passo 3.
   - Canale già configurato: se il nome identificativo o la stessa casella/cartella risulta già registrata nel sistema, quest'ultimo segnala il conflitto e invita l'amministratore aziendale a modificare i parametri inseriti.
-  - #G("Sessione") scaduta o permessi insufficienti: se al momento del salvataggio la #G("sessione") è scaduta o l'utente non dispone dei permessi di amministratore aziendale, il sistema nega l'operazione senza salvare dati (reindirizzando a UC1 se la #G("sessione") è scaduta).
+  - Sessione scaduta o permessi insufficienti: se al momento del salvataggio la sessione è scaduta o l'utente non dispone dei permessi di amministratore aziendale, il sistema nega l'operazione senza salvare dati (reindirizzando a UC1 se la sessione è scaduta).
 - *Inclusioni:*
-  - UC8.1 - #G("Host") e porta.
+  - UC8.1 - Host e porta.
   - UC8.2 - Credenziali casella.
   - UC8.3 - Cartella da monitorare.
 - *Estensioni:*
@@ -455,16 +456,16 @@ Quelli individuati sono:
 - *Attori secondari:* -
 - *Precondizioni:*
   - UC8 è stato avviato.
-  - Il sistema sta mostrando il modulo di configurazione del canale e-mail con i campi dedicati all'#G("host") e alla porta del server di posta.
+  - Il sistema sta mostrando il modulo di configurazione del canale e-mail con i campi dedicati all'host e alla porta del server di posta.
 - *Postcondizioni:*
   - L'indirizzo #G("host") e il numero di porta del server di posta sono stati acquisiti dal modulo di configurazione e sono pronti per la validazione e il salvataggio in UC8.
-- *Trigger:* il flusso di UC8 raggiunge il passo 4 e richiede l'inserimento di #G("host") e porta del server di posta.
+- *Trigger:* il flusso di UC8 raggiunge il passo 4 e richiede l'inserimento di host e porta del server di posta.
 - *Scenario principale:*
-  + L'amministratore aziendale inserisce l'indirizzo #G("host") del server di posta (e.g. nome di dominio o indirizzo IP del server #G("IMAP (Internet Message Access Protocol)", def: "Standard di comunicazione utilizzato per ricevere e gestire la posta elettronica; esso lascia i messaggi memorizzati sul server del provider e li sincronizza in tempo reale con tutti i dispositivi collegati (computer, smartphone, tablet e webmail).")).
+  + L'amministratore aziendale inserisce l'indirizzo host del server di posta (e.g. nome di dominio o indirizzo IP del server #G("IMAP (Internet Message Access Protocol)", def: "Standard di comunicazione utilizzato per ricevere e gestire la posta elettronica; esso lascia i messaggi memorizzati sul server del provider e li sincronizza in tempo reale con tutti i dispositivi collegati (computer, smartphone, tablet e webmail).")).
   + L'amministratore aziendale inserisce il numero di porta del server di posta (confermando eventualmente la porta predefinita per connessioni cifrate, e.g. 993).
   + Il sistema acquisisce entrambi i valori nel modulo di configurazione.
 - *Scenari alternativi:*
-  - #G("Host") mancante o sintatticamente non valido: se il campo #G("host") viene lasciato vuoto o contiene caratteri non validi, l'anomalia viene segnalata in fase di validazione in UC8 (attivando UC17).
+  - Host mancante o sintatticamente non valido: se il campo host viene lasciato vuoto o contiene caratteri non validi, l'anomalia viene segnalata in fase di validazione in UC8 (attivando UC17).
   - Porta mancante o fuori intervallo: se il numero di porta è vuoto, non numerico o esterno all'intervallo valido (1 - 65.535), l'anomalia viene segnalata in fase di validazione in UC8 (attivando UC17).
 - *Inclusioni:* -
 - *Estensioni:* -
@@ -528,19 +529,19 @@ Quelli individuati sono:
 - *Trigger:* l'amministratore aziendale seleziona il comando per aggiungere una nuova configurazione di canale WhatsApp dall'interfaccia amministrativa.
 - *Scenario principale:*
   + L'amministratore aziendale avvia la procedura di aggiunta di un nuovo canale e seleziona la tipologia WhatsApp.
-  + Il sistema presenta il modulo di configurazione del canale WhatsApp richiedendo il nome identificativo, le credenziali o il #G("token") di accesso API e il numero aziendale da monitorare.
+  + Il sistema presenta il modulo di configurazione del canale WhatsApp richiedendo il nome identificativo, le credenziali o il token di accesso API e il numero aziendale da monitorare.
   + L'amministratore aziendale inserisce il nome identificativo del canale.
-  + L'amministratore aziendale inserisce le credenziali o il #G("token") di accesso al servizio di messaggistica (include UC9.1).
+  + L'amministratore aziendale inserisce le credenziali o il token di accesso al servizio di messaggistica (include UC9.1).
   + L'amministratore aziendale inserisce il numero aziendale da monitorare (include UC9.2) e invia il modulo per il salvataggio.
-  + Il sistema verifica la validità della #G("sessione") e i permessi del ruolo, controlla la completezza e la validità formale dei parametri inseriti, memorizza le credenziali o #G("token") in forma protetta e salva la nuova configurazione, in stato disattivo, del canale WhatsApp.
+  + Il sistema verifica la validità della sessione e i permessi del ruolo, controlla la completezza e la validità formale dei parametri inseriti, memorizza le credenziali o token in forma protetta e salva la nuova configurazione, in stato disattivo, del canale WhatsApp.
   + Il sistema mostra un messaggio di conferma dell'avvenuta aggiunta e aggiorna la lista dei canali.
 - *Scenari alternativi:*
   - Annullamento dell'operazione: se l'amministratore aziendale annulla l'operazione prima dell'invio, il sistema interrompe la procedura senza salvare alcuna configurazione e torna alla vista precedente.
-  - Configurazione incompleta o non valida: se mancano campi obbligatori oppure uno o più parametri risultano formalmente non validi (e.g. formato del numero telefonico non valido o #G("token") mancante/malformato), il sistema impedisce il salvataggio e attiva UC17, permettendo all'amministratore aziendale di correggere i dati dal passo 3.
+  - Configurazione incompleta o non valida: se mancano campi obbligatori oppure uno o più parametri risultano formalmente non validi (e.g. formato del numero telefonico non valido o token mancante/malformato), il sistema impedisce il salvataggio e attiva UC17, permettendo all'amministratore aziendale di correggere i dati dal passo 3.
   - Canale o numero aziendale già configurato: se il nome identificativo o lo stesso numero aziendale risulta già registrato nel sistema, quest'ultimo segnala il conflitto e invita l'amministratore aziendale a modificare i parametri inseriti.
-  - #G("Sessione") scaduta o permessi insufficienti: se al momento del salvataggio la #G("sessione") è scaduta o l'utente non dispone dei permessi di amministratore aziendale, il sistema nega l'operazione senza salvare dati (reindirizzando a UC1 se la #G("sessione") è scaduta).
+  - Sessione scaduta o permessi insufficienti: se al momento del salvataggio la sessione è scaduta o l'utente non dispone dei permessi di amministratore aziendale, il sistema nega l'operazione senza salvare dati (reindirizzando a UC1 se la sessione è scaduta).
 - *Inclusioni:*
-  - UC9.1 - Credenziali o #G("token") API.
+  - UC9.1 - Credenziali o token API.
   - UC9.2 - Numero aziendale.
 - *Estensioni:*
   - UC17 - Configurazione canale non valida.
@@ -551,16 +552,16 @@ Quelli individuati sono:
 - *Attori secondari:* -
 - *Precondizioni:*
   - UC9 è stato avviato.
-  - Il sistema sta mostrando il modulo di configurazione del canale WhatsApp con i campi dedicati alle credenziali o al #G("token") API.
+  - Il sistema sta mostrando il modulo di configurazione del canale WhatsApp con i campi dedicati alle credenziali o al token API.
 - *Postcondizioni:*
-  - Le credenziali o il #G("token") di accesso API verso il servizio di messaggistica WhatsApp sono stati acquisiti dal modulo di configurazione e sono pronti per la validazione e la memorizzazione protetta in UC9.
-- *Trigger:* il flusso di UC9 raggiunge il passo 4 e richiede l'inserimento delle credenziali o del #G("token") API per il servizio WhatsApp.
+  - Le credenziali o il token di accesso API verso il servizio di messaggistica WhatsApp sono stati acquisiti dal modulo di configurazione e sono pronti per la validazione e la memorizzazione protetta in UC9.
+- *Trigger:* il flusso di UC9 raggiunge il passo 4 e richiede l'inserimento delle credenziali o del token API per il servizio WhatsApp.
 - *Scenario principale:*
-  + L'amministratore aziendale inserisce il #G("token") di accesso API (o l'identificativo applicativo e relativa chiave d'accesso) previsto per il servizio di messaggistica WhatsApp.
-  + Il sistema acquisisce i valori inseriti e, per impostazione predefinita, maschera a schermo (rispettando il principio di "secure by default & by design") i caratteri del #G("token") o della chiave per impedirne la lettura visiva.
+  + L'amministratore aziendale inserisce il token di accesso API (o l'identificativo applicativo e relativa chiave d'accesso) previsto per il servizio di messaggistica WhatsApp.
+  + Il sistema acquisisce i valori inseriti e, per impostazione predefinita, maschera a schermo (rispettando il principio di "secure by default & by design") i caratteri del token o della chiave per impedirne la lettura visiva.
 - *Scenari alternativi:*
-  - Campi obbligatori mancanti o formalmente non validi: se il #G("token") API o le credenziali richieste vengono lasciati vuoti oppure presentano caratteri/formato non ammessi, l'anomalia viene segnalata in fase di validazione in UC9 (attivando UC17).
-  - Visualizzazione temporanea del #G("token") o chiave: durante o dopo la digitazione, l'amministratore aziendale attiva l'apposito comando per mostrare il valore inserito; il sistema rende temporaneamente leggibili in chiaro i caratteri fino alla disattivazione del comando o all'invio/abbandono del modulo, ripristinando poi il mascheramento.
+  - Campi obbligatori mancanti o formalmente non validi: se il token API o le credenziali richieste vengono lasciati vuoti oppure presentano caratteri/formato non ammessi, l'anomalia viene segnalata in fase di validazione in UC9 (attivando UC17).
+  - Visualizzazione temporanea del token o chiave: durante o dopo la digitazione, l'amministratore aziendale attiva l'apposito comando per mostrare il valore inserito; il sistema rende temporaneamente leggibili in chiaro i caratteri fino alla disattivazione del comando o all'invio/abbandono del modulo, ripristinando poi il mascheramento.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -1216,7 +1217,7 @@ Quelli individuati sono:
   - Esiste almeno un canale WhatsApp configurato e attivo con un numero aziendale monitorato.
   - Il mittente dispone di un account WhatsApp e di un microfono abilitato.
 - *Postcondizioni:*
-  - La nota vocale è recapitatata al canale WhatsApp e resa disponibile al sistema per l'acquisizione e la trascrizione.
+  - La nota vocale è recapitata al canale WhatsApp e resa disponibile al sistema per l'acquisizione e la trascrizione.
 - *Trigger:* il mittente registra e invia una nota vocale verso il numero WhatsApp aziendale.
 - *Scenario principale:*
   + Il mittente apre la chat associata al numero WhatsApp aziendale configurato.
@@ -1317,7 +1318,7 @@ Quelli individuati sono:
   - L'evento di blocco e la relativa motivazione sono registrati nei log di sistema con i soli metadati essenziali (mittente, canale, data/ora e motivo del blocco).
 - *Trigger:* il flusso di UC52 completa la verifica del mittente sull'anagrafica e sulle regole di autorizzazione con esito negativo.
 - *Scenario principale:*
-  + Il sistema interrompe l'elaborazione della richiesta corrente, impedendo l'accesso alle fasi successive della pipeline (estrazione allegati/audio, elaborazione #G("LLM (Large Language Model)") e chiamate verso applicativi target).
+  + Il sistema interrompe l'elaborazione della richiesta corrente, impedendo l'accesso alle fasi successive della pipeline (estrazione allegati/audio, elaborazione LLM e chiamate verso applicativi target).
   + Il sistema marca la richiesta come bloccata, senza persistere il contenuto del messaggio o gli allegati.
   + Il sistema registra l'evento di blocco nei log applicativi riportandone i soli metadati.
 - *Scenari alternativi:*
@@ -1335,13 +1336,13 @@ Quelli individuati sono:
 - *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
 - *Attori secondari:* -
 - *Precondizioni:*
-  - Il canale di ingresso ha reso disponibile un messaggio (rilevato dal polling periodico per e-mail o notificato via webhook per WhatsApp) nell'ambito di UC51.
+  - Il canale di ingresso ha reso disponibile un messaggio (rilevato dal polling periodico per e-mail o notificato via webhook per WhatsApp).
   - Il sistema ha rilevato che il messaggio corrisponde a una richiesta già acquisita in precedenza, in base allo stesso identificativo univoco oppure allo stesso contenuto inviato dal medesimo mittente a breve distanza temporale.
 - *Postcondizioni:*
   - La richiesta duplicata viene scartata e non viene salvata come nuova richiesta né elaborata nuovamente dalla pipeline.
   - I dati e lo stato della richiesta originale già acquisita rimangono inalterati.
   - L'evento di scarto per duplicazione è registrato nei log di sistema (UC79).
-- *Trigger:* durante l'acquisizione di un nuovo messaggio (UC51), la verifica di duplicazione rileva una corrispondenza con una richiesta già presente nel sistema.
+- *Trigger:* durante l'acquisizione di un nuovo messaggio, la verifica di duplicazione rileva una corrispondenza con una richiesta già presente nel sistema.
 - *Scenario principale:*
   + Il sistema confronta l'identificativo univoco del messaggio (e l'impronta del contenuto associata al mittente in una finestra temporale ravvicinata) con le richieste già acquisite, rilevando un duplicato.
   + Il sistema interrompe immediatamente l'acquisizione del messaggio, evitando di generare una nuova richiesta nel database e di avviare le fasi successive della pipeline.
@@ -1358,22 +1359,22 @@ Quelli individuati sono:
 - *#G("Attore") principale:* Canale esterno (WhatsApp)
 - *Attori secondari:* Servizio #G("STT (Speech-to-Text)")
 - *Precondizioni:*
-  - Un messaggio contenente almeno una nota vocale derivante dall'app WhatsApp è stato acquisito (UC51 e UC54) e ha superato il filtro sicurezza e duplicazione.
+  - Un messaggio contenente una nota vocale derivante dall'app WhatsApp è stato acquisito (UC54) e ha superato il filtro sicurezza e duplicazione.
   - La richiesta si trova in stato di elaborazione.
-  - Il motore #G("STT (Speech-to-Text)") configurato è abilitato nel sistema.
+  - Il motore STT configurato è abilitato nel sistema.
 - *Postcondizioni:*
   - Il contenuto audio è stato trascritto in formato testuale.
-  - Il testo trascritto è associato alla richiesta corrente e salvato in forma protetta, pronto per essere elaborato dal servizio di #G("LLM (Large Language Model)"), nonché consultato nel dettaglio della richiesta (UC82).
+  - Il testo trascritto è associato alla richiesta corrente e salvato in forma protetta, pronto per essere elaborato dal servizio di LLM, nonché consultato nel dettaglio della richiesta (UC82).
   - La richiesta rimane nello stato di elaborazione e l'avvenuta trascrizione è registrata nei log di sistema (UC79).
 - *Trigger:* durante la fase di estrazione dei contenuti multimodali della pipeline, il sistema rileva che la richiesta acquisita contiene una nota vocale da convertire in testo.
 - *Scenario principale:*
   + Il sistema individua la nota vocale associata alla richiesta in stato di elaborazione.
   + Il sistema verifica che la dimensione dell'audio rispetti i vincoli supportati.
-  + Il sistema invia il flusso audio al motore #G("STT (Speech-to-Text)") configurato, specificando gli eventuali parametri di elaborazione previsti (e.g. lingua italiana).
+  + Il sistema invia il flusso audio al motore STT configurato, specificando gli eventuali parametri di elaborazione previsti (e.g. lingua italiana).
   + Il sistema ottiene il testo trascritto e lo unisce in modo strutturato all'eventuale testo già estratto dal corpo del messaggio (UC53).
   + Il sistema salva la trascrizione associandola alla richiesta (in forma protetta) e registra il completamento della fase di trascrizione nei log applicativi (UC79).
 - *Scenari alternativi:*
-  - Motore #G("STT (Speech-to-Text)") non disponibile, errore tecnico o timeout: se il servizio #G("STT (Speech-to-Text)") esterno non è raggiungibile, va in timeout o restituisce un errore tecnico, il sistema attiva UC58.
+  - Motore STT non disponibile, errore tecnico o timeout: se il servizio STT esterno non è raggiungibile, va in timeout o restituisce un errore tecnico, il sistema attiva UC58.
   - Nota vocale muta, corrotta o incomprensibile: se l'audio è danneggiato, privo di parlato riconoscibile o produce una trascrizione vuota/non utilizzabile, il sistema attiva UC58.
 - *Inclusioni:*
   - UC79 - Registrazione evento nei log.
@@ -1386,12 +1387,12 @@ Quelli individuati sono:
 - *Attori secondari:* Servizio #G("STT (Speech-to-Text)")
 - *Precondizioni:*
   - UC57 è stato avviato per una richiesta in stato di elaborazione proveniente da un mittente già riconosciuto e autorizzato (UC52).
-  - L'elaborazione #G("STT (Speech-to-Text)") non ha avuto successo a causa di un'indisponibilità/timeout/errore tecnico del motore #G("STT (Speech-to-Text)") oppure di un audio corrotto, muto o incomprensibile.
+  - L'elaborazione STT non ha avuto successo a causa di un'indisponibilità/timeout/errore tecnico del motore STT oppure di un audio corrotto, muto o incomprensibile.
 - *Postcondizioni:*
   - La trascrizione dell'audio non è disponibile e la richiesta non viene inoltrata ai sistemi target con i dati completi.
   - Lo stato della richiesta è registrato in errore, conservando il riferimento al messaggio e all'audio originale per eventuale consultazione (UC82) o rielaborazione (UC83).
   - L'evento di errore e la causa specifica sono registrati nei log di sistema (UC79) e resi visibili nella dashboard amministrativa.
-- *Trigger:* durante UC57, il motore #G("STT (Speech-to-Text)") restituisce un errore o va in timeout, oppure l'elaborazione produce un testo vuoto/non valido per audio corrotto o incomprensibile.
+- *Trigger:* durante UC57, il motore STT restituisce un errore o va in timeout, oppure l'elaborazione produce un testo vuoto/non valido per audio corrotto o incomprensibile.
 - *Scenario principale:*
   + Il sistema interrompe la procedura di trascrizione avviata in UC57, evitando di inviare un contenuto audio mancante all'elaborazione semantica (UC64).
   + Il sistema aggiorna lo stato della richiesta impostandolo su errore e mantiene i riferimenti al contenuto originale acquisito.
@@ -1407,26 +1408,26 @@ Quelli individuati sono:
 
 === UC59 - Estrazione testo da un'immagine (#G("OCR (Optical Character Recognition)"))
 - *#G("Attore") principale:* Canale esterno (e-mail)
-- *Attori secondari:* Servizio #G("OCR (Optical Character Recognition)")
+- *Attori secondari:* Servizio OCR
 - *Precondizioni:*
-  - Una richiesta contenente almeno un allegato immagine (e.g. JPG o PNG) oppure un'immagine di pagina estratta da un documento PDF scansionato (UC60) è stata acquisita (UC51 e UC54) e ha superato il filtro di sicurezza e duplicazione (UC52, UC55 e UC56).
+  - Una richiesta contenente almeno un allegato immagine (e.g. JPG o PNG) oppure un'immagine di pagina estratta da un documento PDF scansionato (UC60) è stata acquisita (UC54) e ha superato il filtro di sicurezza e duplicazione (UC52, UC55 e UC56).
   - La richiesta si trova nello stato di elaborazione.
-  - Il motore #G("OCR (Optical Character Recognition)") configurato è abilitato nel sistema.
+  - Il motore OCR configurato è abilitato nel sistema.
 - *Postcondizioni:*
-  - Il testo presente nell'immagine o scansione è stato estratto tramite tecnologia #G("OCR (Optical Character Recognition)").
-  - Il testo estratto è associato alla richiesta corrente e salvato in forma protetta, pronto per essere combinato con eventuale testo del corpo messaggio ed elaborato dal servizio #G("LLM (Large Language Model)"), nonché consultato nel dettaglio della richiesta (UC82).
+  - Il testo presente nell'immagine o scansione è stato estratto tramite tecnologia OCR.
+  - Il testo estratto è associato alla richiesta corrente e salvato in forma protetta, pronto per essere combinato con eventuale testo del corpo messaggio ed elaborato dal servizio OCR, nonché consultato nel dettaglio della richiesta (UC82).
   - La richiesta rimane nello stato di elaborazione e l'avvenuta estrazione è tracciata nei log applicativi (UC79).
 - *Trigger:* durante la fase di estrazione dei contenuti multimodali della pipeline, il sistema rileva un allegato immagine (oppure una pagina PDF scansionata in UC60) da sottoporre a riconoscimento ottico dei caratteri.
 - *Scenario principale:*
   + Il sistema individua l'allegato immagine (o l'immagine di pagina estratta in UC60) associato alla richiesta in stato di elaborazione.
   + Il sistema verifica che il formato del file (e.g. JPG o PNG) e la sua dimensione rispettino i vincoli configurati.
-  + Il sistema applica eventuali operazioni preliminari di normalizzazione dell'immagine e la elabora mediante il motore #G("OCR (Optical Character Recognition)") configurato.
-  + Il sistema riceve il testo estratto dall'#G("OCR (Optical Character Recognition)") e lo integra in modo ordinato con l'eventuale testo già acquisito dal corpo del messaggio (UC53) o da altri allegati.
+  + Il sistema applica eventuali operazioni preliminari di normalizzazione dell'immagine e la elabora mediante il motore OCR configurato.
+  + Il sistema riceve il testo estratto dall'OCR e lo integra in modo ordinato con l'eventuale testo già acquisito dal corpo del messaggio (UC53) o da altri allegati.
   + Il sistema salva il testo estratto associandolo alla richiesta (in forma protetta) e registra il completamento dell'estrazione OCR nei log di sistema (UC79).
 - *Scenari alternativi:*
-  - Formato immagine non supportato o dimensione eccessiva: se il file immagine presenta un formato non supportato oppure supera la dimensione massima consentita, il sistema non esegue il motore #G("OCR (Optical Character Recognition)") e attiva UC62 e UC63.
-  - Motore #G("OCR (Optical Character Recognition)") non disponibile, errore tecnico o timeout: se il servizio #G("OCR (Optical Character Recognition)") esterno non è raggiungibile, va in timeout o il modulo genera un errore tecnico, il sistema registra l'errore nei log (UC79) e aggiorna lo stato della richiesta in errore.
-  - Immagine corrotta, illeggibile o primv di testo riconoscibile: se il file immagine è danneggiato o il motore #G("OCR (Optical Character Recognition)") non estrae alcun testo leggibile:
+  - Formato immagine non supportato o dimensione eccessiva: se il file immagine presenta un formato non supportato oppure supera la dimensione massima consentita, il sistema non esegue il motore OCR e attiva UC62 e UC63.
+  - Motore OCR non disponibile, errore tecnico o timeout: se il servizio OCR esterno non è raggiungibile, va in timeout o il modulo genera un errore tecnico, il sistema registra l'errore nei log (UC79) e aggiorna lo stato della richiesta in errore.
+  - Immagine corrotta, illeggibile o privo di testo riconoscibile: se il file immagine è danneggiato o il motore OCR non estrae alcun testo leggibile:
     - se la richiesta contiene già un corpo testuale valido (UC53) o altri allegati estratti con successo, il sistema registra nei log l'avviso sull'immagine non leggibile (UC79) e prosegue l'elaborazione sul contenuto disponibile;
     - se l'immagine era l'unica fonte informativa utile della richiesta, il sistema imposta lo stato su errore, registra l'errore nei log (UC79) ed eventualmente attiva UC99.
   - Presenza di più immagini o pagine scansionate: se la richiesta contiene più allegati immagine (o più pagine scansionate di un PDF), il sistema ripete i passi 2-4 per ciascuna immagine valida e concatena ordinatamente i testi estratti nella stessa richiesta.
@@ -1442,7 +1443,7 @@ Quelli individuati sono:
 - *#G("Attore") principale:* Canale esterno (e-mail)
 - *Attori secondari:* -
 - *Precondizioni:*
-  - Una richiesta contenente almeno un allegato in formato PDF è stata acquisita (UC51 e UC54) e ha superato il filtro di sicurezza e duplicazione (UC52, UC55 e UC56).
+  - Una richiesta contenente almeno un allegato in formato PDF è stata acquisita (UC54) e ha superato il filtro di sicurezza e duplicazione (UC52, UC55 e UC56).
   - La richiesta si trova nello stato di elaborazione.
 - *Postcondizioni:*
   - Il contenuto testuale del documento PDF è stato estratto, avvalendosi eventualmente di UC59 in caso di documento scansionato.
@@ -1465,7 +1466,7 @@ Quelli individuati sono:
 - *Inclusioni:*
   - UC79 - Registrazione evento nei log.
 - *Estensioni:*
-  - UC59 - Estrazione testo da immagine (#G("OCR (Optical Character Recognition)"))
+  - UC59 - Estrazione testo da immagine OCR.
   - UC62 - Formato allegato non supportato.
   - UC63 - Dimensione allegato eccessiva.
   - UC99 - Invio risposta di errore al mittente.
@@ -1529,7 +1530,7 @@ Quelli individuati sono:
 - *Precondizioni:*
   - Una richiesta proveniente da un mittente riconosciuto ha completato le fasi di acquisizione ed eventuale estrazione multimodale (UC53, UC57, UC59, UC60).
   - La richiesta dispone di un contenuto testuale utile su cui operare e si trova nello stato di elaborazione.
-  - Il servizio #G("LLM (Large Language Model)") configurato è attivo e collegato tramite interfaccia modulare.
+  - Il servizio LLM configurato è attivo e collegato tramite interfaccia modulare.
 - *Postcondizioni:*
   - Alla richiesta è stata assegnata una tipologia valida tra quelle supportate dal sistema (ordine d'acquisto, ticket di assistenza, prenotazione di appuntamento, opportunità commerciale, richiesta di documenti contabili ed eventuali altre tipologie configurate).
   - In caso di più intenzioni nel testo, è mantenuta la sola intenzione principale mentre le secondarie risultano tracciate nei log.
@@ -1537,13 +1538,13 @@ Quelli individuati sono:
 - *Trigger:* Al termine dell'acquisizione e dell'estrazione del testo dai contenuti multimodali, la pipeline avvia la fase di elaborazione semantica per classificare la richiesta.
 - *Scenario principale:*
   + Il sistema assembla il testo complessivo della richiesta (corpo del messaggio ed eventuali testi estratti da audio, immagini o PDF), insieme all'elenco delle tipologie di richiesta riconosciute dal sistema.
-  + Il sistema avvia la richiesta di classificazione al servizio #G("LLM (Large Language Model)") attraverso l'interfaccia modulare.
-  + Il servizio #G("LLM (Large Language Model)") interpreta semanticamente il contenuto e restituisce la tipologia individuata tra quelle supportate (classificando come "ticket di assistenza" anche le e-mail semplici prive di altre intenzioni specifiche se configurato dall'amministratore aziendale) insieme al relativo livello di confidenza del modello.
+  + Il sistema avvia la richiesta di classificazione al servizio LLM attraverso l'interfaccia modulare.
+  + Il servizio LLM interpreta semanticamente il contenuto e restituisce la tipologia individuata tra quelle supportate (classificando come "ticket di assistenza" anche le e-mail semplici prive di altre intenzioni specifiche se configurato dall'amministratore aziendale) insieme al relativo livello di confidenza del modello.
   + Il sistema verifica che la tipologia restituita appartenga all'insieme delle tipologie valide, la associa alla richiesta corrente (mantenuta in stato di elaborazione) unitamente al livello di confidenza e registra l'evento di classificazione nei log applicativi (UC79).
 - *Scenari alternativi:*
-  - Servizio #G("LLM (Large Language Model)") non disponibile, timeout o risposta malformata: se il servizio #G("LLM (Large Language Model)") non è raggiungibile, supera il timeout configurato oppure restituisce un output tecnicamente non interpretabile, il sistema imposta lo stato della richiesta in errore, registra l'errore nei log (UC79) e non procede verso UC66.
-  - Rilevamento di più intenzioni nel medesimo documento: se il servizio #G("LLM (Large Language Model)") individua più richieste o intenzioni distinte all'interno dello stesso testo, il sistema attiva UC72 per selezionare l'intenzione principale e registrare le secondarie nei log, proseguendo poi al passo 4 con la tipologia dell'intenzione principale.
-  - Tipologia non determinabile: se il servizio #G("LLM (Large Language Model)") non riesce a ricondurre il contenuto ad alcuna tipologia supportata (o la classificazione risulta ambigua/non valida), il sistema attiva UC65.
+  - Servizio LLM non disponibile, timeout o risposta malformata: se il servizio LLM non è raggiungibile, supera il timeout configurato oppure restituisce un output tecnicamente non interpretabile, il sistema imposta lo stato della richiesta in errore, registra l'errore nei log (UC79) e non procede verso UC66.
+  - Rilevamento di più intenzioni nel medesimo documento: se il servizio LLM individua più richieste o intenzioni distinte all'interno dello stesso testo, il sistema attiva UC72 per selezionare l'intenzione principale e registrare le secondarie nei log, proseguendo poi al passo 4 con la tipologia dell'intenzione principale.
+  - Tipologia non determinabile: se il servizio LLM non riesce a ricondurre il contenuto ad alcuna tipologia supportata (o la classificazione risulta ambigua/non valida), il sistema attiva UC65.
 - *Inclusioni:*
   - UC79 - Registrazione evento nei log.
 - *Estensioni:*
@@ -1561,7 +1562,7 @@ Quelli individuati sono:
   - La richiesta non viene inoltrata automaticamente verso alcun applicativo target con una tipologia incerta o errata.
   - Lo stato della richiesta è registrato in stato di errore (marcata come tipologia non elaborata per tipologia non determinabile), conservando il contenuto originale protetto per eventuale consultazione (UC82) o rielaborazione (UC83) ("ticket di assistenza" come opzione di default se abilitata dall'amministratore aziendale).
   - L'evento e la motivazione sono registrati nei log di sistema (UC79) e resi visibili nella dashboard amministrativa.
-- *Trigger:* Durante UC64 il sistema rileva che la classificazione restituita dal servizio #G("LLM (Large Language Model)") non individua alcuna tipologia valida tra quelle configurate oppure restituisce una classificazione con livello di confidenza inferiore alla soglia minima accettabile (qualora configurata).
+- *Trigger:* Durante UC64 il sistema rileva che la classificazione restituita dal servizio LLM non individua alcuna tipologia valida tra quelle configurate oppure restituisce una classificazione con livello di confidenza inferiore alla soglia minima accettabile (qualora configurata).
 - *Scenario principale:*
   + Il sistema interrompe la procedura di elaborazione semantica avviata in UC64, impedendo il proseguimento verso l'estrazione delle entità (UC66) e l'esecuzione delle azioni automatiche.
   + Il sistema conserva il riferimento e il contenuto originale della richiesta in forma protetta e ne aggiorna lo stato in errore (non elaborata per tipologia non determinabile).
@@ -1583,20 +1584,20 @@ Quelli individuati sono:
 - *Precondizioni:*
   - La richiesta in stato di elaborazione proviene da un mittente riconosciuto e ha completato l'acquisizione e l'eventuale estrazione dei contenuti multimodali (UC53, UC57, UC59, UC60).
   - UC64 ha assegnato alla richiesta una tipologia valida (riferita all'eventuale intenzione principale individuata in UC72).
-  - Il servizio #G("LLM (Large Language Model)") configurato e la definizione dei campi/entità attesi per la tipologia riconosciuta sono disponibili nel sistema.
+  - Il servizio LLM configurato e la definizione dei campi/entità attesi per la tipologia riconosciuta sono disponibili nel sistema.
 - *Postcondizioni:*
-  - Le entità rilevanti per la tipologia riconosciuta (relative alla sola intenzione principale) sono state estratte dal contenuto testuale tramite il servizio #G("LLM (Large Language Model)").
+  - Le entità rilevanti per la tipologia riconosciuta (relative alla sola intenzione principale) sono state estratte dal contenuto testuale tramite il servizio LLM.
   - I valori estratti sono associati alla richiesta corrente (che permane in stato di elaborazione), pronti per l'eventuale mappatura su catalogo (UC67), la strutturazione secondo template #G("JSON (JavaScript Object Notation)") (UC69) e la validazione rispetto allo schema (UC70).
   - L'avvenuta estrazione delle entità è registrata nei log applicativi (UC79).
 - *Trigger:* Al termine della classificazione della tipologia (UC64), la pipeline avvia l'estrazione delle entità rilevanti dal testo della richiesta.
 - *Scenario principale:*
   + Il sistema recupera la tipologia assegnata in UC64, l'elenco delle entità attese per tale tipologia e il testo completo della richiesta.
-  + Il sistema invia il contenuto testuale e la specifica delle entità da individuare al servizio #G("LLM (Large Language Model)") mediante l'interfaccia modulare.
-  + Il servizio #G("LLM (Large Language Model)") analizza il testo non strutturato (gestendo linguaggio informale, abbreviazioni e codici parziali) ed estrae i valori delle entità pertinenti alla tipologia riconosciuta (e.g. articoli e quantità per gli ordini, descrizione del problema per i ticket, data/ora per gli appuntamenti, prodotto/servizio per le opportunità e tipo di documento per i documenti contabili), fornendo per ciascuna elaborazione il livello di confidenza associato.
-  + Il sistema acquisisce le entità estratte e il relativo livello di confidenza restituiti dal servizio #G("LLM (Large Language Model)"), le associa alla richiesta corrente (in stato di elaborazione) e registra il completamento dell'estrazione nei log applicativi (UC79).
+  + Il sistema invia il contenuto testuale e la specifica delle entità da individuare al servizio LLM mediante l'interfaccia modulare.
+  + Il servizio LLM analizza il testo non strutturato (gestendo linguaggio informale, abbreviazioni e codici parziali) ed estrae i valori delle entità pertinenti alla tipologia riconosciuta (e.g. articoli e quantità per gli ordini, descrizione del problema per i ticket, data/ora per gli appuntamenti, prodotto/servizio per le opportunità e tipo di documento per i documenti contabili), fornendo per ciascuna elaborazione il livello di confidenza associato.
+  + Il sistema acquisisce le entità estratte e il relativo livello di confidenza restituiti dal servizio LLM, le associa alla richiesta corrente (in stato di elaborazione) e registra il completamento dell'estrazione nei log applicativi (UC79).
 - *Scenari alternativi:*
-  - Servizio #G("LLM (Large Language Model)") non disponibile, timeout o output non interpretabile: se il servizio #G("LLM (Large Language Model)") non è raggiungibile, supera il timeout configurato oppure restituisce un risultato tecnicamente malformato o non utilizzabile, il sistema aggiorna lo stato della richiesta in errore, registra l'errore nei log (UC79) e non prosegue verso UC69 e UC70.
-  - Estrazione parziale o mancata individuazione di alcune entità: se il servizio #G("LLM (Large Language Model)") completa l'elaborazione ma non individua dal testo uno o più campi attesi (o restituisce valori incerti), il sistema acquisisce comunque le entità rilevate e prosegue verso la strutturazione e validazione (UC69 e UC70), demandando a UC70 e UC71 la rilevazione formale di eventuali dati incompleti e all'eventuale coda da validare (se attiva la validazione umana).
+  - Servizio LLM non disponibile, timeout o output non interpretabile: se il servizio LLM non è raggiungibile, supera il timeout configurato oppure restituisce un risultato tecnicamente malformato o non utilizzabile, il sistema aggiorna lo stato della richiesta in errore, registra l'errore nei log (UC79) e non prosegue verso UC69 e UC70.
+  - Estrazione parziale o mancata individuazione di alcune entità: se il servizio LLM completa l'elaborazione ma non individua dal testo uno o più campi attesi (o restituisce valori incerti), il sistema acquisisce comunque le entità rilevate e prosegue verso la strutturazione e validazione (UC69 e UC70), demandando a UC70 e UC71 la rilevazione formale di eventuali dati incompleti e all'eventuale coda da validare (se attiva la validazione umana).
   - Errore tecnico durante il salvataggio delle entità o del log: se fallisce la persistenza su database dei dati estratti o la scrittura nel log, il sistema imposta lo stato in errore ed emette un errore critico nel sistema di diagnostica, impedendo l'inoltro della richiesta ai sistemi target.
 - *Inclusioni:*
   - UC79 - Registrazione evento nei log.
