@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio"),
   approvazione: " ",
   changelog: (
+    (ver: "0.10.4", data: "2026-11-30", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore."),
     (ver: "0.10.3", data: "2026-11-30", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore."),
     (ver: "0.10.2", data: "2026-11-28", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"", desc: "Modifiche post verbale esterno con Sanmarco Informatica da UC10 a UC17, rimozione di UC18 e modifiche da UC48 a UC54."),
     (ver: "0.10.1", data: "2026-11-27", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"", desc: "Modifiche post verbale esterno con Sanmarco Informatica: rimozione casi d'uso relativi alle modifiche dell'anagrafica mittenti (da UC28 a UC31"),
@@ -587,7 +588,7 @@ Quelli individuati sono:
   - l'amministratore aziendale è autenticato nell'interfaccia web-based ed è almeno configurato un canale di comunicazione (Mail, WhatsApp).
 - *Postcondizioni:* 
   - la frequenza di monitoraggio dei canali di comunicazione è configurata nel sistema e applicata dallo Scheduler.
-- *Trigger:* l'amministratore aziendale ha la possibilità di impostare o modificare la frequenza di controllo di un canale specifico.
+- *Trigger:* l'amministratore aziendale imposta o modifica la frequenza di controllo di un canale specifico.
 - *Scenario principale:* 
   + L'amministratore aziendale accede alla sezione di configurazione dei canali e seleziona il canale desiderato.
   + L'amministratore aziendale inserisce il valore relativo alla frequenza di controllo (intervallo di polling per il monitoraggio).
@@ -609,13 +610,13 @@ Quelli individuati sono:
 - *Trigger:* l'amministratore aziendale seleziona un canale esistente e avvia la procedura di modifica dei suoi parametri.
 - *Scenario principale:* 
    + L'amministratore aziendale visualizza il dettaglio del canale e attiva la modalità di modifica.
-   + L'amministratore aziendale aggiorna uno o più campi di configurazione (credenziali, cartella da modificare o frequenza).
+   + L'amministratore aziendale aggiorna uno o più campi di configurazione (credenziali, cartella da monitorare, frequenza).
    + L'amministratore aziendale salva le modifiche.
    + L'applicativo valida la completezza e correttezza formale dei dati inseriti e registra la nuova configurazione.
 - *Scenari alternativi:* 
    - Configurazione inserita non valida: se mancano campi obbligatori o i dati non sono validi, l'applicativo blocca il salvataggio della configurazione e notifica l'errore.
    - Annullamento: l'amministratore aziendale annulla l'operazione prima di salvare, l'applicativo ripristina i valori precedenti senza apportare modifiche. 
-- *Inclusioni:* UC10
+- *Inclusioni:* -
 - *Estensioni:* UC17
 - *Specializzazioni:* -
 
@@ -1108,7 +1109,7 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC48 - Invio richiesta via mail
+=== UC48 - Ricezione richiesta via mail
 - *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale Mail
 - *Precondizioni:*
@@ -1124,13 +1125,13 @@ Quelli individuati sono:
   + Il mittente invia la mail tramite il proprio client/server di posta.
   + Il canale mail riceve e rende disponibile il messaggio.
 - *Scenari alternativi:*
-  - Mail con soli allegati: Il mittente lascia vuoto il corpo del messaggio e invia esclusivamente uno o più allegati (UC48.2).
+  - Mail con soli allegati: Il mittente lascia vuoto il corpo del messaggio e invia esclusivamente uno o più allegati (UC50).
   - Mail senza allegati: Il mittente invia esclusivamente il testo del messaggio (UC48.1) senza allegare file.
 - *Inclusioni:* UC48.1
-- *Estensioni:* UC48.2
+- *Estensioni:* UC50
 - *Specializzazioni:* -
 
-=== UC48.1 - Invio richiesta testuale via mail
+=== UC48.1 - Ricezione richiesta testuale via mail
 - *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale Mail
 - *Precondizioni:*
@@ -1145,12 +1146,12 @@ Quelli individuati sono:
   + Il mittente invia la mail.
   + Il canale mail riceve il messaggio e lo rende disponibile nell'applicativo.
 - *Scenari alternativi:* 
-  - Corpo testuale vuoto: Il mittente omette il testo nel corpo del messaggio e procede all'invio con uno o più allegati (UC48.2).
+  - Corpo testuale vuoto: Il mittente omette il testo nel corpo del messaggio e procede all'invio con uno o più allegati (UC50).
 - *Inclusioni:* -
-- *Estensioni:* UC48.2
+- *Estensioni:* UC50
 - *Specializzazioni:* -
 
-=== UC48.2 - Invio allegati alla richiesta via mail
+=== UC50 - Ricezione allegati alla richiesta via mail
 - *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale Mail
 - *Precondizioni:*
@@ -1169,7 +1170,7 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC49 - Invio richiesta via WhatsApp
+=== UC49 - Ricezione richiesta via WhatsApp
 - *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale WhatsApp
 - *Precondizioni:*
@@ -1187,7 +1188,7 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC49.1 - Invio richiesta testuale via WhatsApp
+=== UC49.1 - Ricezione richiesta testuale via WhatsApp
 - *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale WhatsApp
 - *Precondizioni:*
@@ -1205,7 +1206,7 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC49.2 - Invio richiesta vocale via WhatsApp
+=== UC49.2 - Ricezione richiesta vocale via WhatsApp
 - *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale WhatsApp
 - *Precondizioni:*
@@ -1223,7 +1224,7 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC49.3 - Invio allegati alla richiesta via WhatsApp
+=== UC49.3 - Ricezione allegati alla richiesta via WhatsApp
 - *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale WhatsApp
 - *Precondizioni:*
@@ -1243,7 +1244,7 @@ Quelli individuati sono:
 
 
 === UC52 - Acquisizione del mittente
-- *#G("Attore") principale:* Canale Mail, Canale WhatsApp
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
 - *Attori secondari:*-
 - *Precondizioni:*
   - Il canale esterno (Mail o WhatsApp) è attivo e ha ricevuto una nuova richiesta.
@@ -1257,13 +1258,13 @@ Quelli individuati sono:
   + Il sistema verifica l'identificativo nell'anagrafica censita.
   + La richiesta viene associata all'anagrafica cliente e al tenant per proseguire l'elaborazione nel contesto corretto.
 - *Scenari alternativi:* 
-  - Mittente non riconosciuto o non autorizzato: se l'indirizzo mail o il numero WhatsApp non corrisponde ad alcuna anagrafica censita, l'applicativo interrompe l'elaborazione e attraverso un banner di notifica segnala l'errore all'utente e lo registra nei log (UC55).
+  - Mittente non riconosciuto: se l'indirizzo mail o il numero WhatsApp non corrisponde ad alcuna anagrafica censita, l'applicativo interrompe l'elaborazione e attraverso un banner di notifica segnala l'errore all'utente e lo registra nei log (UC55).
 - *Inclusioni:* -
 - *Estensioni:* UC55
 - *Specializzazioni:* -
 
 === UC53 - Acquisizione del testo del messaggio
-- *#G("Attore") principale:* Canale Mail, Canale WhatsApp
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
 - *Attori secondari:* 
 - *Precondizioni:*
   - Il canale esterno ha ricevuto una nuova richiesta e il mittente è stato identificato.
@@ -1281,7 +1282,7 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC54 - Acquisizione degli allegati 
-- *#G("Attore") principale:* Canale Mail, Canale WhatsApp
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
 - *Attori secondari:* Servizio OCR, Servizio STT
 - *Precondizioni:*
   - Il canale esterno ha ricevuto una richiesta contenente allegati o file multimediali e il mittente è stato identificato. (UC52)
@@ -1300,7 +1301,7 @@ Quelli individuati sono:
 - *Estensioni:* UC62, UC63
 - *Specializzazioni:* -
 
-=== UC55 - Mittente non riconosciuto o non autorizzato
+=== UC55 - Mittente non riconosciuto
 - *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
 - *Attori secondari:* -
 - *Precondizioni:*
@@ -1468,7 +1469,7 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC61 - Interpretazione visiva di etichette e cataloghi
-- *#G("Attore") principale:* Canale Mail, Canale WhatsApp
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
 - *Attori secondari:* Servizio OCR
 - *Precondizioni:*
   - Una richiesta arrivata dal canale include un'immagine relativa a un'etichetta o a un catalogo, acquisita tramite UC54 con formato e dimensione validi.
@@ -1486,15 +1487,15 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC62 - Formato allegato non supportato
-- *#G("Attore") principale:* Canale Mail, Canale WhatsApp
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
 - *Attori secondari:* -
 - *Precondizioni:*
-  - Il canale ha fornito una richiesta con allegati e il sistema sta verificando/acquisendo gli allegati (UC54).
+  - Il canale ha fornito una richiesta con allegati e il sistema sta verificando/acquisendo gli allegati (UC54, UC59).
 - *Postcondizioni:*
   - L'allegato con formato non supportato viene escluso dall'estrazione multimodale, l'anomalia viene registrata nei log e l'elaborazione del resto della richiesta prosegue senza interruzioni.
 - *Trigger:* rilevamento di un allegato con formato non supportato durante l'acquisizione avviata dalla richiesta sul canale. 
 - *Scenario principale:*  
-  + Durante la verifica degli allegati della richiesta (UC54), viene rilevato un file con formato non supportato.
+  + Durante la verifica degli allegati della richiesta (UC54, UC59), viene rilevato un file con formato non supportato.
   + L'anomalia viene segnalata e registrata nei log.
   + L'elaborazione del testo e degli eventuali allegati validi prosegue verso i servizi dedicati senza interrompere il flusso dell'elaborazione della richiesta.
 - *Scenari alternativi:* -
@@ -1503,15 +1504,15 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC63 - Dimensione allegato eccessiva
-- *#G("Attore") principale:* Canale Mail, Canale WhatsApp
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
 - *Attori secondari:* -
 - *Precondizioni:*
-  - Il canale ha fornito una richiesta con allegati e il sistema sta controllando gli allegati. (UC54)
+  - Il canale ha fornito una richiesta con allegati e il sistema sta controllando gli allegati. (UC54,UC59)
 - *Postcondizioni:*
   - L'allegato troppo grande viene escluso dall'elaborazione, l'anomalia è registrata nei log e l'analisi del restante della richiesta continua.
 - *Trigger:* rilevamento di un allegato che supera la dimensione massima consentita durante l'acquisizione avviata dalla richiesta sul canale.
 - *Scenario principale:*
-  + Durante il controllo degli allegati della richiesta (UC54), viene rilevato che un file supera la dimensione massima consentita.
+  + Durante il controllo degli allegati della richiesta (UC54, UC59), viene rilevato che un file supera la dimensione massima consentita.
   + L'anomalia viene segnalata e registrata nei log.
   + L'elaborazione del resto della richiesta prosegue verso i servizi dedicati senza bloccare il processo.
 - *Scenari alternativi:* - 
