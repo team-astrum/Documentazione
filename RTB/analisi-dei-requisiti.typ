@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio"),
   approvazione: " ",
   changelog: (
+    (ver: "0.10.5", data: "2026-12-01", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore."),
     (ver: "0.10.4", data: "2026-12-01", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore."),
     (ver: "0.10.3", data: "2026-11-30", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore."),
     (ver: "0.10.2", data: "2026-11-28", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"", desc: "Modifiche post verbale esterno con Sanmarco Informatica da UC10 a UC17, rimozione di UC18 e modifiche da UC48 a UC54."),
@@ -750,19 +751,19 @@ Quelli individuati sono:
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'amministratore è autenticato nell'interfaccia amministrativa.
-  - È registrato almeno un #G("tenant") e l'amministratore ha accesso alla lista dei #G("tenant") (UC22).
+  - È registrato almeno un tenant e l'amministratore ha accesso alla lista dei tenant (UC22).
 - *Postcondizioni:*
-  - Il nome identificativo del #G("tenant") è aggiornato.
-- *Trigger:* l'amministratore seleziona un #G("tenant") dalla lista e avvia la procedura di modifica.
+  - Il nome identificativo del tenant è aggiornato.
+- *Trigger:* l'amministratore seleziona un tenant dalla lista e avvia la procedura di modifica.
 - *Scenario principale:*
-  + L'amministratore seleziona un #G("tenant") dalla lista (UC22) e attiva la modalità di modifica.
+  + L'amministratore seleziona un tenant dalla lista (UC22) e attiva la modalità di modifica.
   + Il sistema presenta il modulo di modifica con il nome identificativo attuale.
   + L'amministratore modifica il nome identificativo e conferma le modifiche.
-  + Il sistema controlla che il nome non sia vuoto e non sia già utilizzato da un altro #G("tenant"), quindi salva la modifica.
+  + Il sistema controlla che il nome non sia vuoto e non sia già utilizzato da un altro tenant, quindi salva la modifica.
 - *Scenari alternativi:*
   - Annullamento dell'operazione: se l'amministratore annulla prima di confermare, il sistema mantiene invariato il nome attuale.
   - Nome mancante: se il campo è vuoto, il sistema impedisce il salvataggio, segnala il campo e invita l'amministratore a correggerlo.
-  - Nome già utilizzato: se il nome coincide con quello di un altro #G("tenant"), il sistema non applica la modifica (estende UC21).
+  - Nome già utilizzato: se il nome coincide con quello di un altro tenant, il sistema non applica la modifica (estende UC21).
 - *Inclusioni:* -
 - *Estensioni:*
   - UC21 - Nome tenant già utilizzato.
@@ -774,10 +775,10 @@ Quelli individuati sono:
 - *Precondizioni:*
   - UC19 o UC20 è stato avviato.
   - L'amministratore ha inserito un nome identificativo e ha confermato l'operazione.
-  - Il nome che è stato inserito coincide con quello di un #G("tenant") già registrato.
+  - Il nome che è stato inserito coincide con quello di un tenant già registrato.
 - *Postcondizioni:*
-  - L'operazione di creazione o modifica del #G("tenant") non viene eseguita e l'amministratore viene invitato a inserire un nome diverso.
-- *Trigger:* la verifica di unicità del nome del #G("tenant"), eseguita in UC19 o UC20, ha esito negativo.
+  - L'operazione di creazione o modifica del tenant non viene eseguita e l'amministratore viene invitato a inserire un nome diverso.
+- *Trigger:* la verifica di unicità del nome del tenant, eseguita in UC19 o UC20, ha esito negativo.
 - *Scenario principale:*
   + Il sistema interrompe l'operazione in corso, senza salvare alcuna modifica.
   + Il sistema mostra un messaggio che segnala che il nome inserito è già utilizzato e invita l'amministratore a inserirne uno diverso.
@@ -793,12 +794,12 @@ Quelli individuati sono:
 - *Precondizioni:*
   - L'amministratore è autenticato nell'interfaccia amministrativa.
 - *Postcondizioni:*
-  - L'amministratore visualizza l'elenco aggiornato dei #G("tenant") registrati, con nome identificativo e numero di canali associati.
-- *Trigger:* l'amministratore seleziona la voce visualizzazione dei #G("tenant") dal menu dell'interfaccia amministrativa.
+  - L'amministratore visualizza l'elenco aggiornato dei tenant registrati, con nome identificativo e numero di canali associati.
+- *Trigger:* l'amministratore seleziona la voce visualizzazione dei tenant dal menu dell'interfaccia amministrativa.
 - *Scenario principale:*
-  + Il sistema visualizza la lista mostrando, per ciascun #G("tenant"), il nome identificativo e il numero di canali associati.
+  + Il sistema visualizza la lista mostrando, per ciascun tenant, il nome identificativo e il numero di canali associati.
 - *Scenari alternativi:*
-  - Nessun #G("tenant") registrato (lista vuota): il sistema visualizza una vista vuota con un messaggio informativo.
+  - Nessun tenant registrato (lista vuota): il sistema visualizza una vista vuota con un messaggio informativo.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -808,36 +809,36 @@ Quelli individuati sono:
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'amministratore è autenticato nell'interfaccia amministrativa.
-  - È registrato almeno un #G("tenant") e l'amministratore ha accesso alla lista dei #G("tenant") (UC22).
+  - È registrato almeno un tenant e l'amministratore ha accesso alla lista dei tenant (UC22).
 - *Postcondizioni:*
-  - Il #G("tenant") selezionato viene rimosso dal sistema.
-- *Trigger:* l'amministratore seleziona l'azione di eliminazione di un #G("tenant").
+  - Il tenant selezionato viene rimosso dal sistema.
+- *Trigger:* l'amministratore seleziona l'azione di eliminazione di un tenant.
 - *Scenario principale:*
-  + L'amministratore seleziona il #G("tenant") da eliminare.
-  + Il sistema verifica che al #G("tenant") non sia associato alcun canale.
-  + Il sistema chiede la conferma dell'eliminazione del #G("tenant") scelto.
+  + L'amministratore seleziona il tenant da eliminare.
+  + Il sistema verifica che al tenant non sia associato alcun canale.
+  + Il sistema chiede la conferma dell'eliminazione del tenant scelto.
   + L'amministratore conferma l'eliminazione.
-  + Il sistema rimuove il #G("tenant") e aggiorna la lista dei tenant.
+  + Il sistema rimuove il tenant e aggiorna la lista dei tenant.
 - *Scenari alternativi:*
-  - Annullamento: se l'amministratore non conferma l'eliminazione, l'operazione viene interrotta e il #G("tenant") non viene eliminato.
-  - #G("Tenant") con canali associati: se al #G("tenant") è associato almeno un canale, il sistema non procede con l'eliminazione e attiva UC24.
+  - Annullamento: se l'amministratore non conferma l'eliminazione, l'operazione viene interrotta e il tenant non viene eliminato.
+  - Tenant con canali associati: se al tenant è associato almeno un canale, il sistema non procede con l'eliminazione e attiva UC24.
 - *Inclusioni:* -
 - *Estensioni:*
-  - UC24 - Eliminazione #G("tenant") non consentita.
+  - UC24 - Eliminazione tenant non consentita.
 - *Specializzazioni:* -
 
 === UC24 - Eliminazione #G("tenant") non consentita
 - *#G("Attore") principale:* Amministratore di piattaforma
 - *Attori secondari:* -
 - *Precondizioni:*
-  - UC23 è stato avviato e l'amministratore ha selezionato un #G("tenant") da eliminare.
-  - Al #G("tenant") è associato almeno un canale.
+  - UC23 è stato avviato e l'amministratore ha selezionato un tenant da eliminare.
+  - Al tenant è associato almeno un canale.
 - *Postcondizioni:*
-  - Il #G("tenant") non viene eliminato.
+  - Il tenant non viene eliminato.
 - *Trigger:* la verifica dei canali associati, eseguita in UC23, ha esito negativo.
 - *Scenario principale:*
   + Il sistema interrompe l'operazione di eliminazione avviata in UC23.
-  + Il sistema mostra un messaggio che segnala che il #G("tenant") non può essere eliminato.
+  + Il sistema mostra un messaggio che segnala che il tenant non può essere eliminato.
 - *Scenari alternativi:* -
 - *Inclusioni:* -
 - *Estensioni:* -
@@ -850,16 +851,16 @@ Quelli individuati sono:
   - L'amministratore è autenticato nell'interfaccia amministrativa.
   - L'amministratore dispone di un file dell'anagrafica mittenti, esportato dal gestionale esterno.
 - *Postcondizioni:*
-  - L'anagrafica del #G("tenant") contiene esclusivamente i mittenti presenti nel file importato (creandola se assente o sostituendo integralmente quella precedente).
+  - L'anagrafica del tenant contiene esclusivamente i mittenti presenti nel file importato (creandola se assente o sostituendo integralmente quella precedente).
   - L'operazione viene registrata nei log.
 - *Trigger:* l'amministratore seleziona il comando di importazione dell'anagrafica mittenti.
 - *Scenario principale:*
   + L'amministratore seleziona il file dell'anagrafica da importare.
   + Il sistema verifica la validità del formato del file e la conformità dei dati di ogni mittente.
-  + Il sistema salva i mittenti presenti nel file come anagrafica del #G("tenant").
+  + Il sistema salva i mittenti presenti nel file come anagrafica del tenant.
   + l'operazione viene registrata nei log.
 - *Scenari alternativi:*
-  - Anagrafica già presente: se per il #G("tenant") esiste già un'anagrafica, il sistema chiede conferma della sovrascrittura integrale; se l'amministratore conferma, il file viene sovrascritto, altrimenti l'operazione viene annullata mantenendo invariata l'anagrafica esistente.
+  - Anagrafica già presente: se per il tenant esiste già un'anagrafica, il sistema chiede conferma della sovrascrittura integrale; se l'amministratore conferma, il file viene sovrascritto, altrimenti l'operazione viene annullata mantenendo invariata l'anagrafica esistente.
   - Annullamento dell'operazione: se l'amministratore annulla l'importazione, il sistema non importa alcun dato, e se presente mantiene l'anagrafica esistente .
   - File o dati non validi: se il file non rispetta il formato previsto o contiene record non conformi, il sistema non importa il nuovo file e attiva UC26.
 - *Inclusioni:*
@@ -955,17 +956,17 @@ Quelli individuati sono:
   + L'amministratore inserisce il nome identificativo della regola.
   + L'amministratore definisce la condizione di attivazione della regola (include UC40.1).
   + L'amministratore configura una o più azioni di destinazione da eseguire al verificarsi della condizione (include UC40.2) e conferma il salvataggio.
-  + Il sistema verifica che i campi obbligatori siano compilati e che il nome identificativo non sia già utilizzato da un'altra regola del #G("tenant").
+  + Il sistema verifica che i campi obbligatori siano compilati, che i parametri inseriti siano formalmente validi e che il nome identificativo non sia già utilizzato da un'altra regola del tenant.
   + Il sistema salva la nuova regola d'azione in stato "disattiva" e registra l'operazione nei log.
 - *Scenari alternativi:*
   - Annullamento dell'operazione: se l'amministratore annulla prima di confermare, il sistema interrompe la procedura senza salvare alcuna regola.
-  - Configurazione incompleta: se mancano campi obbligatori il sistema impedisce il salvataggio e attiva UC44.
+  - Configurazione non valida: se mancano campi obbligatori oppure uno o più parametri sono in formato non valido, il sistema impedisce il salvataggio e attiva UC44.
   - Nome regola già utilizzato: se il nome identificativo coincide con quello di un'altra regola già registrata nel #G("tenant"), il sistema non salva la regola e attiva UC45.
 - *Inclusioni:*
   - UC40.1 - Definizione condizione di attivazione.
   - UC40.2 - Configurazione azioni di destinazione.
 - *Estensioni:*
-  - UC44 - Configurazione regola d'azione incompleta.
+  - UC44 - Configurazione regola d'azione non valida.
   - UC45 - Nome regola d'azione già utilizzato.
 - *Specializzazioni:* -
 
@@ -998,10 +999,11 @@ Quelli individuati sono:
 - *Trigger:* il flusso di UC40 raggiunge il passo 5 e richiede la configurazione delle azioni di destinazione associate alla regola.
 - *Scenario principale:*
   + L'amministratore seleziona una o più azioni di destinazione tra quelle previste (inoltro tramite API REST verso un sistema gestionale di destinazione, invio di notifica e-mail, oppure entrambi).
-  + Per ciascuna azione selezionata, l'amministratore compila i relativi parametri di configurazione.
+  + Per ciascuna azione selezionata, l'amministratore compila i relativi parametri di configurazione (per l'inoltro tramite API REST: URL dell'endpoint, metodo HTTP ed eventuali parametri di autenticazione; per la notifica e-mail: uno o più indirizzi destinatari, oggetto e template del messaggio).
   + Il sistema acquisisce le azioni e i relativi parametri nel modulo di configurazione.
 - *Scenari alternativi:*
   - Nessuna azione selezionata: se l'amministratore non seleziona alcuna azione di destinazione, questo viene segnalato in fase di verifica in UC40 (attivando UC44).
+  - Parametri mancanti o formato non valido: se per un'azione selezionata mancano parametri obbligatori oppure i valori inseriti non rispettano il formato previsto, questo viene segnalato in fase di verifica in UC40 (attivando UC44).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -1020,15 +1022,15 @@ Quelli individuati sono:
   + L'amministratore seleziona una regola d'azione dalla lista e attiva la modalità di modifica.
   + Il sistema presenta il modulo precompilato con il nome identificativo, la condizione di attivazione e le azioni di destinazione attualmente configurate.
   + L'amministratore modifica uno o più campi e conferma le modifiche.
-  + Il sistema verifica che il nome identificativo non sia già utilizzato da un'altra regola del #G("tenant") (nel caso in cui venga modificato) e che non manchino dati obbligatori.
+  + Il sistema verifica che il nome identificativo non sia già utilizzato da un'altra regola del tenant (nel caso in cui venga modificato), che non manchino dati obbligatori e che i parametri modificati siano formalmente validi.
   + Il sistema salva le modifiche e registra l'operazione nei log.
 - *Scenari alternativi:*
   - Annullamento dell'operazione: se l'amministratore annulla prima di confermare, il sistema mantiene invariata la regola.
-  - Configurazione incompleta: se vengono rimossi dati obbligatori il sistema impedisce il salvataggio e attiva UC44.
-  - Nome regola già utilizzato: se il nuovo nome coincide con quello di un'altra regola del #G("tenant") il sistema non applica le modifiche e attiva UC45.
+  - Configurazione non valida: se vengono rimossi dati obbligatori oppure uno o più parametri sono in formato non valido, il sistema impedisce il salvataggio e attiva UC44.
+  - Nome regola già utilizzato: se il nuovo nome coincide con quello di un'altra regola del tenant il sistema non applica le modifiche e attiva UC45.
 - *Inclusioni:* -
 - *Estensioni:*
-  - UC44 - Configurazione regola d'azione incompleta.
+  - UC44 - Configurazione regola d'azione non valida.
   - UC45 - Nome regola d'azione già utilizzato.
 - *Specializzazioni:* -
 
@@ -1037,9 +1039,9 @@ Quelli individuati sono:
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'amministratore è autenticato nell'interfaccia amministrativa.
-  - È presente almeno una regola d'azione configurata per il #G("tenant").
+  - È presente almeno una regola d'azione configurata per il tenant.
 - *Postcondizioni:*
-  - Lo stato della regola selezionata viene invertito (da "disattiva" ad "attiva", oppure da "attiva" a "disattiva"), abilitando o sospendendo di conseguenza l'applicazione automatica della regola sulle nuove richieste del #G("tenant").
+  - Lo stato della regola selezionata viene invertito (da "disattiva" ad "attiva", oppure da "attiva" a "disattiva"), abilitando o sospendendo di conseguenza l'applicazione automatica della regola sulle nuove richieste del tenant.
   - L'operazione viene registrata nei log.
 - *Trigger:* l'amministratore seleziona il comando di cambio stato (attivazione o disattivazione) su una regola d'azione presente nella lista.
 - *Scenario principale:*
@@ -1064,27 +1066,27 @@ Quelli individuati sono:
   + L'amministratore seleziona la regola d'azione da eliminare dalla lista e attiva il comando di eliminazione.
   + Il sistema chiede conferma dell'eliminazione della regola selezionata.   
   + L'amministratore conferma l'eliminazione.
-  + Il sistema rimuove definitivamente la regola d'azione dal #G("tenant") e registra l'operazione nei log.
+  + Il sistema rimuove definitivamente la regola d'azione dal tenant e registra l'operazione nei log.
 - *Scenari alternativi:*
   - Annullamento: se l'amministratore non conferma l'eliminazione, l'operazione viene interrotta e la regola rimane configurata.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC44 - Configurazione regola d'azione incompleta
+=== UC44 - Configurazione regola d'azione non valida
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
   - UC40 o UC41 è stato avviato.
-  - Mancano uno o più campi obbligatori della regola d'azione (nome identificativo, condizione di attivazione o almeno un'azione di destinazione).
+  - Mancano uno o più campi obbligatori della regola d'azione (nome identificativo, condizione di attivazione o almeno un'azione di destinazione e relativi parametri) oppure uno o più parametri sono in formato non valido.
 - *Postcondizioni:*
-  - L'operazione di creazione o modifica non viene eseguita e le regole del #G("tenant") restano invariate.
-  - L'amministratore visualizza l'indicazione dei campi obbligatori mancanti.
-- *Trigger:* la verifica di completezza dei campi obbligatori della regola d'azione, eseguita in UC40 o UC41, ha esito negativo.
+  - L'operazione di creazione o modifica non viene eseguita e le regole del tenant restano invariate.
+  - L'amministratore visualizza il dettaglio dei campi mancanti o in formato non valido.
+- *Trigger:* la verifica di completezza e validità formale dei parametri della regola d'azione, eseguita in UC40 o UC41, ha esito negativo.
 - *Scenario principale:*
   + Il sistema interrompe l'operazione avviata in UC40 o UC41 senza salvare alcuna modifica.
-  + Il sistema mostra un messaggio di errore che evidenzia i campi mancanti.
-  + Il sistema mantiene i dati già compilati nel modulo, consentendo all'amministratore di completare i campi mancanti e riprovare.
+  + Il sistema mostra un messaggio di errore che evidenzia i campi mancanti o non validi.
+  + Il sistema mantiene i dati già compilati nel modulo, consentendo all'amministratore di completare o correggere i campi e riprovare.
 - *Scenari alternativi:* -
 - *Inclusioni:* -
 - *Estensioni:* -
@@ -1097,12 +1099,12 @@ Quelli individuati sono:
   - UC40 o UC41 è stato avviato.
   - Il nome identificativo inserito coincide con quello di un'altra regola d'azione già registrata nel #G("tenant").
 - *Postcondizioni:*
-  - L'operazione di creazione o modifica non viene eseguita e le regole del #G("tenant") restano invariate.
+  - L'operazione di creazione o modifica non viene eseguita e le regole del tenant restano invariate.
   - L'amministratore viene informato che il nome inserito è già in uso e può inserirne uno diverso.
 - *Trigger:* la verifica di unicità del nome della regola d'azione, eseguita in UC40 o UC41, ha esito negativo.
 - *Scenario principale:*
   + Il sistema interrompe l'operazione avviata in UC40 o UC41 senza salvare alcuna modifica.
-  + Il sistema mostra un messaggio di errore che segnala che il nome identificativo è già utilizzato da un'altra regola del #G("tenant").
+  + Il sistema mostra un messaggio di errore che segnala che il nome identificativo è già utilizzato da un'altra regola del tenant.
   + Il sistema mantiene i dati compilati nel modulo, consentendo all'amministratore di modificare il nome e riprovare.
 - *Scenari alternativi:* -
 - *Inclusioni:* -
