@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio"),
   approvazione: " ",
   changelog: (
+    (ver: "0.10.6", data: "2026-12-01", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"", desc: "Correzione UC19"),
     (ver: "0.10.5", data: "2026-12-01", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore."),
     (ver: "0.10.4", data: "2026-12-01", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore."),
     (ver: "0.10.3", data: "2026-11-30", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore."),
@@ -731,7 +732,7 @@ Quelli individuati sono:
 - *#G("Attore") principale:* Amministratore di piattaforma
 - *Attori secondari:* -
 - *Precondizioni:* 
-  - l'amministratore di piattaforma è autenticato all'interno del servizio di cloud computing.
+  - l'amministratore di piattaforma è autenticato all'interno dell'interfaccia web-based.
 - *Postcondizioni:* 
   - viene creato un nuovo tenant con spazio logico isolato.
 - *Trigger:* l'amministratore di piattaforma avvia la procedura di creazione di un nuovo tenant.
@@ -739,7 +740,7 @@ Quelli individuati sono:
    + L'amministratore di piattaforma accede alla sezione dei tenant e seleziona la creazione di un nuovo elemento.
    + L'amministratore di piattaforma inserisce il nome identificativo del tenant per il specifico cliente.
    + L'amministratore di piattaforma conferma la creazione del tenant per il cliente in questione.
-   + Il servizio di cloud computing verifica l'unicità del nome, memorizza il nuovo tenant e mostra un messaggio di successo.
+   + L'applicativo verifica l'unicità del nome, memorizza il nuovo tenant e mostra un messaggio di successo.
 - *Scenari alternativi:* 
    - Nome tenant già esistente: se il nome del tenant è già presente all'interno dell'applicativo, l'operazione viene bloccata e viene mostrato un messaggio di errore.
 - *Inclusioni:* -
