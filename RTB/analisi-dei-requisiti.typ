@@ -8,7 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio"),
   approvazione: " ",
   changelog: (
-    (ver: "0.10.4", data: "2026-11-30", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore."),
+    (ver: "0.10.4", data: "2026-12-01", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore."),
     (ver: "0.10.3", data: "2026-11-30", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore."),
     (ver: "0.10.2", data: "2026-11-28", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"", desc: "Modifiche post verbale esterno con Sanmarco Informatica da UC10 a UC17, rimozione di UC18 e modifiche da UC48 a UC54."),
     (ver: "0.10.1", data: "2026-11-27", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"", desc: "Modifiche post verbale esterno con Sanmarco Informatica: rimozione casi d'uso relativi alle modifiche dell'anagrafica mittenti (da UC28 a UC31"),
