@@ -5,10 +5,10 @@
   status: "Da approvare", // Oppure "Approvato"
   utilizzo: "Interno", // Oppure "Esterno"
   redazione: ("Corrado Bacco", "Gianluca Brotto", "Thomas Morettin", "Filippo De Guio", "Matteo De Col", "Gianluca Bacco"),
-  verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio"),
+  verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin"),
   approvazione: " ",
   changelog: (
-    (ver: "0.11.0", data: "2026-12-02", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso da UC67 a UC69."),
+    (ver: "0.11.0", data: "2026-12-02", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC67 a UC69."),
     (ver: "0.10.7", data: "2026-12-01", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Ulteriori modifiche suggerite dal verificatore."),
     (ver: "0.10.6", data: "2026-12-01", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Correzione UC19"),
     (ver: "0.10.5", data: "2026-12-01", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Modifiche suggerite dal verificatore."),
