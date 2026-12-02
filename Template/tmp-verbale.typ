@@ -16,6 +16,16 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
 #let light-accent = rgb("#2563EB")
 #let txt-gray = rgb("#626973")
 
+#let matricole = (
+  "Corrado Bacco": "2148615",
+  "Gianluca Bacco": "2111937",
+  "Gianluca Brotto": "2148626",
+  "Matteo De Col": "2148619",
+  "Filippo De Guio": "2113177",
+  "Samuele Gobbi": "2148004",
+  "Thomas Morettin": "2111001",
+)
+
 // Conversione di data estesa in formato standard datetime
 #let parserData(s) = {
   let parti = s.trim().split("-")
@@ -36,10 +46,10 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
     align: (left + horizon, center + horizon, center + horizon, center + horizon),
     
     table.header(
-      table.cell[#text(weight: "bold")[Azione]],
-      table.cell[#text(weight: "bold")[Incaricato]],
-      table.cell[#text(weight: "bold")[Issue]],
-      table.cell[#text(weight: "bold")[Scadenza]]
+      table.cell[#text(font: font, size: 12pt, fill: txt-color, weight: "bold")[Azione]],
+      table.cell[#text(font: font, size: 12pt, fill: txt-color, weight: "bold")[Incaricato]],
+      table.cell[#text(font: font, size: 12pt, fill: txt-color, weight: "bold")[Issue]],
+      table.cell[#text(font: font, size: 12pt, fill: txt-color, weight: "bold")[Scadenza]]
     ),
     ..items
   )
@@ -55,13 +65,15 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
   azienda: none,
   presenti: (),
   assenti: (),
+  membri: (),       // Opzionale: (nome: "...", matricola: "...", presente: true/false)
+  odg: (),          // Opzionale: array di punti per l'ordine del giorno
   responsabile: none,
   redattore: none,
   verificatore: none,
   changelog: (),    // Array per il registro modifiche
   body
 ) = {
-  set text(font: ("Inter"), size: 12pt, txt-color)
+  set text(font: (font), size: 12pt, txt-color)
   set par(justify: true)
   set heading(numbering: "1. ")
 
@@ -123,6 +135,8 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
     ]
   ]
 
+  let ver-corrente = if changelog.len() > 0 { str(changelog.first().ver) } else { "-" }
+
   align(center)[
     #details
     #v(1fr)
@@ -139,24 +153,20 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
     #v(1cm)
     #text(size: 14pt, style: "italic")[Progetto di Ingegneria del Software \
     Università di Padova - A.A. 26 / 27]
-    
-    #v(3cm)
-    
-    // Tabella con dati del documento
+
+    #v(2cm)
+
     #align(center)[
       #table(
-        columns: (25%, 75%),
-        align: (right, left),
-        stroke: white,
-        
-        [*Data e ora:*], [#data, #ora-inizio - #ora-fine],
-        [*Luogo / Canale:*], [#luogo],
-        // Solo se verbale di tipo esterno con azienda mentore
-        ..(if azienda != none { ([*Azienda:*], [#azienda]) } else { () }),
-        [*Partecipanti:*], [#presenti.join(", ")],
-        // Solo se assenti presenti
-        ..(if assenti.len() > 0 { ([*Assenti:*], [#assenti.join(", ")]) } else { () }),
-        [*Responsabile:*], [#responsabile]
+        columns: (auto, auto),
+        align: (right + horizon, left + horizon),
+        stroke: 0.5pt + deco-line,
+        inset: (x: 8pt, y: 6pt),
+        [#text(weight: "bold", fill: txt-color)[Versione]], [#text(fill: txt-color)[#ver-corrente]],
+        [#text(weight: "bold", fill: txt-color)[Responsabile]], [#text(fill: txt-color)[#if responsabile != none { responsabile } else { "-" }]],
+        [#text(weight: "bold", fill: txt-color)[Redattore]], [#text(fill: txt-color)[#if redattore != none { redattore } else { "-" }]],
+        [#text(weight: "bold", fill: txt-color)[Verificatore]], [#text(fill: txt-color)[#if verificatore != none { verificatore } else { "-" }]],
+      
       )
     ]
 
@@ -174,8 +184,8 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
       
       // Intestazione
       table.header(
-        table.cell(align: center + horizon)[#text(weight: "bold")[Versione]],
-        table.cell(align: left + horizon)[#text(weight: "bold")[Dettagli]]
+        table.cell(align: center + horizon)[#text(font: font, size: 12pt, fill: txt-color, weight: "bold")[Versione]],
+        table.cell(align: left + horizon)[#text(font: font, size: 12pt, fill: txt-color, weight: "bold")[Dettagli]]
       ),
       
       // Mappatura delle voci
@@ -209,8 +219,99 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
         ]
       )).flatten()
     )
-    
-    pagebreak()
+  }
+
+  // Informazioni sulla riunione
+  heading(numbering: none, outlined: false)[Informazioni sulla riunione]
+  table(
+    columns: (33.33%, 33.33%, 33.34%),
+    stroke: 0.5pt + deco-line,
+    inset: 8pt,
+    align: (left + horizon, left + horizon, left + horizon),
+
+    table.cell(fill: deco-line.lighten(60%))[#text(font: font, size: 12pt, fill: txt-color, weight: "bold")[Data]],
+    table.cell(fill: deco-line.lighten(60%))[#text(font: font, size: 12pt, fill: txt-color, weight: "bold")[Luogo / Canale]],
+    table.cell(fill: deco-line.lighten(60%))[#text(font: font, size: 12pt, fill: txt-color, weight: "bold")[Orario]],
+
+    [#data],
+    [#luogo],
+    [#ora-inizio - #ora-fine],
+
+    table.cell(fill: deco-line.lighten(60%))[#text(font: font, size: 12pt, fill: txt-color, weight: "bold")[Tipo]],
+    table.cell(fill: deco-line.lighten(60%))[#text(font: font, size: 12pt, fill: txt-color, weight: "bold")[Redattore]],
+    table.cell(fill: deco-line.lighten(60%))[#text(font: font, size: 12pt, fill: txt-color, weight: "bold")[Verificatore]],
+
+    [#tipo],
+    [#redattore],
+    [#verificatore],
+  )
+
+  v(0.5cm)
+
+  // Costruzione lista partecipanti (usa `membri` se fornito, altrimenti `presenti` + `assenti` con lookup nel dizionario `matricole`)
+  let lista-partecipanti = if membri.len() > 0 {
+    membri
+  } else {
+    presenti.map(nome => (
+      nome: nome,
+      matricola: matricole.at(nome, default: "-"),
+      presente: true
+    )) + assenti.map(nome => (
+      nome: nome,
+      matricola: matricole.at(nome, default: "-"),
+      presente: false
+    ))
+  }
+
+  // Partecipanti del gruppo
+  if lista-partecipanti.len() > 0 {
+    heading(numbering: none, outlined: false)[Partecipanti del gruppo]
+    let ultima-riga = lista-partecipanti.len()
+    table(
+      columns: (52%, 24%, 24%),
+      stroke: (x, y) => (
+        x: 0.5pt + deco-line,
+        top: if y == 0 { 0.5pt + deco-line } else { none },
+        bottom: if y == 0 or y == ultima-riga { 0.5pt + deco-line } else { none }
+      ),
+      fill: none,
+      inset: 8pt,
+      align: (left + horizon, center + horizon, center + horizon),
+
+      table.header(
+        table.cell(fill: none)[#text(font: font, size: 12pt, fill: txt-color, weight: "bold")[Membro]],
+        table.cell(fill: none)[#text(font: font, size: 12pt, fill: txt-color, weight: "bold")[Matricola]],
+        table.cell(fill: none)[#text(font: font, size: 12pt, fill: txt-color, weight: "bold")[Presenza]],
+      ),
+
+      ..lista-partecipanti.map(m => (
+        table.cell(fill: none)[#m.nome],
+        table.cell(fill: none)[
+            #let nome-pulito = m.nome.trim()
+            #matricole.at(nome-pulito, default: "-")
+          ],
+        table.cell(fill: none)[
+          #if m.at("presente", default: true) [
+            #text(fill: txt-color)[Presente]
+          ] else [
+            #text(fill: txt-color)[Assente]
+          ]
+        ]
+      )).flatten()
+    )
+    v(0.5cm)
+  }
+
+ pagebreak()
+
+  // Ordine del giorno
+  if odg.len() > 0 {
+    heading()[Ordine del giorno]
+    enum(
+      numbering: "1.",
+      ..odg.map(punto => [#punto])
+    )
+    v(0.5cm)
   }
 
   body
