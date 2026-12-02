@@ -13,6 +13,7 @@
   redattore: "Samuele Gobbi",
   verificatore: "Corrado Bacco",
   changelog: (
+    (ver: "1.0.0", data: "2026-12-02", autore: "Gianluca Brotto", ruolo: "Responsabile", desc: "Approvazione Verbale"),
     (ver: "0.0.2", data: "2026-12-01", autore: "Samuele Gobbi", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione significato di Amministratore di piattaforma."),
     (ver: "0.0.1", data: "2026-11-30", autore: "Samuele Gobbi", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Creazione e stesura verbale."),
   )
