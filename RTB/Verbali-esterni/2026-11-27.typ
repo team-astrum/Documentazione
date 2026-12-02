@@ -13,6 +13,7 @@
   redattore: "Samuele Gobbi",
   verificatore: "Corrado Bacco",
   changelog: (
+    (ver: "0.0.2", data: "2026-12-01", autore: "Samuele Gobbi", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione significato di Amministratore di piattaforma."),
     (ver: "0.0.1", data: "2026-11-30", autore: "Samuele Gobbi", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Creazione e stesura verbale."),
   )
 )
@@ -36,7 +37,7 @@ L'incontro è stato indetto per sciogliere i seguenti dubbi tecnico-organizzativ
 
 == Significato di Tenant e differenza tra Amministratori
 Il tenant è da considerarsi come uno spazio digitale isolato che viene affidato a un'azienda; in questo ambiente l'azienda cliente ha la libertà di configurare a proprio piacimento determinati parametri di funzionamento. AIRA si configura quindi a tutti gli effetti come un #G("SaaS (Software as a Service)", def:"Modello di distribuzione del software basato sul cloud in cui le applicazioni sono ospitate da un fornitore e rese accessibili agli utenti tramite Internet, solitamente attraverso un browser web o un'app, dietro pagamento di un abbonamento."), da cui derivano due figure amministrative principali:
-- *Amministratore di piattaforma*: un membro di Sanmarco Informatica S.p.A. che si occupa di configurare il tenant su AWS per l'azienda cliente interessata.
+- *Amministratore di piattaforma*: un membro di Sanmarco Informatica S.p.A. che gestisce il provisioning e la configurazione del tenant sull'infrastruttura cloud tramite le API messe a disposizione da AWS.
 - *Amministratore aziendale*: un referente interno all'azienda cliente che gestisce gli aspetti applicativi resi configurabili da AIRA (come, ad esempio, i template di risposta per le email).
 
 == Anagrafica
