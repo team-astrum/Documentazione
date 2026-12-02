@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio"),
   approvazione: " ",
   changelog: (
+    (ver: "0.11.0", data: "2026-12-02", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso da UC67 a UC69."),
     (ver: "0.10.7", data: "2026-12-01", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Ulteriori modifiche suggerite dal verificatore."),
     (ver: "0.10.6", data: "2026-12-01", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Correzione UC19"),
     (ver: "0.10.5", data: "2026-12-01", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Modifiche suggerite dal verificatore."),
@@ -29,7 +30,7 @@
     (ver: "0.4.2", data: "2026-11-20", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Correzione del documento"),
     (ver: "0.4.1", data: "2026-11-20", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Inserimento diagrammi casi d'uso UC1 - UC9"),
     (ver: "0.4.0", data: "2026-11-19", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Stesura casi d'uso UC1 - UC9"),
-    (ver: "0.3.0", data: "2026-11-19", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"", desc: "Stesura Casi d'Uso da UC10 a UC19"),
+    (ver: "0.3.0", data: "2026-11-19", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Stesura Casi d'Uso da UC10 a UC19"),
     (ver: "0.2.0", data: "2026-11-18", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Stesura Introduzione e Attori della sezione Casi d'Uso"),
     (ver: "0.1.0", data: "2026-11-09", autore: "Filippo De Guio", ruolo: "Redattore", verificatore:"Samuele Gobbi", desc: "Completamento della sezione introduttiva."),
     (ver: "0.0.1", data: "2026-11-07", autore: "Filippo De Guio", ruolo: "Redattore", verificatore:"Samuele Gobbi", desc: "Creazione e stesura della bozza iniziale di documento."),
@@ -1603,3 +1604,88 @@ Quelli individuati sono:
   - UC79 - Registrazione evento nei log.
 - *Estensioni:* -
 - *Specializzazioni:* -
+
+=== UC67 - Mappatura delle descrizioni prodotto su codici
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* Servizio #G("LLM (Large Language Model)")
+- *Precondizioni:*
+  - La richiesta in stato di elaborazione è stata classificata come ordine d'acquisto (UC64).
+  - UC66 ha estratto le entità relative agli articoli e alle quantità. 
+  - Il catalogo articoli del tenant è disponibile nel sistema.
+- *Postcondizioni:*
+  - A ogni articolo estratto è assegnato il codice articolo ufficiale presente nel catalogo del tenant, oppure è
+  marcato come non riconosciuto o ambiguo (UC68).
+  - Le corrispondenze trovate sono salvate con la richiesta, che resta in elaborazione e pronta per la strutturazione dei dati (UC69).
+  - La mappatura degli articoli è registrata nei log applicativi (UC79).
+- *Trigger:* Al termine dell'estrazione delle entità (UC66), la pipeline individua che la richiesta è di tipo ordine d'acquisto e avvia la fase di mappatura dei codici articolo.
+- *Scenario principale:*
+  + Il sistema recupera l'elenco degli articoli e quantità estratti in UC66 e il catalogo articoli del tenant.
+  + In caso di articolo con codice indicato dal mittente, il sistema verifica la corrispondenza con il catalogo e lo associa direttamente.
+  + In caso di articolo con descrizione testuale (anche informale, abbreviata o con codice parziale), il sistema seleziona dal catalogo gli articoli candidati e chiede al servizio LLM di individuare quello corrispondente, con il relativo livello di confidenza, successivamente associa l'articolo al codice ufficiale del catalogo e la confidenza della corrispondenza.
+  + Il sistema salva le corrispondenze con la richiesta e registra l'esito nei log (UC79).
+- *Scenari alternativi:*
+  - Servizio #G("LLM (Large Language Model)") non disponibile, timeout o output non interpretabile: il sistema imposta la richiesta in errore, registra l'errore nei log (UC79) e non prosegue verso UC69.
+  - Codice indicato dal mittente non presente nel catalogo: il sistema lo tratta come descrizione e attiva il servizio LLM come da scenario principale.
+  - Nessuna corrispondenza o più corrispondenze possibili: per gli articoli interessati il sistema attiva UC68 e continua con gli altri articoli.
+  - Catalogo del tenant non disponibile o vuoto: il sistema non esegue la mappatura, marca tutti gli articoli come non riconosciuti, registra l'errore nei log (UC79) e prosegue verso UC69; sarà UC70 a rilevare i codici mancanti.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC68 - Articolo non riconosciuto o ambiguo.
+- *Specializzazioni:* -
+
+=== UC68 - Articolo non riconosciuto o ambiguo
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* -
+- *Precondizioni:*
+  - UC67 è stato avviato per una richiesta in stato di elaborazione.
+  - Per almeno un articolo il sistema non ha trovato alcun codice nel catalogo, oppure ne ha trovati più di uno con confidenza simile, 
+  oppure la confidenza è sotto la soglia configurata.
+- *Postcondizioni:*
+  - L'articolo non riconosciuto o ambiguo è marcato come tale, con l'elenco degli eventuali codici candidati e i livelli di confidenza associati.
+  - Nessun codice articolo viene assegnato: la richiesta non può arrivare al sistema gestionale con un codice incerto.
+  - L'anomalia è registrata nei log (UC79).
+- *Trigger:* Durante UC67 il sistema rileva che per uno o più articoli non è possibile determinare una corrispondenza con dei codici articoli validi.
+- *Scenario principale:*
+  + Il sistema individua l'articolo non riconosciuto (nessun codice candidato) o ambiguo (più codici con confidenza simile) e lo marca come tale.
+  + Il sistema salva l'articolo con l'elenco dei codici candidati e i livelli di confidenza associati, senza assegnare alcun codice articolo ufficiale.
+  + Il sistema registra nei log l'anomalia (UC79) e restituisce il controllo a UC67 che prosegue con i restanti articoli.
+- *Scenari alternativi:*
+  - Validazione manuale attiva: la richiesta sarà messa in coda "da validare" da UC70/UC71 e l'operatore vedrà i candidati per scegliere il codice (UC93).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC69 - Strutturazione dei dati secondo template
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* -
+- *Precondizioni:*
+  - La richiesta in stato di elaborazione ha tipologia valida (UC64), ha completato l'estrazione delle entità (UC66) e, se applicabile, la mappatura dei codici articolo (UC67).
+  - Il template #G("JSON (JavaScript Object Notation)") configurato per la tipologia di richiesta è disponibile nel sistema.
+- *Postcondizioni:*
+  - I dati della richiesta, estratti e mappati, sono organizzati in un oggetto JSON conforme alla struttura del template della tipologia.
+  - L'oggetto JSON è salvato con la richiesta (UC78), pronto per la validazione (UC70) e l'inoltro.
+- *Trigger:* Al termine della mappatura dei codici articolo (UC67) o, in caso di tipologie diverse da ordine d'acquisto, al termine dell'estrazione delle entità (UC66), la pipeline avvia la fase di strutturazione dei dati secondo il template JSON.
+- *Scenario principale:*
+  + Il sistema recupera il template JSON configurato per la tipologia della richiesta.
+  + Il sistema associa e normalizza i valori delle entità estratte (UC66) e, se applicabile, i codici articolo mappati (UC67) ai campi corrispondenti del template JSON.
+  + Il sistema aggiunge i metadati della richiesta (identificativo, tenant, mittente, canale, data di ricezione, tipologia, confidenza).
+  + Il sistema salva l'oggetto JSON risultante con la richiesta (UC78).
+  + Il sistema registra l'avvenuta strutturazione nei log applicativi (UC79).
+- *Scenari alternativi:*
+  - Campi del template senza valore estratto: il sistema lascia il campo vuoto e prosegue; sarà UC70 a
+  valutare se il campo è obbligatorio.
+  - Valore non normalizzabile (es. data scritta in modo non interpretabile): il sistema conserva il valore
+  originale, lo marca come non normalizzato e prosegue; UC70 lo segnalerà come non valido.
+  - Template della tipologia non disponibile: il sistema imposta la richiesta in errore, registra l'errore
+  nei log (UC79) e non prosegue.
+- *Inclusioni:*
+  - UC78 - Salvataggio di richiesta e payload.
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+
+
+
