@@ -4,15 +4,27 @@
   titolo: "Analisi dei Requisiti",
   status: "Da approvare", // Oppure "Approvato"
   utilizzo: "Interno", // Oppure "Esterno"
-  redazione: ("Filippo De Guio", "Matteo De Col", "Gianluca Bacco"),
+  redazione: ("Corrado Bacco", "Gianluca Brotto", "Thomas Morettin", "Filippo De Guio", "Matteo De Col", "Gianluca Bacco"),
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio"),
   approvazione: " ",
   changelog: (
-    (ver: "0.6.1", data: "2026-11-26", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"De Col Matteo", desc: "Correzione UC30"),
-    (ver: "0.6.0", data: "2026-11-25", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"De Col Matteo", desc: "Stesura Casi d'Uso  da UC28 a UC31"),
-    (ver: "0.5.2", data: "2026-11-24", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"De Col Matteo", desc: "Correzione Casi d'uso da UC20 a UC27 e modifica sezione attori"),
-    (ver: "0.5.1", data: "2026-11-23", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"De Col Matteo", desc: "Correzione del documento"),
-    (ver: "0.5.0", data: "2026-11-22", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"De Col Matteo", desc: "Stesura Casi d'Uso da UC20 a UC27"),
+    (ver: "0.10.7", data: "2026-12-01", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Ulteriori modifiche suggerite dal verificatore."),
+    (ver: "0.10.6", data: "2026-12-01", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Correzione UC19"),
+    (ver: "0.10.5", data: "2026-12-01", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Modifiche suggerite dal verificatore."),
+    (ver: "0.10.4", data: "2026-12-01", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Modifiche suggerite dal verificatore."),
+    (ver: "0.10.3", data: "2026-11-30", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Modifiche suggerite dal verificatore."),
+    (ver: "0.10.2", data: "2026-11-28", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Modifiche post verbale esterno con Sanmarco Informatica da UC10 a UC17, rimozione di UC18 e modifiche da UC48 a UC54."),
+    (ver: "0.10.1", data: "2026-11-27", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Modifiche post verbale esterno con Sanmarco Informatica: rimozione casi d'uso relativi alle modifiche dell'anagrafica mittenti (da UC28 a UC31"),
+    (ver: "0.10.0", data: "2026-11-27", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Stesura Casi d'Uso relativi alle regole d'azione da UC39 a UC45"),
+    (ver: "0.9.1", data: "2026-11-27", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Modifiche post verbale esterno con Sanmarco Informatica a UC1, UC2, UC6, UC7, UC8 (e sottocasi), UC9 (e sottocasi), UC10, UC55, UC56, UC64, UC65 e UC66."),
+    (ver: "0.9.0", data: "2026-11-26", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Stesura casi d'uso da UC55 a UC60 insieme a UC64, UC65 e UC66."),
+    (ver: "0.8.0", data: "2026-11-26", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Stesura Casi d'Uso da UC61 a UC63"),
+    (ver: "0.7.0", data: "2026-11-26", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Stesura Casi d'Uso da UC48 a UC54"),
+    (ver: "0.6.1", data: "2026-11-26", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Correzione UC30"),
+    (ver: "0.6.0", data: "2026-11-25", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Stesura Casi d'Uso  da UC28 a UC31"),
+    (ver: "0.5.2", data: "2026-11-24", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Correzione Casi d'uso da UC20 a UC27 e modifica sezione attori"),
+    (ver: "0.5.1", data: "2026-11-23", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Correzione del documento"),
+    (ver: "0.5.0", data: "2026-11-22", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Stesura Casi d'Uso da UC20 a UC27"),
     (ver: "0.4.3", data: "2026-11-21", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Filippo De Guio, Matteo De Col", desc: "Correzione del documento"),
     (ver: "0.4.2", data: "2026-11-20", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Correzione del documento"),
     (ver: "0.4.1", data: "2026-11-20", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Inserimento diagrammi casi d'uso UC1 - UC9"),
@@ -54,13 +66,13 @@ Il contenuto della presente analisi è indirizzato alle seguenti figure di proge
 - *Verificatori*: come base per la progettazione dei test di unità, di integrazione e delle procedure di collaudo.
 
 == Prospettiva del prodotto
-Il sistema AIRA (AI Requests Automation) si propone come un motore middleware multimodale guidato dall'Intelligenza Artificiale, progettato per automatizzare la ricezione, l'estrazione semantica e l'esecuzione di richieste aziendali #G("B2B (Business-to-Business)", def: "Modello commerciale e di scambio dati in cui le transazioni economiche, le comunicazioni e la condivisione di informazioni avvengono esclusivamente tra aziende o operatori commerciali, anziché tra un'azienda e il consumatore finale.") destinate ai sistemi #G("ERP (Enterprise Resource Planning)", def: "Sistema software di gestione integrata che centralizza e automatizza i principali processi operativi e amministrativi di un'azienda."), #G("CRM (Customer Relationship Management)", def: "Sistema software utilizzato per gestire le interazioni con i clienti per l'ottimizzazione dei processi aziendali."), o portali #G("B2B (Business-to-Business)").
+Il sistema AIRA (AI Requests Automation) si propone come un motore middleware multimodale guidato dall'Intelligenza Artificiale, progettato per automatizzare la ricezione, l'estrazione semantica e l'esecuzione di richieste aziendali #G("B2B (Business-to-Business)", def: "Modello commerciale e di scambio dati in cui le transazioni economiche, le comunicazioni e la condivisione di informazioni avvengono esclusivamente tra aziende o operatori commerciali, anziché tra un'azienda e il consumatore finale.") destinate ai sistemi #G("ERP (Enterprise Resource Planning)", def: "Sistema software di gestione integrata che centralizza e automatizza i principali processi operativi e amministrativi di un'azienda."), #G("CRM (Customer Relationship Management)", def: "Sistema software utilizzato per gestire le interazioni con i clienti per l'ottimizzazione dei processi aziendali."), o portali B2B.
 
 La piattaforma acquisisce ed elabora automaticamente flussi informativi non strutturati provenienti da canali eterogenei (e-mail con allegati PDF, note vocali, messaggi testuali, filesystem ed etichette scansionate).
 
 Attraverso una pipeline modulare basata su modelli di visione artificiale, #G("OCR (Optical Character Recognition)", def: "Tecnologia di riconoscimento ottico dei caratteri che trasforma immagini, scansioni di documenti cartacei o file PDF in testo digitale codificato."), #G("Speech-to-Text", def: "Tecnologia di conversione del parlato in testo scritto."), e modelli linguistici (#G("LLM (Large Language Model)", def: "Modello Linguistico di grandi dimensioni che può generare testo coerente e contestualmente rilevante.")), AIRA riconosce l'intenzione del messaggio ed estrae le entità rilevanti, convertendole in payload strutturati (#G("JSON (JavaScript Object Notation)") o  #G("record", def: "Singola riga di una tabella di un database relazionale che raggruppa un insieme di dati correlati relativi a una specifica entità.") di #G("database", def: "Struttura dati utilizzata per organizzare e memorizzare informazioni in modo sistematico e accessibile.")).
 
-L'architettura garantisce sicurezza multi-tenant e include un'interfaccia di amministrazione in Angular per la gestione dei canali e il monitoraggio dei log.
+L'architettura garantisce sicurezza multi-#G("tenant", def: "Spazio di lavoro creato dall'amministratore dell'azienda proprietaria dell'applicativo per organizzare i dati della singola azienda. Idealmente lo spazio viene creato all'interno dei servizi di AWS e permette a ciascun amministratore aziendale di lavorare in ambiente isolato.") e include un'interfaccia di amministrazione in Angular per la gestione dei canali e il monitoraggio dei log.
 
 L'obiettivo primario è l'abbattimento dell'operatività manuale a basso valore aggiunto, la minimizzazione dei tempi di evasione e l'azzeramento degli errori di trascrizione nei processi aziendali.
 
@@ -131,13 +143,15 @@ Quelli individuati sono:
 
 - *Utente non autenticato:* soggetto che tenta di accedere all'interfaccia amministrativa prima di aver effettuato l'autenticazione.
 - *Utente autenticato:* soggetto che si è autenticato al sistema. Per garantire un accesso differenziato si specializza nei seguenti profili:
-  - *Amministratore di piattaforma:* utente con privilegi globali a livello di sistema (cross-tenant). Gestisce il ciclo di vita dei tenant (creazione, modifica ed eliminazione) e la configurazione globale dell'infrastruttura.
+  - *Amministratore di piattaforma:* utente con privilegi globali a livello di sistema (cross-#G("tenant")). Gestisce il ciclo di vita dei tenant (creazione, modifica ed eliminazione) e la configurazione globale dell'infrastruttura.
   - *Amministratore aziendale:* utente associato a uno specifico tenant. Configura i canali attivi, importa e consulta l'anagrafica dei mittenti, definisce le regole operative, consulta le richieste e lo storico dei log e gestisce la persistenza locale dei dati relativi al proprio tenant.
   - *Operatore:* utente associato a uno specifico tenant che si occupa della consultazione delle richieste e dell'eventuale validazione manuale delle stesse.
   
 - *Canale e-mail:* casella di posta elettronica esterna monitorata dal sistema per l'acquisizione delle richieste (testo e allegati). Può essere utilizzata anche per l'invio delle risposte automatiche al mittente.
 - *Canale WhatsApp:* servizio di messaggistica esterno, monitorato dal sistema per l'acquisizione delle richieste (testuali e vocali). Può essere utilizzato anche per l'invio delle risposte automatiche al mittente.
-- *Servizio #G("LLM (Large Language Model)"):* esegue l'interpretazione semantica. Riceve il testo da interpretare e restituisce le informazioni strutturate corrispondenti (tipologia della richiesta, entità rilevate, intenzione principale)
+- *Servizio #G("LLM (Large Language Model)"):* esegue l'interpretazione semantica. Riceve il testo da interpretare e restituisce le informazioni strutturate corrispondenti (tipologia della richiesta, entità rilevate, intenzione principale).
+- *Servizio #G("OCR (Optical Character Recognition)"):* esegue l'interpretazione delle immagini. Riceve le immagini/scansioni da interpretare e restituisce le informazioni, in formato comprensibile al modello di elaborazione, presenti all'interno dei documenti.
+- *Servizio #G("STT (Speech-to-Text)"):* esegue l'interpretazione dei file audio. Riceve la risorsa audio da interpretare e restituisce il contenuto, in formato comprensibile al modello di elaborazione.
 - *Sistema gestionale di destinazione* (#G("B2B (Business-to-Business)"), #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"), ticketing): riceve i dati validati tramite #G("API REST", def: "Interfaccia di programmazione che permette a due applicazioni di comunicare tra loro tramite internet usando lo stesso protocollo del web: HTTP.").
 
 
@@ -157,20 +171,21 @@ Quelli individuati sono:
   - L'utente dispone di un account valido e già registrato all'interno del sistema.
   - L'utente non ha attualmente una #G("sessione", def: "Intervallo di tempo in cui un utente interagisce con un sito web o un'applicazione, dall'accesso fino all'uscita o alla scadenza.") autenticata attiva.
 - *Postcondizioni:*
-  - L'utente è autenticato nel sistema (#G("sessione") attiva associata a un #G("token", def: "Una stringa di dati crittografata che viene rilasciata da un server dopo il login dell'utente; permette all'utente di navigare tra diverse pagine o servizi senza dover reinserire ogni volta le proprie credenziali.") valido).
-  - Il sistema ha caricato i permessi necessari associati alla figura di amministratore; l'utente viene quindi reindirizzato all'interfaccia amministrativa con le proprie funzionalità attive.
+  - L'utente è autenticato nel sistema (sessione attiva associata a un #G("token", def: "Una stringa di dati crittografata che viene rilasciata da un server dopo il login dell'utente; permette all'utente di navigare tra diverse pagine o servizi senza dover reinserire ogni volta le proprie credenziali.") valido).
+  - Il sistema ha caricato i permessi necessari associati alla figura di che ha effettuato il login (amministratore aziendale, di piattaforma o operatore); l'utente viene quindi reindirizzato all'interfaccia amministrativa con le proprie funzionalità attive.
 - *Trigger:* L'utente non autenticato effettua l'accesso all'interfaccia web-based AIRA inserendo e-mail e password.
 - *Scenario principale:*
   + Il sistema mostra all'utente la pagina di autenticazione dove è possibile inserire e-mail e password.
   + L'utente non autenticato inserisce la propria e-mail (include UC1.1).
   + L'utente non autenticato inserisce la propria password (include UC1.2) e invia il modulo di accesso.
-  + Il sistema verifica che lo e-mail esista, l'account associato sia attivo e che la password corrisponda alle credenziali memorizzate.
-  + Il sistema associa la #G("sessione") al ruolo di amministratore, genera il relativo #G("token") di accesso a scadenza e concede l'accesso all'interfaccia secondo i permessi previsti.
+  + Il sistema verifica che l'e-mail esista, l'account associato sia attivo e che la password corrisponda alle credenziali memorizzate.
+  + Il sistema associa alla sessione il ruolo dell'utente (amministratore aziendale, di piattaforma o operatore) e, per i ruoli aziendali, il contesto del relativo tenant di appartenenza, abilitando le sole funzionalità e i soli dati consentiti (isolamento multi-tenant).
   + L'operazione appena eseguita dall'utente genera una riga inerente all'operazione di accesso andato a buon fine all'interno del file di log dedicato (non esiste salvataggio in chiaro dei campi e-mail e password).
 - *Scenari alternativi:*
   - Campi obbligatori mancanti: prima dell'invio dei dati e-mail e password, se mancanti, il sistema segnala i campi mancanti all'utente non autenticato e lo invita a completarli, tornando al passo 2.
   - Credenziali errate o account non riconosciuto: il sistema non autentica l'utente ed estende UC2 (mostrando un messaggio di errore generico rispettando il principio di "secure by default & by design"); il sistema riprende dal passo 1.
-  - Utente già autenticato (accesso diretto): se l'utente possiede già una #G("sessione") aperta per il ruolo di amministratore, il sistema aggira il form di accesso e mostra direttamente l'interfaccia dedicata.
+  - Utente già autenticato (accesso diretto): se l'utente possiede già una sessione aperta per il proprio ruolo, il sistema aggira il form di accesso e mostra direttamente l'interfaccia dedicata.
+  - Account o origine temporaneamente bloccati: Se al momento del tentativo di accesso risulta attivo un blocco temporaneo dovuto a precedenti tentativi falliti (UC2), il Sistema rifiuta l'autenticazione anche in presenza di credenziali corrette, mantiene l'utente non autenticato e segnala che l'accesso è temporaneamente sospeso fino allo scadere dell'intervallo previsto.
 - *Inclusioni:*
   - UC1.1 - Inserimento e-mail.
   - UC1.2 - Inserimento password.
@@ -223,16 +238,18 @@ Quelli individuati sono:
   - L'utente non autenticato ha compilato e inviato i dati di accesso (UC1.1 e UC1.2).
   - Le credenziali fornite non superano la verifica del sistema (identificativo inesistente, password errata o account non abilitato).
 - *Postcondizioni:*
-  - L'accesso all'interfaccia amministrativa è negato e nessuna #G("sessione") o #G("token") di autenticazione viene generato.
+  - L'accesso all'interfaccia amministrativa, associata al #G("tenant") aziendale, è negato e nessuna #G("sessione") o #G("token") di autenticazione viene generato.
   - L'utente non autenticato visualizza un messaggio di errore informativo e resta nella schermata di autenticazione, pronto per un nuovo tentativo tramite UC1.
 - *Trigger:* Il flusso di UC1 raggiunge il passo 4 e la validazione ha esito negativo.
 - *Scenario principale:*
-  + Il sistema interrompe la procedura di accesso avviata in UC1, impedendo la creazione della #G("sessione") e l'emissione del #G("token") di autenticazione.
+  + Il sistema interrompe la procedura di accesso avviata in UC1, impedendo la creazione della sessione e l'emissione del token di autenticazione.
   + Il sistema predispone un messaggio di errore generico che segnala l'invalidità delle credenziali, senza specificare quale campo sia errato (rispettando il principio "secure by default & by design").
   + Il sistema mostra il messaggio di errore nell'interfaccia di autenticazione.
   + L'operazione appena eseguita dall'utente genera una riga inerente all'operazione di accesso negato del file di log dedicato (non esiste salvataggio in chiaro dei campi e-mail e password).
-  + Il sistema, dopo l'accettazione dell'errore da parte dell'utente non autenticato, resetta i campi e mantiene l'#G("attore") principale nella schermata di accesso per consentire ulteriori tentativi.
-- *Scenari alternativi:* -
+  + Il sistema, dopo l'accettazione dell'errore da parte dell'utente non autenticato, resetta i campi e mantiene l'attore principale nella schermata di accesso per consentire ulteriori tentativi.
+  + Qualora sia stata raggiunta la soglia massima di tentativi consecutivi errati, ulteriori tentativi di accesso risultano temporaneamente bloccati per l'intervallo di tempo configurato.
+- *Scenari alternativi:* 
+  - Superamento della soglia massima di tentativi falliti: Se il tentativo corrente comporta il raggiungimento del numero massimo configurato di tentativi consecutivi non riusciti (es. 3-4 tentativi nell'intervallo monitorato), il Sistema attiva un blocco temporaneo dell'accesso per la durata prestabilita (minuti/ore configurati) e mostra un messaggio che informa l'utente della sospensione temporanea, impedendo nuovi tentativi di accesso fino al termine del blocco.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -243,16 +260,16 @@ Quelli individuati sono:
 - *Precondizioni:*
   - L'utente autenticato dispone di una #G("sessione") attiva nell'interfaccia amministrativa web-based AIRA (associata ad un #G("token") di accesso).
 - *Postcondizioni:*
-  - La #G("sessione") dell'utente è terminata e il relativo #G("token") di accesso è invalidato.
-  - I dati di #G("sessione") locali sul client sono stati rimossi e l'utente torna nello stato di utente non autenticato.
-  - L'interfaccia visualizza nuovamente la schermata di autenticazione per UC1 ed eventuali richieste successive verso risorse protette con il #G("token") precedente vengono rifiutate.
+  - La sessione dell'utente è terminata e il relativo token di accesso è invalidato.
+  - I dati di sessione locali sul client sono stati rimossi e l'utente torna nello stato di utente non autenticato.
+  - L'interfaccia visualizza nuovamente la schermata di autenticazione per UC1 ed eventuali richieste successive verso risorse protette con il token precedente vengono rifiutate.
 - *Trigger:* l'utente autenticato seleziona l'apposito comando di disconnessione nell'interfaccia amministrativa.
 - *Scenario principale:*
   + L'utente autenticato seleziona il comando di logout dall'interfaccia amministrativa web-based AIRA.
-  + Il sistema riceve la richiesta di disconnessione, termina la #G("sessione") corrente e invalida il #G("token") di autenticazione associato (lato server rispettando il principio "secure by default & by design").
-  + Il sistema elimina i riferimenti alla #G("sessione") sul client e reindirizza l'utente alla pagina di autenticazione per UC1.
+  + Il sistema riceve la richiesta di disconnessione, termina la sessione corrente e invalida il token di autenticazione associato (lato server rispettando il principio "secure by default & by design").
+  + Il sistema elimina i riferimenti alla sessione sul client e reindirizza l'utente alla pagina di autenticazione per UC1.
 - *Scenari alternativi:*
-  - #G("Token") o #G("sessione") già scaduti: se al momento della richiesta il #G("token") di accesso risulta già scaduto o non più valido, il sistema rimuove comunque eventuali riferimenti residui della #G("sessione") lato client e reindirizza l'utente alla pagina di autenticazione per UC1, segnalando con un errore che la #G("sessione") è già terminata.
+  - Token o sessione già scaduti: se al momento della richiesta il token di accesso risulta già scaduto o non più valido, il sistema rimuove comunque eventuali riferimenti residui della sessione lato client e reindirizza l'utente alla pagina di autenticazione per UC1, segnalando con un errore che la sessione è già terminata.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -277,14 +294,14 @@ Quelli individuati sono:
   + Il sistema presenta il modulo per la modifica della password richiedendo l'inserimento della password attuale e di quella nuova.
   + L'utente autenticato inserisce la vecchia password (include UC4.1).
   + L'utente autenticato inserisce la nuova password (include UC4.2) e invia la richiesta di modifica.
-  + Il sistema verifica la validità della #G("sessione"), controlla che la vecchia password corrisponda a quella attualmente memorizzata per l'utente e verifica che la nuova password rispetti i criteri di validità previsti.
+  + Il sistema verifica la validità della sessione, controlla che la vecchia password corrisponda a quella attualmente memorizzata per l'utente e verifica che la nuova password rispetti i criteri di validità previsti.
   + Il sistema memorizza la nuova password mediante hashing con salt sostituendo la precedente e visualizza un messaggio di conferma dell'avvenuto aggiornamento.
 - *Scenari alternativi:*
   - Campi obbligatori mancanti: se uno o più campi richiesti risultano vuoti al momento dell'invio, il sistema evidenzia i campi mancanti, impedisce l'invio e invita l'utente a completarli, tornando al passo 3.
   - Annullamento dell'operazione: se l'utente annulla l'operazione o chiude il modulo prima di confermare, il sistema interrompe la procedura mantenendo invariata la password attuale.
   - Vecchia password non corretta: se la vecchia password inserita non corrisponde a quella registrata per l'account, il sistema annulla la modifica e attiva l'estensione UC5, riprendendo dal passo 2.
   - Nuova password non valida o uguale alla precedente: se la nuova password non soddisfa i requisiti minimi di sicurezza previsti oppure coincide con la vecchia password, il sistema non applica la modifica, mostra un messaggio esplicativo sui requisiti richiesti e invita l'utente a inserirne una diversa, tornando al passo 4.
-  - #G("Sessione") scaduta durante la procedura: se al momento della verifica il #G("token") di #G("sessione") risulta scaduto, il sistema rifiuta l'operazione senza modificare la password e reindirizza l'utente alla pagina di autenticazione per UC1.
+  - Sessione scaduta durante la procedura: se al momento della verifica il token di sessione risulta scaduto, il sistema rifiuta l'operazione senza modificare la password e reindirizza l'utente alla pagina di autenticazione per UC1.
 - *Inclusioni:*
   - UC4.1 - Inserimento vecchia password.
   - UC4.2 - Inserimento nuova password.
@@ -353,45 +370,45 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC6 - Visualizzazione lista canali
-- *#G("Attore") principale:* Amministratore
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'amministratore è autenticato nell'interfaccia amministrativa web-based AIRA con una #G("sessione") attiva e dispone dei permessi relativi al proprio ruolo.
+  - L'amministratore aziendale è autenticato nell'interfaccia amministrativa web-based AIRA con una #G("sessione") attiva e dispone dei permessi relativi al proprio ruolo (all'interno del #G("tenant") associato alla propria azienda).
 - *Postcondizioni:*
-  - L'amministratore visualizza l'elenco aggiornato di tutti i canali di ingresso configurati nel sistema, completo di tipologia, nome e stato (attivo/disattivo) per ciascun canale.
+  - L'amministratore aziendale visualizza l'elenco aggiornato di tutti i canali di ingresso configurati nel sistema, completo di tipologia, nome e stato (attivo/disattivo) per ciascun canale.
   - Lo stato dei dati e delle configurazioni nel sistema rimane invariato (operazione di sola lettura).
-- *Trigger:* l'amministratore seleziona la sezione dedicata alla gestione dei canali dal menu dell'interfaccia amministrativa.
+- *Trigger:* l'amministratore aziendale seleziona la sezione dedicata alla gestione dei canali dal menu dell'interfaccia amministrativa, legata al proprio tenant.
 - *Scenario principale:*
-  + L'amministratore seleziona la sezione di gestione dei canali nell'interfaccia amministrativa web-based AIRA.
-  + Il sistema verifica la validità della #G("sessione") e i permessi del ruolo amministratore, quindi recupera l'elenco dei canali in ingresso configurati.
-  + Il sistema visualizza la lista dei canali mostrando, per ciascuno di essi, la tipologia (e.g. e-mail, WhatsApp), il nome identificativo, lo stato corrente (attivo/disattivo) e il tenant associato, rendendo disponibili le azioni di consultazione e gestione previste.
+  + L'amministratore aziendale seleziona la sezione di gestione dei canali nell'interfaccia amministrativa web-based AIRA.
+  + Il sistema verifica la validità della sessione e i permessi del ruolo amministratore aziendale, quindi recupera l'elenco dei canali in ingresso configurati.
+  + Il sistema visualizza la lista dei canali (relativi al tenant di appartenenza aziendale) mostrando, per ciascuno di essi, la tipologia (e-mail, WhatsApp), il nome identificativo, lo stato corrente (attivo/disattivo) e il tenant associato, rendendo disponibili le azioni di consultazione e gestione previste.
 - *Scenari alternativi:*
   - Nessun canale configurato (lista vuota): se nel sistema non risulta ancora configurato alcun canale in ingresso, il sistema visualizza una vista vuota con un messaggio informativo che segnala l'assenza dei canali configurati.
-  - Errore nel caricamento della lista: se si verifica un errore interno durante il recupero dei canali configurati, il sistema mostra un messaggio di errore informativo all'amministratore e registra l'evento nei log di sistema.
-  - #G("Sessione") scaduta o permessi insufficienti: se al momento della richiesta la #G("sessione") è scaduta o l'utente non dispone dei permessi di amministratore, il sistema nega l'accesso ai dati (reindirizzando l'utente a UC1 in caso di #G("sessione") scaduta).
+  - Errore nel caricamento della lista: se si verifica un errore interno durante il recupero dei canali configurati, il sistema mostra un messaggio di errore informativo all'amministratore aziendale e registra l'evento nei log di sistema.
+  - Sessione scaduta o permessi insufficienti: se al momento della richiesta la sessione è scaduta o l'utente non dispone dei permessi di amministratore aziendale, il sistema nega l'accesso ai dati (reindirizzando l'utente a UC1 in caso di sessione scaduta).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 === UC7 - Visualizzazione dettaglio canale
-- *#G("Attore") principale:* Amministratore
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'amministratore è autenticato nell'interfaccia amministrativa web-based AIRA con una #G("sessione") attiva e dispone dei permessi relativi al proprio ruolo.
-  - L'amministratore ha accesso alla vista di gestione dei canali ed è presente almeno un canale configurato nel sistema.
+  - L'amministratore aziendale è autenticato nell'interfaccia amministrativa web-based AIRA con una #G("sessione") attiva e dispone dei permessi relativi al proprio ruolo.
+  - L'amministratore aziendale ha accesso alla vista di gestione dei canali ed è presente almeno un canale configurato nel sistema (all'interno del proprio #G("tenant") aziendale).
 - *Postcondizioni:*
-  - L'amministratore visualizza tutte le informazioni e i parametri di configurazione del canale selezionato, con eventuali credenziali o #G("token") opportunamente mascherati.
+  - L'amministratore aziendale visualizza tutte le informazioni e i parametri di configurazione del canale selezionato, con eventuali credenziali o #G("token") opportunamente mascherati.
   - Lo stato dei dati e delle configurazioni nel sistema rimane invariato (operazione di sola lettura).
-- *Trigger:* l'amministratore seleziona un canale specifico dalla lista dei canali per aprirne la scheda di dettaglio.
+- *Trigger:* l'amministratore aziendale seleziona un canale specifico dalla lista dei canali per aprirne la scheda di dettaglio.
 - *Scenario principale:*
-  + L'amministratore seleziona un canale dalla lista dei canali per aprirne la scheda di dettaglio.
-  + Il sistema verifica la validità della #G("sessione"), i permessi del ruolo amministratore e recupera dal repository delle configurazioni tutti i dati del canale selezionato.
-  + Il sistema visualizza le informazioni generali del canale (nome identificativo, tipologia, stato attivo/disattivo, frequenza di controllo, tenant associato, data/ora dell'ultimo controllo eseguito dallo scheduler ed esito) e i parametri specifici della relativa tipologia (e.g. per e-mail #G("host", def: "Dispositivo o un sistema connesso a una rete che invia, riceve o ospita dati e servizi, identificato in genere da un indirizzo IP."), porta e cartella monitorata; per WhatsApp il numero aziendale), mantenendo mascherate eventuali credenziali o #G("token") di accesso.
+  + L'amministratore aziendale seleziona un canale dalla lista dei canali (interna al tenant aziendale) per aprirne la scheda di dettaglio.
+  + Il sistema verifica la validità della sessione, i permessi del ruolo amministratore aziendale e recupera dal repository delle configurazioni tutti i dati del canale selezionato.
+  + Il sistema visualizza le informazioni generali del canale (nome identificativo, tipologia, stato attivo/disattivo, frequenza di controllo, tenant associato, data/ora dell'ultimo controllo eseguito dallo scheduler ed esito) e i parametri specifici della relativa tipologia (e.g. per e-mail #G("host", def: "Dispositivo o un sistema connesso a una rete che invia, riceve o ospita dati e servizi, identificato in genere da un indirizzo IP."), porta e cartella monitorata; per WhatsApp il numero aziendale), mantenendo mascherate eventuali credenziali o token di accesso.
   - Il sistema rende disponibili nella schermata i comandi per le eventuali operazioni di gestione sul canale (modifica, attivazione/disattivazione, test di connessione ed eliminazione).
 - *Scenari alternativi:*
   - Canale non trovato: se il canale selezionato non risulta presente nel sistema (e.g. perché eliminato in precedenza o richiamato tramite riferimento non valido), il sistema mostra un messaggio di errore informativo e consente di tornare alla lista dei canali.
-  - Errore nel recupero del dettaglio: se si verifica un errore interno durante la lettura della configurazione del canale, il sistema mostra un messaggio di errore informativo all'amministratore e registra l'anomalia nei log di sistema.
-  - #G("Sessione") scaduta o permessi insufficienti: se al momento della richiesta il #G("token") di #G("sessione") è scaduto o l'utente non possiede i permessi di amministratore, il sistema blocca la visualizzazione dei dati (reindirizzando a UC1 in caso di #G("sessione") scaduta).
+  - Errore nel recupero del dettaglio: se si verifica un errore interno durante la lettura della configurazione del canale, il sistema mostra un messaggio di errore informativo all'amministratore aziendale e registra l'anomalia nei log di sistema.
+  - Sessione scaduta o permessi insufficienti: se al momento della richiesta il token di sessione è scaduto o l'utente non possiede i permessi di amministratore aziendale, il sistema blocca la visualizzazione dei dati (reindirizzando a UC1 in caso di sessione scaduta).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -403,31 +420,31 @@ Quelli individuati sono:
     Diagramma per UC8, UC8.1, UC8.2, UC8.3 e UC17.
   ],
 )
-- *#G("Attore") principale:* Amministratore
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'amministratore è autenticato nell'interfaccia amministrativa web-based AIRA con una #G("sessione") attiva e dispone dei permessi relativi al proprio ruolo.
+  - L'amministratore aziendale è autenticato nell'interfaccia amministrativa web-based AIRA con una #G("sessione") attiva e dispone dei permessi relativi al proprio ruolo.
   - Il connettore per la gestione del canale e-mail è predisposto nel sistema; l'amministratore si trova nella sezione di configurazione dei canali (UC6).
 - *Postcondizioni:*
   - La nuova configurazione di canale e-mail è registrata nel sistema in stato iniziale disattivo, con le relative credenziali memorizzate in forma protetta (rispettando il principio di "secure by default & by design").
-  - Il nuovo canale compare nella lista dei canali, pronto per l'associazione a un tenant (UC18), l'eventuale test di connessione (UC15) e l'attivazione (UC12).
-- *Trigger:* l'amministratore seleziona il comando per aggiungere una nuova configurazione di canale e-mail dall'interfaccia amministrativa.
+  - Il nuovo canale compare nella lista dei canali (associata al #G("tenant") aziendale dell'amministratore), rendendo disponibile l'eventuale test di connessione (UC15) e l'attivazione (UC12).
+- *Trigger:* l'amministratore aziendale seleziona il comando per aggiungere una nuova configurazione di canale e-mail dall'interfaccia amministrativa.
 - *Scenario principale:*
-  + L'amministratore avvia la procedura di aggiunta di un nuovo canale e seleziona la tipologia e-mail.
+  + L'amministratore aziendale avvia la procedura di aggiunta di un nuovo canale e seleziona la tipologia e-mail.
   + Il sistema presenta il modulo di configurazione del canale e-mail richiedendo il nome identificativo, i parametri di connessione al server di posta, le credenziali della casella e la cartella da monitorare.
-  + L'amministratore inserisce il nome identificativo del canale.
-  + L'amministratore inserisce #G("host") e porta del server di posta (include UC8.1).
-  + L'amministratore inserisce le credenziali di accesso alla casella (include UC8.2).
-  + L'amministratore indica la cartella della casella da monitorare (include UC8.3, confermando eventualmente il valore predefinito e.g. _inbox_) e invia il modulo per il salvataggio.
-  + Il sistema verifica la validità della #G("sessione") e i permessi del ruolo, controlla la completezza e la validità formale dei parametri inseriti, memorizza le credenziali in forma protetta e salva la nuova configurazione, in stato disattivo, del canale e-mail.
+  + L'amministratore aziendale inserisce il nome identificativo del canale.
+  + L'amministratore aziendale inserisce #G("host") e porta del server di posta (include UC8.1).
+  + L'amministratore aziendale inserisce le credenziali di accesso alla casella (include UC8.2).
+  + L'amministratore aziendale indica la cartella della casella da monitorare (include UC8.3, confermando eventualmente il valore predefinito e.g. _inbox_) e invia il modulo per il salvataggio.
+  + Il sistema verifica la validità della sessione e i permessi del ruolo, controlla la completezza e la validità formale dei parametri inseriti, memorizza le credenziali in forma protetta e salva la nuova configurazione, in stato disattivo, del canale e-mail.
   + Il sistema mostra un messaggio di conferma dell'avvenuta aggiunta e aggiorna la lista dei canali.
 - *Scenari alternativi:*
-  - Annullamento dell'operazione: se l'amministratore annulla l'operazione prima dell'invio, il sistema interrompe la procedura senza salvare alcuna configurazione e torna alla vista precedente.
-  - Configurazione incompleta o non valida: se mancano campi obbligatori oppure uno o più parametri risultano formalmente non validi (e.g. porta fuori intervallo o #G("host") malformato), il sistema impedisce il salvataggio e attiva UC17, permettendo all'amministratore di correggere i dati dal passo 3.
-  - Canale già configurato: se il nome identificativo o la stessa casella/cartella risulta già registrata nel sistema, quest'ultimo segnala il conflitto e invita l'amministratore a modificare i parametri inseriti.
-  - #G("Sessione") scaduta o permessi insufficienti: se al momento del salvataggio la #G("sessione") è scaduta o l'utente non dispone dei permessi di amministratore, il sistema nega l'operazione senza salvare dati (reindirizzando a UC1 se la #G("sessione") è scaduta).
+  - Annullamento dell'operazione: se l'amministratore aziendale annulla l'operazione prima dell'invio, il sistema interrompe la procedura senza salvare alcuna configurazione e torna alla vista precedente.
+  - Configurazione incompleta o non valida: se mancano campi obbligatori oppure uno o più parametri risultano formalmente non validi (e.g. porta fuori intervallo o #G("host") malformato), il sistema impedisce il salvataggio e attiva UC17, permettendo all'amministratore aziendale di correggere i dati dal passo 3.
+  - Canale già configurato: se il nome identificativo o la stessa casella/cartella risulta già registrata nel sistema, quest'ultimo segnala il conflitto e invita l'amministratore aziendale a modificare i parametri inseriti.
+  - Sessione scaduta o permessi insufficienti: se al momento del salvataggio la sessione è scaduta o l'utente non dispone dei permessi di amministratore aziendale, il sistema nega l'operazione senza salvare dati (reindirizzando a UC1 se la sessione è scaduta).
 - *Inclusioni:*
-  - UC8.1 - #G("Host") e porta.
+  - UC8.1 - Host e porta.
   - UC8.2 - Credenziali casella.
   - UC8.3 - Cartella da monitorare.
 - *Estensioni:*
@@ -435,27 +452,27 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 ==== UC8.1 - #G("Host") e porta
-- *#G("Attore") principale:* Amministratore
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
   - UC8 è stato avviato.
-  - Il sistema sta mostrando il modulo di configurazione del canale e-mail con i campi dedicati all'#G("host") e alla porta del server di posta.
+  - Il sistema sta mostrando il modulo di configurazione del canale e-mail con i campi dedicati all'host e alla porta del server di posta.
 - *Postcondizioni:*
   - L'indirizzo #G("host") e il numero di porta del server di posta sono stati acquisiti dal modulo di configurazione e sono pronti per la validazione e il salvataggio in UC8.
-- *Trigger:* il flusso di UC8 raggiunge il passo 4 e richiede l'inserimento di #G("host") e porta del server di posta.
+- *Trigger:* il flusso di UC8 raggiunge il passo 4 e richiede l'inserimento di host e porta del server di posta.
 - *Scenario principale:*
-  + L'amministratore inserisce l'indirizzo #G("host") del server di posta (e.g. nome di dominio o indirizzo IP del server #G("IMAP (Internet Message Access Protocol)", def: "Standard di comunicazione utilizzato per ricevere e gestire la posta elettronica; esso lascia i messaggi memorizzati sul server del provider e li sincronizza in tempo reale con tutti i dispositivi collegati (computer, smartphone, tablet e webmail).")).
-  + L'amministratore inserisce il numero di porta del server di posta (confermando eventualmente la porta predefinita per connessioni cifrate, e.g. 993).
+  + L'amministratore aziendale inserisce l'indirizzo host del server di posta (e.g. nome di dominio o indirizzo IP del server #G("IMAP (Internet Message Access Protocol)", def: "Standard di comunicazione utilizzato per ricevere e gestire la posta elettronica; esso lascia i messaggi memorizzati sul server del provider e li sincronizza in tempo reale con tutti i dispositivi collegati (computer, smartphone, tablet e webmail).")).
+  + L'amministratore aziendale inserisce il numero di porta del server di posta (confermando eventualmente la porta predefinita per connessioni cifrate, e.g. 993).
   + Il sistema acquisisce entrambi i valori nel modulo di configurazione.
 - *Scenari alternativi:*
-  - #G("Host") mancante o sintatticamente non valido: se il campo #G("host") viene lasciato vuoto o contiene caratteri non validi, l'anomalia viene segnalata in fase di validazione in UC8 (attivando UC17).
+  - Host mancante o sintatticamente non valido: se il campo host viene lasciato vuoto o contiene caratteri non validi, l'anomalia viene segnalata in fase di validazione in UC8 (attivando UC17).
   - Porta mancante o fuori intervallo: se il numero di porta è vuoto, non numerico o esterno all'intervallo valido (1 - 65.535), l'anomalia viene segnalata in fase di validazione in UC8 (attivando UC17).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 ==== UC8.2 - Credenziali casella
-- *#G("Attore") principale:* Amministratore
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
   - UC8 è stato avviato.
@@ -464,31 +481,31 @@ Quelli individuati sono:
   - Le credenziali di accesso alla casella e-mail sono state acquisite dal modulo di configurazione e sono pronte per la validazione e la memorizzazione protetta in UC8.
 - *Trigger:* il flusso di UC8 raggiunge il passo 5 e richiede l'inserimento delle credenziali di accesso alla casella di posta.
 - *Scenario principale:*
-  + L'amministratore inserisce l'identificativo dell'account di posta (e.g. indirizzo e-mail o username della casella).
-  + L'amministratore inserisce la password associata alla casella.
+  + L'amministratore aziendale inserisce l'identificativo dell'account di posta (e.g. indirizzo e-mail o username della casella).
+  + L'amministratore aziendale inserisce la password associata alla casella.
   + Il sistema acquisisce le credenziali inserite (mascherando i caratteri, rispettando il principio di "secure by default & by design").
 - *Scenari alternativi:*
   - Campi obbligatori mancanti: se l'identificativo o la password della casella vengono lasciati vuoti, i dati risultano incompleti e l'anomalia viene segnalata in fase di validazione in UC8 (attivando UC17).
-  - Visualizzazione temporanea della password: durante o dopo la digitazione, l'amministratore attiva l'apposito comando per mostrare la password della casella; il sistema rende temporaneamente leggibili in chiaro i caratteri fino alla disattivazione del comando o all'invio/abbandono del modulo, momento in cui ripristina il mascheramento.
+  - Visualizzazione temporanea della password: durante o dopo la digitazione, l'amministratore aziendale attiva l'apposito comando per mostrare la password della casella; il sistema rende temporaneamente leggibili in chiaro i caratteri fino alla disattivazione del comando o all'invio/abbandono del modulo, momento in cui ripristina il mascheramento.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 ==== UC8.3 - Cartella da monitorare
-- *#G("Attore") principale:* Amministratore
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
   - UC8 è stato avviato.
   - Il sistema sta mostrando il modulo di configurazione del canale e-mail con il campo dedicato alla cartella della casella da monitorare.
 - *Postcondizioni:*
-  - Il nome o il percorso della cartella da monitorare (specificato dall'amministratore oppure mantenuto sul valore predefinito) è stato acquisito dal modulo ed è pronto per il salvataggio in UC8.
+  - Il nome o il percorso della cartella da monitorare (specificato dall'amministratore aziendale oppure mantenuto sul valore predefinito _inbox_) è stato acquisito dal modulo ed è pronto per il salvataggio in UC8.
 - *Trigger:* il flusso di UC8 raggiunge il passo 6 e richiede l'indicazione della cartella della casella e-mail da monitorare.
 - *Scenario principale:*
   + Il sistema presenta il campo relativo alla cartella da monitorare (preimpostato sul valore predefinito _inbox_).
-  + L'amministratore inserisce o modifica il nome/percorso della cartella della casella di posta da monitorare.
-  + Il sistema acquisisce il valore indicato dall'amministratore.
+  + L'amministratore aziendale inserisce o modifica il nome/percorso della cartella della casella di posta da monitorare.
+  + Il sistema acquisisce il valore indicato dall'amministratore aziendale.
 - *Scenari alternativi:*
-  - Conferma del valore predefinito: se l'amministratore lascia invariato il valore proposto, il sistema utilizza la cartella predefinita _inbox_.
+  - Conferma del valore predefinito: se l'amministratore aziendale lascia invariato il valore proposto, il sistema utilizza la cartella predefinita _inbox_.
   - Nome o percorso cartella non valido: se il valore inserito contiene caratteri o sintassi non ammessi, l'anomalia viene segnalata in fase di validazione in UC8 (attivando UC17).
 - *Inclusioni:* -
 - *Estensioni:* -
@@ -498,59 +515,59 @@ Quelli individuati sono:
 #figure(
   image("AdR-assets/uc9+uc17.svg"),
   caption: [
-    Diagramma per UC9, UC9.1, UC9.2, UC9.3 e UC17.
+    Diagramma per UC9, UC9.1, UC9.2 e UC17.
   ],
 )
-- *#G("Attore") principale:* Amministratore
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'amministratore è autenticato nell'interfaccia amministrativa web-based AIRA con una #G("sessione") attiva e dispone dei permessi relativi al proprio ruolo.
-  - Il connettore per la gestione del servizio di messaggistica WhatsApp è predisposto nel sistema; l'amministratore si trova nella sezione di configurazione dei canali (UC6).
+  - L'amministratore aziendale è autenticato nell'interfaccia amministrativa web-based AIRA con una #G("sessione") attiva e dispone dei permessi relativi al proprio ruolo.
+  - Il connettore per la gestione del servizio di messaggistica WhatsApp è predisposto nel sistema; l'amministratore aziendale si trova nella sezione di configurazione dei canali (UC6).
 - *Postcondizioni:*
   - La nuova configurazione di canale WhatsApp è registrata nel sistema in stato iniziale disattivo, con le relative credenziali o il #G("token") API memorizzati in forma protetta (rispettando il principio di "secure by default & by design").
-  - Il nuovo canale compare nella lista dei canali, pronto per l'associazione a un tenant (UC18), l'eventuale test di connessione (UC15) e l'attivazione (UC12).
-- *Trigger:* l'amministratore seleziona il comando per aggiungere una nuova configurazione di canale WhatsApp dall'interfaccia amministrativa.
+  - Il nuovo canale compare nella lista dei canali (associata al #G("tenant") aziendale dell'amministratore), rendendo disponibile l'eventuale test di connessione (UC15) e l'attivazione (UC12).
+- *Trigger:* l'amministratore aziendale seleziona il comando per aggiungere una nuova configurazione di canale WhatsApp dall'interfaccia amministrativa.
 - *Scenario principale:*
-  + L'amministratore avvia la procedura di aggiunta di un nuovo canale e seleziona la tipologia WhatsApp.
-  + Il sistema presenta il modulo di configurazione del canale WhatsApp richiedendo il nome identificativo, le credenziali o il #G("token") di accesso API e il numero aziendale da monitorare.
-  + L'amministratore inserisce il nome identificativo del canale.
-  + L'amministratore inserisce le credenziali o il #G("token") di accesso al servizio di messaggistica (include UC9.1).
-  + L'amministratore inserisce il numero aziendale da monitorare (include UC9.2) e invia il modulo per il salvataggio.
-  + Il sistema verifica la validità della #G("sessione") e i permessi del ruolo, controlla la completezza e la validità formale dei parametri inseriti, memorizza le credenziali o #G("token") in forma protetta e salva la nuova configurazione, in stato disattivo, del canale WhatsApp.
+  + L'amministratore aziendale avvia la procedura di aggiunta di un nuovo canale e seleziona la tipologia WhatsApp.
+  + Il sistema presenta il modulo di configurazione del canale WhatsApp richiedendo il nome identificativo, le credenziali o il token di accesso API e il numero aziendale da monitorare.
+  + L'amministratore aziendale inserisce il nome identificativo del canale.
+  + L'amministratore aziendale inserisce le credenziali o il token di accesso al servizio di messaggistica (include UC9.1).
+  + L'amministratore aziendale inserisce il numero aziendale da monitorare (include UC9.2) e invia il modulo per il salvataggio.
+  + Il sistema verifica la validità della sessione e i permessi del ruolo, controlla la completezza e la validità formale dei parametri inseriti, memorizza le credenziali o token in forma protetta e salva la nuova configurazione, in stato disattivo, del canale WhatsApp.
   + Il sistema mostra un messaggio di conferma dell'avvenuta aggiunta e aggiorna la lista dei canali.
 - *Scenari alternativi:*
-  - Annullamento dell'operazione: se l'amministratore annulla l'operazione prima dell'invio, il sistema interrompe la procedura senza salvare alcuna configurazione e torna alla vista precedente.
-  - Configurazione incompleta o non valida: se mancano campi obbligatori oppure uno o più parametri risultano formalmente non validi (e.g. formato del numero telefonico non valido o #G("token") mancante/malformato), il sistema impedisce il salvataggio e attiva UC17, permettendo all'amministratore di correggere i dati dal passo 3.
-  - Canale o numero aziendale già configurato: se il nome identificativo o lo stesso numero aziendale risulta già registrato nel sistema, quest'ultimo segnala il conflitto e invita l'amministratore a modificare i parametri inseriti.
-  - #G("Sessione") scaduta o permessi insufficienti: se al momento del salvataggio la #G("sessione") è scaduta o l'utente non dispone dei permessi di amministratore, il sistema nega l'operazione senza salvare dati (reindirizzando a UC1 se la #G("sessione") è scaduta).
+  - Annullamento dell'operazione: se l'amministratore aziendale annulla l'operazione prima dell'invio, il sistema interrompe la procedura senza salvare alcuna configurazione e torna alla vista precedente.
+  - Configurazione incompleta o non valida: se mancano campi obbligatori oppure uno o più parametri risultano formalmente non validi (e.g. formato del numero telefonico non valido o token mancante/malformato), il sistema impedisce il salvataggio e attiva UC17, permettendo all'amministratore aziendale di correggere i dati dal passo 3.
+  - Canale o numero aziendale già configurato: se il nome identificativo o lo stesso numero aziendale risulta già registrato nel sistema, quest'ultimo segnala il conflitto e invita l'amministratore aziendale a modificare i parametri inseriti.
+  - Sessione scaduta o permessi insufficienti: se al momento del salvataggio la sessione è scaduta o l'utente non dispone dei permessi di amministratore aziendale, il sistema nega l'operazione senza salvare dati (reindirizzando a UC1 se la sessione è scaduta).
 - *Inclusioni:*
-  - UC9.1 - Credenziali o #G("token") API.
+  - UC9.1 - Credenziali o token API.
   - UC9.2 - Numero aziendale.
 - *Estensioni:*
   - UC17 - Configurazione canale non valida.
 - *Specializzazioni:* -
 
 ==== UC9.1 - Credenziali o #G("token") API
-- *#G("Attore") principale:* Amministratore
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
   - UC9 è stato avviato.
-  - Il sistema sta mostrando il modulo di configurazione del canale WhatsApp con i campi dedicati alle credenziali o al #G("token") API.
+  - Il sistema sta mostrando il modulo di configurazione del canale WhatsApp con i campi dedicati alle credenziali o al token API.
 - *Postcondizioni:*
-  - Le credenziali o il #G("token") di accesso API verso il servizio di messaggistica WhatsApp sono stati acquisiti dal modulo di configurazione e sono pronti per la validazione e la memorizzazione protetta in UC9.
-- *Trigger:* il flusso di UC9 raggiunge il passo 4 e richiede l'inserimento delle credenziali o del #G("token") API per il servizio WhatsApp.
+  - Le credenziali o il token di accesso API verso il servizio di messaggistica WhatsApp sono stati acquisiti dal modulo di configurazione e sono pronti per la validazione e la memorizzazione protetta in UC9.
+- *Trigger:* il flusso di UC9 raggiunge il passo 4 e richiede l'inserimento delle credenziali o del token API per il servizio WhatsApp.
 - *Scenario principale:*
-  + L'amministratore inserisce il #G("token") di accesso API (o l'identificativo applicativo e relativa chiave d'accesso) previsto per il servizio di messaggistica WhatsApp.
-  + Il sistema acquisisce i valori inseriti e, per impostazione predefinita, maschera a schermo (rispettando il principio di "secure by default & by design") i caratteri del #G("token") o della chiave per impedirne la lettura visiva.
+  + L'amministratore aziendale inserisce il token di accesso API (o l'identificativo applicativo e relativa chiave d'accesso) previsto per il servizio di messaggistica WhatsApp.
+  + Il sistema acquisisce i valori inseriti e, per impostazione predefinita, maschera a schermo (rispettando il principio di "secure by default & by design") i caratteri del token o della chiave per impedirne la lettura visiva.
 - *Scenari alternativi:*
-  - Campi obbligatori mancanti o formalmente non validi: se il #G("token") API o le credenziali richieste vengono lasciati vuoti oppure presentano caratteri/formato non ammessi, l'anomalia viene segnalata in fase di validazione in UC9 (attivando UC17).
-  - Visualizzazione temporanea del #G("token") o chiave: durante o dopo la digitazione, l'amministratore attiva l'apposito comando per mostrare il valore inserito; il sistema rende temporaneamente leggibili in chiaro i caratteri fino alla disattivazione del comando o all'invio/abbandono del modulo, ripristinando poi il mascheramento.
+  - Campi obbligatori mancanti o formalmente non validi: se il token API o le credenziali richieste vengono lasciati vuoti oppure presentano caratteri/formato non ammessi, l'anomalia viene segnalata in fase di validazione in UC9 (attivando UC17).
+  - Visualizzazione temporanea del token o chiave: durante o dopo la digitazione, l'amministratore aziendale attiva l'apposito comando per mostrare il valore inserito; il sistema rende temporaneamente leggibili in chiaro i caratteri fino alla disattivazione del comando o all'invio/abbandono del modulo, ripristinando poi il mascheramento.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 ==== UC9.2 - Numero aziendale
-- *#G("Attore") principale:* Amministratore
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
   - UC9 è stato avviato.
@@ -559,7 +576,7 @@ Quelli individuati sono:
   - Il numero telefonico aziendale (in formato valido e normalizzato) è stato acquisito dal modulo di configurazione ed è pronto per la validazione, il controllo di unicità e il salvataggio in UC9.
 - *Trigger:* il flusso di UC9 raggiunge il passo 5 e richiede l'indicazione del numero di telefono aziendale da monitorare.
 - *Scenario principale:*
-  + L'amministratore inserisce il numero di telefono aziendale associato al canale WhatsApp da monitorare, comprensivo di prefisso internazionale (e.g. +39 ...).
+  + L'amministratore aziendale inserisce il numero di telefono aziendale associato al canale WhatsApp da monitorare, comprensivo di prefisso internazionale (e.g. +39 ...).
   + Il sistema acquisisce il numero inserito nel modulo di configurazione, normalizzandone eventualmente gli spazi o i caratteri separatori superflui.
 - *Scenari alternativi:*
   - Numero mancante o formato non valido: se il campo è vuoto, contiene caratteri alfabetici o non rispetta il formato telefonico internazionale valido, l'anomalia viene segnalata in fase di validazione in UC9 (attivando UC17).
@@ -568,17 +585,17 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC10 - Impostazione frequenza di controllo del canale di comunicazione
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:* 
-  - l'amministratore è autenticato nell'interfaccia web-based ed è almeno configurato un canale di comunicazione (Mail, WhatsApp).
+  - l'amministratore aziendale è autenticato nell'interfaccia web-based ed è almeno configurato un canale di comunicazione (Mail, WhatsApp).
 - *Postcondizioni:* 
   - la frequenza di monitoraggio dei canali di comunicazione è configurata nel sistema e applicata dallo Scheduler.
-- *Trigger:* l'amministratore ha la possibilità di impostare o modificare la frequenza di controllo di un canale specifico.
+- *Trigger:* l'amministratore aziendale imposta o modifica la frequenza di controllo di un canale specifico.
 - *Scenario principale:* 
-  + L'amministratore accede alla sezione di configurazione dei canali e seleziona il canale desiderato.
-  + L'amministratore inserisce il valore relativo alla frequenza di controllo (intervallo di polling per il monitoraggio).
-  + L'amministratore conferma il salvataggio del parametro.
+  + L'amministratore aziendale accede alla sezione di configurazione dei canali e seleziona il canale desiderato.
+  + L'amministratore aziendale inserisce il valore relativo alla frequenza di controllo (intervallo di polling per il monitoraggio).
+  + L'amministratore aziendale conferma il salvataggio del parametro.
   + L'applicativo verifica la validità del valore inserito e aggiorna la configurazione del canale.
 - *Scenari alternativi:* 
   - Valore inserito non valido: se il valore di frequenza inserito non rispetta i limiti consentiti, il sistema annulla il salvataggio e mostra un messaggio di errore. 
@@ -587,36 +604,36 @@ Quelli individuati sono:
 - *Estensioni:* UC17
 
 === UC11 - Modifica configurazione canale di comunicazione
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:* 
-  - l'amministratore è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione. 
+  - l'amministratore aziendale è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione. 
 - *Postcondizioni:* 
   - i parametri aggiornati del canale (es. credenziali, #G("host"), percorso o cartella monitorata) sono presenti nel database.
-- *Trigger:* l'amministratore seleziona un canale esistente e avvia la procedura di modifica dei suoi parametri.
+- *Trigger:* l'amministratore aziendale seleziona un canale esistente e avvia la procedura di modifica dei suoi parametri.
 - *Scenario principale:* 
-   + L'amministratore visualizza il dettaglio del canale e attiva la modalità di modifica.
-   + L'amministratore aggiorna uno o più campi di configurazione (credenziali, cartella da modificare o frequenza).
-   + L'amministratore salva le modifiche.
+   + L'amministratore aziendale visualizza il dettaglio del canale e attiva la modalità di modifica.
+   + L'amministratore aziendale aggiorna uno o più campi di configurazione (credenziali, cartella da monitorare, frequenza).
+   + L'amministratore aziendale salva le modifiche.
    + L'applicativo valida la completezza e correttezza formale dei dati inseriti e registra la nuova configurazione.
 - *Scenari alternativi:* 
    - Configurazione inserita non valida: se mancano campi obbligatori o i dati non sono validi, l'applicativo blocca il salvataggio della configurazione e notifica l'errore.
-   - Annullamento: l'amministratore annulla l'operazione prima di salvare, l'applicativo ripristina i valori precedenti senza apportare modifiche. 
-- *Inclusioni:* UC10
+   - Annullamento: l'amministratore aziendale annulla l'operazione prima di salvare, l'applicativo ripristina i valori precedenti senza apportare modifiche. 
+- *Inclusioni:* -
 - *Estensioni:* UC17
 - *Specializzazioni:* -
 
 === UC12 - Attivazione del canale di comunicazione
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:* 
- - l'amministratore è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione che si trova nello stato "disattivato". 
+ - l'amministratore aziendale è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione che si trova nello stato "disattivato". 
 - *Postcondizioni:* 
  - lo stato del canale passa ad "attivo" e lo Scheduler avvia il monitoraggio periodico.
-- *Trigger:* l'amministratore seleziona il comando di attivazione su un canale disattivo.
+- *Trigger:* l'amministratore aziendale seleziona il comando di attivazione su un canale disattivo.
 - *Scenario principale:* 
-   + L'amministratore individua un canale disattivo nella lista dei canali configurati nell'applicativo.
-   + L'amministratore seleziona l'opzione di attivazione del canale.
+   + L'amministratore aziendale individua un canale disattivo nella lista dei canali configurati nell'applicativo.
+   + L'amministratore aziendale seleziona l'opzione di attivazione del canale.
    + L'applicativo verifica la validità della configurazione e aggiorna lo stato del canale ad "attivo".
 - *Scenari alternativi:* 
    - Configurazione incompleta: se il canale non possiede tutti i parametri validi, l'applicativo impedisce l'attivazione e mostra un errore.
@@ -625,16 +642,16 @@ Quelli individuati sono:
 - *Estensioni:* UC17
 
 === UC13 - Disattivazione del canale di comunicazione 
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:* 
- - l'amministratore è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione che attualmente è in stato "attivo". 
+ - l'amministratore aziendale è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione che attualmente è in stato "attivo". 
 - *Postcondizioni:* 
  - lo stato del canale passa a "disattivo" e lo Scheduler sospende il monitoraggio periodico.
-- *Trigger:* l'amministratore seleziona il comando di disattivazione su un canale attivo.
+- *Trigger:* l'amministratore aziendale seleziona il comando di disattivazione su un canale attivo.
 - *Scenario principale:* 
-   + L'amministratore individua un canale attivo nella lista dei canali configurati nell'applicativo.
-   + L'amministratore seleziona l'opzione di disattivazione del canale.
+   + L'amministratore aziendale individua un canale attivo nella lista dei canali configurati nell'applicativo.
+   + L'amministratore aziendale seleziona l'opzione di disattivazione del canale.
    + L'applicativo imposta lo stato su "disattivo" e interrompe la ricezione di nuove richieste da quel canale.
 - *Scenari alternativi:* - 
 - *Inclusioni:* -
@@ -642,34 +659,34 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC14 - Eliminazione del canale di comunicazione 
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:* 
-  - l'amministratore è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione. 
+  - l'amministratore aziendale è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione. 
 - *Postcondizioni:* 
   - il canale di comunicazione selezionato viene rimosso definitivamente dall'applicativo.
-- *Trigger:* l'amministratore seleziona l'azione di eliminazione di un canale.
+- *Trigger:* l'amministratore aziendale seleziona l'azione di eliminazione di un canale.
 - *Scenario principale:* 
-   + L'amministratore seleziona il canale da eliminare.
+   + L'amministratore aziendale seleziona il canale da eliminare.
    + L'applicativo chiede, attraverso un banner, la conferma dell'eliminazione del canale scelto.
-   + L'amministratore conferma l'eliminazione del canale selezionato.
+   + L'amministratore aziendale conferma l'eliminazione del canale selezionato.
    + L'applicativo rimuove definitivamente la configurazione del canale eliminato.
 - *Scenari alternativi:* 
-   - Annullamento: l'amministratore rifiuta o chiude il banner di conferma; l'operazione viene interrotta.
+   - Annullamento: l'amministratore aziendale rifiuta o chiude il banner di conferma; l'operazione viene interrotta.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 === UC15 - Connessione al canale di comunicazione 
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* Mail, WhatsApp
 - *Precondizioni:* 
-  - l'amministratore è autenticato nell'interfaccia web-based ed ha inserito i parametri di configurazione del canale.
+  - l'amministratore aziendale è autenticato nell'interfaccia web-based ed ha inserito i parametri di configurazione del canale.
 - *Postcondizioni:* 
-  - l'amministratore riceve riscontro immediato sull'esito della connettività verso il servizio esterno.
-- *Trigger:* l'amministratore imposta "attivo" il canale e viene avviata la connessione.
+  - l'amministratore aziendale riceve riscontro immediato sull'esito della connettività verso il servizio esterno.
+- *Trigger:* l'amministratore aziendale imposta "attivo" il canale e viene avviata la connessione.
 - *Scenario principale:* 
-   + L'amministratore attiva un canale di comunicazione configurato nell'applicativo.
+   + L'amministratore aziendale attiva un canale di comunicazione configurato nell'applicativo.
    + L'applicativo tenta la connessione al canale selezionato attraverso i parametri configurati.
    + La connessione ha esito positivo e l'applicativo mostra un messaggio di successo.
 - *Scenari alternativi:* 
@@ -680,12 +697,12 @@ Quelli individuati sono:
 - *Estensioni:* UC16, UC17
 
 === UC16 - Connessione al canale di comunicazione non riuscita
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* Mail, WhatsApp
 - *Precondizioni:* 
   - è stato avviato un tentativo di connessione e il servizio esterno ha restituito un errore.
 - *Postcondizioni:* 
-  - l'amministratore viene informato del fallimento della connessione attraverso un banner di errore.
+  - l'amministratore aziendale viene informato del fallimento della connessione attraverso un banner di errore.
 - *Trigger:* rilevamento di un errore di rete o di autenticazione durante il tentativo di connessione.
 - *Scenario principale:* 
    + L'applicativo intercetta l'errore restituito dal canale esterno.
@@ -712,37 +729,18 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC18 - Associazione canale a tenant
-- *#G("Attore") principale:* Amministratore 
-- *Attori secondari:* -
-- *Precondizioni:* 
-  - l'amministratore è autenticato nell'interfaccia web-based ed esiste almeno un canale di comunicazione configurato e almeno un tenant registrato.
-- *Postcondizioni:* 
-  - il canale risulta collegato al tenant scelto, garantendo l'isolamento logico delle richieste. 
-- *Trigger:* l'amministratore seleziona il tenant di riferimento per un canale.
-- *Scenario principale:* 
-   + L'amministratore accede alla configurazione del canale.
-   + L'amministratore seleziona il tenant desiderato dall'elenco disponibile.
-   + L'amministratore conferma il salvataggio dell'associazione.
-   + L'applicativo memorizza il legame tra canale e tenant nel database.
-- *Scenari alternativi:* 
-   - Nessun tenant disponibile: se non esistono tenant registrati, l'amministratore deve prima crearne uno.
-- *Inclusioni:* -
-- *Estensioni:* -
-- *Specializzazioni:* -
-
 === UC19 - Creazione del tenant
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore di piattaforma
 - *Attori secondari:* -
 - *Precondizioni:* 
-  - l'amministratore è autenticato nell'interfaccia amministrativa.
+  - l'amministratore di piattaforma è autenticato all'interno dell'interfaccia web-based.
 - *Postcondizioni:* 
-  - un nuovo tenant con spazio logico isolato viene registrato nel database.
-- *Trigger:* l'amministratore avvia la procedura di creazione di un nuovo tenant.
+  - viene creato un nuovo tenant con spazio logico isolato.
+- *Trigger:* l'amministratore di piattaforma avvia la procedura di creazione di un nuovo tenant.
 - *Scenario principale:* 
-   + L'amministratore accede alla sezione dei tenant e seleziona la creazione di un nuovo elemento.
-   + L'amministratore inserisce il nome identificativo del tenant.
-   + L'amministratore conferma la creazione del tenant.
+   + L'amministratore di piattaforma accede alla sezione dei tenant e seleziona la creazione di un nuovo elemento.
+   + L'amministratore di piattaforma inserisce il nome identificativo del tenant per il specifico cliente.
+   + L'amministratore di piattaforma conferma la creazione del tenant per il cliente in questione.
    + L'applicativo verifica l'unicità del nome, memorizza il nuovo tenant e mostra un messaggio di successo.
 - *Scenari alternativi:* 
    - Nome tenant già esistente: se il nome del tenant è già presente all'interno dell'applicativo, l'operazione viene bloccata e viene mostrato un messaggio di errore.
@@ -750,7 +748,7 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 - *Estensioni:* UC21
 
-=== UC20 - Modifica tenant
+=== UC20 - Modifica #G("tenant")
 - *#G("Attore") principale:* Amministratore di piattaforma
 - *Attori secondari:* -
 - *Precondizioni:*
@@ -773,7 +771,7 @@ Quelli individuati sono:
   - UC21 - Nome tenant già utilizzato.
 - *Specializzazioni:* -
 
-=== UC21 - Nome tenant già utilizzato
+=== UC21 - Nome #G("tenant") già utilizzato
 - *#G("Attore") principale:* Amministratore di piattaforma
 - *Attori secondari:* -
 - *Precondizioni:*
@@ -792,7 +790,7 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC22 - Visualizzazione lista tenant
+=== UC22 - Visualizzazione lista #G("tenant")
 - *#G("Attore") principale:* Amministratore di piattaforma
 - *Attori secondari:* -
 - *Precondizioni:*
@@ -808,7 +806,7 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC23 - Eliminazione tenant
+=== UC23 - Eliminazione #G("tenant")
 - *#G("Attore") principale:* Amministratore di piattaforma
 - *Attori secondari:* -
 - *Precondizioni:*
@@ -831,7 +829,7 @@ Quelli individuati sono:
   - UC24 - Eliminazione tenant non consentita.
 - *Specializzazioni:* -
 
-=== UC24 - Eliminazione tenant non consentita
+=== UC24 - Eliminazione #G("tenant") non consentita
 - *#G("Attore") principale:* Amministratore di piattaforma
 - *Attori secondari:* -
 - *Precondizioni:*
@@ -918,7 +916,7 @@ Quelli individuati sono:
 - *Precondizioni:*
   - L'amministratore è autenticato nell'interfaccia amministrativa.
 - *Postcondizioni:*
-  - L'amministratore visualizza l'elenco dei mittenti censiti nell'anagrafica del tenant, con denominazione cliente e i relativi recapiti registrati (indirizzi e-mail e/o numeri WhatsApp).
+  - L'amministratore visualizza l'elenco dei mittenti censiti nell'anagrafica del #G("tenant"), con denominazione cliente e i relativi recapiti registrati (indirizzi e-mail e/o numeri WhatsApp).
 - *Trigger:* l'amministratore seleziona la sezione dell'anagrafica mittenti.
 - *Scenario principale:*
   + Il sistema visualizza la lista mostrando, per ciascun mittente, la denominazione, gli indirizzi e-mail e i numeri WhatsApp registrati.
@@ -928,133 +926,680 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC28 - Aggiunta mittente in anagrafica
+
+=== UC39 - Visualizzazione lista regole d'azione
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'amministratore è autenticato nell'interfaccia amministrativa.
-  - L'amministratore ha accesso alla sezione dell'anagrafica mittenti (UC27).
 - *Postcondizioni:*
-  - Il nuovo mittente è registrato nell'anagrafica del tenant con almeno un recapito valido (e-mail e/o WhatsApp) ed è riconosciuto dal Filtro Sicurezza come cliente censito.
+  - L'amministratore visualizza l'elenco delle regole d'azione configurate per il proprio #G("tenant"), con nome identificativo, condizione di attivazione, azioni di destinazione configurate e stato (attiva/disattiva).
+- *Trigger:* l'amministratore seleziona la sezione dedicata alle regole d'azione dal menu dell'interfaccia amministrativa.
+- *Scenario principale:*
+  + Il sistema visualizza la lista delle regole d'azione del #G("tenant") mostrando, per ciascuna, il nome identificativo, la condizione di attivazione, le azioni di destinazione configurate e lo stato corrente (attiva/disattiva).
+- *Scenari alternativi:*
+  - Nessuna regola configurata (lista vuota): se per il #G("tenant") non è ancora stata definita alcuna regola d'azione, il sistema visualizza una vista vuota con un messaggio informativo che invita a crearne una (UC40).
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC40 - Creazione regola d'azione
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'amministratore è autenticato nell'interfaccia amministrativa.
+- *Postcondizioni:*
+  - La nuova regola d'azione è registrata nel sistema per il #G("tenant") corrente in stato iniziale "disattiva".
   - L'operazione viene registrata nei log.
-- *Trigger:* l'amministratore seleziona il comando per registrare un nuovo mittente nell'anagrafica del tenant.
+- *Trigger:* l'amministratore seleziona il comando per creare una nuova regola d'azione.
 - *Scenario principale:*
-  + L'amministratore avvia la procedura di registrazione di un nuovo mittente.
-  + Il sistema presenta il modulo di inserimento dei dati del mittente.
-  + L'amministratore inserisce la denominazione del cliente (include UC28.1).
-  + L'amministratore inserisce uno o più recapiti del mittente (include UC28.2) e conferma il salvataggio.
-  + Il sistema verifica la presenza della denominazione, la validità formale dei recapiti inseriti e l'assenza di identificativi già associati ad altri mittenti del tenant.
-  + Il sistema salva il nuovo mittente nell'anagrafica del tenant e registra l'operazione nei log.
+  + L'amministratore avvia la procedura di creazione di una nuova regola d'azione.
+  + Il sistema presenta il modulo di configurazione della regola (nome identificativo, condizione di attivazione e azioni di destinazione).
+  + L'amministratore inserisce il nome identificativo della regola.
+  + L'amministratore definisce la condizione di attivazione della regola (include UC40.1).
+  + L'amministratore configura una o più azioni di destinazione da eseguire al verificarsi della condizione (include UC40.2) e conferma il salvataggio.
+  + Il sistema verifica che i campi obbligatori siano compilati, che i parametri inseriti siano formalmente validi e che il nome identificativo non sia già utilizzato da un'altra regola del tenant.
+  + Il sistema salva la nuova regola d'azione in stato "disattiva" e registra l'operazione nei log.
 - *Scenari alternativi:*
-  - Annullamento dell'operazione: se l'amministratore annulla prima di confermare, il sistema interrompe la procedura senza registrare alcun mittente.
-  - Dati mancanti o formato non valido: se la denominazione è vuota, non è stato inserito alcun recapito oppure uno o più recapiti hanno formato non valido, il sistema impedisce il salvataggio, evidenzia i campi non conformi e invita l'amministratore a correggerli.
-  - Identificativo mittente già registrato: se almeno un recapito inserito è già associato a un altro mittente del tenant, il sistema non salva il mittente e attiva UC29.
+  - Annullamento dell'operazione: se l'amministratore annulla prima di confermare, il sistema interrompe la procedura senza salvare alcuna regola.
+  - Configurazione non valida: se mancano campi obbligatori oppure uno o più parametri sono in formato non valido, il sistema impedisce il salvataggio e attiva UC44.
+  - Nome regola già utilizzato: se il nome identificativo coincide con quello di un'altra regola già registrata nel #G("tenant"), il sistema non salva la regola e attiva UC45.
 - *Inclusioni:*
-  - UC28.1 - Inserimento denominazione cliente.
-  - UC28.2 - Inserimento recapiti mittente.
+  - UC40.1 - Definizione condizione di attivazione.
+  - UC40.2 - Configurazione azioni di destinazione.
 - *Estensioni:*
-  - UC29 - Identificativo mittente già registrato.
+  - UC44 - Configurazione regola d'azione non valida.
+  - UC45 - Nome regola d'azione già utilizzato.
 - *Specializzazioni:* -
 
-==== UC28.1 - Inserimento denominazione cliente
+==== UC40.1 - Definizione condizione di attivazione
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
-  - UC28 è stato avviato.
-  - Il sistema mostra il modulo di registrazione del mittente con il campo dedicato alla denominazione cliente.
+  - UC40 è stato avviato.
+  - Il sistema mostra il modulo di creazione della regola con la sezione dedicata alla condizione di attivazione.
 - *Postcondizioni:*
-  - La denominazione del cliente è stata inserita nel modulo.
-- *Trigger:* il flusso di UC28 raggiunge il passo 3 e richiede l'inserimento della denominazione del cliente.
+  - La condizione di attivazione (tipologia di richiesta) è stata acquisita dal modulo.
+- *Trigger:* il flusso di UC40 raggiunge il passo 4 e richiede la definizione della condizione di attivazione della regola.
 - *Scenario principale:*
-  + L'amministratore seleziona il campo dedicato alla denominazione e inserisce la ragione sociale o il nominativo del cliente.
-  + Il sistema acquisisce il valore inserito.
+  + L'amministratore seleziona la tipologia di richiesta che attiva la regola (es. ordine, ticket di assistenza, reclamo).
+  + Il sistema acquisisce la condizione di attivazione nel modulo di configurazione.
 - *Scenari alternativi:*
-  - Campo mancante: se il campo viene lasciato vuoto, questo viene segnalato in fase di validazione in UC28.
+  - Condizione mancante: se l'amministratore non seleziona alcuna tipologia di richiesta, questo viene segnalato in fase di verifica in UC40 (attivando UC44).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-==== UC28.2 - Inserimento recapiti mittente
+==== UC40.2 - Configurazione azioni di destinazione
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
-  - UC28 è stato avviato.
-  - Il sistema mostra il modulo di registrazione del mittente con i campi dedicati agli indirizzi e-mail e ai numeri WhatsApp.
+  - UC40 è stato avviato.
+  - Il sistema mostra il modulo di creazione della regola con la sezione dedicata alle azioni di destinazione.
 - *Postcondizioni:*
-  - Almeno un recapito del mittente è stato acquisito dal modulo ed è pronto per la validazione e il controllo di unicità in UC28.
-- *Trigger:* il flusso di UC28 raggiunge il passo 4 e richiede l'inserimento dei recapiti associati al mittente.
+  - Almeno un'azione di destinazione (inoltro tramite API REST verso un sistema gestionale, invio di notifica e-mail oppure entrambi) con i relativi parametri è stata acquisita dal modulo.
+- *Trigger:* il flusso di UC40 raggiunge il passo 5 e richiede la configurazione delle azioni di destinazione associate alla regola.
 - *Scenario principale:*
-  + L'amministratore inserisce uno o più recapiti associati al mittente.
-  + Il sistema acquisisce i recapiti inseriti nel modulo di registrazione.
+  + L'amministratore seleziona una o più azioni di destinazione tra quelle previste (inoltro tramite API REST verso un sistema gestionale di destinazione, invio di notifica e-mail, oppure entrambi).
+  + Per ciascuna azione selezionata, l'amministratore compila i relativi parametri di configurazione (per l'inoltro tramite API REST: URL dell'endpoint, metodo HTTP ed eventuali parametri di autenticazione; per la notifica e-mail: uno o più indirizzi destinatari, oggetto e template del messaggio).
+  + Il sistema acquisisce le azioni e i relativi parametri nel modulo di configurazione.
 - *Scenari alternativi:*
-  - Nessun recapito inserito: se l'amministratore non inserisce né un indirizzo e-mail né un numero WhatsApp, questo viene segnalato in fase di validazione in UC28.
-  - Formato non valido o recapiti duplicati nel modulo: se uno o più indirizzi e-mail o numeri WhatsApp non rispettano il formato previsto oppure risultano ripetuti nel modulo, questo viene segnalato in fase di validazione in UC28.
+  - Nessuna azione selezionata: se l'amministratore non seleziona alcuna azione di destinazione, questo viene segnalato in fase di verifica in UC40 (attivando UC44).
+  - Parametri mancanti o formato non valido: se per un'azione selezionata mancano parametri obbligatori oppure i valori inseriti non rispettano il formato previsto, questo viene segnalato in fase di verifica in UC40 (attivando UC44).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC29 - Identificativo mittente già registrato
+=== UC41 - Modifica regola d'azione
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
-  - UC28 o UC30 è stato avviato.
-  - L'amministratore ha inserito uno o più recapiti (indirizzi e-mail o numeri WhatsApp) e ha confermato l'operazione.
-  - Almeno uno dei recapiti inseriti risulta già associato a un altro mittente presente nell'anagrafica del tenant.
+  - L'amministratore è autenticato nell'interfaccia amministrativa.
+  - È presente almeno una regola d'azione configurata per il #G("tenant").
 - *Postcondizioni:*
-  - L'operazione di registrazione o modifica del mittente non viene eseguita e l'anagrafica del tenant resta invariata.
-  - L'amministratore visualizza quali recapiti risultano già registrati e può correggere i dati inseriti.
-- *Trigger:* la verifica di unicità dei recapiti del mittente, eseguita in UC28 o UC30, ha esito negativo.
+  - I parametri della regola d'azione selezionata (nome identificativo, condizione di attivazione e/o azioni di destinazione) sono aggiornati.
+  - L'operazione viene registrata nei log.
+- *Trigger:* l'amministratore seleziona una regola d'azione dalla lista e avvia la procedura di modifica.
 - *Scenario principale:*
-  + Il sistema interrompe l'operazione di registrazione o modifica in corso, senza salvare alcuna variazione.
-  + Il sistema mostra un messaggio di errore che evidenzia gli indirizzi e-mail o i numeri WhatsApp già associati a un altro mittente nell'anagrafica del tenant.
-  + Il sistema mantiene i valori compilati nel modulo, consentendo all'amministratore di correggerli e riprovare.
+  + L'amministratore seleziona una regola d'azione dalla lista e attiva la modalità di modifica.
+  + Il sistema presenta il modulo precompilato con il nome identificativo, la condizione di attivazione e le azioni di destinazione attualmente configurate.
+  + L'amministratore modifica uno o più campi e conferma le modifiche.
+  + Il sistema verifica che il nome identificativo non sia già utilizzato da un'altra regola del tenant (nel caso in cui venga modificato), che non manchino dati obbligatori e che i parametri modificati siano formalmente validi.
+  + Il sistema salva le modifiche e registra l'operazione nei log.
+- *Scenari alternativi:*
+  - Annullamento dell'operazione: se l'amministratore annulla prima di confermare, il sistema mantiene invariata la regola.
+  - Configurazione non valida: se vengono rimossi dati obbligatori oppure uno o più parametri sono in formato non valido, il sistema impedisce il salvataggio e attiva UC44.
+  - Nome regola già utilizzato: se il nuovo nome coincide con quello di un'altra regola del tenant il sistema non applica le modifiche e attiva UC45.
+- *Inclusioni:* -
+- *Estensioni:*
+  - UC44 - Configurazione regola d'azione non valida.
+  - UC45 - Nome regola d'azione già utilizzato.
+- *Specializzazioni:* -
+
+=== UC42 - Modifica stato regola d'azione
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'amministratore è autenticato nell'interfaccia amministrativa.
+  - È presente almeno una regola d'azione configurata per il tenant.
+- *Postcondizioni:*
+  - Lo stato della regola selezionata viene invertito (da "disattiva" ad "attiva", oppure da "attiva" a "disattiva"), abilitando o sospendendo di conseguenza l'applicazione automatica della regola sulle nuove richieste del tenant.
+  - L'operazione viene registrata nei log.
+- *Trigger:* l'amministratore seleziona il comando di cambio stato (attivazione o disattivazione) su una regola d'azione presente nella lista.
+- *Scenario principale:*
+  + L'amministratore individua una regola d'azione nella lista e seleziona il comando di attivazione o disattivazione.
+  + Il sistema aggiorna lo stato della regola al nuovo valore selezionato e registra l'operazione nei log.
 - *Scenari alternativi:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC30 - Modifica dati mittente
+=== UC43 - Eliminazione regola d'azione
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'amministratore è autenticato nell'interfaccia amministrativa.
-  - È presente almeno un mittente registrato nell'anagrafica del tenant.
+  - È presente almeno una regola d'azione configurata per il #G("tenant").
 - *Postcondizioni:*
-  - I dati del mittente selezionato (denominazione cliente e/o recapiti registrati) sono aggiornati nell'anagrafica del tenant.
+  - La regola d'azione selezionata viene rimossa.
   - L'operazione viene registrata nei log.
-- *Trigger:* l'amministratore seleziona un mittente dalla lista dell'anagrafica e avvia la procedura di modifica.
+- *Trigger:* l'amministratore seleziona l'azione di eliminazione su una regola d'azione presente nella lista.
 - *Scenario principale:*
-  + L'amministratore seleziona un mittente dalla lista e attiva la modalità di modifica.
-  + Il sistema presenta il modulo precompilato con la denominazione e i recapiti (indirizzi e-mail e/o numeri WhatsApp) attualmente associati al mittente.
-  + L'amministratore modifica uno o più campi e conferma le modifiche.
-  + Il sistema verifica la presenza della denominazione, la presenza di almeno un recapito valido e l'assenza di recapiti già associati a un altro mittente del tenant.
-  + Il sistema salva le modifiche nell'anagrafica del tenant e registra l'operazione nei log.
+  + L'amministratore seleziona la regola d'azione da eliminare dalla lista e attiva il comando di eliminazione.
+  + Il sistema chiede conferma dell'eliminazione della regola selezionata.   
+  + L'amministratore conferma l'eliminazione.
+  + Il sistema rimuove definitivamente la regola d'azione dal tenant e registra l'operazione nei log.
 - *Scenari alternativi:*
-  - Annullamento dell'operazione: se l'amministratore annulla prima di confermare, il sistema mantiene invariati i dati attuali del mittente.
-  - Dati mancanti o formato non valido: se vengono rimossi tutti i recapiti, la denominazione oppure uno o più recapiti hanno formato non valido, il sistema impedisce il salvataggio, segnala gli errori e invita l'amministratore a correggerli.
-  - Identificativo mittente già registrato: se un recapito aggiunto o modificato coincide con quello già assegnato a un altro mittente del tenant, il sistema non applica le modifiche e attiva UC29.
+  - Annullamento: se l'amministratore non conferma l'eliminazione, l'operazione viene interrotta e la regola rimane configurata.
 - *Inclusioni:* -
-- *Estensioni:*
-  - UC29 - Identificativo mittente già registrato.
+- *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC31 - Eliminazione mittente
+=== UC44 - Configurazione regola d'azione non valida
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'amministratore è autenticato nell'interfaccia amministrativa.
-  - È presente almeno un mittente registrato nell'anagrafica del tenant.
+  - UC40 o UC41 è stato avviato.
+  - Mancano uno o più campi obbligatori della regola d'azione (nome identificativo, condizione di attivazione o almeno un'azione di destinazione e relativi parametri) oppure uno o più parametri sono in formato non valido.
 - *Postcondizioni:*
-  - Il mittente selezionato è rimosso dall'anagrafica del tenant.
-  - L'operazione viene registrata nei log.
-- *Trigger:* l'amministratore seleziona l'azione di eliminazione su un mittente presente nella lista dell'anagrafica.
+  - L'operazione di creazione o modifica non viene eseguita e le regole del tenant restano invariate.
+  - L'amministratore visualizza il dettaglio dei campi mancanti o in formato non valido.
+- *Trigger:* la verifica di completezza e validità formale dei parametri della regola d'azione, eseguita in UC40 o UC41, ha esito negativo.
 - *Scenario principale:*
-  + L'amministratore seleziona il mittente da eliminare dalla lista e seleziona il comando di eliminazione.
-  + Il sistema chiede conferma dell'eliminazione del mittente selezionato.
-  + L'amministratore conferma l'eliminazione.
-  + Il sistema rimuove il mittente dall'anagrafica del tenant e registra l'operazione nei log.
-- *Scenari alternativi:*
-  - Annullamento: se l'amministratore non conferma l'eliminazione, l'operazione viene interrotta.
+  + Il sistema interrompe l'operazione avviata in UC40 o UC41 senza salvare alcuna modifica.
+  + Il sistema mostra un messaggio di errore che evidenzia i campi mancanti o non validi.
+  + Il sistema mantiene i dati già compilati nel modulo, consentendo all'amministratore di completare o correggere i campi e riprovare.
+- *Scenari alternativi:* -
 - *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC45 - Nome regola d'azione già utilizzato
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - UC40 o UC41 è stato avviato.
+  - Il nome identificativo inserito coincide con quello di un'altra regola d'azione già registrata nel #G("tenant").
+- *Postcondizioni:*
+  - L'operazione di creazione o modifica non viene eseguita e le regole del tenant restano invariate.
+  - L'amministratore viene informato che il nome inserito è già in uso e può inserirne uno diverso.
+- *Trigger:* la verifica di unicità del nome della regola d'azione, eseguita in UC40 o UC41, ha esito negativo.
+- *Scenario principale:*
+  + Il sistema interrompe l'operazione avviata in UC40 o UC41 senza salvare alcuna modifica.
+  + Il sistema mostra un messaggio di errore che segnala che il nome identificativo è già utilizzato da un'altra regola del tenant.
+  + Il sistema mantiene i dati compilati nel modulo, consentendo all'amministratore di modificare il nome e riprovare.
+- *Scenari alternativi:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC48 - Ricezione richiesta via mail
+- *#G("Attore") principale:* Mittente
+- *Attori secondari:* Canale Mail
+- *Precondizioni:*
+  - Esiste almeno un canale mail configurato e attivo nell'applicativo.
+  - Il mittente dispone di un indirizzo di posta elettronica.
+- *Postcondizioni:*
+  - Il messaggio di posta elettronica (con eventuale corpo testuale e/o allegati) è recapitato sulla casella monitorata e risulta pronto per essere rilevato e acquisito dall'applicativo.
+- *Trigger:* il mittente ha necessità di inoltrare una richiesta aziendale (es. ordine, ticket di assistenza, appuntamento, documento contabile) tramite posta elettronica.
+- *Scenario principale:*
+  + Il mittente redige un nuovo messaggio mail indirizzato alla casella aziendale configurata nell'applicativo.
+  + Il mittente inserisce il testo della richiesta nel corpo della mail.
+  + Il mittente allega eventuali file di supporto alla richiesta, come documenti PDF o immagini.
+  + Il mittente invia la mail tramite il proprio client/server di posta.
+  + Il canale mail riceve e rende disponibile il messaggio.
+- *Scenari alternativi:*
+  - Mail con soli allegati: Il mittente lascia vuoto il corpo del messaggio e invia esclusivamente uno o più allegati (UC50).
+  - Mail senza allegati: Il mittente invia esclusivamente il testo del messaggio (UC48.1) senza allegare file.
+- *Inclusioni:* UC48.1
+- *Estensioni:* UC50
+- *Specializzazioni:* -
+
+=== UC48.1 - Ricezione richiesta testuale via mail
+- *#G("Attore") principale:* Mittente
+- *Attori secondari:* Canale Mail
+- *Precondizioni:*
+  - Esiste almeno un canale mail configurato e attivo nell'applicativo. 
+  - Il mittente dispone di un indirizzo mail e sta componendo un messaggio verso la casella monitorata.
+- *Postcondizioni:*
+  - Il corpo testuale della richiesta è recapitato sulla casella mail monitorata, pronto per essere rilevato e acquisito dall'applicativo.
+- *Trigger:* il mittente redige il testo della richiesta nel corpo della mail prima dell'invio.
+- *Scenario principale:*
+  + Il mittente apre il proprio client di posta elettronica e seleziona l'indirizzo della casella mail aziendale configurata.
+  + Il mittente inserisce l'oggetto e il corpo testuale contenente i dettagli della richiesta (es. ordine, ticket di assistenza, appuntamento, documento contabile).
+  + Il mittente invia la mail.
+  + Il canale mail riceve il messaggio e lo rende disponibile nell'applicativo.
+- *Scenari alternativi:* 
+  - Corpo testuale vuoto: Il mittente omette il testo nel corpo del messaggio e procede all'invio con uno o più allegati (UC50).
+- *Inclusioni:* -
+- *Estensioni:* UC50
+- *Specializzazioni:* -
+
+=== UC50 - Ricezione allegati alla richiesta via mail
+- *#G("Attore") principale:* Mittente
+- *Attori secondari:* Canale Mail
+- *Precondizioni:*
+  - Esiste almeno un canale e-mail configurato e attivo nel sistema.
+  - Il mittente ha predisposto uno o più file da allegare alla mail (es. PDF, immagini, documenti).
+- *Postcondizioni:*
+  - I file allegati sono recapitatati insieme al messaggio mail sulla casella monitorata, pronti per l'acquisizione e l'estrazione da parte dell'applicativo.
+- *Trigger:* il mittente associa uno o più file allegati alla mail di richiesta prima dell'invio.
+- *Scenario principale:*
+  + Durante la composizione della mail verso la casella monitorata, il mittente seleziona uno o più file dal proprio dispositivo e li allega al messaggio.
+  + Il mittente invia la mail (con o senza testo nel corpo del messaggio).
+  + Il canale mail riceve il messaggio completo di allegati e lo rende disponibile nell'applicativo.
+- *Scenari alternativi:* 
+  - Nessun allegato presente: Il mittente invia la mail contenente esclusivamente il testo (UC48.1).
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC49 - Ricezione richiesta via WhatsApp
+- *#G("Attore") principale:* Mittente
+- *Attori secondari:* Canale WhatsApp
+- *Precondizioni:*
+  - Esiste almeno un canale WhatsApp configurato e attivo con un numero aziendale monitorato.
+- *Postcondizioni:*
+  - Il messaggio WhatsApp (testuale o nota vocale) è ricevuto dal servizio di messaggistica aziendale ed è pronto per l'acquisizione da parte dell'applicativo.
+- *Trigger:* il mittente avvia o prosegue una conversazione verso il numero WhatsApp aziendale per inoltrare una richiesta.
+- *Scenario principale:*
+  + Il mittente apre l'applicazione di messaggistica verso il numero aziendale configurato.
+  + Il mittente compone e invia un messaggio testuale (UC49.1) oppure registra e invia una nota vocale (UC49.2) contenente i dettagli della richiesta.
+  + Il canale WhatsApp inoltra il messaggio all'applicativo tramite API.
+- *Scenari alternativi:* 
+  - Invio di allegati: il mittente invia un allegato nella chat (UC49.3)
+- *Inclusioni:* UC49.1, UC49.2, UC49.3
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC49.1 - Ricezione richiesta testuale via WhatsApp
+- *#G("Attore") principale:* Mittente
+- *Attori secondari:* Canale WhatsApp
+- *Precondizioni:*
+  - Esiste almeno un canale WhatsApp configurato e attivo con un numero aziendale monitorato.
+  - Il mittente dispone di un account WhatsApp attivo.
+- *Postcondizioni:*
+  - Il messaggio testuale è recapitato al servizio di messaggistica aziendale ed è inoltrato all'applicativo per l'acquisizione.
+- *Trigger:* il mittente digita e invia un messaggio di testo verso il numero WhatsApp aziendale.
+- *Scenario principale:*
+  + Il mittente apre la chat associata al numero WhatsApp aziendale configurato.
+  + Il mittente digita il testo della richiesta (es. descrizione di un problema, richiesta di ordine) e preme il comando di invio.
+  + Il canale WhatsApp riceve il messaggio e lo notifica/inoltra all'applicativo.
+- *Scenari alternativi:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC49.2 - Ricezione richiesta vocale via WhatsApp
+- *#G("Attore") principale:* Mittente
+- *Attori secondari:* Canale WhatsApp
+- *Precondizioni:*
+  - Esiste almeno un canale WhatsApp configurato e attivo con un numero aziendale monitorato.
+  - Il mittente dispone di un account WhatsApp e di un microfono abilitato.
+- *Postcondizioni:*
+  - La nota vocale è recapitata al canale WhatsApp e resa disponibile al sistema per l'acquisizione e la trascrizione.
+- *Trigger:* il mittente registra e invia una nota vocale verso il numero WhatsApp aziendale.
+- *Scenario principale:*
+  + Il mittente apre la chat associata al numero WhatsApp aziendale configurato.
+  + Il mittente registra vocalmente la propria richiesta tramite la funzione di nota vocale e la invia.
+  + Il canale WhatsApp riceve il file audio della nota vocale e lo inoltra al sistema.
+- *Scenari alternativi:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC49.3 - Ricezione allegati alla richiesta via WhatsApp
+- *#G("Attore") principale:* Mittente
+- *Attori secondari:* Canale WhatsApp
+- *Precondizioni:*
+  - Esiste almeno un canale WhatsApp configurato e attivo con un numero aziendale monitorato.
+  - Il mittente dispone di un account WhatsApp e ha selezionato o acquisito un file multimediale/allegato da inviare nella chat.
+- *Postcondizioni:*
+  - L'allegato viene recapitato al canale WhatsApp ed è gestito in base al perimetro di rilascio definito.
+- *Trigger:* il mittente seleziona e invia un allegato nella chat WhatsApp associata al numero aziendale.
+- *Scenario principale:*
+  + Il mittente apre la chat associata al numero WhatsApp aziendale configurato
+  + Il mittente allega il file multimediale/immagine e invia il messaggio.
+  + Il canale WhatsApp riceve l'allegato e lo notifica/inoltra all'applicativo.
+- *Scenari alternativi:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+
+=== UC52 - Acquisizione del mittente
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:*-
+- *Precondizioni:*
+  - Il canale esterno (Mail o WhatsApp) è attivo e ha ricevuto una nuova richiesta.
+- *Postcondizioni:*
+  - Il mittente è identificato tramite l'anagrafica.
+  - La richiesta è associata al tenant, mantenendo l'isolamento logico dei dati.
+- *Trigger:* arrivo di una nuova richiesta sul canale esterno (Mail o WhatsApp) che fa partire il flusso di acquisizione e analisi.
+- *Scenario principale:*
+  + Il canale Mail o canale WhatsApp riceve una nuova richiesta e avvia il processo di acquisizione.
+  + Viene estratto l'identificativo del mittente (indirizzo mail o numero WhatsApp) dal messaggio ricevuto.
+  + Il sistema verifica l'identificativo nell'anagrafica censita.
+  + La richiesta viene associata all'anagrafica cliente e al tenant per proseguire l'elaborazione nel contesto corretto.
+- *Scenari alternativi:* 
+  - Mittente non riconosciuto: se l'indirizzo mail o il numero WhatsApp non corrisponde ad alcuna anagrafica censita, l'applicativo interrompe l'elaborazione e attraverso un banner di notifica segnala l'errore all'utente e lo registra nei log (UC55).
+- *Inclusioni:* -
+- *Estensioni:* UC55
+- *Specializzazioni:* -
+
+=== UC53 - Acquisizione del testo del messaggio
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* 
+- *Precondizioni:*
+  - Il canale esterno ha ricevuto una nuova richiesta e il mittente è stato identificato.
+- *Postcondizioni:*
+  - Il testo del messaggio è acquisito, salvato con la richiesta e reso disponibile ai servizi di analisi/elaborazione semantica.
+- *Trigger:* arrivo/prosecuzione di una richiesta con contenuto testuale dal canale esterno dopo l'identificazione del mittente.
+- *Scenario principale:*
+  + Il canale mail o canale WhatsApp espone il contenuto testuale della richiesta e fa avanzare il flusso di analisi.
+  + Viene letto ed estratto il testo del messaggio (corpo mail o testo WhatsApp).   
+  + Il testo acquisito viene salvato insieme alla richiesta e passato al servizio successivo.
+- *Scenari alternativi:* 
+  - Messaggio privo di testo: se il messaggio non contiene testo diretto (es. solo nota vocale o allegati), il flusso prosegue verso l'acquisizione e l'elaborazione degli allegati/contenuti multimodali. (UC54, UC57)
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC54 - Acquisizione degli allegati 
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* Servizio OCR, Servizio STT
+- *Precondizioni:*
+  - Il canale esterno ha ricevuto una richiesta contenente allegati o file multimediali e il mittente è stato identificato. (UC52)
+- *Postcondizioni:*
+  - Gli allegati validi sono acquisiti, salvati in forma protetta e inoltrati ai servizi dedicati all'estrazione del contenuto.
+- *Trigger:* arrivo di una richiesta con allegati o file multimediali sul canale esterno che fa partire l'analisi degli allegati.
+- *Scenario principale:*
+  + Il canale Mail o canale WhatsApp rende disponibili gli allegati associati alla richiesta e avvia la fase di acquisizione allegati.
+  + Per ciascun allegato, viene verificato che il formato del file rientri tra quelli supportati e che la dimensione non superi il limite massimo consentito.
+  + Gli allegati validi vengono acquisiti e salvati collegandoli alla richiesta.
+  + Gli allegati vengono inviati ai rispettivi servizi di elaborazione (STT per audio/vocali, OCR/visione per immagini, estrazione per PDF) per lavorare sul contenuto estratto.
+- *Scenari alternativi:* 
+  - Formato allegato non supportato:se un allegato ha un'estensione non gestita, l'applicativo lo ignora, segnala l'errore all'utente e lo registra nei log, successivamente prosegue l'elaborazione restante della richiesta senza bloccarla.
+  - Dimensione allegato eccessiva: se un allegato supera la soglia massima configurata, l'applicativo non lo acquisisce, segnala l'errore all'utente e lo registra nei log, successivamente continua ad elaborare eventuali altri allegati validi o il testo.
+- *Inclusioni:* -
+- *Estensioni:* UC62, UC63
+- *Specializzazioni:* -
+
+=== UC55 - Mittente non riconosciuto
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* -
+- *Precondizioni:*
+  - Il canale di ingresso è attivo e ha consegnato un nuovo messaggio (rilevato tramite polling periodico per e-mail o notificato via webhook per WhatsApp).
+  - UC52 è stato avviato ed è stato estratto l'identificativo del mittente (indirizzo e-mail o numero WhatsApp) da una nuova richiesta rilevata.
+  - Il confronto con l'anagrafica dei mittenti registrati (interna al #G("tenant") aziendale proprietario del canale di ingresso) e con le autorizzazioni del canale ha dato esito negativo.
+- *Postcondizioni:*
+  - La richiesta viene bloccata e non prosegue le fasi successive della pipeline (estrazione multimodale, elaborazione #G("LLM (Large Language Model)"), esecuzione di azioni verso applicativi target o invio di notifiche), prevenendo accessi non autorizzati.
+  - Il contenuto e gli eventuali allegati della richiesta non vengono salvati nel sistema.
+  - L'evento di blocco e la relativa motivazione sono registrati nei log di sistema con i soli metadati essenziali (mittente, canale, data/ora e motivo del blocco).
+- *Trigger:* il flusso di UC52 completa la verifica del mittente sull'anagrafica e sulle regole di autorizzazione con esito negativo.
+- *Scenario principale:*
+  + Il sistema interrompe l'elaborazione della richiesta corrente, impedendo l'accesso alle fasi successive della pipeline (estrazione allegati/audio, elaborazione LLM e chiamate verso applicativi target).
+  + Il sistema marca la richiesta come bloccata, senza persistere il contenuto del messaggio o gli allegati.
+  + Il sistema registra l'evento di blocco nei log applicativi riportandone i soli metadati.
+- *Scenari alternativi:*
+  - Tentativo di riconoscimento avanzato del mittente: se il mittente non è censito in anagrafica e la funzionalità opzionale di riconoscimento avanzato è attiva, il sistema attiva UC103.
+  - Invio risposta automatica di errore al mittente: solo qualora venga abilitata la funzionalità opzionale di notifica automatica al mittente, il sistema attiva l'estensione UC99 sullo stesso canale di arrivo.
+  - Errore tecnico durante la registrazione del log: se il sistema incontra un errore nella scrittura del log, il sistema segnala l'errore interno di logging sulla dashboard amministrativa senza bloccare né elaborare la richiesta.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC103 - Riconoscimento avanzato di mittente non censito.
+  - UC99 - Invio risposta di errore al mittente.
+- *Specializzazioni:* -
+
+=== UC56 - Richiesta duplicata
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* -
+- *Precondizioni:*
+  - Il canale di ingresso ha reso disponibile un messaggio (rilevato dal polling periodico per e-mail o notificato via webhook per WhatsApp).
+  - Il sistema ha rilevato che il messaggio corrisponde a una richiesta già acquisita in precedenza, in base allo stesso identificativo univoco oppure allo stesso contenuto inviato dal medesimo mittente a breve distanza temporale.
+- *Postcondizioni:*
+  - La richiesta duplicata viene scartata e non viene salvata come nuova richiesta né elaborata nuovamente dalla pipeline.
+  - I dati e lo stato della richiesta originale già acquisita rimangono inalterati.
+  - L'evento di scarto per duplicazione è registrato nei log di sistema (UC79).
+- *Trigger:* durante l'acquisizione di un nuovo messaggio, la verifica di duplicazione rileva una corrispondenza con una richiesta già presente nel sistema.
+- *Scenario principale:*
+  + Il sistema confronta l'identificativo univoco del messaggio (e l'impronta del contenuto associata al mittente in una finestra temporale ravvicinata) con le richieste già acquisite, rilevando un duplicato.
+  + Il sistema interrompe immediatamente l'acquisizione del messaggio, evitando di generare una nuova richiesta nel database e di avviare le fasi successive della pipeline.
+  + Il sistema registra nei log applicativi l'evento di una richiesta duplicata scartata, includendo i metadati inerenti (UC79).
+- *Scenari alternativi:*
+  - Richiesta originale ancora in stato di elaborazione: se la richiesta corrispondente risulta attualmente in elaborazione, il sistema scarta comunque il messaggio duplicato al passo 2 per prevenire elaborazioni concorrenti.
+  - Errore tecnico durante la registrazione del log: se il sistema incontra un errore nella scrittura del log, il sistema segnala l'errore interno di logging sulla dashboard amministrativa senza avviare l'elaborazione del messaggio duplicato.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC57 - Trascrizione di nota vocale
+- *#G("Attore") principale:* Canale esterno (WhatsApp)
+- *Attori secondari:* Servizio #G("STT (Speech-to-Text)")
+- *Precondizioni:*
+  - Un messaggio contenente una nota vocale derivante dall'app WhatsApp è stato acquisito (UC54) e ha superato il filtro sicurezza e duplicazione.
+  - La richiesta si trova in stato di elaborazione.
+  - Il motore STT configurato è abilitato nel sistema.
+- *Postcondizioni:*
+  - Il contenuto audio è stato trascritto in formato testuale.
+  - Il testo trascritto è associato alla richiesta corrente e salvato in forma protetta, pronto per essere elaborato dal servizio di LLM, nonché consultato nel dettaglio della richiesta (UC82).
+  - La richiesta rimane nello stato di elaborazione e l'avvenuta trascrizione è registrata nei log di sistema (UC79).
+- *Trigger:* durante la fase di estrazione dei contenuti multimodali della pipeline, il sistema rileva che la richiesta acquisita contiene una nota vocale da convertire in testo.
+- *Scenario principale:*
+  + Il sistema individua la nota vocale associata alla richiesta in stato di elaborazione.
+  + Il sistema verifica che la dimensione dell'audio rispetti i vincoli supportati.
+  + Il sistema invia il flusso audio al motore STT configurato, specificando gli eventuali parametri di elaborazione previsti (e.g. lingua italiana).
+  + Il sistema ottiene il testo trascritto e lo unisce in modo strutturato all'eventuale testo già estratto dal corpo del messaggio (UC53).
+  + Il sistema salva la trascrizione associandola alla richiesta (in forma protetta) e registra il completamento della fase di trascrizione nei log applicativi (UC79).
+- *Scenari alternativi:*
+  - Motore STT non disponibile, errore tecnico o timeout: se il servizio STT esterno non è raggiungibile, va in timeout o restituisce un errore tecnico, il sistema attiva UC58.
+  - Nota vocale muta, corrotta o incomprensibile: se l'audio è danneggiato, privo di parlato riconoscibile o produce una trascrizione vuota/non utilizzabile, il sistema attiva UC58.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC58 - Trascrizione non riuscita.
+- *Specializzazioni:* -
+
+=== UC58 - Trascrizione non riuscita
+- *#G("Attore") principale:* Canale esterno (WhatsApp)
+- *Attori secondari:* Servizio #G("STT (Speech-to-Text)")
+- *Precondizioni:*
+  - UC57 è stato avviato per una richiesta in stato di elaborazione proveniente da un mittente già riconosciuto e autorizzato (UC52).
+  - L'elaborazione STT non ha avuto successo a causa di un'indisponibilità/timeout/errore tecnico del motore STT oppure di un audio corrotto, muto o incomprensibile.
+- *Postcondizioni:*
+  - La trascrizione dell'audio non è disponibile e la richiesta non viene inoltrata ai sistemi target con i dati completi.
+  - Lo stato della richiesta è registrato in errore, conservando il riferimento al messaggio e all'audio originale per eventuale consultazione (UC82) o rielaborazione (UC83).
+  - L'evento di errore e la causa specifica sono registrati nei log di sistema (UC79) e resi visibili nella dashboard amministrativa.
+- *Trigger:* durante UC57, il motore STT restituisce un errore o va in timeout, oppure l'elaborazione produce un testo vuoto/non valido per audio corrotto o incomprensibile.
+- *Scenario principale:*
+  + Il sistema interrompe la procedura di trascrizione avviata in UC57, evitando di inviare un contenuto audio mancante all'elaborazione semantica (UC64).
+  + Il sistema aggiorna lo stato della richiesta impostandolo su errore e mantiene i riferimenti al contenuto originale acquisito.
+  + Il sistema registra nei log applicativi l'evento di errore di trascrizione con i metadati necessari, rendendolo consultabile dall'interfaccia amministrativa.
+- *Scenari alternativi:*
+  - Invio risposta automatica di errore al mittente: qualora la funzionalità opzionale di risposta automatica al mittente sia abilitata e il fallimento sia dovuto a nota vocale corrotta o incomprensibile, il sistema attiva UC99 sullo stesso canale di ricezione.
+  - Errore tecnico durante il salvataggio dello stato o la registrazione del log: se fallisce la persistenza su database dello stato o la scrittura del log, il sistema registra un errore critico sul log, garantendo che la richiesta non venga inoltrata in modo parziale ai sistemi target.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC99 - Invio risposta di errore al mittente.
+- *Specializzazioni:* -
+
+=== UC59 - Estrazione testo da un'immagine (#G("OCR (Optical Character Recognition)"))
+- *#G("Attore") principale:* Canale esterno (e-mail)
+- *Attori secondari:* Servizio OCR
+- *Precondizioni:*
+  - Una richiesta contenente almeno un allegato immagine (e.g. JPG o PNG) oppure un'immagine di pagina estratta da un documento PDF scansionato (UC60) è stata acquisita (UC54) e ha superato il filtro di sicurezza e duplicazione (UC52, UC55 e UC56).
+  - La richiesta si trova nello stato di elaborazione.
+  - Il motore OCR configurato è abilitato nel sistema.
+- *Postcondizioni:*
+  - Il testo presente nell'immagine o scansione è stato estratto tramite tecnologia OCR.
+  - Il testo estratto è associato alla richiesta corrente e salvato in forma protetta, pronto per essere combinato con eventuale testo del corpo messaggio ed elaborato dal servizio OCR, nonché consultato nel dettaglio della richiesta (UC82).
+  - La richiesta rimane nello stato di elaborazione e l'avvenuta estrazione è tracciata nei log applicativi (UC79).
+- *Trigger:* durante la fase di estrazione dei contenuti multimodali della pipeline, il sistema rileva un allegato immagine (oppure una pagina PDF scansionata in UC60) da sottoporre a riconoscimento ottico dei caratteri.
+- *Scenario principale:*
+  + Il sistema individua l'allegato immagine (o l'immagine di pagina estratta in UC60) associato alla richiesta in stato di elaborazione.
+  + Il sistema verifica che il formato del file (e.g. JPG o PNG) e la sua dimensione rispettino i vincoli configurati.
+  + Il sistema applica eventuali operazioni preliminari di normalizzazione dell'immagine e la elabora mediante il motore OCR configurato.
+  + Il sistema riceve il testo estratto dall'OCR e lo integra in modo ordinato con l'eventuale testo già acquisito dal corpo del messaggio (UC53) o da altri allegati.
+  + Il sistema salva il testo estratto associandolo alla richiesta (in forma protetta) e registra il completamento dell'estrazione OCR nei log di sistema (UC79).
+- *Scenari alternativi:*
+  - Formato immagine non supportato o dimensione eccessiva: se il file immagine presenta un formato non supportato oppure supera la dimensione massima consentita, il sistema non esegue il motore OCR e attiva UC62 e UC63.
+  - Motore OCR non disponibile, errore tecnico o timeout: se il servizio OCR esterno non è raggiungibile, va in timeout o il modulo genera un errore tecnico, il sistema registra l'errore nei log (UC79) e aggiorna lo stato della richiesta in errore.
+  - Immagine corrotta, illeggibile o privo di testo riconoscibile: se il file immagine è danneggiato o il motore OCR non estrae alcun testo leggibile:
+    - se la richiesta contiene già un corpo testuale valido (UC53) o altri allegati estratti con successo, il sistema registra nei log l'avviso sull'immagine non leggibile (UC79) e prosegue l'elaborazione sul contenuto disponibile;
+    - se l'immagine era l'unica fonte informativa utile della richiesta, il sistema imposta lo stato su errore, registra l'errore nei log (UC79) ed eventualmente attiva UC99.
+  - Presenza di più immagini o pagine scansionate: se la richiesta contiene più allegati immagine (o più pagine scansionate di un PDF), il sistema ripete i passi 2-4 per ciascuna immagine valida e concatena ordinatamente i testi estratti nella stessa richiesta.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC62 - Formato allegato non supportato.
+  - UC63 - Dimensione allegato eccessiva.
+  - UC99 - Invio risposta di errore al mittente.
+- *Specializzazioni:* -
+
+=== UC60 - Estrazione testo da documento PDF
+- *#G("Attore") principale:* Canale esterno (e-mail)
+- *Attori secondari:* -
+- *Precondizioni:*
+  - Una richiesta contenente almeno un allegato in formato PDF è stata acquisita (UC54) e ha superato il filtro di sicurezza e duplicazione (UC52, UC55 e UC56).
+  - La richiesta si trova nello stato di elaborazione.
+- *Postcondizioni:*
+  - Il contenuto testuale del documento PDF è stato estratto, avvalendosi eventualmente di UC59 in caso di documento scansionato.
+  - Il testo estratto e il documento PDF originale sono associati alla richiesta e salvati in forma protetta, pronti per l'elaborazione semantica tramite servizio #G("LLM (Large Language Model)") e per la consultazione nel dettaglio richiesta (UC82).
+  - La richiesta rimane nello stato di elaborazione e l'avvenuta estrazione è registrata nei log di sistema (UC79).
+- *Trigger:* durante la fase di estrazione dei contenuti multimodali della pipeline, il sistema rileva un allegato PDF da cui estrarre il testo.
+- *Scenario principale:*
+  + Il sistema individua l'allegato in formato PDF associato alla richiesta in stato di elaborazione.
+  + Il sistema verifica che il file sia un documento PDF integro/valido e che la sua dimensione rispetti il limite massimo configurato.
+  + Il sistema analizza il contenuto del PDF ed estrae il testo digitale nativo presente nelle pagine del documento, rispettandone l'ordine.
+  + Il sistema verifica che il testo estratto sia significativo e lo integra in modo ordinato con l'eventuale testo già estratto dal corpo del messaggio (UC53) o da altri allegati.
+  + Il sistema salva il testo estratto e conserva l'allegato PDF originale in forma protetta, registrando il completamento dell'estrazione nei log applicativi (UC79).
+- *Scenari alternativi:*
+  - File non valido o dimensione eccessiva: se l'allegato non è un file PDF valido (e.g. estensione incoerente o formato non supportato) oppure supera la dimensione massima consentita, il sistema non avvia l'estrazione e attiva rispettivamente UC62 e UC63.
+  - PDF scansionato o ibrido (privo di testo digitale nativo su una o più pagine): se il parser rileva che il PDF (in tutto o in parte) è composto da immagini scansionate prive di strato testuale estraibile, il sistema estrae le immagini delle pagine interessate e attiva UC59 per ricavarne il testo, proseguendo poi al passo 4.
+  - PDF corrotto, protetto da password o privo di testo estraibile: se il PDF risulta danneggiato, protetto da password o illeggibile anche tramite #G("OCR (Optical Character Recognition)"):
+    - se la richiesta contiene già un corpo testuale valido (UC53) o altri allegati estratti con successo, il sistema registra nei log l'avviso relativo al PDF non elaborabile (UC79) e prosegue l'elaborazione sul contenuto rimanente;
+    - se il PDF era l'unica fonte informativa utile della richiesta, il sistema aggiorna lo stato in errore, registra l'errore nei log (UC79) ed eventualmente attiva UC99.
+  - Presenza di più documenti PDF: se la richiesta contiene più allegati PDF, il sistema ripete i passi 2-4 per ciascun documento valido e concatena ordinatamente i testi estratti nella stessa richiesta.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC59 - Estrazione testo da immagine OCR.
+  - UC62 - Formato allegato non supportato.
+  - UC63 - Dimensione allegato eccessiva.
+  - UC99 - Invio risposta di errore al mittente.
+- *Specializzazioni:* -
+
+=== UC61 - Interpretazione visiva di etichette e cataloghi
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* Servizio OCR
+- *Precondizioni:*
+  - Una richiesta arrivata dal canale include un'immagine relativa a un'etichetta o a un catalogo, acquisita tramite UC54 con formato e dimensione validi.
+- *Postcondizioni:*
+  - Le informazioni visive estratte dall'etichetta o dal catalogo sono rese disponibili per l'elaborazione successiva (estrazione entità e mappatura articoli).
+- *Trigger:* arrivo/elaborazione di un'immagine di etichetta o catalogo estratta dalla richiesta del canale che fa attivare l'analisi visiva.
+- *Scenario principale:*
+  + Il flusso attivato dalla richiesta con allegato visivo invia l'immagine (etichetta o catalogo) al Servizio OCR.
+  + Il servizio OCR analizza l'immagine e interpreta elementi visivi, codici o descrizioni presenti su etichette e cataloghi.
+  + Il risultato dell'interpretazione visiva viene acquisito e passato ai servizi successivi (estrazione entità e mappatura codici articolo).
+- *Scenari alternativi:* 
+  - Interpretazione non riuscita: se il servizio di visione non riesce a interpretare l'immagine, l'errore viene registrato nei log e l'elaborazione prosegue.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC62 - Formato allegato non supportato
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* -
+- *Precondizioni:*
+  - Il canale ha fornito una richiesta con allegati e il sistema sta verificando/acquisendo gli allegati (UC54, UC59).
+- *Postcondizioni:*
+  - L'allegato con formato non supportato viene escluso dall'estrazione multimodale, l'anomalia viene registrata nei log e l'elaborazione del resto della richiesta prosegue senza interruzioni.
+- *Trigger:* rilevamento di un allegato con formato non supportato durante l'acquisizione avviata dalla richiesta sul canale. 
+- *Scenario principale:*  
+  + Durante la verifica degli allegati della richiesta (UC54, UC59), viene rilevato un file con formato non supportato.
+  + L'anomalia viene segnalata e registrata nei log.
+  + L'elaborazione del testo e degli eventuali allegati validi prosegue verso i servizi dedicati senza interrompere il flusso dell'elaborazione della richiesta.
+- *Scenari alternativi:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC63 - Dimensione allegato eccessiva
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* -
+- *Precondizioni:*
+  - Il canale ha fornito una richiesta con allegati e il sistema sta controllando gli allegati. (UC54,UC59)
+- *Postcondizioni:*
+  - L'allegato troppo grande viene escluso dall'elaborazione, l'anomalia è registrata nei log e l'analisi del restante della richiesta continua.
+- *Trigger:* rilevamento di un allegato che supera la dimensione massima consentita durante l'acquisizione avviata dalla richiesta sul canale.
+- *Scenario principale:*
+  + Durante il controllo degli allegati della richiesta (UC54, UC59), viene rilevato che un file supera la dimensione massima consentita.
+  + L'anomalia viene segnalata e registrata nei log.
+  + L'elaborazione del resto della richiesta prosegue verso i servizi dedicati senza bloccare il processo.
+- *Scenari alternativi:* - 
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC64 - Classificazione della tipologia di richiesta
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* Servizio #G("LLM (Large Language Model)")
+- *Precondizioni:*
+  - Una richiesta proveniente da un mittente riconosciuto ha completato le fasi di acquisizione ed eventuale estrazione multimodale (UC53, UC57, UC59, UC60).
+  - La richiesta dispone di un contenuto testuale utile su cui operare e si trova nello stato di elaborazione.
+  - Il servizio LLM configurato è attivo e collegato tramite interfaccia modulare.
+- *Postcondizioni:*
+  - Alla richiesta è stata assegnata una tipologia valida tra quelle supportate dal sistema (ordine d'acquisto, ticket di assistenza, prenotazione di appuntamento, opportunità commerciale, richiesta di documenti contabili ed eventuali altre tipologie configurate).
+  - In caso di più intenzioni nel testo, è mantenuta la sola intenzione principale mentre le secondarie risultano tracciate nei log.
+  - La richiesta rimane nello stato di elaborazione, pronta per l'estrazione delle entità (UC66) e la classificazione è registrata nei log (UC79).
+- *Trigger:* Al termine dell'acquisizione e dell'estrazione del testo dai contenuti multimodali, la pipeline avvia la fase di elaborazione semantica per classificare la richiesta.
+- *Scenario principale:*
+  + Il sistema assembla il testo complessivo della richiesta (corpo del messaggio ed eventuali testi estratti da audio, immagini o PDF), insieme all'elenco delle tipologie di richiesta riconosciute dal sistema.
+  + Il sistema avvia la richiesta di classificazione al servizio LLM attraverso l'interfaccia modulare.
+  + Il servizio LLM interpreta semanticamente il contenuto e restituisce la tipologia individuata tra quelle supportate (classificando come "ticket di assistenza" anche le e-mail semplici prive di altre intenzioni specifiche se configurato dall'amministratore aziendale) insieme al relativo livello di confidenza del modello.
+  + Il sistema verifica che la tipologia restituita appartenga all'insieme delle tipologie valide, la associa alla richiesta corrente (mantenuta in stato di elaborazione) unitamente al livello di confidenza e registra l'evento di classificazione nei log applicativi (UC79).
+- *Scenari alternativi:*
+  - Servizio LLM non disponibile, timeout o risposta malformata: se il servizio LLM non è raggiungibile, supera il timeout configurato oppure restituisce un output tecnicamente non interpretabile, il sistema imposta lo stato della richiesta in errore, registra l'errore nei log (UC79) e non procede verso UC66.
+  - Rilevamento di più intenzioni nel medesimo documento: se il servizio LLM individua più richieste o intenzioni distinte all'interno dello stesso testo, il sistema attiva UC72 per selezionare l'intenzione principale e registrare le secondarie nei log, proseguendo poi al passo 4 con la tipologia dell'intenzione principale.
+  - Tipologia non determinabile: se il servizio LLM non riesce a ricondurre il contenuto ad alcuna tipologia supportata (o la classificazione risulta ambigua/non valida), il sistema attiva UC65.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC65 - Tipologia non determinabile.
+  - UC72 - Richiesta con più intenzioni.
+- *Specializzazioni:* -
+
+=== UC65 - Tipologia non determinabile
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* -
+- *Precondizioni:*
+  - UC64 è stato avviato per una richiesta in stato di elaborazione proveniente da un mittente riconosciuto (UC52).
+  - Il servizio #G("LLM (Large Language Model)") ha completato l'analisi senza errori tecnici di comunicazione, ma non è riuscito a ricondurre il contenuto ad alcuna delle tipologie previste (o ha prodotto una classificazione ambigua/non valida) oppure restituisce una classificazione con livello di confidenza inferiore alla soglia minima accettabile (qualora configurata).
+- *Postcondizioni:*
+  - La richiesta non viene inoltrata automaticamente verso alcun applicativo target con una tipologia incerta o errata.
+  - Lo stato della richiesta è registrato in stato di errore (marcata come tipologia non elaborata per tipologia non determinabile), conservando il contenuto originale protetto per eventuale consultazione (UC82) o rielaborazione (UC83) ("ticket di assistenza" come opzione di default se abilitata dall'amministratore aziendale).
+  - L'evento e la motivazione sono registrati nei log di sistema (UC79) e resi visibili nella dashboard amministrativa.
+- *Trigger:* Durante UC64 il sistema rileva che la classificazione restituita dal servizio LLM non individua alcuna tipologia valida tra quelle configurate oppure restituisce una classificazione con livello di confidenza inferiore alla soglia minima accettabile (qualora configurata).
+- *Scenario principale:*
+  + Il sistema interrompe la procedura di elaborazione semantica avviata in UC64, impedendo il proseguimento verso l'estrazione delle entità (UC66) e l'esecuzione delle azioni automatiche.
+  + Il sistema conserva il riferimento e il contenuto originale della richiesta in forma protetta e ne aggiorna lo stato in errore (non elaborata per tipologia non determinabile).
+  + Il sistema registra l'evento nei log applicativi specificando i metadati necessari con motivazione (tipologia non determinabile) (UC79), rendendolo consultabile dall'amministratore aziendale.
+- *Scenari alternativi:*
+  - Applicazione della tipologia di ripiego su "ticket di assistenza": qualora la configurazione applicativa preveda il ticket di assistenza come tipologia di ripiego per richieste non classificabili, il sistema assegna alla richiesta la tipologia "ticket di assistenza", registra nei log il ricorso alla tipologia di ripiego (UC79) e prosegue verso UC66 per verificare la presenza dei dati minimi (passando comunque allo stato di errore solo qualora manchino i dati minimi del ticket).
+  - Invio alla coda di validazione manuale: qualora la funzionalità opzionale di validazione umana sia abilitata, anziché impostare lo stato in errore, il sistema registra lo stato da validare e accoda la richiesta affinché l'operatore possa assegnare manualmente la tipologia o scartarla.
+  - Invio risposta automatica di errore al mittente: qualora la funzionalità opzionale di notifica automatica al mittente sia abilitata e la richiesta non venga recuperata all'interno degli scenari alternativi precedenti, il sistema attiva UC99 sullo stesso canale di arrivo.
+  - Errore tecnico durante il salvataggio dello stato o del log: se fallisce la persistenza su database dello stato o la scrittura del log, il sistema emette un errore critico sul canale diagnostico di sistema, garantendo che la richiesta non venga inoltrata a sistemi target.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC99 - Invio risposta di errore al mittente
+- *Specializzazioni:* -
+
+=== UC66 - Estrazione delle entità
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* Servizio #G("LLM (Large Language Model)")
+- *Precondizioni:*
+  - La richiesta in stato di elaborazione proviene da un mittente riconosciuto e ha completato l'acquisizione e l'eventuale estrazione dei contenuti multimodali (UC53, UC57, UC59, UC60).
+  - UC64 ha assegnato alla richiesta una tipologia valida (riferita all'eventuale intenzione principale individuata in UC72).
+  - Il servizio LLM configurato e la definizione dei campi/entità attesi per la tipologia riconosciuta sono disponibili nel sistema.
+- *Postcondizioni:*
+  - Le entità rilevanti per la tipologia riconosciuta (relative alla sola intenzione principale) sono state estratte dal contenuto testuale tramite il servizio LLM.
+  - I valori estratti sono associati alla richiesta corrente (che permane in stato di elaborazione), pronti per l'eventuale mappatura su catalogo (UC67), la strutturazione secondo template #G("JSON (JavaScript Object Notation)") (UC69) e la validazione rispetto allo schema (UC70).
+  - L'avvenuta estrazione delle entità è registrata nei log applicativi (UC79).
+- *Trigger:* Al termine della classificazione della tipologia (UC64), la pipeline avvia l'estrazione delle entità rilevanti dal testo della richiesta.
+- *Scenario principale:*
+  + Il sistema recupera la tipologia assegnata in UC64, l'elenco delle entità attese per tale tipologia e il testo completo della richiesta.
+  + Il sistema invia il contenuto testuale e la specifica delle entità da individuare al servizio LLM mediante l'interfaccia modulare.
+  + Il servizio LLM analizza il testo non strutturato (gestendo linguaggio informale, abbreviazioni e codici parziali) ed estrae i valori delle entità pertinenti alla tipologia riconosciuta (e.g. articoli e quantità per gli ordini, descrizione del problema per i ticket, data/ora per gli appuntamenti, prodotto/servizio per le opportunità e tipo di documento per i documenti contabili), fornendo per ciascuna elaborazione il livello di confidenza associato.
+  + Il sistema acquisisce le entità estratte e il relativo livello di confidenza restituiti dal servizio LLM, le associa alla richiesta corrente (in stato di elaborazione) e registra il completamento dell'estrazione nei log applicativi (UC79).
+- *Scenari alternativi:*
+  - Servizio LLM non disponibile, timeout o output non interpretabile: se il servizio LLM non è raggiungibile, supera il timeout configurato oppure restituisce un risultato tecnicamente malformato o non utilizzabile, il sistema aggiorna lo stato della richiesta in errore, registra l'errore nei log (UC79) e non prosegue verso UC69 e UC70.
+  - Estrazione parziale o mancata individuazione di alcune entità: se il servizio LLM completa l'elaborazione ma non individua dal testo uno o più campi attesi (o restituisce valori incerti), il sistema acquisisce comunque le entità rilevate e prosegue verso la strutturazione e validazione (UC69 e UC70), demandando a UC70 e UC71 la rilevazione formale di eventuali dati incompleti e all'eventuale coda da validare (se attiva la validazione umana).
+  - Errore tecnico durante il salvataggio delle entità o del log: se fallisce la persistenza su database dei dati estratti o la scrittura nel log, il sistema imposta lo stato in errore ed emette un errore critico nel sistema di diagnostica, impedendo l'inoltro della richiesta ai sistemi target.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
 - *Estensioni:* -
 - *Specializzazioni:* -
