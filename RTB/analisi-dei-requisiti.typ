@@ -4,11 +4,12 @@
   titolo: "Analisi dei Requisiti",
   status: "Da approvare", // Oppure "Approvato"
   utilizzo: "Interno", // Oppure "Esterno"
-  redazione: ("Corrado Bacco", "Gianluca Brotto", "Thomas Morettin", "Filippo De Guio", "Matteo De Col", "Gianluca Bacco"),
+  redazione: ("Corrado Bacco", "Gianluca Brotto", "Thomas Morettin", "Filippo De Guio", "Matteo De Col", "Gianluca Bacco", "Samuele Gobbi"),
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin"),
   approvazione: " ",
   changelog: (
-    (ver: "0.13.0", data: "2026-12-04", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso da UC70 a UC74."),
+    (ver: "0.14.0", data: "2026-12-03", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso da UC91 a UC95."),
+    (ver: "0.13.0", data: "2026-12-03", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso da UC70 a UC74."),
     (ver: "0.12.1", data: "2026-12-03", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore da UC67 a UC69."),
     (ver: "0.12.0", data: "2026-12-03", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso da UC82 a UC84."),
     (ver: "0.11.0", data: "2026-12-02", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC67 a UC69."),
@@ -1979,6 +1980,146 @@ Quelli individuati sono:
 - *Scenari alternativi:*
   - Nuovo fallimento dell'azione: se la chiamata verso il sistema gestionale di destinazione o l'invio della notifica non riesce nuovamente, il sistema mantiene l'azione nello stato di errore, aggiorna il dettaglio dell'errore nei log e mostra una notifica di fallimento all'Amministratore aziendale.
   - Regola di azione non più disponibile: se la regola associata all'azione è stata eliminata o resa non valida, il sistema blocca la riesecuzione e segnala il problema all'Amministratore aziendale.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC91 - Visualizzazione coda richieste da validare
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Operatore è autenticato nel sistema e appartiene a uno specifico #G("Tenant").
+  - L'Operatore si trova nella schermata principale dell'interfaccia web di AIRA.
+  - Esistono richieste la cui elaborazione automatica ha prodotto un grado di confidenza inferiore alla soglia configurata per il Tenant, risultando pertanto nello stato "Da validare".
+- *Postcondizioni:*
+  - Il sistema mostra all'Operatore la coda delle richieste da validare appartenenti al proprio Tenant.
+- *Trigger:* l'Operatore accede alla sezione dedicata alle richieste da validare.
+- *Scenario principale:*
+  + L'Operatore accede alla sezione delle richieste in attesa di validazione.
+  + Il sistema recupera le richieste nello stato "Da validare" associate al Tenant dell'Operatore.
+  + Il sistema visualizza la coda delle richieste da validare mostrandone le informazioni principali (identificativo, canale di provenienza, mittente, data e ora di ricezione, categoria suggerita e grado di confidenza).
+- *Scenari alternativi:*
+  - Coda vuota: se non sono presenti richieste "Da validare" per il Tenant, il sistema visualizza un messaggio informativo che indica l'assenza di richieste.
+  - Errore nel recupero delle richieste: se si verifica un errore interno durante il caricamento della coda, il sistema mostra un messaggio di errore informativo.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC92 - Visualizzazione richiesta da validare
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Operatore è autenticato nel sistema e appartiene a uno specifico #G("Tenant").
+  - L'Operatore sta visualizzando la coda delle richieste in attesa di revisione manuale per bassa confidenza (UC91).
+  - Esiste almeno una richiesta da validare.
+- *Postcondizioni:*
+  - La richiesta selezionata viene visualizzata nell'interfaccia utente assieme a tutti i suoi dettagli (metadati estratti, contenuto originale, proposta di categorizzazione elaborato dal motore AI).
+- *Trigger:* l'Operatore seleziona una specifica richiesta dalla coda delle richieste da validare.
+- *Scenario principale:*
+  + L'Operatore seleziona una richiesta dall'elenco delle richieste da validare (UC91).
+  + Il sistema recupera i dati associati alla richiesta selezionata.
+  + Il sistema visualizza le informazioni generali della richiesta (e.g. identificativo, canale di provenienza, mittente, data e ora di ricezione).
+  + Il sistema visualizza il contenuto elaborato della richiesta (testo della e-mail, trascrizione #G("Speech-to-Text") o testo estratto tramite #G("OCR (Optical Character Recognition)")) e l'eventuale allegato multimediale originale (file audio o immagine).
+  + Il sistema visualizza l'esito dell'elaborazione semantica (categoria suggerita, entità estratte, livello di confidenza e azione di destinazione proposta)
+- *Scenari alternativi:*
+  - Richiesta non più disponibile: se la richiesta selezionata è già stata validata o presa in carico da un altro operatore o rimossa prima del caricamento, il sistema notifica l'Operatore e aggiorna la coda.
+  - Errore nel recupero dei dati: se si verifica un errore durante il recupero dei dettagli della richiesta, il sistema mostra un messaggio di errore informativo.
+  - Assenza di allegati multimediali: se la richiesta è di carattere puramente testuale, il sistema omette l'anteprima dell'immagine o del file audio.
+- *Inclusioni:* -
+- *Estensioni:* 
+  - UC93 - Modifica dati estratti
+  - UC94 - Approvazione richiesta
+  - UC95 - Scarto richiesta
+- *Specializzazioni:* -
+
+=== UC93 - Modifica dei dati estratti
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Operatore è autenticato nel sistema e appartiene a uno specifico #G("Tenant").
+  - L'Operatore sta visualizzando il dettaglio di una richiesta in attesa di validazione (UC92).
+- *Postcondizioni:*
+  - I dati modificati dall'Operatore vengono salvati nel sistema e associati alla richiesta, che rimane disponibile per l'approvazione finale.
+  - Il sistema registra l'evento di modifica nei log applicativi (UC79).
+- *Trigger:* l'Operatore avvia la modifica dei dati estratti della richiesta visualizzata.
+- *Scenario principale:*
+  + L'Operatore richiede la modifica dei dati estratti della richiesta.
+  + Il sistema rende modificabili i campi relativi all'elaborazione (e.g. testo estratto/trascritto, categoria assegnata, entità identificate e azione di destinazione).
+  + L'Operatore modifica uno o più campi e conferma il salvataggio delle modifiche.
+  + Il sistema verifica la validità dei dati inseriti dall'Operatore.
+  + Il sistema aggiorna i dati persistiti della richiesta e mostra i valori aggiornati della richiesta.
+- *Scenari alternativi:*
+  - Dati non validi: se l'Operatore inserisce valori non conformi ai vincoli dello schema, il sistema mostra un messaggio di errore e richiede la correzione prima del salvataggio.
+  - Annullamento della modifica: se l'Operatore annulla la modifica prima del salvataggio, il sistema scarta le modifiche non salvate e mantiene i valori precedenti.
+  - Errore durante il salvataggio: se si verifica un errore interno durante il salvataggio dei dati modificati, il sistema notifica l'Operatore e mantiene i dati precedenti.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC94 - Approvazione richiesta
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* Sistema target esterno (e.g. #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"))
+- *Precondizioni:*
+  - L'Operatore è autenticato nel sistema e appartiene a uno specifico #G("Tenant").
+  - L'Operatore sta visualizzando il dettaglio di una richiesta in attesa di validazione (UC92).
+- *Postcondizioni:*
+  - Lo stato della richiesta viene aggiornato in "Approvata" nel sistema di persistenza.
+  - Il sistema inoltra la richiesta ed esegue le azioni configurate verso il sistema target esterno.
+  - L'operazione viene registrata nei log applicativi (UC79) con l'identificativo dell'Operatore che ha effettuato la validazione.
+- *Trigger:* l'Operatore approva la richiesta visualizzata.
+- *Scenario principale:*
+  + L'Operatore approva la richiesta visualizzata.
+  + Il sistema aggiorna lo stato della richiesta in "Approvata" e registra l'Operatore che ha effettuato la validazione.
+  + Il sistema avvia l'esecuzione dell'azione di destinazione configurata ed inoltra il payload strutturato al sistema target esterno.
+  + Il sistema target esterno conferma la ricezione ed elaborazione della richiesta.
+  + Il sistema notifica all'Operatore l'avvenuta approvazione e rimuove la richiesta dalla coda delle richieste in attesa di validazione.
+- *Scenari alternativi:*
+  - Errore di comunicazione con il sistema target: se l'inoltro della richiesta al sistema target fallisce, il sistema registra l'errore nei log, imposta la richiesta in uno stato di errore di consegna e notifica l'anomalia all'Operatore.
+  - Richiesta già gestita: se la richiesta è stata approvata o scartata da un altro operatore, il sistema annulla l'operazione, informa l'Operatore e aggiorna lo stato visualizzato.
+  - Errore interno di persistenza: se si verifica un errore durante l'aggiornamento dello stato nel #G("Database"), il sistema annulla l'inoltro verso il target esterno e mostra un messaggio di errore all'Operatore.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC95 - Scarto richiesta
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Operatore è autenticato nel sistema e appartiene a uno specifico #G("Tenant").
+  - L'Operatore sta visualizzando il dettaglio di una richiesta in attesa di validazione (UC92).
+- *Postcondizioni:*
+  - Lo stato della richiesta viene aggiornato in "Scartata" nel sistema di persistenza, senza effettuare alcun inoltro verso i sistemi target esterni.
+  - La motivazione dello scarto e l'identificativo dell'Operatore vengono registrati nei log applicativi (UC79).
+  - La richiesta viene rimossa dalla coda delle richieste in attesa di validazione.
+- *Trigger:* l'Operatore avvia la procedura di scarto della richiesta.
+- *Scenario principale:*
+  + L'Operatore avvia la procedura di scarto della richiesta.
+  + L'Operatore fornisce una motivazione per lo scarto della richiesta (UC95.1).
+  + Il sistema aggiorna lo stato della richiesta in "Scartata", associandovi la motivazione fornita e l'identificativo dell'Operatore.
+  + Il sistema notifica all'Operatore l'avvenuto scarto e rimuove la richiesta dalla coda delle richieste in attesa di validazione.
+- *Scenari alternativi:*
+  - Annullamento dello scarto: se l'Operatore annulla l'operazione prima della conferma, il sistema interrompe la procedura mantenendo la richiesta nello stato "Da validare".
+  - Richiesta già gestita: se la richiesta è stata approvata o scartata da un altro operatore, il sistema annulla l'operazione, informa l'Operatore e aggiorna lo stato visualizzato.
+  - Errore interno di persistenza: se si verifica un errore durante l'aggiornamento dello stato nel #G("Database"), il sistema annulla l'inoltro verso il target esterno e mostra un messaggio di errore all'Operatore.
+- *Inclusioni:*
+  - UC95.1 - Inserimento motivazione scarto
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC95.1 - Inserimento motivazione scarto
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Operatore ha avviato la procedura di scarto di una richiesta (UC95).
+- *Postcondizioni:*
+  - Il sistema acquisisce e valida una motivazione non vuota per lo scarto della richiesta.
+- *Trigger:* Il sistema richiede all'Operatore di specificare la causa dello scarto.
+- *Scenario principale:*
+  + Il sistema richiede all'Operatore la possibilità di specificare la motivazione dello scarto.
+  + L'Operatore inserisce la motivazione e conferma.
+  + Il sistema verifica che la motivazione sia stata compilata correttamente e la restituisce al flusso principale dell'operazione di scarto.
+- *Scenari alternativi:*
+  - Motivazione mancante o non valida: se l'Operatore tenta di confermare lo scarto senza aver fornito una motivazione valida (e.g. campo vuoto), il sistema blocca la conferma e chiede nuovamente la compilazione del campo.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
