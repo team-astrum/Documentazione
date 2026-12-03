@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin"),
   approvazione: " ",
   changelog: (
+    (ver: "0.12.0", data: "2026-12-03", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso da UC82 a UC84."),
     (ver: "0.11.0", data: "2026-12-02", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC67 a UC69."),
     (ver: "0.10.7", data: "2026-12-01", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Ulteriori modifiche suggerite dal verificatore."),
     (ver: "0.10.6", data: "2026-12-01", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Correzione UC19"),
@@ -1136,7 +1137,7 @@ Quelli individuati sono:
 - *Estensioni:* UC50
 - *Specializzazioni:* -
 
-=== UC48.1 - Ricezione richiesta testuale via mail
+==== UC48.1 - Ricezione richiesta testuale via mail
 - *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale Mail
 - *Precondizioni:*
@@ -1154,25 +1155,6 @@ Quelli individuati sono:
   - Corpo testuale vuoto: Il mittente omette il testo nel corpo del messaggio e procede all'invio con uno o più allegati (UC50).
 - *Inclusioni:* -
 - *Estensioni:* UC50
-- *Specializzazioni:* -
-
-=== UC50 - Ricezione allegati alla richiesta via mail
-- *#G("Attore") principale:* Mittente
-- *Attori secondari:* Canale Mail
-- *Precondizioni:*
-  - Esiste almeno un canale e-mail configurato e attivo nel sistema.
-  - Il mittente ha predisposto uno o più file da allegare alla mail (es. PDF, immagini, documenti).
-- *Postcondizioni:*
-  - I file allegati sono recapitatati insieme al messaggio mail sulla casella monitorata, pronti per l'acquisizione e l'estrazione da parte dell'applicativo.
-- *Trigger:* il mittente associa uno o più file allegati alla mail di richiesta prima dell'invio.
-- *Scenario principale:*
-  + Durante la composizione della mail verso la casella monitorata, il mittente seleziona uno o più file dal proprio dispositivo e li allega al messaggio.
-  + Il mittente invia la mail (con o senza testo nel corpo del messaggio).
-  + Il canale mail riceve il messaggio completo di allegati e lo rende disponibile nell'applicativo.
-- *Scenari alternativi:* 
-  - Nessun allegato presente: Il mittente invia la mail contenente esclusivamente il testo (UC48.1).
-- *Inclusioni:* -
-- *Estensioni:* -
 - *Specializzazioni:* -
 
 === UC49 - Ricezione richiesta via WhatsApp
@@ -1193,7 +1175,7 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC49.1 - Ricezione richiesta testuale via WhatsApp
+==== UC49.1 - Ricezione richiesta testuale via WhatsApp
 - *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale WhatsApp
 - *Precondizioni:*
@@ -1211,7 +1193,7 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC49.2 - Ricezione richiesta vocale via WhatsApp
+==== UC49.2 - Ricezione richiesta vocale via WhatsApp
 - *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale WhatsApp
 - *Precondizioni:*
@@ -1229,7 +1211,7 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC49.3 - Ricezione allegati alla richiesta via WhatsApp
+==== UC49.3 - Ricezione allegati alla richiesta via WhatsApp
 - *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale WhatsApp
 - *Precondizioni:*
@@ -1243,6 +1225,25 @@ Quelli individuati sono:
   + Il mittente allega il file multimediale/immagine e invia il messaggio.
   + Il canale WhatsApp riceve l'allegato e lo notifica/inoltra all'applicativo.
 - *Scenari alternativi:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC50 - Ricezione allegati alla richiesta via mail
+- *#G("Attore") principale:* Mittente
+- *Attori secondari:* Canale Mail
+- *Precondizioni:*
+  - Esiste almeno un canale e-mail configurato e attivo nel sistema.
+  - Il mittente ha predisposto uno o più file da allegare alla mail (es. PDF, immagini, documenti).
+- *Postcondizioni:*
+  - I file allegati sono recapitatati insieme al messaggio mail sulla casella monitorata, pronti per l'acquisizione e l'estrazione da parte dell'applicativo.
+- *Trigger:* il mittente associa uno o più file allegati alla mail di richiesta prima dell'invio.
+- *Scenario principale:*
+  + Durante la composizione della mail verso la casella monitorata, il mittente seleziona uno o più file dal proprio dispositivo e li allega al messaggio.
+  + Il mittente invia la mail (con o senza testo nel corpo del messaggio).
+  + Il canale mail riceve il messaggio completo di allegati e lo rende disponibile nell'applicativo.
+- *Scenari alternativi:* 
+  - Nessun allegato presente: Il mittente invia la mail contenente esclusivamente il testo (UC48.1).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -1686,6 +1687,157 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
+=== UC82 - Visualizzazione dettaglio richiesta
+- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nel sistema e appartiene a uno specifico #G("tenant").
+  - L'utente sta visualizzando la lista delle richieste elaborate relative al proprio tenant (UC80).
+  - Esiste almeno una richiesta elaborata (o in elaborazione) nel database per il tenant corrente.
+- *Postcondizioni:*
+  - Il sistema mostra all'utente la vista completa di dettaglio della richiesta selezionata, comprensiva di contenuto originale, testo estratto, dati strutturati, azioni eseguite ed eventuali allegati.
+- *Trigger:* l'utente seleziona una specifica richiesta dalla lista delle richieste elaborate.
+- *Scenario principale:*
+  + L'utente clicca su una richiesta presente nella lista delle richieste (UC80).
+  + Il sistema recupera dal database i dati associati alla richiesta selezionata, verificando che appartenga al tenant dell'utente.
+  + Il sistema visualizza i metadati principali della richiesta (data di ricezione, canale, mittente, tipologia e stato).
+  + Il sistema visualizza il contenuto originale del messaggio (UC82.1), il testo estratto (UC82.2), i dati strutturati in formato JSON (UC82.3), l'elenco delle azioni eseguite con il relativo esito (UC82.4) e la sezione degli eventuali allegati originali (UC82.5).
+- *Scenari alternativi:*
+  - Richiesta priva di allegati: la sezione dedicata agli allegati originali (UC82.5) indica l'assenza di file allegati alla richiesta.
+  - Elaborazione non completata o in errore: qualora la pipeline si sia interrotta prima dell'estrazione o della strutturazione, le relative sezioni (UC82.2, UC82.3, UC82.4) mostrano uno stato vuoto o il dettaglio dell'errore riscontrato.
+- *Inclusioni:* UC82.1, UC82.2, UC82.3, UC82.4, UC82.5
+- *Estensioni:* -
+- *Specializzazioni:* -
 
+==== UC82.1 - Visualizzazione contenuto originale della richiesta
+- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente ha aperto la schermata di dettaglio di una richiesta (UC82).
+- *Postcondizioni:*
+  - L'utente visualizza il contenuto originale della richiesta così come acquisito dal canale di ingresso.
+- *Trigger:* caricamento della vista di dettaglio della richiesta (UC82).
+- *Scenario principale:*
+  + Il sistema recupera il contenuto originale associato alla richiesta (testo dell'e-mail o del messaggio WhatsApp).
+  + Il sistema mostra il contenuto originale in modalità di sola lettura all'interno della sezione dedicata.
+- *Scenari alternativi:*
+  - Richiesta esclusivamente vocale o con soli allegati: il sistema segnala l'assenza di un corpo testuale originale e rimanda alla sezione degli allegati o del testo trascritto.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
 
+==== UC82.2 - Visualizzazione testo estratto
+- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente ha aperto la schermata di dettaglio di una richiesta (UC82).
+- *Postcondizioni:*
+  - L'utente visualizza il testo estratto dalla richiesta tramite i processi di acquisizione, trascrizione audio (#G("STT")) o riconoscimento ottico (#G("OCR")).
+- *Trigger:* caricamento della vista di dettaglio della richiesta (UC82).
+- *Scenario principale:*
+  + Il sistema recupera il testo normalizzato ed estratto durante la pipeline di elaborazione della richiesta.
+  + Il sistema visualizza il testo estratto in modalità di sola lettura nella sezione dedicata.
+- *Scenari alternativi:*
+  - Estrazione non disponibile: se la fase di estrazione non è ancora stata eseguita o è fallita, il sistema informa l'utente che non è presente alcun testo estratto.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
 
+==== UC82.3 - Visualizzazione dati strutturati (JSON)
+- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente ha aperto la schermata di dettaglio di una richiesta (UC82).
+- *Postcondizioni:*
+  - L'utente visualizza i dati strutturati estratti dal servizio #G("LLM") in formato JSON secondo il template della tipologia rilevata.
+- *Trigger:* caricamento della vista di dettaglio della richiesta (UC82).
+- *Scenario principale:*
+  + Il sistema recupera il payload JSON generato durante la fase di strutturazione della richiesta.
+  + Il sistema renderizza i dati strutturati in formato leggibile e indentato all'interno della sezione dedicata.
+- *Scenari alternativi:*
+  - Dati strutturati non disponibili: se la richiesta è stata scartata o l'elaborazione semantica è fallita, il sistema segnala l'assenza del payload strutturato.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC82.4 - Visualizzazione azioni eseguite ed esito
+- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente ha aperto la schermata di dettaglio di una richiesta (UC82).
+- *Postcondizioni:*
+  - L'utente visualizza l'elenco delle azioni automatiche eseguite dal sistema per la richiesta selezionata e il relativo esito.
+- *Trigger:* caricamento della vista di dettaglio della richiesta (UC82).
+- *Scenario principale:*
+  + Il sistema recupera lo storico delle azioni associate alla richiesta (regola applicata, tipologia di azione, timestamp di esecuzione, esito ed eventuale codice di risposta o messaggio di errore).
+  + Il sistema mostra l'elenco cronologico delle azioni eseguite e il loro stato nella sezione dedicata.
+- *Scenari alternativi:*
+  - Nessuna azione eseguita: se per la richiesta non è ancora stata avviata alcuna azione, il sistema indica che non risultano azioni eseguite.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC82.5 - Visualizzazione allegati originali
+- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente ha aperto la schermata di dettaglio di una richiesta (UC82).
+  - La richiesta dispone di almeno un allegato originale salvato dal sistema.
+- *Postcondizioni:*
+  - L'utente consulta o scarica gli allegati originali associati alla richiesta.
+- *Trigger:* l'utente accede alla sezione allegati nella vista di dettaglio della richiesta e seleziona un allegato.
+- *Scenario principale:*
+  + Il sistema elenca gli allegati originali associati alla richiesta, mostrando nome del file, formato e dimensione.
+  + L'utente seleziona un allegato dall'elenco per visualizzarne l'anteprima o effettuarne il download.
+  + Il sistema recupera il file persistito e lo rende disponibile all'utente.
+- *Scenari alternativi:*
+  - Allegato non più disponibile: se il file è stato rimosso, il sistema mostra un avviso che l'allegato non è più consultabile.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC83 - Rielaborazione richiesta
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* Servizio #G("LLM"), Servizio #G("OCR"), Servizio #G("STT"), Sistema gestionale di destinazione, Canale e-mail, Canale WhatsApp
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e appartiene a uno specifico #G("tenant").
+  - L'Amministratore aziendale sta visualizzando la schermata di dettaglio di una richiesta già acquisita relativa al proprio tenant (UC82).
+  - Il contenuto originale della richiesta (e gli eventuali allegati) è ancora disponibile nel sistema.
+- *Postcondizioni:*
+  - La richiesta viene sottoposta nuovamente alla pipeline di elaborazione utilizzando le configurazioni correnti; vengono aggiornati i dati estratti, il payload strutturato, lo stato della richiesta e lo storico dei log.
+- *Trigger:* l'Amministratore aziendale seleziona il comando di rielaborazione nella vista di dettaglio della richiesta.
+- *Scenario principale:*
+  + L'Amministratore aziendale clicca sul pulsante per rielaborare la richiesta nella schermata di dettaglio (UC82).
+  + Il sistema aggiorna lo stato della richiesta in "in elaborazione" e registra l'evento di avvio rielaborazione nei log (UC79).
+  + Il sistema reinserisce nella pipeline il contenuto originale e gli eventuali allegati della richiesta, rieseguendo le fasi di estrazione del testo, classificazione, estrazione delle entità, strutturazione JSON e validazione.
+  + Il sistema aggiorna nel database i nuovi dati strutturati e lo stato della richiesta, avviando le eventuali azioni automatiche previste dalle regole attive.
+  + Il sistema mostra una notifica di completamento all'Amministratore aziendale e aggiorna la vista di dettaglio della richiesta.
+- *Scenari alternativi:*
+  - Contenuto originale non disponibile: se i dati o gli allegati originali sono stati rimossi, il sistema impedisce l'avvio della rielaborazione e mostra un messaggio di errore.
+  - Errore durante la rielaborazione: se durante la nuova esecuzione della pipeline si verifica un errore nei servizi di estrazione/interpretazione o nella validazione dei dati, il sistema aggiorna lo stato della richiesta in errore e registra l'accaduto nei log.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC84 - Riesecuzione azione fallita
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* Sistema gestionale di destinazione, Canale e-mail, Canale WhatsApp
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e appartiene a uno specifico #G("tenant").
+  - L'Amministratore aziendale sta visualizzando la schermata di dettaglio di una richiesta del proprio tenant (UC82) e la sezione relativa alle azioni eseguite (UC82.4).
+  - Esiste almeno un'azione associata alla richiesta in stato di errore o fallimento.
+- *Postcondizioni:*
+  - L'azione selezionata viene rieseguita con successo; nel database vengono aggiornati l'esito dell'azione, il timestamp di esecuzione, lo stato della richiesta e lo storico dei log.
+- *Trigger:* l'Amministratore aziendale seleziona il comando per rieseguire un'azione fallita nella vista di dettaglio della richiesta.
+- *Scenario principale:*
+  + L'Amministratore aziendale individua un'azione fallita nella sezione delle azioni eseguite (UC82.4) e clicca sul pulsante di riesecuzione.
+  + Il sistema recupera dal database i dati strutturati della richiesta e la configurazione della regola di azione associata.
+  + Il sistema avvia nuovamente l'azione prevista. 
+  + Il sistema riceve esito positivo, aggiorna nel database lo stato dell'azione, il codice di risposta e il timestamp, e registra l'evento nei log (UC79).
+  + Il sistema aggiorna lo stato complessivo della richiesta (se tutte le azioni previste risultano completate) e mostra una conferma all'Amministratore aziendale.
+- *Scenari alternativi:*
+  - Nuovo fallimento dell'azione: se la chiamata verso il sistema gestionale di destinazione o l'invio della notifica non riesce nuovamente, il sistema mantiene l'azione nello stato di errore, aggiorna il dettaglio dell'errore nei log e mostra una notifica di fallimento all'Amministratore aziendale.
+  - Regola di azione non più disponibile: se la regola associata all'azione è stata eliminata o resa non valida, il sistema blocca la riesecuzione e segnala il problema all'Amministratore aziendale.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
