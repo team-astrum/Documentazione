@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Gianluca Brotto", "Gianluca Bacco", "Matteo De Col"),
   approvazione: "",
   changelog: (
+      (ver: "1.2.0", data: "2026-12-03", autore: "Gianluca Brotto", ruolo: "Amministratore", verificatore:"", desc: "Aggiunta sezione verbali esterni firmati"),
       (ver: "1.1.1", data: "2026-11-07", autore: "Thomas Morettin", ruolo: "Amministratore", verificatore:"Gianluca Brotto, Samuele Gobbi", desc: "Modifica lettera maiuscola al nome proprio di Gitflow."),
       (ver: "1.1.0", data: "2026-11-04", autore: "Thomas Morettin", ruolo: "Amministratore", verificatore:"Gianluca Brotto, Samuele Gobbi", desc: "Aggiunta di capitolo 6 inerente alla configurazione dei repository GitHub."),
       (ver: "1.0.0", data: "2026-10-29", autore: "Filippo De Guio", ruolo: "Responsabile", desc: "Approvazione del documento."),
@@ -184,6 +185,17 @@ Al fine di ridurre il più possibile gli errori all'interno del glossario si fac
 - tutti i termini che presentano un acronimo/sigla devono essere scritti nella seguente convenzione: `<acronimo/sigla> (<parole>)`; è obbligatorio che le lettere che compongono l'acronimo/sigla siano in maiuscolo (fatta eccezione per lettere che rappresentano parole di congiunzione, e.g. PoC), valido anche per le iniziali delle parole che lo compongono;
 - tutti i termini che non presentano un acronimo devono essere scritti in formato esteso (e.g. Design pattern), dove le prime lettere delle parole vengono scritte in maiuscolo solo nel caso in cui si ritenga necessario (e.g. Way of Working);
 - per quanto riguarda la prima lettera di ciascun termine è indifferente che venga scritta maiuscola o minuscola (nel caso venisse ritenuto indifferente in fase di redazione) poiché la fase di compilazione automatica si occupa del rendering dei termini nel file _glossario.pdf_.
+
+== Pubblicazione dei verbali esterni firmati
+I verbali esterni devono essere firmati dal referente dell'azienda proponente prima della loro pubblicazione definitiva sul sito web. I verbali firmati vengono raccolti come asset di un'unica GitHub Release dedicata (con tag `verbali-firmati`) collegata alla pipeline di #G("CD (Continuous Delivery)") che li pubblica automaticamente sul sito.\
+Ogni volta che si riceve un nuovo verbale esterno firmato, la procedura operativa per renderlo visibile sul sito è la seguente:
+1. assicurarsi che il corrispondente sorgente #G("Typst") (`AAAA-MM-GG.typ`) sia presente all'interno della cartella `Verbali-esterni` della milestone di riferimento sul branch `main`;
+2. modificare la release `verbali-firmati` (nella sezione *Releases* del repository *Documentazione*) caricando il PDF firmato tra gli asset con nome `AAAA-MM-GG.pdf` e aggiungendo la relativa data nell'elenco in descrizione della release (questo è necessario per il fatto che l'action viene attivata solo se viene modificata la descrizione della release);
+3. salvare l'aggiornamento della release (*Update release*): il salvataggio avvia automaticamente il workflow _typst-compile.yml_ sul branch `main`, che pubblica il PDF firmato sul sito web "cruscotto".
+
+Durante l'esecuzione del workflow _typst-compile.yml_, gli asset PDF della release `verbali-firmati` vengono scaricati automaticamente e confrontati dallo script _build-manifest.py_ esclusivamente con i documenti presenti nelle cartelle `Verbali-esterni`:
+- se esiste un PDF firmato con lo stesso nome (`AAAA-MM-GG.pdf`), lo script compila comunque il sorgente `.typ` per verificarne l'integrità ed estrarne i metadati destinati al file _manifest.json_, ma pubblica sulle #G("GitHub Pages") il PDF firmato al posto di quello compilato automaticamente;
+- se non è ancora presente alcun PDF firmato corrispondente nella release, viene pubblicato normalmente il PDF generato da Typst.
 
 == Sito web "cruscotto" e #G("CD (Continuous Delivery)") automatizzato
 Per la realizzazione della vetrina pubblica si è scelto di sviluppare una #G("Single Page Application", def: "Sito o applicazione web che carica un'unica pagina HTML iniziale e aggiorna dinamicamente i contenuti man mano che l'utente interagisce con essa, senza mai ricaricare interamente la pagina dal server.") utilizzando la libreria #G("React", def: "Libreria JavaScript open-source creata da Meta per sviluppare interfacce utente dinamiche e modulari.") per la strutturazione dell'interfaccia (UI) e #G("Tailwind CSS", def: "Framework CSS open-source basato su un approccio utility-first, progettato per creare interfacce web personalizzate in modo rapido e direttamente all'interno del codice HTML") per il livello di presentazione e design.

@@ -3,47 +3,70 @@ name: Compila, pubblica i PDF e genera manifest
 on:
   push:
     branches: [ "**" ]   # Qualsiasi branch
+  release:
+    types: [ published, edited ]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+env:
+  SIGNED_RELEASE_TAG: verbali-firmati   # Tag della GitHub Release contenente i PDF firmati
+
 jobs:
   build:
+    # Su evento release esegue solo se riguarda la release dedicata ai verbali firmati
+    if: github.event_name != 'release' || github.event.release.tag_name == 'verbali-firmati'
     runs-on: ubuntu-latest
     steps:
-      # Checkout del repository
+      # Checkout del repository (su evento release forza il checkout di main)
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event_name == 'release' && 'main' || '' }}
           fetch-depth: 0
 
       # Setup dell'ambiente Typst
       - uses: typst-community/setup-typst@v3
 
-      # Esecuzione script Python per il glossario (solo branch main)
+      # Scarica eventuali PDF firmati dagli asset della GitHub Release dedicata
+      - name: Scarica i PDF firmati dalla Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _signed
+          if gh release view "${{ env.SIGNED_RELEASE_TAG }}" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            if ! gh release download "${{ env.SIGNED_RELEASE_TAG }}" --repo "${{ github.repository }}" --pattern "*.pdf" --pattern "*.PDF" --dir _signed --clobber; then
+              echo "Nessun asset PDF presente nella release '${{ env.SIGNED_RELEASE_TAG }}': procedo con la sola compilazione Typst."
+            fi
+          else
+            echo "Release '${{ env.SIGNED_RELEASE_TAG }}' non ancora creata: procedo con la sola compilazione Typst."
+          fi
+          ls -la _signed
+
+      # Esecuzione script Python per il glossario (solo branch main o release firmati)
       - name: Genera il glossario
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || github.event_name == 'release'
         run: python3 .github/scripts/generate-glossario.py
 
-      # Compilazione Typst e generazione del manifest.json
+      # Compilazione Typst, eventuale override con i PDF firmati e generazione del manifest.json
       - name: Compila i documenti e genera il manifest
         run: python3 .github/scripts/build-manifest.py
 
       # Configurazione GitHub Pages
       - name: Configura GitHub Pages
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || github.event_name == 'release'
         uses: actions/configure-pages@v5
 
       # Prepara l'artefatto per il deploy su GitHub Pages
       - name: Carica artefatto Pages
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || github.event_name == 'release'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
       # Crea l'archivio scaricabile con tutti i PDF
       - name: Salva artefatto PDF
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || github.event_name == 'release'
         uses: actions/upload-artifact@v4
         with:
           name: pdf-documents
@@ -51,8 +74,8 @@ jobs:
 
   deploy:
     needs: build
-    # Il deploy parte solo da main
-    if: github.ref == 'refs/heads/main'
+    # Il deploy parte solo da main o da aggiornamento della release dei verbali firmati
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'release' && github.event.release.tag_name == 'verbali-firmati')
     runs-on: ubuntu-latest
     permissions:
       pages: write
