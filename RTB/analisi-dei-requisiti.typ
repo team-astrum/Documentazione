@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin"),
   approvazione: " ",
   changelog: (
+    (ver: "0.13.0", data: "2026-12-04", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso da UC70 a UC74."),
     (ver: "0.12.1", data: "2026-12-03", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore da UC67 a UC69."),
     (ver: "0.12.0", data: "2026-12-03", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso da UC82 a UC84."),
     (ver: "0.11.0", data: "2026-12-02", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC67 a UC69."),
@@ -1688,6 +1689,143 @@ Quelli individuati sono:
   - UC78 - Salvataggio di richiesta e payload.
   - UC79 - Registrazione evento nei log.
 - *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC70 - Validazione dei dati rispetto allo schema
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* -
+- *Precondizioni:*
+  - La richiesta in stato di elaborazione ha completato la strutturazione dei dati secondo il template #G("JSON (JavaScript Object Notation)") (UC69).
+  - Lo schema della tipologia di richiesta è disponibile nel sistema e definisce i campi obbligatori e i vincoli di formato.
+- *Postcondizioni:*
+  - L'oggetto JSON della richiesta è valido rispetto allo schema della tipologia: i campi obbligatori sono presenti, i valori rispettano i vincoli di formato e, per gli ordini d'acquisto, ogni articolo ha un codice ufficiale.
+  - La richiesta rimane in stato di elaborazione ed è pronta per l'esecuzione automatica delle azioni previste (UC73, UC76).
+  - L'esito della validazione è registrato nei log applicativi (UC79).
+- *Trigger:* Al termine della strutturazione dei dati secondo il template JSON (UC69), la pipeline avvia la validazione, prima di qualsiasi azione verso gli applicativi target.
+- *Scenario principale:*
+  + Il sistema recupera l'oggetto JSON della richiesta e lo schema della tipologia.
+  + Il sistema verifica che tutti i campi obbligatori siano valorizzati.
+  + Il sistema verifica che ogni valore rispetti il tipo e il formato previsti (e.g. quantità maggiore di zero, data interpretabile) e che nessun valore sia marcato come non normalizzato (UC69).
+  + Per gli ordini d'acquisto, il sistema verifica che a ogni articolo sia assegnato un codice articolo ufficiale (UC67).
+  + Il sistema verifica che il livello di confidenza dell'oggetto JSON (UC69) non sia inferiore alla soglia configurata.
+  + Il sistema marca la richiesta come validata e registra l'esito nei log applicativi (UC79).
+- *Scenari alternativi:*
+  - Schema della tipologia non disponibile: al passo 1 il sistema imposta la richiesta in errore, registra la problematica nei log (UC79) e non prosegue verso UC73 e UC76.
+  - Dati mancanti o non validi, oppure articoli non riconosciuti o ambigui (UC68): il sistema completa le verifiche dei passi 2, 3 e 4, attiva UC71 e non prosegue verso UC73 e UC76. Se la validazione manuale è attiva, al termine di UC71 il sistema imposta la richiesta "da validare" e la mette in coda (UC91).
+  - Confidenza inferiore alla soglia e validazione manuale attiva: al passo 5 il sistema imposta la richiesta "da validare", la mette in coda (UC91), registra l'evento nei log (UC79) e non avvia azioni fino all'approvazione (UC94).
+  - Confidenza inferiore alla soglia e validazione manuale non attiva: al passo 5 il sistema registra un avviso nei log (UC79) e prosegue al passo 6.
+  - Errore tecnico durante il salvataggio dell'esito o del log: il sistema imposta la richiesta in errore ed emette un errore critico nel sistema di diagnostica, impedendo l'inoltro agli applicativi target.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC71 - Dati incompleti o non validi.
+- *Specializzazioni:* -
+
+=== UC71 - Dati incompleti o non validi
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* -
+- *Precondizioni:*
+  - UC70 è stato avviato per una richiesta in stato di elaborazione.
+  - Almeno un campo obbligatorio è mancante, un valore non rispetta i vincoli dello schema oppure, per gli ordini d'acquisto, un articolo è privo di codice ufficiale (UC68).
+- *Postcondizioni:*
+  - Nessuna azione verso gli applicativi target o di notifica è avviata per la richiesta.
+  - La richiesta è in stato di errore e conserva l'elenco dei campi e dei codici articolo mancanti o non validi, con il motivo di ciascuno.
+  - L'evento è registrato nei log (UC79) ed è visibile nella dashboard amministrativa.
+- *Trigger:* Durante UC70 almeno una verifica su campi obbligatori, vincoli di formato o codici articolo ha esito negativo.
+- *Scenario principale:*
+  + Il sistema interrompe la pipeline prima dell'esecuzione delle azioni (UC73, UC76).
+  + Il sistema salva con la richiesta l'elenco dei campi e dei codici articolo mancanti o non validi, con il motivo di ciascuno.
+  + Il sistema imposta la richiesta in errore, conservandone il contenuto originale per l'eventuale consultazione (UC82) o rielaborazione (UC83).
+  + Il sistema registra l'evento e la motivazione nei log applicativi (UC79).
+- *Scenari alternativi:*
+  - Validazione manuale attiva: al passo 3 il sistema non imposta la richiesta in errore; prosegue al passo 4 e restituisce il controllo a UC70, che mette la richiesta in coda "da validare". L'operatore potrà correggere i dati (UC93).
+  - Invio risposta automatica di errore al mittente: se la funzionalità opzionale è abilitata e la richiesta non è stata messa in coda "da validare", dopo il passo 4 il sistema attiva UC99 sullo stesso canale di arrivo.
+  - Errore tecnico durante il salvataggio dello stato o del log: il sistema emette un errore critico nel sistema di diagnostica e non inoltra la richiesta agli applicativi target.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC99 - Invio risposta di errore al mittente.
+- *Specializzazioni:* -
+
+=== UC72 - Richiesta con più intenzioni
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* Servizio #G("LLM (Large Language Model)")
+- *Precondizioni:*
+  - UC64 è stato avviato per una richiesta in stato di elaborazione.
+  - Il servizio LLM ha individuato nella stessa richiesta due o più intenzioni distinte (e.g. un ordine d'acquisto e un reclamo).
+- *Postcondizioni:*
+  - Solo l'intenzione principale è associata alla richiesta e prosegue nella pipeline.
+  - Le intenzioni secondarie sono registrate nei log (UC79) e consultabili dall'amministratore aziendale (UC85, UC87).
+- *Trigger:* Durante UC64 il servizio LLM restituisce più di un'intenzione per la stessa richiesta.
+- *Scenario principale:*
+  + Il servizio LLM fornisce al sistema l'elenco delle intenzioni individuate, con tipologia e livello di confidenza di ciascuna, e indica quella principale.
+  + Il sistema seleziona l'intenzione principale e la relativa tipologia.
+  + Il sistema registra nei log le intenzioni secondarie, con tipologia, livello di confidenza e riferimento alla richiesta (UC79), senza avviare azioni per esse.
+  + Il sistema restituisce il controllo a UC64, che riprende dal passo 4 con la tipologia dell'intenzione principale.
+- *Scenari alternativi:*
+  - Intenzione principale non determinabile: se al passo 1 il servizio LLM non indica quale intenzione sia la principale, il sistema registra nei log tutte le intenzioni individuate (UC79) e restituisce il controllo a UC64, che attiva UC65.
+  - Errore tecnico durante la registrazione del log: il sistema imposta la richiesta in errore ed emette un errore critico nel sistema di diagnostica, impedendo di perdere traccia delle intenzioni secondarie.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC73 - Esecuzione chiamata API REST verso applicativo target
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* Sistema gestionale di destinazione (#G("B2B (Business-to-Business)"), #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)") o ticketing)
+- *Precondizioni:*
+  - La richiesta è stata validata dal sistema (UC70) oppure approvata manualmente (UC94).
+  - L'oggetto #G("JSON (JavaScript Object Notation)") della richiesta è disponibile nel sistema (UC69).
+- *Postcondizioni:*
+  - Gli applicativi target previsti dalle regole d'azione hanno ricevuto i dati della richiesta e confermato l'operazione.
+  - Il payload inviato, il codice di risposta, la data e l'ora di ogni chiamata sono salvati con la richiesta (UC78) e registrati nei log (UC79).
+  - Se tutte le azioni previste sono riuscite, la richiesta è in stato completata.
+- *Trigger:* La richiesta viene validata (UC70) o approvata (UC94) e la pipeline avvia automaticamente le azioni previste.
+- *Scenario principale:*
+  + Il sistema seleziona le regole d'azione attive del #G("tenant") aziendale associate alla tipologia della richiesta e individua le azioni di inoltro tramite #G("API REST").
+  + Per ciascuna azione, il sistema prepara il payload a partire dall'oggetto JSON validato e gli associa un identificativo univoco dell'operazione.
+  + Il sistema invia la chiamata all'applicativo target, usando l'endpoint, il metodo HTTP e gli eventuali parametri di autenticazione configurati nella regola (UC40.2).
+  + L'applicativo target esegue l'operazione richiesta e risponde con esito positivo (e.g. ordine creato nel gestionale B2B, ticket di assistenza aperto, appuntamento registrato, opportunità commerciale inserita nel CRM, documento contabile fornito dall'ERP).
+  + Il sistema salva con la richiesta il payload inviato, il codice di risposta, la data e l'ora (UC78) e registra l'esito nei log applicativi (UC79).
+  + Concluse con successo tutte le azioni previste, comprese le eventuali notifiche e-mail (UC76), il sistema imposta la richiesta in stato completata.
+- *Scenari alternativi:*
+  - Nessuna regola attiva per la tipologia: al passo 1 il sistema non esegue azioni, imposta la richiesta in stato completata con l'indicazione "nessuna azione applicabile" e registra un avviso nei log (UC79).
+  - Regole attive senza inoltro tramite API REST: al passo 1 il sistema non esegue chiamate e UC73 termina; le notifiche e-mail previste sono gestite da UC76.
+  - Chiamata non riuscita: se al passo 4 l'applicativo target non risponde o restituisce un errore, il sistema attiva UC74.
+  - Esito parziale: se al passo 6 almeno un'azione risulta fallita, la richiesta è in stato di errore; le azioni già riuscite non vengono annullate né ripetute.
+  - Errore tecnico durante il salvataggio dell'esito o del log: al passo 5 il sistema non ripete la chiamata già riuscita, imposta la richiesta in errore ed emette un errore critico nel sistema di diagnostica.
+- *Inclusioni:*
+  - UC78 - Salvataggio di richiesta e payload.
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC74 - Chiamata API REST non riuscita.
+- *Specializzazioni:* -
+
+=== UC74 - Chiamata API REST non riuscita
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* Sistema gestionale di destinazione
+- *Precondizioni:*
+  - UC73 è stato avviato per una richiesta validata (UC70) o approvata (UC94).
+  - Una chiamata #G("API REST") non è andata a buon fine: applicativo target non raggiungibile, timeout, autenticazione rifiutata o risposta di errore.
+- *Postcondizioni:*
+  - L'azione è marcata come fallita e la richiesta è in stato di errore.
+  - Il payload inviato, l'eventuale codice di risposta, il motivo dell'errore, la data e l'ora sono salvati con la richiesta (UC78).
+  - L'errore è registrato nei log (UC79) ed è visibile nella dashboard amministrativa.
+  - Le altre azioni previste per la richiesta non sono bloccate.
+- *Trigger:* Il passo 4 di UC73 ha esito negativo.
+- *Scenario principale:*
+  + Il sistema individua il motivo del fallimento e lo registra nei log applicativi, senza riportare credenziali in chiaro (UC79).
+  + Il sistema marca l'azione come fallita e salva con la richiesta il payload inviato e i dettagli dell'errore (UC78).
+  + Il sistema imposta la richiesta in errore, conservandone i dati per l'eventuale consultazione (UC82) o rielaborazione (UC83).
+  + Il sistema restituisce il controllo a UC73, che prosegue con le eventuali altre azioni previste.
+- *Scenari alternativi:*
+  - Errore temporaneo con ritentativo automatico abilitato: se al passo 1 il motivo è temporaneo (e.g. timeout, applicativo target non raggiungibile), il sistema attiva UC75. Se un ritentativo riesce, UC74 termina e UC73 riprende con le eventuali altre azioni o, se concluse, dal passo 6; altrimenti UC74 prosegue dal passo 2.
+  - Errore tecnico durante il salvataggio dell'errore o del log: il sistema emette un errore critico nel sistema di diagnostica e non considera riuscita l'azione.
+- *Inclusioni:*
+  - UC78 - Salvataggio di richiesta e payload.
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC75 - Ritentativo automatico dell'azione.
 - *Specializzazioni:* -
 
 === UC82 - Visualizzazione dettaglio richiesta
