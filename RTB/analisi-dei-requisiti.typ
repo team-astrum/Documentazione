@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.15.0", data: "2026-12-04", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Correzione UC82-UC84 e stesura UC85-UC90."),
     (ver: "0.14.0", data: "2026-12-03", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso da UC91 a UC95."),
     (ver: "0.13.0", data: "2026-12-03", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC70 a UC74."),
     (ver: "0.12.1", data: "2026-12-03", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Modifiche suggerite dal verificatore da UC67 a UC69."),
@@ -1833,15 +1834,15 @@ Quelli individuati sono:
 - *#G("Attore") principale:* Amministratore aziendale, Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'utente è autenticato nel sistema e appartiene a uno specifico #G("tenant").
-  - L'utente sta visualizzando la lista delle richieste elaborate relative al proprio tenant (UC80).
-  - Esiste almeno una richiesta elaborata (o in elaborazione) nel database per il tenant corrente.
+  - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
+  - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
+  - Esiste almeno una richiesta elaborata (o in elaborazione) nel database per il tenant aziendale.
 - *Postcondizioni:*
   - Il sistema mostra all'utente la vista completa di dettaglio della richiesta selezionata, comprensiva di contenuto originale, testo estratto, dati strutturati, azioni eseguite ed eventuali allegati.
 - *Trigger:* l'utente seleziona una specifica richiesta dalla lista delle richieste elaborate.
 - *Scenario principale:*
   + L'utente clicca su una richiesta presente nella lista delle richieste (UC80).
-  + Il sistema recupera dal database i dati associati alla richiesta selezionata, verificando che appartenga al tenant dell'utente.
+  + Il sistema recupera dal database i dati associati alla richiesta selezionata, verificando che appartenga al tenant aziendale.
   + Il sistema visualizza i metadati principali della richiesta (data di ricezione, canale, mittente, tipologia e stato).
   + Il sistema visualizza il contenuto originale del messaggio (UC82.1), il testo estratto (UC82.2), i dati strutturati in formato JSON (UC82.3), l'elenco delle azioni eseguite con il relativo esito (UC82.4) e la sezione degli eventuali allegati originali (UC82.5).
 - *Scenari alternativi:*
@@ -1874,13 +1875,13 @@ Quelli individuati sono:
 - *Precondizioni:*
   - L'utente ha aperto la schermata di dettaglio di una richiesta (UC82).
 - *Postcondizioni:*
-  - L'utente visualizza il testo estratto dalla richiesta tramite i processi di acquisizione, trascrizione audio (#G("STT")) o riconoscimento ottico (#G("OCR")).
+  - L'utente visualizza il testo estratto dalla richiesta tramite i processi di acquisizione, trascrizione audio (#G("STT (Speech-to-Text)")) o riconoscimento ottico (#G("OCR (Optical Character Recognition)")).
 - *Trigger:* caricamento della vista di dettaglio della richiesta (UC82).
 - *Scenario principale:*
   + Il sistema recupera il testo normalizzato ed estratto durante la pipeline di elaborazione della richiesta.
   + Il sistema visualizza il testo estratto in modalità di sola lettura nella sezione dedicata.
 - *Scenari alternativi:*
-  - Estrazione non disponibile: se la fase di estrazione non è ancora stata eseguita o è fallita, il sistema informa l'utente che non è presente alcun testo estratto.
+  - Estrazione non disponibile: se la fase di estrazione non è ancora stata eseguita o è fallita, il sistema informa l'utente che non è presente alcun testo estratto con annessa registrazione dell'accaduto nei log.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -1891,7 +1892,7 @@ Quelli individuati sono:
 - *Precondizioni:*
   - L'utente ha aperto la schermata di dettaglio di una richiesta (UC82).
 - *Postcondizioni:*
-  - L'utente visualizza i dati strutturati estratti dal servizio #G("LLM") in formato JSON secondo il template della tipologia rilevata.
+  - L'utente visualizza i dati strutturati estratti dal servizio #G("LLM (Large Language Model)") in formato #G("JSON") secondo il template della tipologia rilevata.
 - *Trigger:* caricamento della vista di dettaglio della richiesta (UC82).
 - *Scenario principale:*
   + Il sistema recupera il payload JSON generato durante la fase di strutturazione della richiesta.
@@ -1940,46 +1941,248 @@ Quelli individuati sono:
 
 === UC83 - Rielaborazione richiesta
 - *#G("Attore") principale:* Amministratore aziendale
-- *Attori secondari:* Servizio #G("LLM"), Servizio #G("OCR"), Servizio #G("STT"), Sistema gestionale di destinazione, Canale e-mail, Canale WhatsApp
+- *Attori secondari:* -
 - *Precondizioni:*
-  - L'Amministratore aziendale è autenticato nel sistema e appartiene a uno specifico #G("tenant").
+  - L'Amministratore aziendale è autenticato nel sistema e e opera nel #G("tenant") aziendale.
   - L'Amministratore aziendale sta visualizzando la schermata di dettaglio di una richiesta già acquisita relativa al proprio tenant (UC82).
-  - Il contenuto originale della richiesta (e gli eventuali allegati) è ancora disponibile nel sistema.
 - *Postcondizioni:*
-  - La richiesta viene sottoposta nuovamente alla pipeline di elaborazione utilizzando le configurazioni correnti; vengono aggiornati i dati estratti, il payload strutturato, lo stato della richiesta e lo storico dei log.
-- *Trigger:* l'Amministratore aziendale seleziona il comando di rielaborazione nella vista di dettaglio della richiesta.
+  - La tipologia, le entità estratte e il payload strutturato JSON della richiesta risultano aggiornati manualmente dall'Amministratore aziendale, validati rispetto allo schema del template di riferimento e salvati nel database, con relativa registrazione dell'intervento nei log.
+- *Trigger:* l'Amministratore aziendale seleziona il comando di rielaborazione manuale nella schermata di dettaglio della richiesta.
 - *Scenario principale:*
-  + L'Amministratore aziendale clicca sul pulsante per rielaborare la richiesta nella schermata di dettaglio (UC82).
-  + Il sistema aggiorna lo stato della richiesta in "in elaborazione" e registra l'evento di avvio rielaborazione nei log (UC79).
-  + Il sistema reinserisce nella pipeline il contenuto originale e gli eventuali allegati della richiesta, rieseguendo le fasi di estrazione del testo, classificazione, estrazione delle entità, strutturazione JSON e validazione.
-  + Il sistema aggiorna nel database i nuovi dati strutturati e lo stato della richiesta, avviando le eventuali azioni automatiche previste dalle regole attive.
-  + Il sistema mostra una notifica di completamento all'Amministratore aziendale e aggiorna la vista di dettaglio della richiesta.
+  + L'Amministratore aziendale clicca sul pulsante di rielaborazione nella vista di dettaglio della richiesta (UC82).
+  + Il sistema abilita la modalità di modifica sui dati elaborati della richiesta (tipologia, campi estratti e payload strutturato JSON), mantenendo consultabili in sola lettura il contenuto originale, il testo estratto e gli eventuali allegati come riferimento.
+  + L'Amministratore aziendale corregge o integra manualmente le informazioni della richiesta senza riavviare la pipeline automatica di elaborazione.
+  + L'Amministratore aziendale conferma il salvataggio delle modifiche.
+  + Il sistema valida i dati inseriti rispetto allo schema del template corrispondente alla tipologia selezionata.
+  + Il sistema aggiorna nel database i dati strutturati e lo stato della richiesta, registra l'operazione di rielaborazione manuale nei log (UC79) e mostra un messaggio di conferma all'Amministratore aziendale, aggiornando la vista di dettaglio.
 - *Scenari alternativi:*
-  - Contenuto originale non disponibile: se i dati o gli allegati originali sono stati rimossi, il sistema impedisce l'avvio della rielaborazione e mostra un messaggio di errore.
-  - Errore durante la rielaborazione: se durante la nuova esecuzione della pipeline si verifica un errore nei servizi di estrazione/interpretazione o nella validazione dei dati, il sistema aggiorna lo stato della richiesta in errore e registra l'accaduto nei log.
+  - Dati inseriti non validi o incompleti: se i valori modificati non rispettano i vincoli di formato o i campi obbligatori previsti dallo schema del template, il sistema impedisce il salvataggio, evidenzia gli errori riscontrati e consente all'Amministratore aziendale di correggerli.
+  - Annullamento della rielaborazione: l'Amministratore aziendale annulla l'operazione prima del salvataggio; il sistema scarta le modifiche non confermate e ripristina i dati precedenti.
+  - Errore durante il salvataggio: qualora si verifichi un errore tecnico nella persistenza delle modifiche nel database, il sistema mantiene invariato lo stato precedente della richiesta, registra l'errore nei log e visualizza un messaggio di errore.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC84 - Riesecuzione azione fallita
+=== UC85 - Visualizzazione lista log
 - *#G("Attore") principale:* Amministratore aziendale
-- *Attori secondari:* Sistema gestionale di destinazione, Canale e-mail, Canale WhatsApp
+- *Attori secondari:* -
 - *Precondizioni:*
-  - L'Amministratore aziendale è autenticato nel sistema e appartiene a uno specifico #G("tenant").
-  - L'Amministratore aziendale sta visualizzando la schermata di dettaglio di una richiesta del proprio tenant (UC82) e la sezione relativa alle azioni eseguite (UC82.4).
-  - Esiste almeno un'azione associata alla richiesta in stato di errore o fallimento.
+  - L'Amministratore aziendale è autenticato nel sistema e e opera nel #G("tenant") aziendale.
 - *Postcondizioni:*
-  - L'azione selezionata viene rieseguita con successo; nel database vengono aggiornati l'esito dell'azione, il timestamp di esecuzione, lo stato della richiesta e lo storico dei log.
-- *Trigger:* l'Amministratore aziendale seleziona il comando per rieseguire un'azione fallita nella vista di dettaglio della richiesta.
+  - Il sistema mostra all'Amministratore aziendale la lista cronologica dello storico dei log relativi al proprio tenant, comprensiva degli eventi della pipeline, degli eventuali errori di sistema e delle segnalazioni di richieste secondarie rilevate.
+- *Trigger:* l'Amministratore aziendale accede alla sezione dedicata allo storico dei log nella dashboard amministrativa.
 - *Scenario principale:*
-  + L'Amministratore aziendale individua un'azione fallita nella sezione delle azioni eseguite (UC82.4) e clicca sul pulsante di riesecuzione.
-  + Il sistema recupera dal database i dati strutturati della richiesta e la configurazione della regola di azione associata.
-  + Il sistema avvia nuovamente l'azione prevista. 
-  + Il sistema riceve esito positivo, aggiorna nel database lo stato dell'azione, il codice di risposta e il timestamp, e registra l'evento nei log (UC79).
-  + Il sistema aggiorna lo stato complessivo della richiesta (se tutte le azioni previste risultano completate) e mostra una conferma all'Amministratore aziendale.
+  + L'Amministratore aziendale seleziona la voce di menu relativa allo storico dei log nell'interfaccia amministrativa.
+  + Il sistema recupera dal database i log registrati associati al tenant dell'Amministratore aziendale, ordinandoli in ordine cronologico.
+  + Il sistema visualizza la lista strutturata dei log, riportando per ciascuna voce i metadati principali: timestamp, livello dell'evento, canale, riferimento alla richiesta (se applicabile) e una descrizione sintetica dell'evento registrato (inclusi eventuali errori di sistema e presenze di intenzioni secondarie).
 - *Scenari alternativi:*
-  - Nuovo fallimento dell'azione: se la chiamata verso il sistema gestionale di destinazione o l'invio della notifica non riesce nuovamente, il sistema mantiene l'azione nello stato di errore, aggiorna il dettaglio dell'errore nei log e mostra una notifica di fallimento all'Amministratore aziendale.
-  - Regola di azione non più disponibile: se la regola associata all'azione è stata eliminata o resa non valida, il sistema blocca la riesecuzione e segnala il problema all'Amministratore aziendale.
+  - Nessun log presente: qualora non sia ancora stato registrato alcun evento per il tenant corrente, il sistema visualizza un messaggio informativo che segnala l'assenza di log disponibili.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC86 - Filtraggio log
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e e opera nel #G("tenant") aziendale.
+  - L'Amministratore aziendale sta visualizzando la lista dello storico dei log relativi al proprio tenant (UC85).
+- *Postcondizioni:*
+  - Il sistema mostra all'Amministratore aziendale il sottoinsieme di log del proprio tenant che soddisfa i criteri di filtro selezionati.
+- *Trigger:* l'Amministratore aziendale seleziona o imposta uno o più criteri di filtraggio nella schermata dello storico dei log.
+- *Scenario principale:*
+  + L'Amministratore aziendale accede ai controlli di filtraggio presenti nella schermata della lista dei log (UC85).
+  + L'Amministratore aziendale imposta uno o più criteri di ricerca disponibili: per livello (UC86.1), per canale (UC86.2), per richiesta (UC86.3) o per intervallo temporale (UC86.4).
+  + L'Amministratore aziendale conferma l'applicazione dei filtri.
+  + Il sistema interroga il database recuperando esclusivamente i log appartenenti al tenant corrente che soddisfano i criteri specificati.
+  + Il sistema aggiorna la lista visualizzata mostrando solo le voci di log corrispondenti in ordine cronologico.
+- *Scenari alternativi:*
+  - Nessun risultato trovato: se nessun log soddisfa i criteri impostati, il sistema visualizza una lista vuota accompagnata da un messaggio informativo.
+  - Rimozione dei filtri: l'Amministratore aziendale azzera i criteri selezionati e il sistema ripristina la visualizzazione completa dello storico dei log (UC85).
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* UC86.1, UC86.2, UC86.3, UC86.4
+
+==== UC86.1 - Filtraggio log per livello
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e e opera nel #G("tenant") aziendale.
+  - L'Amministratore aziendale sta visualizzando la lista dello storico dei log relativi al proprio tenant (UC85).
+- *Postcondizioni:*
+  - Il sistema mostra esclusivamente i log del tenant corrente associati al livello di severità selezionato.
+- *Trigger:* l'Amministratore aziendale seleziona un livello di log nei controlli di filtraggio.
+- *Scenario principale:*
+  + L'Amministratore aziendale seleziona il filtro relativo al livello di severità dell'evento.
+  + L'Amministratore aziendale conferma l'applicazione del filtro.
+  + Il sistema filtra i log del tenant corrente mantenendo solo gli eventi con il livello selezionato e aggiorna la lista visualizzata.
+- *Scenari alternativi:*
+  - Nessun log per il livello selezionato: il sistema mostra un messaggio informativo che indica l'assenza di eventi registrati per quel livello.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC86.2 - Filtraggio log per canale
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e e opera nel #G("tenant") aziendale.
+  - L'Amministratore aziendale sta visualizzando la lista dello storico dei log relativi al proprio tenant (UC85).
+- *Postcondizioni:*
+  - Il sistema mostra esclusivamente i log del tenant corrente associati al canale di ingresso selezionato.
+- *Trigger:* l'Amministratore aziendale seleziona un canale specifico nei controlli di filtraggio dei log.
+- *Scenario principale:*
+  + L'Amministratore aziendale seleziona il filtro relativo al canale di provenienza tra quelli associati al proprio tenant.
+  + L'Amministratore aziendale conferma l'applicazione del filtro.
+  + Il sistema filtra i log del tenant corrente mantenendo solo gli eventi relativi al canale scelto e aggiorna la lista visualizzata.
+- *Scenari alternativi:*
+  - Nessun log per il canale selezionato: il sistema mostra un messaggio informativo che indica l'assenza di eventi registrati per quel canale.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC86.3 - Filtraggio log per richiesta
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e e opera nel #G("tenant") aziendale.
+  - L'Amministratore aziendale sta visualizzando la lista dello storico dei log relativi al proprio tenant (UC85).
+- *Postcondizioni:*
+  - Il sistema mostra esclusivamente i log del tenant corrente associati alla richiesta specificata.
+- *Trigger:* l'Amministratore aziendale inserisce o seleziona l'identificativo di una richiesta nei controlli di filtraggio dei log.
+- *Scenario principale:*
+  + L'Amministratore aziendale inserisce il riferimento o l'identificativo univoco della richiesta nel campo di filtro dedicato.
+  + L'Amministratore aziendale conferma l'applicazione del filtro.
+  + Il sistema filtra i log del tenant corrente recuperando tutti gli eventi della pipeline associati alla richiesta indicata e aggiorna la lista visualizzata.
+- *Scenari alternativi:*
+  - Richiesta inesistente o priva di log: se l'identificativo inserito non corrisponde ad alcuna richiesta del tenant o non presenta eventi registrati, il sistema mostra un messaggio informativo di assenza di risultati.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC86.4 - Filtraggio log per intervallo temporale
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e e opera nel #G("tenant") aziendale.
+  - L'Amministratore aziendale sta visualizzando la lista dello storico dei log relativi al proprio tenant (UC85).
+- *Postcondizioni:*
+  - Il sistema mostra esclusivamente i log del tenant corrente il cui timestamp ricade nell'intervallo temporale specificato.
+- *Trigger:* l'Amministratore aziendale imposta una data/ora di inizio e/o di fine nei controlli di filtraggio dei log.
+- *Scenario principale:*
+  + L'Amministratore aziendale inserisce gli estremi dell'intervallo temporale desiderato (data e ora di inizio e/o di fine).
+  + L'Amministratore aziendale conferma l'applicazione del filtro.
+  + Il sistema verifica la validità dell'intervallo inserito, recupera i log del tenant corrente compresi in tale periodo e aggiorna la lista visualizzata.
+- *Scenari alternativi:*
+  - Intervallo temporale non valido: se la data di inizio è successiva alla data di fine, il sistema non esegue il filtraggio e mostra un messaggio di errore invitando l'Amministratore aziendale a correggere i valori inseriti.
+  - Nessun log nell'intervallo indicato: se non risultano eventi registrati nel periodo selezionato, il sistema mostra un messaggio informativo di assenza di risultati.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC87 - Visualizzazione dettaglio log
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera nel #G("tenant") aziendale.
+  - L'Amministratore aziendale sta visualizzando la lista dello storico dei log relativi al proprio tenant (UC85) o un suo sottoinsieme filtrato (UC86).
+  - Esiste almeno una voce di log registrata nel sistema per il tenant corrente.
+- *Postcondizioni:*
+  - Il sistema mostra all'Amministratore aziendale la vista di dettaglio completa della voce di log selezionata, senza esporre credenziali in chiaro.
+- *Trigger:* l'Amministratore aziendale seleziona una specifica voce di log dalla lista dello storico dei log.
+- *Scenario principale:*
+  + L'Amministratore aziendale clicca su una voce presente nella lista dello storico dei log (UC85).
+  + Il sistema recupera dal database tutte le informazioni associate all'evento di log selezionato, verificando che appartenga al tenant dell'Amministratore aziendale.
+  + Il sistema visualizza il dettaglio del log in modalità di sola lettura, mostrando timestamp completo, livello di severità, fase della pipeline interessata, canale di provenienza, eventuale identificativo della richiesta associata e descrizione estesa dell'evento (inclusi eventuali dettagli di errore di sistema o segnalazioni di intenzioni secondarie rilevate).
+- *Scenari alternativi:*
+  - Log non più disponibile: qualora il log selezionato sia stato rimosso nel frattempo, il sistema mostra un messaggio informativo che segnala l'indisponibilità della voce e aggiorna la lista.
+  - Accesso alla richiesta associata: qualora il log sia collegato a una richiesta specifica ancora presente nel sistema, l'Amministratore aziendale può navigare direttamente alla relativa schermata di dettaglio (UC82).
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC88 - Esportazione log
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera nel #G("tenant") aziendale.
+  - L'Amministratore aziendale sta visualizzando la lista dello storico dei log relativi al proprio tenant (UC85) oppure un suo sottoinsieme filtrato (UC86).
+  - Esiste almeno una voce di log esportabile nella vista corrente.
+- *Postcondizioni:*
+  - Il sistema genera e rende disponibile per il download un file strutturato contenente le voci di log del tenant corrente corrispondenti alla selezione attiva, privo di credenziali in chiaro.
+- *Trigger:* l'Amministratore aziendale seleziona il comando di esportazione nella schermata dello storico dei log.
+- *Scenario principale:*
+  + L'Amministratore aziendale clicca sul pulsante di esportazione nella schermata dello storico dei log (UC85 o UC86).
+  + L'Amministratore aziendale seleziona il formato del file di esportazione desiderato e conferma l'operazione.
+  + Il sistema recupera dal database tutte le voci di log corrispondenti alla vista corrente, verificando che appartengano esclusivamente al tenant dell'Amministratore aziendale.
+  + Il sistema genera il file strutturato includendo i campi previsti per ciascun evento (timestamp, livello, canale, riferimento alla richiesta e descrizione dell'evento) e ne avvia il download sul dispositivo dell'Amministratore aziendale.
+- *Scenari alternativi:*
+  - Nessun log da esportare: se la vista corrente (o il risultato dei filtri applicati) non contiene alcuna voce di log, il sistema non avvia l'esportazione e mostra un messaggio informativo.
+  - Errore durante l'esportazione: qualora si verifichi un errore nella generazione o nel trasferimento del file, il sistema interrompe l'operazione e visualizza un messaggio di errore all'Amministratore aziendale.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC89 - Eliminazione manuale di dati persistiti
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera nel #G("tenant") aziendale.
+  - L'Amministratore aziendale ha effettuato l'accesso alla sezione dedicata alla gestione della persistenza locale dei dati del proprio tenant.
+  - Esistono dati persistiti (richieste salvate, allegati originali, payload o log) associati al tenant corrente.
+- *Postcondizioni:*
+  - I dati persistiti selezionati vengono rimossi definitivamente dal database e dall'archiviazione locale cifrata, garantendo l'isolamento rispetto agli altri tenant, e l'operazione viene registrata nello storico dei log.
+- *Trigger:* l'Amministratore aziendale seleziona uno o più dati persistiti (o un insieme di dati tramite criteri di selezione) e avvia il comando di eliminazione manuale.
+- *Scenario principale:*
+  + L'Amministratore aziendale accede alla sezione di gestione dei dati persistiti relativi al proprio tenant.
+  + L'Amministratore aziendale seleziona gli elementi da eliminare (singole richieste, relativi allegati, payload o voci secondo criteri temporali/di tipologia) e clicca sul comando di eliminazione.
+  + Il sistema richiede la conferma esplicita dell'operazione (UC89.1).
+  + Ricevuta la conferma, il sistema verifica che tutti gli elementi selezionati appartengano al tenant dell'Amministratore aziendale e procede alla loro cancellazione definitiva dal database e dallo storage locale.
+  + Il sistema registra l'avvenuta eliminazione nei log di audit (UC79), aggiorna la vista corrente e mostra un messaggio di conferma all'Amministratore aziendale.
+- *Scenari alternativi:*
+  - Annullamento dell'operazione: durante la fase di conferma (UC89.1), l'Amministratore aziendale annulla l'azione; il sistema interrompe la procedura senza eliminare alcun dato.
+  - Errore durante l'eliminazione: qualora si verifichi un errore tecnico durante la rimozione dal database o dall'archivio dei file allegati, il sistema interrompe l'operazione, mantiene uno stato coerente dei dati, registra l'errore nei log e visualizza un messaggio di errore.
+- *Inclusioni:* UC89.1
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC89.1 - Conferma eliminazione di dati persistiti
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale ha avviato la procedura di eliminazione manuale di dati persistiti (UC89).
+- *Postcondizioni:*
+  - La conferma dell'Amministratore aziendale viene acquisita dal sistema per autorizzare la cancellazione definitiva dei dati selezionati.
+- *Trigger:* il sistema intercetta la richiesta di eliminazione manuale dei dati persistiti (UC89).
+- *Scenario principale:*
+  + Il sistema mostra una finestra di dialogo di conferma che riepiloga i dati selezionati per l'eliminazione e avvisa l'Amministratore aziendale dell'irreversibilità dell'operazione.
+  + L'Amministratore aziendale verifica il riepilogo e seleziona il comando di conferma definitiva.
+  + Il sistema registra l'esito positivo della conferma e restituisce il controllo al flusso principale di eliminazione (UC89).
+- *Scenari alternativi:*
+  - Rifiuto o annullamento della conferma: l'Amministratore aziendale clicca sul comando di annullamento o chiude la finestra di dialogo; il sistema chiude il prompt senza autorizzare l'eliminazione dei dati.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC90 - Esportazione dati persistiti
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera nel #G("tenant") aziendale.
+  - L'Amministratore aziendale ha effettuato l'accesso alla sezione dedicata alla gestione della persistenza locale dei dati del proprio tenant.
+  - Esistono dati persistiti (richieste salvate, dati estratti, payload o allegati originali) associati al tenant corrente.
+- *Postcondizioni:*
+  - Il sistema genera e rende disponibile per il download un file strutturato o un archivio contenente i dati persistiti selezionati del tenant corrente (privi di credenziali in chiaro) e registra l'operazione nello storico dei log.
+- *Trigger:* l'Amministratore aziendale seleziona il comando di esportazione dei dati persistiti nella sezione dedicata.
+- *Scenario principale:*
+  + L'Amministratore aziendale accede alla sezione di gestione della persistenza locale dei dati relativi al proprio tenant.
+  + L'Amministratore aziendale seleziona i dati da esportare (specificando eventuali criteri come tipologia di dati o intervallo temporale) e sceglie il formato di esportazione desiderato.
+  + L'Amministratore aziendale conferma l'avvio dell'esportazione.
+  + Il sistema verifica che tutti gli elementi selezionati appartengano esclusivamente al tenant dell'Amministratore aziendale, recupera i record dal database e decifra gli eventuali documenti e allegati originali dallo storage locale per la consultazione autorizzata.
+  + Il sistema genera il file o l'archivio di esportazione, registra l'avvenuta esportazione nei log (UC79) e ne avvia il download sul dispositivo dell'Amministratore aziendale.
+- *Scenari alternativi:*
+  - Nessun dato da esportare: se per il tenant corrente o per i criteri di selezione impostati non risultano dati persistiti disponibili, il sistema non avvia l'esportazione e mostra un messaggio informativo.
+  - Errore durante l'esportazione: qualora si verifichi un errore tecnico durante il recupero, la decifratura, la generazione o il trasferimento del file, il sistema interrompe l'operazione, registra l'errore nei log e visualizza un messaggio di errore all'Amministratore aziendale.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
