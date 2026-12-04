@@ -3,6 +3,8 @@ name: Compila, pubblica i PDF e genera manifest
 on:
   push:
     branches: [ "**" ]   # Qualsiasi branch
+  release:
+    types: [ published, edited ]
   workflow_dispatch:
 
 permissions:
@@ -13,11 +15,14 @@ env:
 
 jobs:
   build:
+    # Su evento release esegue solo se riguarda la release dedicata ai verbali firmati
+    if: github.event_name != 'release' || github.event.release.tag_name == 'verbali-firmati'
     runs-on: ubuntu-latest
     steps:
-      # Checkout del repository
+      # Checkout del repository (su evento release forza il checkout di main)
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event_name == 'release' && 'main' || '' }}
           fetch-depth: 0
 
       # Setup dell'ambiente Typst
@@ -40,7 +45,7 @@ jobs:
 
       # Esecuzione script Python per il glossario (solo branch main)
       - name: Genera il glossario
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || github.event_name == 'release'
         run: python3 .github/scripts/generate-glossario.py
 
       # Compilazione Typst, eventuale override con i PDF firmati e generazione del manifest.json
@@ -49,19 +54,19 @@ jobs:
 
       # Configurazione GitHub Pages
       - name: Configura GitHub Pages
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || github.event_name == 'release'
         uses: actions/configure-pages@v5
 
       # Prepara l'artefatto per il deploy su GitHub Pages
       - name: Carica artefatto Pages
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || github.event_name == 'release'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
       # Crea l'archivio scaricabile con tutti i PDF
       - name: Salva artefatto PDF
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || github.event_name == 'release'
         uses: actions/upload-artifact@v4
         with:
           name: pdf-documents
@@ -69,8 +74,8 @@ jobs:
 
   deploy:
     needs: build
-    # Il deploy parte solo da main
-    if: github.ref == 'refs/heads/main'
+    # Il deploy parte solo da main o da aggiornamento della release dei verbali firmati
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'release' && github.event.release.tag_name == 'verbali-firmati')
     runs-on: ubuntu-latest
     permissions:
       pages: write
