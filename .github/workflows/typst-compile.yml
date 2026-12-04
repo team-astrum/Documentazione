@@ -43,7 +43,7 @@ jobs:
           fi
           ls -la _signed
 
-      # Esecuzione script Python per il glossario (solo branch main o release firmati)
+      # Esecuzione script Python per il glossario (solo branch main)
       - name: Genera il glossario
         if: github.ref == 'refs/heads/main' || github.event_name == 'release'
         run: python3 .github/scripts/generate-glossario.py
