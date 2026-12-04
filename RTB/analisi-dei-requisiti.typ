@@ -8,11 +8,12 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.15.1", data: "2026-12-04", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore da UC91 a UC95."),
     (ver: "0.15.0", data: "2026-12-04", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC82-UC84 e stesura UC85-UC90."),
-    (ver: "0.14.0", data: "2026-12-03", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso da UC91 a UC95."),
+    (ver: "0.14.0", data: "2026-12-03", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Stesura casi d'uso da UC91 a UC95."),
     (ver: "0.13.0", data: "2026-12-03", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC70 a UC74."),
     (ver: "0.12.1", data: "2026-12-03", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Modifiche suggerite dal verificatore da UC67 a UC69."),
-    (ver: "0.12.0", data: "2026-12-03", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso da UC82 a UC84."),
+    (ver: "0.12.0", data: "2026-12-03", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Stesura casi d'uso da UC82 a UC84."),
     (ver: "0.11.0", data: "2026-12-02", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC67 a UC69."),
     (ver: "0.10.7", data: "2026-12-01", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Ulteriori modifiche suggerite dal verificatore."),
     (ver: "0.10.6", data: "2026-12-01", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Correzione UC19"),
@@ -2187,31 +2188,31 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC91 - Visualizzazione coda richieste da validare
-- *#G("Attore") principale:* Operatore
+- *#G("Attore") principale:* Amministratore Aziendale, Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'Operatore è autenticato nel sistema e appartiene a uno specifico #G("Tenant").
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
   - L'Operatore si trova nella schermata principale dell'interfaccia web di AIRA.
-  - Esistono richieste la cui elaborazione automatica ha prodotto un grado di confidenza inferiore alla soglia configurata per il Tenant, risultando pertanto nello stato "Da validare".
+  - Esistono richieste la cui elaborazione automatica ha prodotto un grado di confidenza inferiore alla soglia configurata, risultando pertanto nello stato "Da validare".
 - *Postcondizioni:*
-  - Il sistema mostra all'Operatore la coda delle richieste da validare appartenenti al proprio Tenant.
+  - Il sistema mostra all'Operatore la coda delle richieste da validare appartenenti al Tenant aziendale.
 - *Trigger:* l'Operatore accede alla sezione dedicata alle richieste da validare.
 - *Scenario principale:*
   + L'Operatore accede alla sezione delle richieste in attesa di validazione.
-  + Il sistema recupera le richieste nello stato "Da validare" associate al Tenant dell'Operatore.
+  + Il sistema recupera le richieste nello stato "Da validare" associate al Tenant aziendale dell'Operatore.
   + Il sistema visualizza la coda delle richieste da validare mostrandone le informazioni principali (identificativo, canale di provenienza, mittente, data e ora di ricezione, categoria suggerita e grado di confidenza).
 - *Scenari alternativi:*
-  - Coda vuota: se non sono presenti richieste "Da validare" per il Tenant, il sistema visualizza un messaggio informativo che indica l'assenza di richieste.
-  - Errore nel recupero delle richieste: se si verifica un errore interno durante il caricamento della coda, il sistema mostra un messaggio di errore informativo.
+  - Coda vuota: se non sono presenti richieste "Da validare", il sistema visualizza un messaggio informativo che indica l'assenza di richieste.
+  - Errore nel recupero delle richieste: se si verifica un errore interno durante il caricamento della coda, il sistema mostra un messaggio di errore informativo e registra l'evento nei log.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 === UC92 - Visualizzazione richiesta da validare
-- *#G("Attore") principale:* Operatore
+- *#G("Attore") principale:* Amministratore Aziendale, Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'Operatore è autenticato nel sistema e appartiene a uno specifico #G("Tenant").
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
   - L'Operatore sta visualizzando la coda delle richieste in attesa di revisione manuale per bassa confidenza (UC91).
   - Esiste almeno una richiesta da validare.
 - *Postcondizioni:*
@@ -2225,7 +2226,7 @@ Quelli individuati sono:
   + Il sistema visualizza l'esito dell'elaborazione semantica (categoria suggerita, entità estratte, livello di confidenza e azione di destinazione proposta)
 - *Scenari alternativi:*
   - Richiesta non più disponibile: se la richiesta selezionata è già stata validata o presa in carico da un altro operatore o rimossa prima del caricamento, il sistema notifica l'Operatore e aggiorna la coda.
-  - Errore nel recupero dei dati: se si verifica un errore durante il recupero dei dettagli della richiesta, il sistema mostra un messaggio di errore informativo.
+  - Errore nel recupero dei dati: se si verifica un errore durante il recupero dei dettagli della richiesta, il sistema mostra un messaggio di errore informativo e registra l'evento nei log.
   - Assenza di allegati multimediali: se la richiesta è di carattere puramente testuale, il sistema omette l'anteprima dell'immagine o del file audio.
 - *Inclusioni:* -
 - *Estensioni:* 
@@ -2235,34 +2236,35 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC93 - Modifica dei dati estratti
-- *#G("Attore") principale:* Operatore
+- *#G("Attore") principale:* Amministratore Aziendale, Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'Operatore è autenticato nel sistema e appartiene a uno specifico #G("Tenant").
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
   - L'Operatore sta visualizzando il dettaglio di una richiesta in attesa di validazione (UC92).
 - *Postcondizioni:*
-  - I dati modificati dall'Operatore vengono salvati nel sistema e associati alla richiesta, che rimane disponibile per l'approvazione finale.
+  - I dati modificati dall'Operatore vengono salvati nel sistema e associati alla richiesta, che rimane disponibile per la validazione finale.
   - Il sistema registra l'evento di modifica nei log applicativi (UC79).
 - *Trigger:* l'Operatore avvia la modifica dei dati estratti della richiesta visualizzata.
 - *Scenario principale:*
-  + L'Operatore richiede la modifica dei dati estratti della richiesta.
+  + L'Operatore ha intenzione di modificare i dati estratti della richiesta visualizzata.
   + Il sistema rende modificabili i campi relativi all'elaborazione (e.g. testo estratto/trascritto, categoria assegnata, entità identificate e azione di destinazione).
   + L'Operatore modifica uno o più campi e conferma il salvataggio delle modifiche.
   + Il sistema verifica la validità dei dati inseriti dall'Operatore.
-  + Il sistema aggiorna i dati persistiti della richiesta e mostra i valori aggiornati della richiesta.
+  + Il sistema salva le modifiche apportate alla richiesta.
+  + Il sistema mostra la vista di dettaglio con i valori aggiornati.
 - *Scenari alternativi:*
-  - Dati non validi: se l'Operatore inserisce valori non conformi ai vincoli dello schema, il sistema mostra un messaggio di errore e richiede la correzione prima del salvataggio.
-  - Annullamento della modifica: se l'Operatore annulla la modifica prima del salvataggio, il sistema scarta le modifiche non salvate e mantiene i valori precedenti.
-  - Errore durante il salvataggio: se si verifica un errore interno durante il salvataggio dei dati modificati, il sistema notifica l'Operatore e mantiene i dati precedenti.
+  - Dati non validi: se l'Operatore inserisce valori non conformi ai vincoli del sistema, viene mostrato un messaggio di errore e viene richiesta la correzione prima del salvataggio.
+  - Annullamento della modifica: se l'Operatore annulla la modifica prima del salvataggio, il sistema ripristina i valori precedenti dei dati.
+  - Errore durante il salvataggio: se si verifica un errore interno durante il salvataggio dei dati modificati, il sistema notifica l'Operatore, ripristina i valori precedenti e registra l'errore nei log.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 === UC94 - Approvazione richiesta
-- *#G("Attore") principale:* Operatore
+- *#G("Attore") principale:* Amministratore Aziendale, Operatore
 - *Attori secondari:* Sistema target esterno (e.g. #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"))
 - *Precondizioni:*
-  - L'Operatore è autenticato nel sistema e appartiene a uno specifico #G("Tenant").
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
   - L'Operatore sta visualizzando il dettaglio di una richiesta in attesa di validazione (UC92).
 - *Postcondizioni:*
   - Lo stato della richiesta viene aggiornato in "Approvata" nel sistema di persistenza.
@@ -2284,10 +2286,10 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC95 - Scarto richiesta
-- *#G("Attore") principale:* Operatore
+- *#G("Attore") principale:* Amministratore Aziendale, Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'Operatore è autenticato nel sistema e appartiene a uno specifico #G("Tenant").
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
   - L'Operatore sta visualizzando il dettaglio di una richiesta in attesa di validazione (UC92).
 - *Postcondizioni:*
   - Lo stato della richiesta viene aggiornato in "Scartata" nel sistema di persistenza, senza effettuare alcun inoltro verso i sistemi target esterni.
@@ -2300,7 +2302,7 @@ Quelli individuati sono:
   + Il sistema aggiorna lo stato della richiesta in "Scartata", associandovi la motivazione fornita e l'identificativo dell'Operatore.
   + Il sistema notifica all'Operatore l'avvenuto scarto e rimuove la richiesta dalla coda delle richieste in attesa di validazione.
 - *Scenari alternativi:*
-  - Annullamento dello scarto: se l'Operatore annulla l'operazione prima della conferma, il sistema interrompe la procedura mantenendo la richiesta nello stato "Da validare".
+  - Annullamento dello scarto: se l'Operatore annulla l'operazione prima della conferma, il sistema interrompe la procedura ripristinando la richiesta nello stato "Da validare".
   - Richiesta già gestita: se la richiesta è stata approvata o scartata da un altro operatore, il sistema annulla l'operazione, informa l'Operatore e aggiorna lo stato visualizzato.
   - Errore interno di persistenza: se si verifica un errore durante l'aggiornamento dello stato nel #G("Database"), il sistema annulla l'inoltro verso il target esterno e mostra un messaggio di errore all'Operatore.
 - *Inclusioni:*
@@ -2309,9 +2311,10 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 ==== UC95.1 - Inserimento motivazione scarto
-- *#G("Attore") principale:* Operatore
+- *#G("Attore") principale:* Amministratore Aziendale, Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
   - L'Operatore ha avviato la procedura di scarto di una richiesta (UC95).
 - *Postcondizioni:*
   - Il sistema acquisisce e valida una motivazione non vuota per lo scarto della richiesta.
