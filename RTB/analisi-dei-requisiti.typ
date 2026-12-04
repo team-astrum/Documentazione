@@ -8,7 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
-    (ver: "0.15.0", data: "2026-12-04", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Correzione UC82-UC84 e stesura UC85-UC90."),
+    (ver: "0.15.0", data: "2026-12-04", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC82-UC84 e stesura UC85-UC90."),
     (ver: "0.14.0", data: "2026-12-03", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso da UC91 a UC95."),
     (ver: "0.13.0", data: "2026-12-03", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC70 a UC74."),
     (ver: "0.12.1", data: "2026-12-03", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Modifiche suggerite dal verificatore da UC67 a UC69."),
