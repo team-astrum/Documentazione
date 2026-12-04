@@ -14,6 +14,7 @@ Il lavoro è suddiviso per milestone di progetto:
 Il seguente repository fa uso della seguente GitHub Action:
 - [typst-compile.yml](.github/workflows/typst-compile.yml) per svolgere le seguenti operazioni:
    - compilare i documenti in linguaggio Typst a ciascun commit;
+   - scaricare eventuali verbali esterni firmati dalla GitHub Release `verbali-firmati` e sostituirli ai corrispondenti PDF compilati da Typst;
    - eseguire il deploy degli artefatti (documenti in linguaggio Typst) in formato PDF;
    - generare, tramite script Python, il file [manifest.json](https://team-astrum.github.io/Documentazione/manifest.json) contenente i metadati dei documenti;
    - generare, tramite script Python, il file di glossario per automatizzarne e semplificarne la scrittura.
