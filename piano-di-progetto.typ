@@ -8,7 +8,12 @@
   verifica: ("Samuele Gobbi", "Gianluca Brotto"),
   approvazione: "",
   changelog: (
-    (ver: "0.2.0", data: "2026-12-01", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Aggiunta secondo sprint."),
+    (ver: "0.2.5", data: "2026-12-06", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione typo"),
+    (ver: "0.2.4", data: "2026-12-05", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione rendicontazione ore."),
+    (ver: "0.2.3", data: "2026-12-05", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Aggiunto collegamenti al glossario mancanti."),
+    (ver: "0.2.2", data: "2026-12-04", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione del documento."),
+    (ver: "0.2.1", data: "2026-12-01", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione changelog."),
+    (ver: "0.2.0", data: "2026-12-01", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Aggiunta secondo sprint."),
     (ver: "0.1.2", data: "2026-11-18", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Gianluca Brotto", desc: "Ulteriore correzione del documento."),
     (ver: "0.1.1", data: "2026-11-17", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Gianluca Brotto", desc: "Correzione del documento."),
     (ver: "0.1.0", data: "2026-11-14", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Gianluca Brotto", desc: "Completamento parziale del documento."),
