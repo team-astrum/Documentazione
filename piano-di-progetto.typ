@@ -4,10 +4,16 @@
   titolo: "Piano di Progetto",
   status: "In bozza",
   utilizzo: "Esterno",
-  redazione: ("Corrado Bacco",),
-  verifica: ("Samuele Gobbi", "Gianluca Brotto"),
+  redazione: ("Corrado Bacco, Gianluca Bacco",),
+  verifica: ("Samuele Gobbi", "Gianluca Brotto, Corrado Bacco"),
   approvazione: "",
   changelog: (
+    (ver: "0.2.5", data: "2026-12-06", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione typo"),
+    (ver: "0.2.4", data: "2026-12-05", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione rendicontazione ore."),
+    (ver: "0.2.3", data: "2026-12-05", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Aggiunto collegamenti al glossario mancanti."),
+    (ver: "0.2.2", data: "2026-12-04", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione del documento."),
+    (ver: "0.2.1", data: "2026-12-01", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione changelog."),
+    (ver: "0.2.0", data: "2026-12-01", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Aggiunta secondo sprint."),
     (ver: "0.1.2", data: "2026-11-18", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Gianluca Brotto", desc: "Ulteriore correzione del documento."),
     (ver: "0.1.1", data: "2026-11-17", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Gianluca Brotto", desc: "Correzione del documento."),
     (ver: "0.1.0", data: "2026-11-14", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Gianluca Brotto", desc: "Completamento parziale del documento."),
@@ -31,9 +37,9 @@
 == Scopo del documento
 Il seguente documento presenta il #G("Piano di Progetto", def: "Documento gestionale che pianifica tempi, costi, risorse e rischi del progetto. Serve a monitorare l'avanzamento confrontando, per ogni sprint: preventivo, consuntivo di periodo, preventivo a finire e analisi dei compiti svolti e dei rischi. In modo tale da ricalibrare le attività in corso d'opera.") del gruppo _Astrum_, ha lo scopo di definire in modo chiaro e strutturato le attività e i #G("task", def: "compito, mansione da svolgere assegnata ad un specifico soggetto") necessari alla realizzazione del progetto, andando a stabilire risorse, modalità operative e tempistiche di sviluppo. Il documento fornisce una visione complessiva e costantemente aggiornata dell'avanzamento del progetto didattico, consentendo al gruppo di pianificare, assegnare e monitorare i task definiti all'interno di ogni #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.").\
 
-Per il documento risulta fondamentale l'analisi dei rischi attesi, accompagnata dalle relative politiche di mitigazione, al fine di riddurre l'incertezza e permettere al gruppo di affrontare imprevisti tecnologici, organizzativi e/o personali con l'obiettivo di garantire la continuità del lavoro e il rispetto dei tempi di consegna. Inoltre, nel piano di progetto è incluso il #G("preventivo", def: "Sezione del Piano di Progetto, che viene compilata ogni sprint, nel quale si stimano le ore e le risorse necessarie per completare le attività pianificate."), del progetto in cui viene definita la stima dei costi complessivi e la suddivisione oraria prevista per ogni ruolo, necessari per la *candidatura*.\
+Per il documento risulta fondamentale l'analisi dei rischi attesi, accompagnata dalle relative politiche di mitigazione, al fine di ridurre l'incertezza e permettere al gruppo di affrontare imprevisti tecnologici, organizzativi e/o personali con l'obiettivo di garantire la continuità del lavoro e il rispetto dei tempi di consegna. Inoltre, nel piano di progetto è incluso il #G("preventivo", def: "Sezione del Piano di Progetto, che viene compilata ogni sprint, nel quale si stimano le ore e le risorse necessarie per completare le attività pianificate."), del progetto in cui viene definita la stima dei costi complessivi e la suddivisione oraria prevista per ogni ruolo, necessari per la *candidatura*.\
 
-Il gruppo _Astrum_ ha scelto di adottare un approccio #G("agile", def: "Insieme di metodologie di sviluppo software basate su iterazioni brevi, collaborazione costante e adattamento continuo ai cambiamenti."), al termine di ogni sprint vengono aggiornati il #G("consuntivo di periodo", def: "Sezione nel Piano di Progetto, che viene compilata ogni sprint, nel quale vengono analizzate le ore effettivamente consumate nello sprint interessato e di conseguenza le risorse utilizzate."), l'analisi dei rischi riscontrati, il #G("preventivo a finire", def: "Sezione nel Piano di Progetto, che viene compilata ogni sprint, nel quale viene aggiornata la pianificazione futura e le risorse rimanenti in funzione delle risorse utilizzate nello sprint corrente.") e il preventivo dello sprint successivo, i quali vengono analizzati durante le #G("sprint retrospective", def: "Riunione interna del team volta a migliorare il way of working. Durante l'incontro si analizza cosa non ha funzionato nello Sprint appena concluso e si discutono possibili azioni per migliorare il processo nei successivi.") bisettimanali.
+Il gruppo _Astrum_ ha scelto di adottare un approccio #G("agile", def: "Insieme di metodologie di sviluppo software basate su iterazioni brevi, collaborazione costante e adattamento continuo ai cambiamenti."), al termine di ogni #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") vengono aggiornati il #G("consuntivo di periodo", def: "Sezione nel Piano di Progetto, che viene compilata ogni sprint, nel quale vengono analizzate le ore effettivamente consumate nello sprint interessato e di conseguenza le risorse utilizzate."), l'analisi dei rischi riscontrati, il #G("preventivo a finire", def: "Sezione nel Piano di Progetto, che viene compilata ogni sprint, nel quale viene aggiornata la pianificazione futura e le risorse rimanenti in funzione delle risorse utilizzate nello sprint corrente.") e il preventivo dello sprint successivo, i quali vengono analizzati durante le #G("sprint retrospective", def: "Riunione interna del team volta a migliorare il way of working. Durante l'incontro si analizza cosa non ha funzionato nello Sprint appena concluso e si discutono possibili azioni per migliorare il processo nei successivi.") bisettimanali.
 
 Questo processo permette di aggiornare costantemente la pianificazione delle attività e dei task, migliorare i processi tramite review o retrospective periodiche e mantenere una stima realistica del completamento finale.
 
@@ -69,18 +75,18 @@ Per segnalare che una determinata parola o un concetto possiede una definizione 
   - #underline[https://team-astrum.github.io/Documentazione/glossario.pdf]
 \
 == Redazione del documento
-Il *responsabile* è la figura incaricata di compilare e aggiornare il documento, con cadenza regolare al termine di ogni sprint.
+Il *responsabile* è la figura incaricata di compilare e aggiornare il documento, con cadenza regolare al termine di ogni #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.").
 
-Il workflow previsto per ogni sprint è il seguente:
-+ Durante la *sprint retrospective* del gruppo vengono analizzati i risultati dello sprint precedente e pianificate le attività e i compiti futuri;
+Il workflow previsto per ogni #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") è il seguente:
++ Durante la *sprint retrospective* del gruppo vengono analizzati i risultati dello #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") precedente e pianificate le attività e i compiti futuri;
 
-+ Il responsabile dello sprint compila il *consuntivo di periodo* e il *preventivo a finire* sulla base di quanto emerso in riunione, eseguendo i seguenti compiti:
++ Il responsabile dello #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") compila il *consuntivo di periodo* e il *preventivo a finire* sulla base di quanto emerso in riunione, eseguendo i seguenti compiti:
  - descrive i compiti svolti;
  - redige la retrospettiva di periodo;
  - registra i rischi occorsi analizzandone cause e modalità di gestione;
  - aggiorna le risorse impiegate;
  - aggiorna ore e budget rimanente.
-+ Infine, il *responsabile subentrante* definisce i compiti da svolgere nello sprint corrente, individua i rischi attesi e compila il *preventivo* delle risorse necessarie.
++ Infine, il *responsabile subentrante* definisce i compiti da svolgere nello #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") corrente, individua i rischi attesi e compila il *preventivo* delle risorse necessarie.
 
 #pagebreak()
 
@@ -110,7 +116,9 @@ Si riportano di seguito i rischi individuati dal gruppo, accompagnati dalla rela
 
     [*Descrizione*], [Lo studio delle tecnologie necessarie per il progetto potrebbe richiedere più tempo del previsto, ritardando l'avvio della progettazione e consumando diverse ore.], 
     
-    [*Misure di mitigazione*], [Per mitigare questo rischio, il gruppo ha pianificato una fase di studio intensiva nei primi sprint. Al fine di gestire il tempo in modo efficiente, il team si dividerà in sotto-gruppi, ciascuno focalizzato sull'apprendimento di una specifica tecnologia, per poi ritrovarsi in incontri di allineamento dedicati alla condivisione delle conoscenze acquisite e alla risoluzione di dubbi collettivi. Inoltre, nelle fasi operative successive, il Responsabile assegnerà, ove possibile, le varie attività a chi ha precedentemente approfondito in modo specifico quel determinato ambito tecnico.],
+    [*Misure di mitigazione*], [Per mitigare questo rischio, il gruppo ha pianificato una fase di studio intensiva nei primi #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto."). Al fine di gestire il tempo in modo efficiente, il team si dividerà in sotto-gruppi, 
+    ciascuno focalizzato sull'apprendimento di una specifica tecnologia, per poi ritrovarsi in incontri di allineamento dedicati alla condivisione delle conoscenze acquisite e alla risoluzione di dubbi collettivi. 
+    Inoltre, nelle fasi operative successive, il Responsabile assegnerà, ove possibile, le varie attività a chi ha precedentemente approfondito in modo specifico quel determinato ambito tecnico.],
 
     [*Occorrenza*], [Alta],
     [*Impatto*], [Medio]
@@ -125,9 +133,11 @@ Si riportano di seguito i rischi individuati dal gruppo, accompagnati dalla rela
     stroke: 0.5pt + deco-line,
     align: (col, row) => if col == 0 { left + top } else { left + top },
 
-    [*Descrizione*], [Il gruppo potrebbe incontrare difficoltà nello sviluppo software del #G("PoC (Proof of Concept)", def: "Artefatto realizzato ad inizio progetto con lo scopo di valutare la fattibilità tecnologica del prodotto atteso. Deve rappresentare le richieste principali del capitolato.") o l'#G("MVP (Minimum Viable Product)", def: "Approssimazione del prodotto atteso dalla proponente, dotata di funzionalità minime ma sufficienti a essere testata e valutare la qualità della visione iniziale."), dovute a bug di programmazione o, nei casi più gravi, a errori di design. Tali problematiche potrbbero rallentare significatamente le attività e ostacolare il raggiungimento degli obiettivi.], 
+    [*Descrizione*], [Il gruppo potrebbe incontrare difficoltà nello sviluppo software del #G("PoC (Proof of Concept)", def: "Artefatto realizzato ad inizio progetto con lo scopo di valutare la fattibilità tecnologica del prodotto atteso. Deve rappresentare le richieste principali del capitolato.") o l'#G("MVP (Minimum Viable Product)", def: "Approssimazione del prodotto atteso dalla proponente, dotata di funzionalità minime ma sufficienti a essere testata e valutare la qualità della visione iniziale."), dovute a bug di programmazione o, nei casi più gravi, a errori di design. Tali problematiche potrebbero rallentare significativamente le attività e ostacolare il raggiungimento degli obiettivi.], 
     
-    [*Misure di mitigazione*], [Il gruppo è consapevole che gli errori di programmazione sono inevitabili, sopprattutto considerando la limitata esperienza dei componenti del gruppo.\ Per mitigare questo rischio, si è scelto di adottare un approccio di sviluppo #G("fail fast", def: "approccio di sviluppo che mira a identificare e risolvere errori o problemi il prima possibile, evitando di perdere tempo e risorse in progetti o funzionalità non validi."), con l'obiettivo di individuare i bug software il prima possibile attraverso:\
+    [*Misure di mitigazione*], [Il gruppo è consapevole che gli errori di programmazione sono inevitabili, soprattutto considerando la limitata esperienza dei componenti del gruppo.\ Per mitigare questo rischio, 
+    si è scelto di adottare un approccio di sviluppo #G("fail fast", def: "approccio di sviluppo che mira a identificare e risolvere errori o problemi il prima possibile, evitando di perdere tempo e risorse in progetti o funzionalità non validi."),
+     con l'obiettivo di individuare i bug software il prima possibile attraverso:\
     - Scrittura di test corretti e aggiornati per ogni funzionalità implementata, in modo da rilevare eventuali regressioni o malfunzionamenti;
     - Mantenimento di un'elevata #G("code coverage", def: "Percentuale di codice coperta dai test automatici, indica quanto è testata l'applicazione.")
     
@@ -150,7 +160,8 @@ Si riportano di seguito i rischi individuati dal gruppo, accompagnati dalla rela
 
     [*Descrizione*], [Durante lo svolgimento dei vari task possono verificarsi ritardi, i quali rischiano di prolungare i tempi di consegna e bloccare le attività successive e il conseguente avanzamento del progetto.], 
     
-    [*Misure di mitigazione*], [I ritardi sono considerati eventi possibili nel corso del progetto, assumendo che ogni membro del gruppo faccia del proprio meglio per rispettare le scadenze prefissate. Essi devono essere adeguatamente giustificati e comunicati tempestivamente al gruppo, in modo da consentire una rapida riorganizzazione delle attività coinvolte e minimizzare l'impatto sul lavoro degli altri membri e, sopprattutto, sull'avanzamento del progetto.],
+    [*Misure di mitigazione*], [I ritardi sono considerati eventi possibili nel corso del progetto, assumendo che ogni membro del gruppo faccia del proprio meglio per rispettare le scadenze prefissate. Essi devono essere adeguatamente giustificati e comunicati tempestivamente al gruppo, 
+    in modo da consentire una rapida riorganizzazione delle attività coinvolte e minimizzare l'impatto sul lavoro degli altri membri e, soprattutto, sull'avanzamento del progetto.],
   
     [*Occorrenza*], [Media],
     [*Impatto*], [Alto]
@@ -166,9 +177,12 @@ Si riportano di seguito i rischi individuati dal gruppo, accompagnati dalla rela
     stroke: 0.5pt + deco-line,
     align: (col, row) => if col == 0 { left + top } else { left + top },
 
-    [*Descrizione*], [In fase di pianificazione, c'è il rischio che il Responsabile sottostimi il tempo necessario per lo svolgimento di un'attività, causando ritardi nella consegna dei task. A questo si aggiunge un rischio di rallentamento e disorientamento iniziale ogni volta che, a causa della rotazione bisettimanale, un membro assume un nuovo ruolo che non padroneggia ancora completamente.], 
+    [*Descrizione*], [In fase di pianificazione, c'è il rischio che il Responsabile sottostimi il tempo necessario per lo svolgimento di un'attività, causando ritardi nella consegna dei task. A questo si aggiunge un rischio di rallentamento e disorientamento iniziale ogni volta che, 
+    a causa della rotazione bisettimanale, un membro assume un nuovo ruolo che non padroneggia ancora completamente.], 
     
-    [*Misure di mitigazione*], [ Per mitigare l'errore di stima, i task verranno scomposti in sotto-attività più piccole (più facili da valutare) e il Responsabile dovrà monitorare frequentemente l'avanzamento per riassegnare eventuali risorse. Per agevolare invece l'inserimento di una persona in un nuovo ruolo, è stato previsto che al termine di ogni sprint, il membro uscente da un ruolo comunica le attività svolte e, nella fase iniziale dello sprint successivo, fornisce supporto al subentrante per chiarire eventuali dubbi e rendere l'inserimento al nuovo ruolo il più veloce possibile.],
+    [*Misure di mitigazione*], [ Per mitigare l'errore di stima, i task verranno scomposti in sotto-attività più piccole (più facili da valutare) e il Responsabile dovrà monitorare frequentemente l'avanzamento per riassegnare eventuali risorse. 
+    Per agevolare invece l'inserimento di una persona in un nuovo ruolo, è stato previsto che al termine di ogni #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto."), il membro uscente da un ruolo comunica le attività svolte e, nella fase iniziale dello #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") successivo, 
+    fornisce supporto al subentrante per chiarire eventuali dubbi e rendere l'inserimento al nuovo ruolo il più veloce possibile.],
   
     [*Occorrenza*], [Bassa],
     [*Impatto*], [Medio]
@@ -184,7 +198,7 @@ Si riportano di seguito i rischi individuati dal gruppo, accompagnati dalla rela
     stroke: 0.5pt + deco-line,
     align: (col, row) => if col == 0 { left + top } else { left + top },
 
-    [*Descrizione*], [Un insufficiente coinvolgimento dell'azienda proponente potrebbe causare un'incompresione dei requisiti, portando a un prodotto finale non conforme alle aspettative.], 
+    [*Descrizione*], [Un insufficiente coinvolgimento dell'azienda proponente potrebbe causare un'incomprensione dei requisiti, portando a un prodotto finale non conforme alle aspettative.], 
     
     [*Misure di mitigazione*], [ Il gruppo si impegna a mantenere una costante comunicazione con l'azienda proponente, presentando regolarmente lo stato di avanzamento del progetto e chiarendo tempestivamente eventuali dubbi o incertezze.\ Per garantire un allineamento continuo ed evitare incomprensioni, _Astrum_ e l'azienda proponente pianificheranno incontri periodici per una review di quanto svolto, in modo da assicurare che lo sviluppo del progetto proceda in linea con le aspettative e i requisiti definiti.],
   
@@ -221,7 +235,7 @@ Si riportano di seguito i rischi individuati dal gruppo, accompagnati dalla rela
     stroke: 0.5pt + deco-line,
     align: (col, row) => if col == 0 { left + top } else { left + top },
 
-    [*Descrizione*], [Eventuali sovvraccarichi accademici potrebbero influire sulla disponibilità dei membri del gruppo, causando ritardi nelle consegne], 
+    [*Descrizione*], [Eventuali sovraccarichi accademici potrebbero influire sulla disponibilità dei membri del gruppo, causando ritardi nelle consegne], 
     
     [*Misure di mitigazione*], [Il gruppo è consapevole che, durante il periodo di progetto, la disponibilità dei membri potrà variare a causa di esigenze accademiche.\ Per mitigare tale situazione, sono stati individuati i periodi di inattività dei diversi componenti del gruppo. Per gestire efficacemente ciò sarà necessario:
     - Pianificare le attività tenendo in considerazione i calendari accademici e le sessioni d'esame durante le quali si prevede un rallentamento complessivo delle attività del team, necessario per permettere ai membri di dedicarsi alla preparazione degli esami accademici;
@@ -297,10 +311,10 @@ Il documento #G("Analisi dei Requisiti", def: "Attività che studia i bisogni de
 
 - *Specifica dei requisiti:* individuazione e classificazione dei requisiti in:
  - _Funzionali:_ comportamenti attesi dal prodotto finale;
- - _Non funzionali:_ vincoli di qualità, performace, e sicurezza;
+ - _Non funzionali:_ vincoli di qualità, performance, e sicurezza;
  - _Di dominio:_ vincoli dipendenti dal contesto applicativo.
 
-La stesura di questo documento coprirà l'intero arco temporale del periodo di RTB, iniziando dal primo sprint e concludendosi con la revisione RTB che attesta la corretta definizione dei requisiti e delle tecnologie scelte.
+La stesura di questo documento coprirà l'intero arco temporale del periodo di RTB, iniziando dal primo #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") e concludendosi con la revisione RTB che attesta la corretta definizione dei requisiti e delle tecnologie scelte.
 
 
 == Stesura Norme di Progetto
@@ -323,9 +337,10 @@ Nel documento sono richieste le seguenti sezioni:
  - Analisi e mitigazione dei rischi;
  - Stima delle tempistiche di consegna, dei costi e delle risorse necessarie;
  - Pianificazione a lungo termine delle attività previste per l'*RTB*;
- - Analisi dettagliata dei singoli *sprint*.
+ - Analisi dettagliata dei singoli #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.").
 
-Il documento in questione verrà aggiornato nel corso di tutti gli *sprint*, poiché ha l'obiettivo di rendicontare l'avanzamento del progetto. \ Le stime relative ai costi e alla data di consegna potrebbero essere aggiornate qualora emergano nuove informazioni o si rilevino previsioni errate. Allo stesso modo, l'analisi dei rischi e le reletive strategie di mitigazione potrebbero essere riviste ogni volta che viene rilevato un rischio, trattandosi di un processo continuo e non limitato al periodo iniziale.
+Il documento in questione verrà aggiornato nel corso di tutti gli #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto."), poiché ha l'obiettivo di rendicontare l'avanzamento del progetto. \ Le stime relative ai costi e alla data di consegna potrebbero essere aggiornate qualora emergano nuove informazioni 
+o si rilevino previsioni errate. Allo stesso modo, l'analisi dei rischi e le relative strategie di mitigazione potrebbero essere riviste ogni volta che viene rilevato un rischio, trattandosi di un processo continuo e non limitato al periodo iniziale.
 
 #pagebreak()
 == Stesura glossario
@@ -333,32 +348,10 @@ Il *glossario* ha lo scopo di facilitare la comprensione della documentazione da
 
 \
 = Pianificazione e analisi sprint per RTB
-Questa sezione descrive come il gruppo organizza, monitora e valuta quanto svolto durante ciascun *sprint*. Ogni *sprint* viene valutato attraverso un *consuntivo di periodo*, il *preventivo a finire*, le attività svolte, eventuali rischi rilevati e la *sprint retrospective*. 
+Questa sezione descrive come il gruppo organizza, monitora e valuta quanto svolto durante ciascun #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto."). Ogni #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") viene valutato attraverso un *consuntivo di periodo*, il *preventivo a finire*, le attività svolte, eventuali rischi rilevati e la *sprint retrospective*. 
 
-Al termine di ogni *sprint* viene redatta la programmazione e la previsione dello sprint successivo, definendo le attività e i task da svolgere.
+Al termine di ogni #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") viene redatta la programmazione e la previsione dello #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") successivo, definendo le attività e i task da svolgere.
 
-== Sprint 1
-Inizio: 2026-11-04 \
-Fine: 2026-11-13
-
-Questo primo *sprint* ha lo scopo di avviare lo studio delle varie tecnologie necessarie nel progetto didattico e iniziare una prima stesura dei documenti *Piano di Progetto* e *Analisi dei Requisiti*.
-
-=== Compiti da svolgere
-Il gruppo ha individuato i seguenti compiti da svolgere:
-- Studio iniziale delle tecnologie necessarie per la realizzazione del prodotto finale;
-- Stesura iniziale del *Piano di Progetto* da parte del responsabile;
-- Stesura iniziale dell'*Analisi dei Requisiti* da parte degli analisti.
-
-=== Compiti svolti
-Il gruppo ha svolto con successo i seguenti compiti:
-- Studio iniziale delle tecnologie necessarie per la realizzazione del prodotto finale;
-- Stesura iniziale del *Piano di Progetto* da parte del responsabile;
-- Stesura iniziale dell'*Analisi dei Requisiti* da parte degli analisti.
-
-=== Retrospettiva
-Il gruppo ha svolto, come previsto, la *Sprint Retrospective* in data 2026-11-14. I task previsti sono stati completati correttamente. Nel gruppo _Astrum_ è presente una forte coesione tra i membri e si evidenzia un sentimento di tranquillità rispetto all'avanzamento del progetto e alla suddivisione delle attività da svolgere.
-#pagebreak()
-=== Consuntivo di periodo
 Nelle tabelle di conteggio delle risorse utilizzate e rimanenti verranno utilizzati degli acronimi per descrivere i diversi ruoli: 
 
 - *RE*: Responsabile
@@ -367,8 +360,20 @@ Nelle tabelle di conteggio delle risorse utilizzate e rimanenti verranno utilizz
 - *PG*: Progettista
 - *PM*: Programmatore
 - *VE*: Verificatore
-\
-==== Risorse utilizzate
+
+== Sprint 1
+Inizio: 2026-11-04 \
+Fine: 2026-11-13
+
+Questo primo #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") ha lo scopo di avviare lo studio delle varie tecnologie necessarie nel progetto didattico e iniziare una prima stesura dei documenti *Piano di Progetto* e *Analisi dei Requisiti*.
+#pagebreak()
+=== Compiti da svolgere
+Il gruppo ha individuato i seguenti compiti da svolgere:
+- Studio iniziale delle tecnologie necessarie per la realizzazione del prodotto finale;
+- Stesura iniziale del *Piano di Progetto* da parte del responsabile;
+- Stesura iniziale dell'*Analisi dei Requisiti* da parte degli analisti.
+
+==== Preventivo risorse da utilizzare
 #figure(
   table(
     columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
@@ -382,19 +387,51 @@ Nelle tabelle di conteggio delle risorse utilizzate e rimanenti verranno utilizz
     ),
     
     "Corrado Bacco", "3", "-", "-", "-", "-", "-", [*3*],
-    "Gianluca Bacco", "-", "-", "2", "-", "-", "-", [*2*],
-    "Gianluca Brotto", "-", "-", "-", "-", "-", "4", [*4*],
-    "Matteo De Col", "-", "-", "2", "-", "-", "-", [*2*],
-    "Filippo De Guio", "-", "-", "3", "-", "-", "-", [*3*],
+    "Gianluca Bacco", "-", "-", "1", "-", "-", "-", [*1*],
+    "Gianluca Brotto", "-", "-", "-", "-", "-", "3", [*3*],
+    "Matteo De Col", "-", "-", "1", "-", "-", "-", [*1*],
+    "Filippo De Guio", "-", "-", "1", "-", "-", "-", [*1*],
     "Samuele Gobbi", "-", "-", "-", "-", "-", "3", [*3*],
-    "Thomas Morettin", "-", "6", "-", "-", "-", "-", [*6*],
+    "Thomas Morettin", "-", "5", "-", "-", "-", "-", [*5*],
     
-    table.footer([*TOTALE*], [*3*], [*6*], [*7*], [*0*], [*0*], [*7*], [*23*]),
+    table.footer([*TOTALE*], [*3*], [*5*], [*3*], [*0*], [*0*], [*6*], [*17*]),
+  ),
+  caption: [Sprint 1 - Risorse da utilizzare]
+)
+\
+=== Compiti svolti
+Il gruppo ha svolto con successo i seguenti compiti:
+- Studio iniziale delle tecnologie necessarie per la realizzazione del prodotto finale;
+- Stesura iniziale del *Piano di Progetto* da parte del responsabile;
+- Stesura iniziale dell'*Analisi dei Requisiti* da parte degli analisti.
+
+==== Consuntivo di periodo
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    align: (col, row) => if col == 0 { left } else { center },
+    inset: 4.5pt,
+    stroke: 0.3pt + gray.lighten(50%),
+    
+    table.header(
+      [*Nome*], [*RE*], [*AM*], [*AN*], 
+      [*PG*], [*PM*], [*VE*], [*Totale*]
+    ),
+    
+    "Corrado Bacco", "2", "-", "-", "-", "-", "-", [*2*],
+    "Gianluca Bacco", "-", "-", "-", "-", "-", "-", [*-*],
+    "Gianluca Brotto", "-", "-", "-", "-", "-", "2", [*2*],
+    "Matteo De Col", "-", "-", "-", "-", "-", "-", [*-*],
+    "Filippo De Guio", "-", "-", "2", "-", "-", "-", [*2*],
+    "Samuele Gobbi", "-", "-", "-", "-", "-", "1", [*1*],
+    "Thomas Morettin", "-", "5", "-", "-", "-", "-", [*5*],
+    
+    table.footer([*TOTALE*], [*2*], [*5*], [*2*], [*0*], [*0*], [*3*], [*12*]),
   ),
   caption: [Sprint 1 - Risorse utilizzate]
 )
 \
-=== Preventivo a finire
+\
 ==== Aggiornamento ore rimanenti 
 #figure(
   table(
@@ -408,22 +445,21 @@ Nelle tabelle di conteggio delle risorse utilizzate e rimanenti verranno utilizz
       [*PG*], [*PM*], [*VE*], [*Totale*]
     ),
     
-    "Corrado Bacco", "3", "-", "-", "-", "-", "-", [*92*],
-    "Gianluca Bacco", "-", "-", "2", "-", "-", "-", [*93*],
-    "Gianluca Brotto", "-", "-", "-", "-", "-", "4", [*91*],
-    "Matteo De Col", "-", "-", "2", "-", "-", "-", [*93*],
-    "Filippo De Guio", "-", "-", "3", "-", "-", "-", [*92*],
-    "Samuele Gobbi", "-", "-", "-", "-", "-", "3", [*92*],
-    "Thomas Morettin", "-", "6", "-", "-", "-", "-", [*89*],
+    "Corrado Bacco", "2(-1)", "-", "-", "-", "-", "-", [*93*],
+    "Gianluca Bacco", "-", "-", "(-1)", "-", "-", "-", [*95*],
+    "Gianluca Brotto", "-", "-", "-", "-", "-", "2(-1)", [*93*],
+    "Matteo De Col", "-", "-", "(-1)", "-", "-", "-", [*95*],
+    "Filippo De Guio", "-", "-", "2(+1)", "-", "-", "-", [*93*],
+    "Samuele Gobbi", "-", "-", "-", "-", "-", "1(-2)", [*94*],
+    "Thomas Morettin", "-", "5", "-", "-", "-", "-", [*90*],
     
-    table.footer([*TOTALE*], [*3*], [*6*], [*7*], [*0*], [*0*], [*7*], [*642*]),
+      table.footer([*TOTALE*], [*2*], [*5*], [*2*], [*0*], [*0*], [*3*], [*653*]),
   ),
   caption: [Sprint 1 - Aggiornamento ore rimanenti]
 )
 
-#pagebreak()
 ==== Aggiornamento costi
-Nella tabella di aggiornamento dei costi i valori indicati tra parentesi fanno riferimento alle risorse utilizzate nello sprint analizzato.
+Nella tabella di aggiornamento dei costi i valori indicati tra parentesi fanno riferimento alle risorse utilizzate nello #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") analizzato.
 
 #figure(
   table(
@@ -434,15 +470,191 @@ Nella tabella di aggiornamento dei costi i valori indicati tra parentesi fanno r
     table.header(
       [*Ruolo*], [*Ore rimanenti*], [*Budget rimanente*]
     ),
-    [Responsabile], [52 (-3)], [1.560€ (-90€)],
-    [Amministratore], [49 (-6)], [980€ (-120€)],
-    [Analista], [63 (-7)], [1.575€ (-175€)],
+    [Responsabile], [53 (-2)], [1590€ (-60€)],
+    [Amministratore], [50 (-5)], [1000€ (-100€)],
+    [Analista], [68 (-2)], [1700€ (-50€)],
     [Progettista], [100], [2.500€],
     [Programmatore], [195], [2.925€],
-    [Verificatore], [183 (-7)], [2.745€ (-105€)],
+    [Verificatore], [187 (-3)], [2.805€ (-45€)],
     table.footer(
-      table.cell(align: right)[*TOTALE*], [*642 (-23)*], [*12.285€ (-490€)*]
+      table.cell(align: right)[*TOTALE*], [*653 (-12)*], [*12.520€ (-255€)*]
     ),
   ),
   caption: [Sprint 1 - Aggiornamento costi]
 )
+
+=== Retrospettiva
+Il gruppo ha svolto, come previsto, la *Sprint Retrospective* in data 2026-11-14. I task previsti sono stati completati correttamente. Nel gruppo _Astrum_ è presente una forte coesione tra i membri e si evidenzia un sentimento di tranquillità rispetto all'avanzamento del progetto e alla suddivisione delle attività da svolgere.
+#pagebreak()
+== Sprint 2
+Inizio: 2026-11-14 \
+Fine: 2026-11-27
+
+Questo secondo #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") ha lo scopo di continuare lo studio delle varie tecnologie e la stesura dell'*Analisi dei Requisiti*. Durante questo #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") è previsto un incontro con l'azienda proponente per chiarimenti relativi ai casi d'uso. Non ci si aspetta alcun tipo di criticità.
+=== Compiti da svolgere
+Il gruppo ha individuato i seguenti compiti da svolgere:
+- Continuazione studio delle tecnologie necessarie per la realizzazione del prodotto finale;
+- Continuazione della stesura dell'*Analisi dei Requisiti* da parte degli analisti;
+- Incontro con l'azienda proponente Sanmarco Informatica S.p.a.
+
+
+==== Preventivo risorse da utilizzare
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    align: (col, row) => if col == 0 { left } else { center },
+    inset: 4.5pt,
+    stroke: 0.3pt + gray.lighten(50%),
+    
+    table.header(
+      [*Nome*], [*RE*], [*AM*], [*AN*], 
+      [*PG*], [*PM*], [*VE*], [*Totale*]
+    ),
+    
+    "Corrado Bacco", "-", "-", "8", "-", "-", "-", [*8*],
+    "Gianluca Bacco", "2", "-", "-", "-", "-", "-", [*2*],
+    "Gianluca Brotto", "-", "-", "8", "-", "-", "", [*8*],
+    "Matteo De Col", "-", "-", "-", "-", "-", "2", [*2*],
+    "Filippo De Guio", "-", "-", "-", "-", "-", "2", [*2*],
+    "Samuele Gobbi", "-", "3", "-", "-", "-", "-", [*3*],
+    "Thomas Morettin", "-", "", "8", "-", "-", "-", [*8*],
+    
+    table.footer([*TOTALE*], [*2*], [*3*], [*24*], [*0*], [*0*], [*4*], [*33*]),
+  ),
+  caption: [Sprint 2 - Risorse da utilizzare]
+)
+\
+=== Compiti svolti
+- Continuazione studio delle tecnologie necessarie per la realizzazione del prodotto finale;
+- Continuazione della stesura dell'*Analisi dei Requisiti* da parte degli analisti; in particolare sono stati stesi e verificati i primi 50 casi d'uso riguardanti l'autenticazione, la configurazione dei canali, la gestione dei tenant, l'anagrafica dei mittenti e la gestione della pipeline di elaborazione;
+- Incontro con l'azienda proponente Sanmarco Informatica S.p.a il 2026-11-27 e successiva stesura e invio del verbale esterno.
+
+
+==== Consuntivo di periodo
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    align: (col, row) => if col == 0 { left } else { center },
+    inset: 4.5pt,
+    stroke: 0.3pt + gray.lighten(50%),
+    
+    table.header(
+      [*Nome*], [*RE*], [*AM*], [*AN*], 
+      [*PG*], [*PM*], [*VE*], [*Totale*]
+    ),
+        
+    "Corrado Bacco", "-", "-", "8", "-", "-", "-", [*8*],
+    "Gianluca Bacco", "1", "-", "-", "-", "-", "-", [*1*],
+    "Gianluca Brotto", "-", "-", "9", "-", "-", "-", [*9*],
+    "Matteo De Col", "-", "-", "-", "-", "-", "3", [*3*],
+    "Filippo De Guio", "-", "-", "-", "-", "-", "3", [*3*],
+    "Samuele Gobbi", "-", "4", "-", "-", "-", "-", [*4*],
+    "Thomas Morettin", "-", "-", "8", "-", "-", "-", [*8*],
+    
+    table.footer([*TOTALE*], [*1*], [*4*], [*25*], [*0*], [*0*], [*6*], [*36*]),
+  ),
+  caption: [Sprint 2 - Risorse utilizzate]
+)
+\
+\
+
+=== Aggiornamento ore rimanenti 
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    align: (col, row) => if col == 0 { left } else { center },
+    inset: 4.5pt,
+    stroke: 0.3pt + gray.lighten(50%),
+    
+    table.header(
+      [*Nome*], [*RE*], [*AM*], [*AN*], 
+      [*PG*], [*PM*], [*VE*], [*Totale*]
+    ),
+    
+    "Corrado Bacco", "-", "-", "8", "-", "-", "-", [*85*],
+    "Gianluca Bacco", "1(-1)", "-", "-", "-", "-", "-", [*94*],
+    "Gianluca Brotto", "-", "-", "9(+1)", "-", "-", "-", [*84*],
+    "Matteo De Col", "-", "-", "-", "-", "-", "3(+1)", [*92*],
+    "Filippo De Guio", "-", "-", "-", "-", "-", "3(+1)", [*90*],
+    "Samuele Gobbi", "-", "4(+1)", "-", "-", "-", "-", [*90*],
+    "Thomas Morettin", "-", "-", "8", "-", "-", "-", [*82*],
+    
+    table.footer([*TOTALE*], [*1*], [*4*], [*25*], [*0*], [*0*], [*6*], [*617*]),
+  ),
+  caption: [Sprint 2 - Aggiornamento ore rimanenti]
+)
+#pagebreak()
+==== Aggiornamento costi
+Nella tabella di aggiornamento dei costi i valori indicati tra parentesi fanno riferimento alle risorse utilizzate nello #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") analizzato.
+
+#figure(
+  table(
+    columns: (1fr, 1fr, 1fr),
+    inset: 10pt,
+    stroke: 0.5pt + deco-line,
+    align: (col, _) => if col == 0 { left } else { center },
+    table.header(
+      [*Ruolo*], [*Ore rimanenti*], [*Budget rimanente*]
+    ),
+    [Responsabile], [52 (-1)], [1.560€ (-30€)],
+    [Amministratore], [46 (-4)], [920€ (-80€)],
+    [Analista], [43 (-25)], [1.075€ (-625€)],
+    [Progettista], [100], [2.500€],
+    [Programmatore], [195], [2.925€],
+    [Verificatore], [181 (-6)], [2.715€ (-90€)],
+    table.footer(
+      table.cell(align: right)[*TOTALE*], [*617 (-36)*], [*11.695€ (-825€)*]
+    ),
+  ),
+  caption: [Sprint 2 - Aggiornamento costi]
+)
+
+=== Retrospettiva
+Il gruppo ha svolto, come previsto, la *Sprint Retrospective* in data 2026-11-27. Questo #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") ha permesso al gruppo di avanzare nella conoscenza e nella definizione dei casi  d’uso, 
+grazie al supporto fornito dall'azienda proponente durante l’incontro del 2026-11-27.
+L’azienda si è dimostrata disponibile a chiarire i dubbi del gruppo e ha fornito un contributo sostanziale all’approfondimento e alla definizione dei casi d’uso.
+L’incontro è stato positivo perché ha dimostrato che il gruppo può fare affidamento sul supporto del proponente, vista la sua alta disponibilità e competenza.
+
+==== Rischi occorsi
+Il gruppo ha riscontrato il rischio 2.2.4, relativo alla presenza di opinioni contrastanti, durante la stesura dei casi d'uso; in particolare, i membri del gruppo hanno espresso opinioni diverse riguardo alla definizione di alcuni casi d'uso. 
+Il gruppo ha gestito la situazione in modo costruttivo e confrontandosi apertamente, facendo emergere la necessità di un chiarimento da parte dell'azienda proponente. 
+Il rischio, nonostante non sia stato rilevato in anticipo, ha avuto un impatto basso e non ha influito sul completamento dei task previsti per lo #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.").
+
+
+== Sprint 3
+Inizio: 2026-11-27 \
+Fine: 2026-12-11
+
+Questo terzo #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.")ha lo scopo di continuare lo studio delle varie tecnologie e terminare la stesura dell' *Analisi dei Requisiti*. 
+=== Compiti da svolgere
+Il gruppo ha individuato i seguenti compiti da svolgere:
+- Continuazione studio delle tecnologie necessarie per la realizzazione del prodotto finale;
+- Completamento della stesura dell' *Analisi dei Requisiti* da parte degli analisti.
+
+
+==== Preventivo risorse da utilizzare
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    align: (col, row) => if col == 0 { left } else { center },
+    inset: 4.5pt,
+    stroke: 0.3pt + gray.lighten(50%),
+    
+    table.header(
+      [*Nome*], [*RE*], [*AM*], [*AN*], 
+      [*PG*], [*PM*], [*VE*], [*Totale*]
+    ),
+    
+    "Corrado Bacco", "-", "-", "", "-", "-", "3", [*3*],
+    "Gianluca Bacco", "-", "-", "7", "-", "-", "-", [*7*],
+    "Gianluca Brotto", "4", "1", "-", "-", "-", "", [*5*],
+    "Matteo De Col", "-", "-", "7", "-", "-", "-", [*7*],
+    "Filippo De Guio", "-", "-", "7", "-", "-", "-", [*7*],
+    "Samuele Gobbi", "-", "-", "7", "-", "-", "-", [*7*],
+    "Thomas Morettin", "-", "", "-", "-", "-", "3", [*3*],
+    
+    table.footer([*TOTALE*], [*4*], [*1*], [*28*], [*0*], [*0*], [*6*], [*39*]),
+  ),
+  caption: [Sprint 3 - Risorse da utilizzare]
+)
+\
