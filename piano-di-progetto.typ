@@ -34,7 +34,7 @@ Il seguente documento presenta il #G("Piano di Progetto", def: "Documento gestio
 
 Per il documento risulta fondamentale l'analisi dei rischi attesi, accompagnata dalle relative politiche di mitigazione, al fine di ridurre l'incertezza e permettere al gruppo di affrontare imprevisti tecnologici, organizzativi e/o personali con l'obiettivo di garantire la continuità del lavoro e il rispetto dei tempi di consegna. Inoltre, nel piano di progetto è incluso il #G("preventivo", def: "Sezione del Piano di Progetto, che viene compilata ogni sprint, nel quale si stimano le ore e le risorse necessarie per completare le attività pianificate."), del progetto in cui viene definita la stima dei costi complessivi e la suddivisione oraria prevista per ogni ruolo, necessari per la *candidatura*.\
 
-Il gruppo _Astrum_ ha scelto di adottare un approccio #G("agile", def: "Insieme di metodologie di sviluppo software basate su iterazioni brevi, collaborazione costante e adattamento continuo ai cambiamenti."), al termine di ogni #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") vengono aggiornati il #G("consuntivo di periodo", def: "Sezione nel Piano di Progetto, che viene compilata ogni sprint, nel quale vengono analizzate le ore effettivamente consumate nello sprint interessato e di conseguenza le risorse utilizzate."), l'analisi dei rischi riscontrati, il #G("preventivo a finire", def: "Sezione nel Piano di Progetto, che viene compilata ogni sprint, nel quale viene aggiornata la pianificazione futura e le risorse rimanenti in funzione delle risorse utilizzate nello sprint corrente.") e il preventivo dello sprint successivo, i quali vengono analizzati durante le #G("sprint retrospective", def: "Riunione interna del team volta a migliorare il way of working. Durante l'incontro si analizza cosa non ha funzionato nello Sprint appena concluso e si discutono possibili azioni per migliorare il processo nei successivi.") bisettimanali.
+Il gruppo _Astrum_ ha scelto di adottare un approccio #G("agile", def: "Insieme di metodologie di sviluppo software basate su iterazioni brevi, collaborazione costante e adattamento continuo ai cambiamenti."), al termine di ogni #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") vengono aggiornati il #G("consuntivo di periodo", def: "Sezione nel Piano di Progetto, che viene compilata ogni sprint, nel quale vengono analizzate le ore effettivamente consumate nello sprint interessato e di conseguenza le risorse utilizzate."), l'analisi dei rischi riscontrati, il #G("preventivo a finire", def: "Sezione nel Piano di Progetto, che viene compilata ogni sprint, nel quale viene aggiornata la pianificazione futura e le risorse rimanenti in funzione delle risorse utilizzate nello sprint corrente.") e il preventivo dello sprint successivo, i quali vengono analizzati durante le #G("sprint retrospective", def: "Riunione interna del team volta a migliorare il way of working. Durante l'incontro si analizza cosa non ha funzionato nello Sprint appena concluso e si discutono possibili azioni per migliorare il processo nei successivi.") bisettimanali.
 
 Questo processo permette di aggiornare costantemente la pianificazione delle attività e dei task, migliorare i processi tramite review o retrospective periodiche e mantenere una stima realistica del completamento finale.
 
@@ -70,18 +70,18 @@ Per segnalare che una determinata parola o un concetto possiede una definizione 
   - #underline[https://team-astrum.github.io/Documentazione/glossario.pdf]
 \
 == Redazione del documento
-Il *responsabile* è la figura incaricata di compilare e aggiornare il documento, con cadenza regolare al termine di ogni #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.").
+Il *responsabile* è la figura incaricata di compilare e aggiornare il documento, con cadenza regolare al termine di ogni #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.").
 
-Il workflow previsto per ogni #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") è il seguente:
-+ Durante la *sprint retrospective* del gruppo vengono analizzati i risultati dello #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") precedente e pianificate le attività e i compiti futuri;
+Il workflow previsto per ogni #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") è il seguente:
++ Durante la *sprint retrospective* del gruppo vengono analizzati i risultati dello #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") precedente e pianificate le attività e i compiti futuri;
 
-+ Il responsabile dello #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") compila il *consuntivo di periodo* e il *preventivo a finire* sulla base di quanto emerso in riunione, eseguendo i seguenti compiti:
++ Il responsabile dello #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") compila il *consuntivo di periodo* e il *preventivo a finire* sulla base di quanto emerso in riunione, eseguendo i seguenti compiti:
  - descrive i compiti svolti;
  - redige la retrospettiva di periodo;
  - registra i rischi occorsi analizzandone cause e modalità di gestione;
  - aggiorna le risorse impiegate;
  - aggiorna ore e budget rimanente.
-+ Infine, il *responsabile subentrante* definisce i compiti da svolgere nello #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") corrente, individua i rischi attesi e compila il *preventivo* delle risorse necessarie.
++ Infine, il *responsabile subentrante* definisce i compiti da svolgere nello #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") corrente, individua i rischi attesi e compila il *preventivo* delle risorse necessarie.
 
 #pagebreak()
 
@@ -111,7 +111,7 @@ Si riportano di seguito i rischi individuati dal gruppo, accompagnati dalla rela
 
     [*Descrizione*], [Lo studio delle tecnologie necessarie per il progetto potrebbe richiedere più tempo del previsto, ritardando l'avvio della progettazione e consumando diverse ore.], 
     
-    [*Misure di mitigazione*], [Per mitigare questo rischio, il gruppo ha pianificato una fase di studio intensiva nei primi #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto."). Al fine di gestire il tempo in modo efficiente, il team si dividerà in sotto-gruppi, 
+    [*Misure di mitigazione*], [Per mitigare questo rischio, il gruppo ha pianificato una fase di studio intensiva nei primi #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto."). Al fine di gestire il tempo in modo efficiente, il team si dividerà in sotto-gruppi, 
     ciascuno focalizzato sull'apprendimento di una specifica tecnologia, per poi ritrovarsi in incontri di allineamento dedicati alla condivisione delle conoscenze acquisite e alla risoluzione di dubbi collettivi. 
     Inoltre, nelle fasi operative successive, il Responsabile assegnerà, ove possibile, le varie attività a chi ha precedentemente approfondito in modo specifico quel determinato ambito tecnico.],
 
@@ -176,7 +176,7 @@ Si riportano di seguito i rischi individuati dal gruppo, accompagnati dalla rela
     a causa della rotazione bisettimanale, un membro assume un nuovo ruolo che non padroneggia ancora completamente.], 
     
     [*Misure di mitigazione*], [ Per mitigare l'errore di stima, i task verranno scomposti in sotto-attività più piccole (più facili da valutare) e il Responsabile dovrà monitorare frequentemente l'avanzamento per riassegnare eventuali risorse. 
-    Per agevolare invece l'inserimento di una persona in un nuovo ruolo, è stato previsto che al termine di ogni #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto."), il membro uscente da un ruolo comunica le attività svolte e, nella fase iniziale dello #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") successivo, 
+    Per agevolare invece l'inserimento di una persona in un nuovo ruolo, è stato previsto che al termine di ogni #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto."), il membro uscente da un ruolo comunica le attività svolte e, nella fase iniziale dello #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") successivo, 
     fornisce supporto al subentrante per chiarire eventuali dubbi e rendere l'inserimento al nuovo ruolo il più veloce possibile.],
   
     [*Occorrenza*], [Bassa],
@@ -309,7 +309,7 @@ Il documento #G("Analisi dei Requisiti", def: "Attività che studia i bisogni de
  - _Non funzionali:_ vincoli di qualità, performance, e sicurezza;
  - _Di dominio:_ vincoli dipendenti dal contesto applicativo.
 
-La stesura di questo documento coprirà l'intero arco temporale del periodo di RTB, iniziando dal primo #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") e concludendosi con la revisione RTB che attesta la corretta definizione dei requisiti e delle tecnologie scelte.
+La stesura di questo documento coprirà l'intero arco temporale del periodo di RTB, iniziando dal primo #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") e concludendosi con la revisione RTB che attesta la corretta definizione dei requisiti e delle tecnologie scelte.
 
 
 == Stesura Norme di Progetto
@@ -332,9 +332,9 @@ Nel documento sono richieste le seguenti sezioni:
  - Analisi e mitigazione dei rischi;
  - Stima delle tempistiche di consegna, dei costi e delle risorse necessarie;
  - Pianificazione a lungo termine delle attività previste per l'*RTB*;
- - Analisi dettagliata dei singoli #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.").
+ - Analisi dettagliata dei singoli #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.").
 
-Il documento in questione verrà aggiornato nel corso di tutti gli #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto."), poiché ha l'obiettivo di rendicontare l'avanzamento del progetto. \ Le stime relative ai costi e alla data di consegna potrebbero essere aggiornate qualora emergano nuove informazioni 
+Il documento in questione verrà aggiornato nel corso di tutti gli #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto."), poiché ha l'obiettivo di rendicontare l'avanzamento del progetto. \ Le stime relative ai costi e alla data di consegna potrebbero essere aggiornate qualora emergano nuove informazioni 
 o si rilevino previsioni errate. Allo stesso modo, l'analisi dei rischi e le relative strategie di mitigazione potrebbero essere riviste ogni volta che viene rilevato un rischio, trattandosi di un processo continuo e non limitato al periodo iniziale.
 
 #pagebreak()
@@ -343,9 +343,9 @@ Il *glossario* ha lo scopo di facilitare la comprensione della documentazione da
 
 \
 = Pianificazione e analisi sprint per RTB
-Questa sezione descrive come il gruppo organizza, monitora e valuta quanto svolto durante ciascun #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto."). Ogni #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") viene valutato attraverso un *consuntivo di periodo*, il *preventivo a finire*, le attività svolte, eventuali rischi rilevati e la *sprint retrospective*. 
+Questa sezione descrive come il gruppo organizza, monitora e valuta quanto svolto durante ciascun #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto."). Ogni #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") viene valutato attraverso un *consuntivo di periodo*, il *preventivo a finire*, le attività svolte, eventuali rischi rilevati e la *sprint retrospective*. 
 
-Al termine di ogni #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") viene redatta la programmazione e la previsione dello #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") successivo, definendo le attività e i task da svolgere.
+Al termine di ogni #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") viene redatta la programmazione e la previsione dello #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") successivo, definendo le attività e i task da svolgere.
 
 Nelle tabelle di conteggio delle risorse utilizzate e rimanenti verranno utilizzati degli acronimi per descrivere i diversi ruoli: 
 
@@ -360,7 +360,7 @@ Nelle tabelle di conteggio delle risorse utilizzate e rimanenti verranno utilizz
 Inizio: 2026-11-04 \
 Fine: 2026-11-13
 
-Questo primo #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") ha lo scopo di avviare lo studio delle varie tecnologie necessarie nel progetto didattico e iniziare una prima stesura dei documenti *Piano di Progetto* e *Analisi dei Requisiti*.
+Questo primo #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") ha lo scopo di avviare lo studio delle varie tecnologie necessarie nel progetto didattico e iniziare una prima stesura dei documenti *Piano di Progetto* e *Analisi dei Requisiti*.
 #pagebreak()
 === Compiti da svolgere
 Il gruppo ha individuato i seguenti compiti da svolgere:
@@ -454,7 +454,7 @@ Il gruppo ha svolto con successo i seguenti compiti:
 )
 
 ==== Aggiornamento costi
-Nella tabella di aggiornamento dei costi i valori indicati tra parentesi fanno riferimento alle risorse utilizzate nello #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") analizzato.
+Nella tabella di aggiornamento dei costi i valori indicati tra parentesi fanno riferimento alle risorse utilizzate nello #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") analizzato.
 
 #figure(
   table(
@@ -485,7 +485,7 @@ Il gruppo ha svolto, come previsto, la *Sprint Retrospective* in data 2026-11-14
 Inizio: 2026-11-14 \
 Fine: 2026-11-27
 
-Questo secondo #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") ha lo scopo di continuare lo studio delle varie tecnologie e la stesura dell'*Analisi dei Requisiti*. Durante questo #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") è previsto un incontro con l'azienda proponente per chiarimenti relativi ai casi d'uso. Non ci si aspetta alcun tipo di criticità.
+Questo secondo #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") ha lo scopo di continuare lo studio delle varie tecnologie e la stesura dell'*Analisi dei Requisiti*. Durante questo #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") è previsto un incontro con l'azienda proponente per chiarimenti relativi ai casi d'uso. Non ci si aspetta alcun tipo di criticità.
 === Compiti da svolgere
 Il gruppo ha individuato i seguenti compiti da svolgere:
 - Continuazione studio delle tecnologie necessarie per la realizzazione del prodotto finale;
@@ -521,7 +521,7 @@ Il gruppo ha individuato i seguenti compiti da svolgere:
 \
 === Compiti svolti
 - Continuazione studio delle tecnologie necessarie per la realizzazione del prodotto finale;
-- Continuazione della stesura dell'*Analisi dei Requisiti* da parte degli analisti; in particolare sono stati stesi e verificati i primi 70 casi d'uso (riguardanti l'autenticazione, la configurazione dei canali, la gestione dei tenant, l'anagrafica dei mittenti e la gestione della pipeline di elaborazione);
+- Continuazione della stesura dell'*Analisi dei Requisiti* da parte degli analisti; in particolare sono stati stesi e verificati i primi 50 casi d'uso riguardanti l'autenticazione, la configurazione dei canali, la gestione dei tenant, l'anagrafica dei mittenti e la gestione della pipeline di elaborazione;
 - Incontro con l'azienda proponente Sanmarco Informatica S.p.a il 2026-11-27 e successiva stesura e invio del verbale esterno.
 
 
@@ -580,7 +580,7 @@ Il gruppo ha individuato i seguenti compiti da svolgere:
 )
 #pagebreak()
 ==== Aggiornamento costi
-Nella tabella di aggiornamento dei costi i valori indicati tra parentesi fanno riferimento alle risorse utilizzate nello #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") analizzato.
+Nella tabella di aggiornamento dei costi i valori indicati tra parentesi fanno riferimento alle risorse utilizzate nello #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") analizzato.
 
 #figure(
   table(
@@ -605,7 +605,7 @@ Nella tabella di aggiornamento dei costi i valori indicati tra parentesi fanno r
 )
 
 === Retrospettiva
-Il gruppo ha svolto, come previsto, la *Sprint Retrospective* in data 2026-11-27. Questo #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") ha permesso al gruppo di avanzare nella conoscenza e nella definizione dei casi  d’uso, 
+Il gruppo ha svolto, come previsto, la *Sprint Retrospective* in data 2026-11-27. Questo #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") ha permesso al gruppo di avanzare nella conoscenza e nella definizione dei casi  d’uso, 
 grazie al supporto fornito dall'azienda proponente durante l’incontro del 2026-11-27.
 L’azienda si è dimostrata disponibile a chiarire i dubbi del gruppo e ha fornito un contributo sostanziale all’approfondimento e alla definizione dei casi d’uso.
 L’incontro è stato positivo perché ha dimostrato che il gruppo può fare affidamento sul supporto del proponente, vista la sua alta disponibilità e competenza.
@@ -613,14 +613,14 @@ L’incontro è stato positivo perché ha dimostrato che il gruppo può fare aff
 ==== Rischi occorsi
 Il gruppo ha riscontrato il rischio 2.2.4, relativo alla presenza di opinioni contrastanti, durante la stesura dei casi d'uso; in particolare, i membri del gruppo hanno espresso opinioni diverse riguardo alla definizione di alcuni casi d'uso. 
 Il gruppo ha gestito la situazione in modo costruttivo e confrontandosi apertamente, facendo emergere la necessità di un chiarimento da parte dell'azienda proponente. 
-Il rischio, nonostante non sia stato rilevato in anticipo, ha avuto un impatto basso e non ha influito sul completamento dei task previsti per lo sprint.
+Il rischio, nonostante non sia stato rilevato in anticipo, ha avuto un impatto basso e non ha influito sul completamento dei task previsti per lo #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.").
 
 
 == Sprint 3
 Inizio: 2026-11-27 \
 Fine: 2026-12-11
 
-Questo terzo #G("sprint ", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") ha lo scopo di continuare lo studio delle varie tecnologie e terminare la stesura dell' *Analisi dei Requisiti*. 
+Questo terzo #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.")ha lo scopo di continuare lo studio delle varie tecnologie e terminare la stesura dell' *Analisi dei Requisiti*. 
 === Compiti da svolgere
 Il gruppo ha individuato i seguenti compiti da svolgere:
 - Continuazione studio delle tecnologie necessarie per la realizzazione del prodotto finale;
