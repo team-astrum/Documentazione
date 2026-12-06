@@ -4,8 +4,8 @@
   titolo: "Piano di Progetto",
   status: "In bozza",
   utilizzo: "Esterno",
-  redazione: ("Corrado Bacco",),
-  verifica: ("Samuele Gobbi", "Gianluca Brotto"),
+  redazione: ("Corrado Bacco, Gianluca Bacco",),
+  verifica: ("Samuele Gobbi", "Gianluca Brotto, Corrado Bacco"),
   approvazione: "",
   changelog: (
     (ver: "0.2.5", data: "2026-12-06", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione typo"),
