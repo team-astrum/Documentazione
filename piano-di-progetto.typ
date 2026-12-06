@@ -543,10 +543,10 @@ Il gruppo ha individuato i seguenti compiti da svolgere:
     "Gianluca Brotto", "-", "-", "9", "-", "-", "-", [*9*],
     "Matteo De Col", "-", "-", "-", "-", "-", "3", [*3*],
     "Filippo De Guio", "-", "-", "-", "-", "-", "3", [*3*],
-    "Samuele Gobbi", "-", "3", "-", "-", "-", "-", [*3*],
+    "Samuele Gobbi", "-", "4", "-", "-", "-", "-", [*4*],
     "Thomas Morettin", "-", "-", "8", "-", "-", "-", [*8*],
     
-    table.footer([*TOTALE*], [*1*], [*3*], [*25*], [*0*], [*0*], [*6*], [*35*]),
+    table.footer([*TOTALE*], [*1*], [*4*], [*25*], [*0*], [*0*], [*6*], [*36*]),
   ),
   caption: [Sprint 2 - Risorse utilizzate]
 )
@@ -571,10 +571,10 @@ Il gruppo ha individuato i seguenti compiti da svolgere:
     "Gianluca Brotto", "-", "-", "9(+1)", "-", "-", "-", [*84*],
     "Matteo De Col", "-", "-", "-", "-", "-", "3(+1)", [*92*],
     "Filippo De Guio", "-", "-", "-", "-", "-", "3(+1)", [*90*],
-    "Samuele Gobbi", "-", "3", "-", "-", "-", "-", [*91*],
+    "Samuele Gobbi", "-", "4(+1)", "-", "-", "-", "-", [*90*],
     "Thomas Morettin", "-", "-", "8", "-", "-", "-", [*82*],
     
-    table.footer([*TOTALE*], [*1*], [*3*], [*25*], [*0*], [*0*], [*6*], [*618*]),
+    table.footer([*TOTALE*], [*1*], [*4*], [*25*], [*0*], [*0*], [*6*], [*617*]),
   ),
   caption: [Sprint 2 - Aggiornamento ore rimanenti]
 )
@@ -592,13 +592,13 @@ Nella tabella di aggiornamento dei costi i valori indicati tra parentesi fanno r
       [*Ruolo*], [*Ore rimanenti*], [*Budget rimanente*]
     ),
     [Responsabile], [52 (-1)], [1.560€ (-30€)],
-    [Amministratore], [47 (-3)], [925€ (-75€)],
+    [Amministratore], [46 (-4)], [920€ (-80€)],
     [Analista], [43 (-25)], [1.075€ (-625€)],
     [Progettista], [100], [2.500€],
     [Programmatore], [195], [2.925€],
     [Verificatore], [181 (-6)], [2.715€ (-90€)],
     table.footer(
-      table.cell(align: right)[*TOTALE*], [*618 (-35)*], [*11.700€ (-820€)*]
+      table.cell(align: right)[*TOTALE*], [*617 (-36)*], [*11.695€ (-825€)*]
     ),
   ),
   caption: [Sprint 2 - Aggiornamento costi]
