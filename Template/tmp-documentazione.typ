@@ -199,24 +199,21 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
       // Mappatura delle voci
       ..changelog.map(entry => (
         table.cell(
-          stroke: (bottom: none), // Rimuove la linea separatrice sotto
-          inset: (bottom: 4pt),
+          breakable: false,
           align: center + top
-        )[#text(weight: "bold")[v#entry.ver]],
-        table.cell(
-          stroke: (bottom: none),
-          inset: (bottom: 4pt),
-          align: left + top
-        )[#entry.desc],
-        
-        table.cell(
-          stroke: (top: none),
-          align: center + bottom
-        )[#text(size: 10pt, fill: txt-gray)[#entry.data]],
-        table.cell(
-          stroke: (top: none),
-          align: left + bottom
         )[
+          #set par(spacing: 12pt)
+          #text(weight: "bold")[v#entry.ver]
+
+          #text(size: 10pt, fill: txt-gray)[#entry.data]
+        ],
+        table.cell(
+          breakable: false,
+          align: left + top
+        )[
+          #set par(spacing: 12pt)
+          #entry.desc
+
           #text(size: 10pt, fill: txt-gray)[
             #entry.ruolo: #entry.autore
             #if "verificatore" in entry and entry.verificatore != none [
