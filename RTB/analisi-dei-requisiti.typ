@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.16.1", data: "2026-12-07", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Correzioni suggerite da verificatore di UC96-UC98."),
     (ver: "0.16.0", data: "2026-12-07", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso UC96-UC98."),
     (ver: "0.15.3", data: "2026-12-07", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Modifica lessico adoperato in UC65."),
     (ver: "0.15.2", data: "2026-12-07", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Ulteriori modifiche suggerite dal verificatore da UC91 a UC95."),
@@ -2439,7 +2440,7 @@ Quelli individuati sono:
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'Amministratore aziendale è autenticato nel sistema e opera all'interno del #G("tenant") aziendale.
+  - L'Amministratore aziendale è autenticato nel sistema e opera all'interno del #G("tenant") aziendale con i permessi necessari.
 - *Postcondizioni:*
   - Il sistema mostra lo stato di attivazione e i #G("template") di risposta automatica configurati per ciascuna tipologia di canale del tenant aziendale.
 - *Trigger:* L'amministratore aziendale accede alla sezione dedicata alla configurazione dei messaggi di risposta automatica.
@@ -2448,8 +2449,9 @@ Quelli individuati sono:
   + Il sistema recupera le informazioni di attivazione e i template associati alle diverse tipologie di canale (e.g. email, canale di messaggistica).
   + Il sistema visualizza, per ciascuna tipologia di canale, lo stato di abilitazione del servizio assieme ai relativi template configurati per gli esiti di successo, fallimento e attesa validazione.
 - *Scenari alternativi:*
-  - Errore nel recupero della configurazione: se si verifica un errore interno durante il recupero dei dati di configurazione, il sistema mostra un messaggio informativo e registra l'evento nei log.
-- *Inclusioni:* -
+  - Errore nel recupero della configurazione: se si verifica un errore interno durante il recupero dei dati di configurazione, il sistema mostra un messaggio informativo e registra l'evento nei log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
 - *Estensioni:*
   - UC97 - Modifica stato abilitazione risposte automatiche
   - UC98 - Modifica template di risposta automatica
@@ -2459,41 +2461,45 @@ Quelli individuati sono:
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'Amministratore aziendale è autenticato nel sistema e opera all'interno del #G("tenant") aziendale.
+  - L'Amministratore aziendale è autenticato nel sistema e opera all'interno del #G("tenant") aziendale con i permessi necessari.
   - L'Amministratore aziendale sta visualizzando le impostazioni delle risposte automatiche di un canale (UC96).
 - *Postcondizioni:*
   - Lo stato di abilitazione dell'invio automatico di messaggi per la tipologia di canale selezionata viene aggiornato e salvato nel sistema.
 - *Trigger:* L'amministratore aziendale modifica lo stato di attivazione delle risposte automatiche per una tipologia di canale.
 - *Scenario principale:*
   + L'amministratore aziendale attiva o disattiva il servizio di risposta automatica per una tipologia di canale.
-  + Il sistema aggiorna e salva la preferenza per il Tenant aziendale.
+  + Il sistema aggiorna il campo e, al salvataggio delle impostazione da parte dell'Amministratore aziendale, salva le preferenze per il tenant di riferimento.
   + Il sistema visualizza lo stato di abilitazione aggiornato (rendendo attivi o inattivi i relativi template).
 - *Scenari alternativi:*
-  - Errore durante il salvataggio: se si verifica un errore interno durante l'aggiornamento dello stato di abilitazione, il sistema ripristina lo stato precedente, mostra un messaggio informativo e registra l'evento nei log.
-- *Inclusioni:* -
-- *Estensioni:* -
+  - Errore durante il salvataggio: se si verifica un errore interno durante l'aggiornamento dello stato di abilitazione, il sistema ripristina lo stato precedente, mostra un messaggio informativo e registra l'evento nei log (UC79).
+  - Intenzione di modifica dei template standard: nel caso in cui l'Amministratore aziendale volesse modificare le risposte automatiche (per tipologia di canale) ha la possibilità di farlo attivando UC98.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC98 - Modifica template di risposta automatica.
 - *Specializzazioni:* -
 
 === UC98 - Modifica template di risposta automatica
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'Amministratore aziendale è autenticato nel sistema e opera all'interno del #G("tenant") aziendale.
+  - L'Amministratore aziendale è autenticato nel sistema e opera all'interno del #G("tenant") aziendale con i permessi necessari.
   - L'Amministratore aziendale sta visualizzando le impostazioni delle risposte automatiche per canale (UC96).
   - La funzionalità di risposta automatica è abilitata nella tipologia di canale selezionata.
 - *Postcondizioni:*
-  - Il nuovo testo di template per lo specifico esito e canale viene salvato nel sistema.
-- *Trigger:* L'amministratore aziendale avvia la modifica di uno dei template di risposta automatica.
+  - Il nuovo testo di template per lo specifico esito (successo, fallimento o attesa di validazione) e canale viene salvato nel sistema.
+- *Trigger:* L'amministratore aziendale avvia la modifica di uno dei template di risposta automatica selezionando la casella di testo corrispondente.
 - *Scenario principale:*
   + L'amministratore aziendale seleziona il template relativo a uno specifico esito e tipologia di canale per avviarne la modifica.
   + Il sistema rende modificabile il contenuto testuale del template.
   + L'amministratore aziendale inserisce il nuovo testo e conferma il salvataggio.
   + Il sistema verifica che il contenuto del template rispetti i vincoli del sistema.
-  + Il sistema salva il template aggiornato e ne visualizza la versione modificata.
+  + Il sistema aggiorna il campo modificato e, al salvataggio delle impostazione da parte dell'Amministratore aziendale, salva le preferenze per il tenant di riferimento.
 - *Scenari alternativi:*
-  - Template non valido: se l'amministratore aziendale inserisce un contenuto vuoto o non conforme ai vincoli del sistema, il sistema mostra un messaggio informativo e richiede la correzione prima di effettuare il salvataggio delle modifiche.
+  - Testo non valido: se l'amministratore aziendale inserisce un contenuto vuoto o non conforme ai vincoli del sistema, il sistema mostra un messaggio informativo e richiede la correzione prima di effettuare il salvataggio delle modifiche.
   - Annullamento della modifica: se l'amministratore aziendale annulla l'operazione prima della conferma, il sistema ne scarta le modifiche e ripristina il template precedente.
-  - Errore durante il salvataggio: se si verifica un errore interno durante il salvataggio del nuovo template, il sistema mostra un messaggio informativo e registra l'evento nei log.
-- *Inclusioni:* -
+  - Errore durante il salvataggio: se si verifica un errore interno durante il salvataggio del nuovo template, il sistema mostra un messaggio informativo e registra l'evento nei log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
 - *Estensioni:* -
 - *Specializzazioni:* -
