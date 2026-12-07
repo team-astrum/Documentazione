@@ -8,7 +8,8 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
-    (ver: "0.15.1", data: "2026-12-04", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Modifiche suggerite dal verificatore da UC91 a UC95."),
+    (ver: "0.15.2", data: "2026-12-07", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Ulteriori modifiche suggerite dal verificatore da UC91 a UC95."),
+    (ver: "0.15.1", data: "2026-12-04", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Modifiche suggerite dal verificatore da UC91 a UC95."),
     (ver: "0.15.0", data: "2026-12-04", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC82-UC84 e stesura UC85-UC90."),
     (ver: "0.14.0", data: "2026-12-03", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Stesura casi d'uso da UC91 a UC95."),
     (ver: "0.13.0", data: "2026-12-03", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC70 a UC74."),
@@ -151,7 +152,7 @@ Quelli individuati sono:
 - *Utente non autenticato:* soggetto che tenta di accedere all'interfaccia amministrativa prima di aver effettuato l'autenticazione.
 - *Utente autenticato:* soggetto che si è autenticato al sistema. Per garantire un accesso differenziato si specializza nei seguenti profili:
   - *Amministratore di piattaforma:* utente con privilegi globali a livello di sistema (cross-#G("tenant")). Gestisce il ciclo di vita dei tenant (creazione, modifica ed eliminazione) e la configurazione globale dell'infrastruttura.
-  - *Amministratore aziendale:* utente associato a uno specifico tenant. Configura i canali attivi, importa e consulta l'anagrafica dei mittenti, definisce le regole operative, consulta le richieste e lo storico dei log e gestisce la persistenza locale dei dati relativi al proprio tenant.
+  - *Amministratore aziendale:* utente associato a uno specifico tenant. Configura i canali attivi, importa e consulta l'anagrafica dei mittenti, definisce le regole operative, consulta le richieste e lo storico dei log e gestisce la persistenza locale dei dati relativi al proprio tenant (possiede gli stessi permessi e privilegi dell'Operatore).
   - *Operatore:* utente associato a uno specifico tenant che si occupa della consultazione delle richieste e dell'eventuale validazione manuale delle stesse.
   
 - *Canale e-mail:* casella di posta elettronica esterna monitorata dal sistema per l'acquisizione delle richieste (testo e allegati). Può essere utilizzata anche per l'invio delle risposte automatiche al mittente.
@@ -2188,7 +2189,7 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC91 - Visualizzazione coda richieste da validare
-- *#G("Attore") principale:* Amministratore Aziendale, Operatore
+- *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
@@ -2209,7 +2210,7 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC92 - Visualizzazione richiesta da validare
-- *#G("Attore") principale:* Amministratore Aziendale, Operatore
+- *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
@@ -2236,7 +2237,7 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC93 - Modifica dei dati estratti
-- *#G("Attore") principale:* Amministratore Aziendale, Operatore
+- *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
@@ -2261,7 +2262,7 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC94 - Approvazione richiesta
-- *#G("Attore") principale:* Amministratore Aziendale, Operatore
+- *#G("Attore") principale:* Operatore
 - *Attori secondari:* Sistema target esterno (e.g. #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"))
 - *Precondizioni:*
   - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
@@ -2286,7 +2287,7 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC95 - Scarto richiesta
-- *#G("Attore") principale:* Amministratore Aziendale, Operatore
+- *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
@@ -2311,7 +2312,7 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 ==== UC95.1 - Inserimento motivazione scarto
-- *#G("Attore") principale:* Amministratore Aziendale, Operatore
+- *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
