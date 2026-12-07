@@ -8,7 +8,8 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
-    (ver: "0.15.3", data: "2026-12-07", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"", desc: "Modifica lessico adoperato in UC65."),
+    (ver: "0.16.0", data: "2026-12-07", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso UC96-UC98."),
+    (ver: "0.15.3", data: "2026-12-07", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Modifica lessico adoperato in UC65."),
     (ver: "0.15.2", data: "2026-12-07", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Ulteriori modifiche suggerite dal verificatore da UC91 a UC95."),
     (ver: "0.15.1", data: "2026-12-04", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Modifiche suggerite dal verificatore da UC91 a UC95."),
     (ver: "0.15.0", data: "2026-12-04", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC82-UC84 e stesura UC85-UC90."),
