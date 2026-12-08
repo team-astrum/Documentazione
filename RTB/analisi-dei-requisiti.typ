@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.18.3", data: "2026-12-08", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzioni suggerite da verificatore di UC99 a UC101."),
     (ver: "0.18.2", data: "2026-12-08", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Aggiornamento changelog con le ultime modifiche apportate al documento."),
     (ver: "0.18.1", data: "2026-12-08", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzioni suggerite da verificatore di UC76-UC81."),
     (ver: "0.18.0", data: "2026-12-08", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC99 a UC101."),
@@ -2650,7 +2651,7 @@ Quelli individuati sono:
   - Il sistema mostra l'elenco degli operatori associati al tenant aziendale.
 - *Trigger:* L'amministratore aziendale accede alla sezione di gestione degli operatori.
 - *Scenario principale:*
-  + L'amministratore aziendale richiede l'accesso all'elenco degli operatori.
+  + L'amministratore aziendale effettua l'accesso all'elenco degli operatori.
   + Il sistema recupera gli operatori associati al tenant aziendale.
   + Il sistema visualizza l'elenco mostrando per ciascun operatore le sue informazioni principali.
 - *Scenari alternativi:*
@@ -2673,7 +2674,7 @@ Quelli individuati sono:
   - Un nuovo account operatore associato al tenant aziendale viene registrato nel sistema con credenziali temporanee assegnate ed è visibile nell'elenco degli operatori.
 - *Trigger:* L'amministratore aziendale avvia la creazione di un nuovo operatore.
 - *Scenario principale:*
-  + L'amministratore aziendale richiede l'inserimento di un nuovo operatore.
+  + L'amministratore aziendale avvia la creazione di un nuovo operatore tramite pulsante dedicato.
   + Il sistema richiede i dati necessari alla creazione di un nuovo account (e.g. nominativo, indirizzo e-mail e password temporanea).
   + L'amministratore aziendale inserisce i dati necessari e conferma la creazione.
   + Il sistema verifica che i dati rispettino i vincoli del sistema e che l'indirizzo e-mail non sia associato ad un account già esistente nel tenant aziendale.
@@ -2706,7 +2707,7 @@ Quelli individuati sono:
 - *Scenari alternativi:*
   - Annullamento dell'eliminazione: se l'amministratore aziendale rifiuta la conferma o annulla l'operazione, il sistema interrompe la procedura mantenendo attivo l'account dell'operatore.
   - Operatore non più presente: se l'operatore selezionato è già stato rimosso in precedenza, il sistema notifica l'amministratore con un messaggio informativo e aggiorna l'elenco degli operatori.
-  - Errore interno di persistenza: se si verifica un errore durante l'eliminazione dell'account dal database, il Sistema annulla l'operazione e mostra un messaggio di errore informativo.
+  - Errore interno di persistenza: se si verifica un errore durante l'eliminazione dell'account dal database, il Sistema annulla l'operazione, mostra un messaggio di errore informativo e registra l'evento nei log (UC79).
 - *Inclusioni:*
   - UC79 - Registrazione evento nei log.
 - *Estensioni:* -
