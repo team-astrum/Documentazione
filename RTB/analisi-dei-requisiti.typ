@@ -2,13 +2,14 @@
 
 #show: conf.with(
   titolo: "Analisi dei Requisiti",
-  status: "Da approvare", // Oppure "Approvato"
+  status: "In bozza", // Oppure "Approvato"
   utilizzo: "Interno", // Oppure "Esterno"
   redazione: ("Corrado Bacco", "Gianluca Brotto", "Thomas Morettin", "Filippo De Guio", "Matteo De Col", "Gianluca Bacco", "Samuele Gobbi"),
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
-    (ver: "0.17.0", data: "2026-12-07", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso da UC76 a UC81."),
+    (ver: "0.18.0", data: "2026-12-08", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso da UC99 a UC101."),
+    (ver: "0.17.0", data: "2026-12-07", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Stesura casi d'uso da UC76 a UC81."),
     (ver: "0.16.1", data: "2026-12-07", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzioni suggerite da verificatore di UC96-UC98."),
     (ver: "0.16.0", data: "2026-12-07", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso UC96-UC98."),
     (ver: "0.15.3", data: "2026-12-07", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Modifica lessico adoperato in UC65."),
@@ -2647,6 +2648,77 @@ Quelli individuati sono:
   - Testo non valido: se l'amministratore aziendale inserisce un contenuto vuoto o non conforme ai vincoli del sistema, il sistema mostra un messaggio informativo e richiede la correzione prima di effettuare il salvataggio delle modifiche.
   - Annullamento della modifica: se l'amministratore aziendale annulla l'operazione prima della conferma, il sistema ne scarta le modifiche e ripristina il template precedente.
   - Errore durante il salvataggio: se si verifica un errore interno durante il salvataggio del nuovo template, il sistema mostra un messaggio informativo e registra l'evento nei log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC99 - Visualizzazione elenco operatori
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera all'interno del #G("tenant") aziendale con i permessi necessari.
+- *Postcondizioni:*
+  - Il sistema mostra l'elenco degli operatori associati al tenant aziendale.
+- *Trigger:* L'amministratore aziendale accede alla sezione di gestione degli operatori.
+- *Scenario principale:*
+  + L'amministratore aziendale richiede l'accesso all'elenco degli operatori.
+  + Il sistema recupera gli operatori associati al tenant aziendale.
+  + Il sistema visualizza l'elenco mostrando per ciascun operatore le sue informazioni principali.
+- *Scenari alternativi:*
+  - Nessun operatore presente: se per il tenant corrente non risultano operatori registrati, il sistema mostra un messaggio informativo che segnala l'assenza di operatori.
+  - Errore nel recupero dell'elenco: se si verifica un errore interno durante il caricamento dei dati, il sistema mostra un messaggio informativo e registra l'evento nei log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC100 - Creazione operatore
+  - UC101 - Eliminazione operatore
+- *Specializzazioni:* -
+
+=== UC100 - Creazione operatore
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera all'interno del #G("tenant") aziendale con i permessi necessari.
+  - L'Amministratore aziendale sta visualizzando l'elenco degli operatori registrati (UC99).
+- *Postcondizioni:*
+  - Un nuovo account operatore associato al tenant aziendale viene registrato nel sistema con credenziali temporanee assegnate ed è visibile nell'elenco degli operatori.
+- *Trigger:* L'amministratore aziendale avvia la creazione di un nuovo operatore.
+- *Scenario principale:*
+  + L'amministratore aziendale richiede l'inserimento di un nuovo operatore.
+  + Il sistema richiede i dati necessari alla creazione di un nuovo account (e.g. nominativo, indirizzo e-mail e password temporanea).
+  + L'amministratore aziendale inserisce i dati necessari e conferma la creazione.
+  + Il sistema verifica che i dati rispettino i vincoli del sistema e che l'indirizzo e-mail non sia associato ad un account già esistente nel tenant aziendale.
+  + Il sistema registra il nuovo operatore associandolo al tenant aziendale.
+- *Scenari alternativi:*
+  - Dati non validi o mancanti: se l'amministratore aziendale inserisce valori non conformi ai vincoli del sistema (e.g. formato e-mail non valido o password temporanea non conforme ai criteri di sicurezza) o omette campi obbligatori, il sistema mostra un messaggio di errore e richiede la correzione prima del salvataggio.
+  - Operatore già esistente: se l'indirizzo e-mail inserito risulta già registrato nel tenant aziendale, il sistema annulla la creazione e segnala l'esistenza dell'account all'amministratore aziendale.
+  - Annullamento della creazione: se l'amministratore aziendale annulla l'operazione prima della conferma, il sistema interrompe la procedura senza registrare alcun nuovo operatore.
+  - Errore interno di persistenza: se si verifica un errore durante la registrazione del nuovo account nel #G("database"), il sistema annulla l'operazione, mostra un messaggio di errore informativo e registra l'evento nei log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC101 - Eliminazione operatore
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera all'interno del #G("tenant") aziendale con i permessi necessari.
+  - L'Amministratore aziendale sta visualizzando l'elenco degli operatori registrati (UC99).
+  - Esiste almeno un operatore associato al tenant aziendale.
+- *Postcondizioni:*
+  - L'account dell'operatore selezionato viene rimosso dal tenant aziendale e non risulta più abilitato all'accesso del sistema.
+- *Trigger:* L'amministratore aziendale avvia la procedura di eliminazione di un operatore selezionato.
+- *Scenario principale:*
+  + L'amministratore avvia la procedura di eliminazione di un operatore selezionato.
+  + Il sistema richiede conferma dell'operazione di eliminazione.
+  + L'amministratore aziendale conferma la procedura di eliminazione.
+  + Il sistema rimuove l'account dell'operatore selezionato dal tenant aziendale.
+- *Scenari alternativi:*
+  - Annullamento dell'eliminazione: se l'amministratore aziendale rifiuta la conferma o annulla l'operazione, il sistema interrompe la procedura mantenendo attivo l'account dell'operatore.
+  - Operatore non più presente: se l'operatore selezionato è già stato rimosso in precedenza, il sistema notifica l'amministratore con un messaggio informativo e aggiorna l'elenco degli operatori.
+  - Errore interno di persistenza: se si verifica un errore durante l'eliminazione dell'account dal database, il Sistema annulla l'operazione e mostra un messaggio di errore informativo.
 - *Inclusioni:*
   - UC79 - Registrazione evento nei log.
 - *Estensioni:* -
