@@ -1837,57 +1837,44 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === UC76 - Invio notifica e-mail di conferma al mittente
-- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *#G("Attore") principale:* Canale esterno (e-mail)
 - *Attori secondari:* -
 - *Precondizioni:*
-  - La richiesta è stata validata dal sistema (UC70) oppure, nel caso l'opzione sia abilitata, approvata manualmente (UC94).
-  - L'oggetto #G("JSON (JavaScript Object Notation)") della richiesta è disponibile nel sistema (UC69).
+  - La richiesta è stata validata dal sistema (UC70) o approvata (UC94).
   - Qualora la regola d'azione preveda azioni di inoltro tramite #G("API REST"), tali azioni sono state eseguite con successo (UC73).
   - Esiste almeno una regola d'azione attiva per il #G("tenant") aziendale e per la tipologia della richiesta che prevede l'invio di una notifica e-mail (UC40.2).
 - *Postcondizioni:*
-  - I destinatari configurati nella regola d'azione (e.g. mittente della richiesta o indirizzi destinatari interni) hanno ricevuto l'e-mail di notifica generata dal sistema popolando l'oggetto e il template del messaggio definiti nella regola (UC40.2) con i dati strutturati e i metadati dell'oggetto JSON validato (UC69, UC70) e allegando gli eventuali file originali della richiesta persistiti nel sistema (UC54), se previsti dalla regola.
-  - Il payload inviato, il codice di risposta, la data e l'ora della chiamata sono salvati con la richiesta (UC78) e registrati nei log (UC79).
+  - I destinatari configurati nella regola d'azione (e.g. mittente della richiesta o indirizzi destinatari interni) hanno ricevuto l'e-mail di notifica generata dal sistema.
 - *Trigger:* La richiesta viene validata (UC70) o approvata (UC94) e la pipeline avvia automaticamente le azioni previste per l'invio della notifica e-mail ai destinatri configurati nella regola d'azione.
 - *Scenario principale:*
   + Il sistema seleziona le regole d'azione attive del #G("tenant") aziendale associate alla tipologia della richiesta e individua le azioni di invio tramite e-mail di notifica configurate (UC40.2).
-  + Per ciascuna azione, il sistema prepara il payload della notifica a partire dall'oggetto JSON validato (compilando destinatari, oggetto e template del messaggio) e associa gli eventuali allegati originali della richiesta, se previsti dalla regola.
-  + Il sistema invia la notifica e-mail ai destinatari configurati nella regola d'azione con oggetto, corpo del messaggio e allegati previsti dalla regola.
-  + Il sistema salva con la richiesta il payload inviato, il codice di risposta, la data, l'ora ed eventuali allegati (UC78) e registra l'operazione nei log applicativi (UC79).
-  + Concluse con successo tutte le azioni previste per la richiesta, il sistema imposta la richiesta in stato completata (???).
+  + Il sistema invia la notifica e-mail ai destinatari configurati nella regola d'azione.
 - *Scenari alternativi:*
   - Nessuna regola attiva per la tipologia: al passo 1 il sistema non esegue azioni, registra un avviso nei log (UC79) e UC76 termina senza inviare alcuna notifica.
   - Regole attive senza inoltro tramite e-mail: al passo 1 il sistema non esegue chiamate e UC76 termina; le azioni di inoltro tramite API REST sono gestite da UC73.
-  - Invio non riuscito: se al passo 3 il server non risponde o restituisce un errore, il sistema attiva UC77 e non esegue le azioni successive.
-  - Esito parziale su più notifiche: se la regola prevede più notifiche e-mail e al passo 3 almeno un invio fallisce dopo che altri sono già riusciti, il sistema attiva UC77 e non esegue le azioni successive; gli invii già completati non vengono né annullati né ripetuti.
-  - Errore tecnico durante il salvataggio dell'esito o del log: al passo 4 il sistema non ripete l'invio e-mail già riuscito, imposta la richiesta in errore, registra l'anomalia nei file di log (UC79) ed emette un errore critico nel sistema di diagnostica.
+  - Invio non riuscito: se al passo 2 il server non risponde o restituisce un errore, il sistema attiva UC77 e non esegue le azioni successive.
+  - Esito parziale su più notifiche: se la regola prevede più notifiche e-mail e al passo 2 almeno un invio fallisce dopo che altri sono già riusciti, il sistema attiva UC77 e non esegue le azioni successive; gli invii già completati non vengono né annullati né ripetuti.
 - *Inclusioni:*
-  - UC78 - Salvataggio di richiesta e payload.
-  - UC79 - Registrazione evento nei log.
 - *Estensioni:*
   - UC77 - Invio e-mail di notifica non riuscito.
 - *Specializzazioni:* - 
 
 === UC77 - Invio e-mail di notifica non riuscito
-- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *#G("Attore") principale:* Canale esterno (e-mail)
 - *Attori secondari:* -
 - *Precondizioni:*
   - UC76 è stato avviato per una richiesta validata (UC70) o approvata (UC94).
   - L'invio di una e-mail di notifica non è andato a buon fine (server di posta non raggiungibile, timeout, autenticazione rifiutata, indirizzo destinatario non valido o errore di consegna).
 - *Postcondizioni:*
-  - L'azione di notifica è marcata come fallita e la richiesta è in stato di errore.
-  - Il payload della notifica, l'eventuale codice di risposta, il motivo dell'errore, la data e l'ora sono salvati con la richiesta (UC78).
-  - L'errore è registrato nei log (UC79) ed è visibile nella dashboard amministrativa (UC85, UC87).
+  - Se l'errore è critico,viene registrato nei log (UC79) ed è visibile nella dashboard amministrativa (UC85, UC87).
   - Le eventuali ulteriori azioni di notifica successive previste per la richiesta vengono bloccate.
-- *Trigger:* Il passo 3 di UC76 ha esito negativo durante l'invio dell'e-mail di notifica.
+- *Trigger:* Il passo 2 di UC76 ha esito negativo durante l'invio dell'e-mail di notifica.
 - *Scenario principale:*
   + Il sistema individua il motivo del fallimento dell'invio e, se l'errore è critico, lo registra nei log applicativi senza riportare credenziali in chiaro (UC79).
-  + Il sistema marca l'azione di notifica come fallita e salva con la richiesta il payload predisposto e i dettagli dell'errore (UC78).
-  + Il sistema imposta la richiesta in stato di errore, conservandone i dati per l'eventuale consultazione (UC82) o rielaborazione (UC83).
 - *Scenari alternativi:*
-  - Errore temporaneo con ritentativo automatico abilitato: se al passo 1 il motivo del fallimento è temporaneo (e.g. timeout o server di posta momentaneamente non raggiungibile) e il ritentativo automatico è abilitato, il sistema attiva UC75. Se un ritentativo riesce, UC77 termina e UC76 riprende con le eventuali altre notifiche o dal passo 4; altrimenti UC77 prosegue dal passo 2.
-  - Errore tecnico durante il salvataggio dell'errore o del log: al passo 2 il sistema emette un errore critico nel sistema di diagnostica, registra il fallimento nei file di log (UC79) e non considera riuscita l'azione.
+  - Errore temporaneo con ritentativo automatico abilitato: se al passo 1 il motivo del fallimento è temporaneo (e.g. timeout o server di posta momentaneamente non raggiungibile) e il ritentativo automatico è abilitato, il sistema attiva UC75. Se un ritentativo riesce, UC77 termina e UC76 riprende con le eventuali altre notifiche o dal passo 2; altrimenti UC77 prosegue.
+  - Errore tecnico durante il salvataggio dell'errore o del log: al passo 1 il sistema emette un errore critico nel sistema di diagnostica e registra il fallimento nei file di log (UC79).
 - *Inclusioni:*
-  - UC78 - Salvataggio di richiesta e payload.
   - UC79 - Registrazione evento nei log.
 - *Estensioni:*
   - UC75 - Ritentativo automatico dell'azione.
@@ -1897,17 +1884,16 @@ Quelli individuati sono:
 - *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
 - *Attori secondari:* -
 - *Precondizioni:*
-  - È stato avviato un caso d'uso della pipeline di elaborazione o di esecuzione delle azioni che richiede la persistenza della richiesta o dei relativi payload (UC69, UC73, UC74, UC76, UC77).
+  - È stato avviato un caso d'uso della pipeline di elaborazione o di esecuzione delle azioni che richiede la persistenza della richiesta o dei relativi payload (UC69, UC73, UC74).
   - La richiesta è associata a un #G("tenant") aziendale valido e dispone di un identificativo univoco.
   - Il #G("Database") di persistenza è attivo e raggiungibile.
 - *Postcondizioni:*
-  - I dati della richiesta e il payload associato (oggetto #G("JSON (JavaScript Object Notation)") strutturato secondo template oppure payload inviato/predisposto per #G("API REST") o notifica e-mail, 
-    corredato di timestamp, esito/codice di risposta ed eventuali dettagli di errore) sono salvati in modo persistente nel database, mantenendo l'isolamento logico tra tenant.
+  - I dati della richiesta sono salvati in modo persistente nel database, mantenendo l'isolamento logico tra tenant.
   - Nessuna credenziale o #G("token") di autenticazione viene memorizzato in chiaro all'interno dei payload salvati.
 - *Trigger:* Il flusso di un caso d'uso della pipeline di elaborazione o di esecuzione delle azioni che richiede la persistenza della richiesta o dei relativi payload raggiunge il passo di salvataggio della richiesta e del relativo payload.
 - *Scenario principale:*
   + Il sistema acquisisce dal caso d'uso chiamante i dati della richiesta e il payload da persistere, unitamente ai relativi metadati (identificativo della richiesta, tenant aziendale, tipologia di payload, data e ora, eventuale codice di risposta o dettaglio dell'esito).
-  + Il sistema sanitizza il payload rimuovendo o mascherando eventuali credenziali, chiavi o token di autenticazione affinché non vengano salvati in chiaro.
+  + Il sistema analizza il payload rimuovendo o mascherando eventuali credenziali, chiavi o token di autenticazione affinché non vengano salvati in chiaro.
   + Il sistema salva o aggiorna nel database il record della richiesta, il payload associato e garantendo l'isolamento dei dati per tenant, nominando la richiesta con l'identificativo univoco e una descrizione sintetica della tipologia di richiesta per facilitare la ricerca e la gestione (UC80-UC83).
   + Il sistema conferma l'avvenuta persistenza e restituisce il controllo al caso d'uso chiamante.
 - *Scenari alternativi:*
@@ -1924,12 +1910,12 @@ Quelli individuati sono:
   - È in corso l'esecuzione di un caso d'uso che include UC79 per tracciare un evento della pipeline, un'operazione amministrativa, un'anomalia o un errore di sistema (UC55-UC60, UC64-UC77, ...).
   - Il sottosistema di logging e l'archivio dei log sono attivi.
 - *Postcondizioni:*
-  - Una nuova voce di log strutturata (comprensiva di timestamp, livello di severità, #G("tenant") aziendale di riferimento, fase/operazione, eventuale identificativo della richiesta o dell'utente e descrizione dell'evento) è memorizzata in modo persistente e consultabile nella lista dei log (UC85).
+  - Una nuova voce di log strutturata è memorizzata in modo persistente e consultabile nella lista dei log (UC85).
   - Nessuna credenziale, password o #G("token") di autenticazione è riportato in chiaro nella voce di log registrata.
 - *Trigger:* Un caso d'uso base raggiunge il punto del flusso in cui è prevista la registrazione di un evento nei log applicativi.
 - *Scenario principale:*
-  + Il sistema acquisisce dal caso d'uso chiamante i dati dell'evento da tracciare (timestamp, livello di severità, tenant aziendale associato, canale o fase della pipeline, eventuale identificativo della richiesta o dell'utente e descrizione dell'evento).
-  + Il sistema sanitizza i metadati dell'evento rimuovendo o mascherando eventuali credenziali, password, token o contenuti sensibili non autorizzati.
+  + Il sistema acquisisce dal caso d'uso chiamante i dati dell'evento da tracciare.
+  + Il sistema analizza i metadati dell'evento rimuovendo o mascherando eventuali credenziali, password, token o contenuti sensibili non autorizzati.
   + Il sistema scrive e persiste la voce di log nel #G("Database") dedicato, mantenendo l'ordinamento cronologico e l'isolamento per tenant.
   + Il sistema restituisce il controllo al caso d'uso chiamante.
 - *Scenari alternativi:*
@@ -1945,12 +1931,12 @@ Quelli individuati sono:
 - *Precondizioni:*
   - L'utente è autenticato nel sistema con una #G("sessione") attiva e dispone dei permessi relativi al proprio ruolo all'interno del #G("tenant") aziendale.
 - *Postcondizioni:*
-  - Il sistema mostra all'utente l'elenco cronologico delle richieste acquisite ed elaborate (o in corso di elaborazione) appartenenti al proprio #G("tenant") aziendale, comprensivo dei metadati principali per ciascuna richiesta (identificativo, data e ora di ricezione, canale di provenienza, mittente, tipologia assegnata, stato corrente ed eventuali allegati), senza esporre credenziali in chiaro.
+  - Il sistema mostra all'utente l'elenco cronologico delle richieste acquisite ed elaborate (o in corso di elaborazione) appartenenti al tenant aziendale, comprensivo dei metadati principali per ciascuna richiesta.
   - Lo stato dei dati nel sistema rimane invariato (operazione di sola lettura).
 - *Trigger:* L'utente seleziona la sezione dedicata all'elenco delle richieste dal menu dell'interfaccia web-based AIRA.
 - *Scenario principale:*
   + L'utente seleziona la voce di menu relativa all'elenco delle richieste nell'interfaccia web-based AIRA.
-  + Il sistema verifica la validità della sessione e dei permessi dell'utente, identificando il #G("tenant") aziendale associato al profilo autenticato.
+  + Il sistema verifica la validità della sessione e dei permessi dell'utente, identificando il tenant aziendale associato al profilo autenticato.
   + Il sistema interroga il #G("Database") applicativo recuperando esclusivamente i record delle richieste (persistiti durante la pipeline e aggiornati tramite UC78) appartenenti al tenant corrente.
   + Il sistema visualizza la lista strutturata delle richieste mostrando in ordine cronologico, per ciascuna voce, i metadati principali (identificativo univoco della richiesta, data e ora di ricezione, canale di provenienza, mittente censito, tipologia individuata, stato corrente ed eventuali allegati), rendendo disponibili i comandi per la consultazione del dettaglio (UC82) e per il filtraggio (UC81).
 - *Scenari alternativi:*
@@ -1966,16 +1952,16 @@ Quelli individuati sono:
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nel sistema con una #G("sessione") attiva e opera nel #G("tenant") aziendale.
-  - L'utente sta visualizzando la lista delle richieste elaborate relative al proprio tenant (UC80).
+  - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
 - *Postcondizioni:*
-  - Il sistema mostra all'utente il sottoinsieme delle richieste del proprio tenant che soddisfa i criteri di filtro selezionati.
+  - Il sistema mostra all'utente il sottoinsieme delle richieste del tenant aziendale che soddisfa i criteri di filtro selezionati.
   - Lo stato dei dati nel sistema rimane invariato (operazione di sola lettura).
 - *Trigger:* L'utente seleziona o imposta uno o più criteri di filtraggio nella schermata della lista delle richieste (UC80).
 - *Scenario principale:*
   + L'utente accede ai controlli di filtraggio presenti nella schermata della lista delle richieste (UC80).
   + L'utente imposta uno o più criteri di ricerca disponibili: per canale (UC81.1), per tipologia (UC81.2), per stato (UC81.3), per mittente (UC81.4) o per intervallo temporale (UC81.5).
   + L'utente conferma l'applicazione dei filtri.
-  + Il sistema interroga il #G("Database") recuperando esclusivamente le richieste appartenenti al #G("tenant") corrente che soddisfano i criteri specificati.
+  + Il sistema interroga il #G("Database") recuperando esclusivamente le richieste appartenenti al tenant corrente che soddisfano i criteri specificati.
   + Il sistema aggiorna la lista visualizzata mostrando solo le richieste corrispondenti in ordine cronologico.
 - *Scenari alternativi:*
   - Nessun risultato trovato: se nessuna richiesta soddisfa i criteri impostati, il sistema visualizza una lista vuota accompagnata da un messaggio informativo.
@@ -1995,7 +1981,7 @@ Quelli individuati sono:
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
-  - L'utente sta visualizzando la lista delle richieste elaborate relative al proprio tenant (UC80).
+  - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
 - *Postcondizioni:*
   - Il sistema mostra esclusivamente le richieste del tenant corrente provenienti dal canale di ingresso selezionato.
 - *Trigger:* L'utente seleziona un canale specifico nei controlli di filtraggio delle richieste.
@@ -2014,7 +2000,7 @@ Quelli individuati sono:
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
-  - L'utente sta visualizzando la lista delle richieste elaborate relative al proprio tenant (UC80).
+  - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
 - *Postcondizioni:*
   - Il sistema mostra esclusivamente le richieste del tenant corrente associate alla tipologia selezionata.
 - *Trigger:* L'utente seleziona una tipologia di richiesta nei controlli di filtraggio.
@@ -2033,7 +2019,7 @@ Quelli individuati sono:
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
-  - L'utente sta visualizzando la lista delle richieste elaborate relative al proprio tenant (UC80).
+  - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
 - *Postcondizioni:*
   - Il sistema mostra esclusivamente le richieste del tenant corrente che si trovano nello stato selezionato.
 - *Trigger:* L'utente seleziona uno stato di elaborazione nei controlli di filtraggio delle richieste.
@@ -2052,7 +2038,7 @@ Quelli individuati sono:
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
-  - L'utente sta visualizzando la lista delle richieste elaborate relative al proprio tenant (UC80).
+  - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
 - *Postcondizioni:*
   - Il sistema mostra esclusivamente le richieste del tenant corrente inviate dal mittente selezionato.
 - *Trigger:* L'utente seleziona o inserisce un mittente nei controlli di filtraggio delle richieste.
@@ -2071,7 +2057,7 @@ Quelli individuati sono:
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
-  - L'utente sta visualizzando la lista delle richieste elaborate relative al proprio tenant (UC80).
+  - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
 - *Postcondizioni:*
   - Il sistema mostra esclusivamente le richieste del tenant corrente la cui data e ora di ricezione ricadono nell'intervallo temporale specificato.
 - *Trigger:* L'utente imposta una data/ora di inizio e/o di fine nei controlli di filtraggio delle richieste.
