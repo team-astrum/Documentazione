@@ -1884,17 +1884,17 @@ Quelli individuati sono:
 - *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
 - *Attori secondari:* -
 - *Precondizioni:*
-  - È stato avviato un caso d'uso della pipeline di elaborazione o di esecuzione delle azioni che richiede la persistenza della richiesta o dei relativi payload (UC69, UC73, UC74).
+  - È stato avviato un caso d'uso della pipeline di elaborazione o di esecuzione delle azioni che richiede la persistenza della richiesta (UC69, UC73, UC74).
   - La richiesta è associata a un #G("tenant") aziendale valido e dispone di un identificativo univoco.
   - Il #G("Database") di persistenza è attivo e raggiungibile.
 - *Postcondizioni:*
   - I dati della richiesta sono salvati in modo persistente nel database, mantenendo l'isolamento logico tra tenant.
-  - Nessuna credenziale o #G("token") di autenticazione viene memorizzato in chiaro all'interno dei payload salvati.
-- *Trigger:* Il flusso di un caso d'uso della pipeline di elaborazione o di esecuzione delle azioni che richiede la persistenza della richiesta o dei relativi payload raggiunge il passo di salvataggio della richiesta e del relativo payload.
+  - Nessuna credenziale o #G("token") di autenticazione viene memorizzato in chiaro.
+- *Trigger:* Il flusso di un caso d'uso della pipeline di elaborazione o di esecuzione delle azioni che richiede la persistenza della richiesta raggiunge il passo di salvataggio.
 - *Scenario principale:*
-  + Il sistema acquisisce dal caso d'uso chiamante i dati della richiesta e il payload da persistere, unitamente ai relativi metadati (identificativo della richiesta, tenant aziendale, tipologia di payload, data e ora, eventuale codice di risposta o dettaglio dell'esito).
-  + Il sistema analizza il payload rimuovendo o mascherando eventuali credenziali, chiavi o token di autenticazione affinché non vengano salvati in chiaro.
-  + Il sistema salva o aggiorna nel database il record della richiesta, il payload associato e garantendo l'isolamento dei dati per tenant, nominando la richiesta con l'identificativo univoco e una descrizione sintetica della tipologia di richiesta per facilitare la ricerca e la gestione (UC80-UC83).
+  + Il sistema acquisisce dal caso d'uso chiamante i dati della richiesta unitamente ai relativi metadati.
+  + Il sistema analizza la richiesta rimuovendo o mascherando eventuali credenziali, chiavi o token di autenticazione affinché non vengano salvati in chiaro.
+  + Il sistema salva o aggiorna nel database il record della richiesta garantendo l'isolamento dei dati per tenant, nominando la richiesta con l'identificativo univoco e una descrizione sintetica della tipologia di richiesta per facilitare la ricerca e la gestione (UC80-UC83).
   + Il sistema conferma l'avvenuta persistenza e restituisce il controllo al caso d'uso chiamante.
 - *Scenari alternativi:*
   - Errore tecnico di persistenza nel database: se al passo 3 si verifica un errore di connessione, timeout o violazione di integrità durante il salvataggio nel database, il sistema annulla la transazione parziale, 
