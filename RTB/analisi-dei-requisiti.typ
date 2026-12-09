@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.19.0", data: "2026-12-09", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso da UC102 a UC104."),
     (ver: "0.18.3", data: "2026-12-08", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzioni suggerite da verificatore di UC99 a UC101."),
     (ver: "0.18.2", data: "2026-12-08", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Aggiornamento changelog con le ultime modifiche apportate al documento."),
     (ver: "0.18.1", data: "2026-12-08", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzioni suggerite da verificatore di UC76-UC81."),
@@ -159,7 +160,7 @@ Quelli individuati sono:
 
 - *Utente non autenticato:* soggetto che tenta di accedere all'interfaccia amministrativa prima di aver effettuato l'autenticazione.
 - *Utente autenticato:* soggetto che si è autenticato al sistema. Per garantire un accesso differenziato si specializza nei seguenti profili:
-  - *Amministratore di piattaforma:* utente con privilegi globali a livello di sistema (cross-#G("tenant")). Gestisce il ciclo di vita dei tenant (creazione, modifica ed eliminazione) e la configurazione globale dell'infrastruttura.
+  - *Amministratore di piattaforma:* utente con privilegi globali a livello di sistema (cross-#G("tenant")). Gestisce il ciclo di vita dei tenant (creazione, modifica ed eliminazione) e dei relativi amministratori aziendali, e la configurazione globale dell'infrastruttura.
   - *Amministratore aziendale:* utente associato a uno specifico tenant. Configura i canali attivi, importa e consulta l'anagrafica dei mittenti, definisce le regole operative, consulta le richieste e lo storico dei log e gestisce la persistenza locale dei dati relativi al proprio tenant (possiede gli stessi permessi e privilegi dell'Operatore).
   - *Operatore:* utente associato a uno specifico tenant che si occupa della consultazione delle richieste e dell'eventuale validazione manuale delle stesse.
   
@@ -201,7 +202,7 @@ Quelli individuati sono:
   - Campi obbligatori mancanti: prima dell'invio dei dati e-mail e password, se mancanti, il sistema segnala i campi mancanti all'utente non autenticato e lo invita a completarli, tornando al passo 2.
   - Credenziali errate o account non riconosciuto: il sistema non autentica l'utente ed estende UC2 (mostrando un messaggio di errore generico rispettando il principio di "secure by default & by design"); il sistema riprende dal passo 1.
   - Utente già autenticato (accesso diretto): se l'utente possiede già una sessione aperta per il proprio ruolo, il sistema aggira il form di accesso e mostra direttamente l'interfaccia dedicata.
-  - Account o origine temporaneamente bloccati: Se al momento del tentativo di accesso risulta attivo un blocco temporaneo dovuto a precedenti tentativi falliti (UC2), il Sistema rifiuta l'autenticazione anche in presenza di credenziali corrette, mantiene l'utente non autenticato e segnala che l'accesso è temporaneamente sospeso fino allo scadere dell'intervallo previsto.
+  - Account o origine temporaneamente bloccati: Se al momento del tentativo di accesso risulta attivo un blocco temporaneo dovuto a precedenti tentativi falliti (UC2), il sistema rifiuta l'autenticazione anche in presenza di credenziali corrette, mantiene l'utente non autenticato e segnala che l'accesso è temporaneamente sospeso fino allo scadere dell'intervallo previsto.
 - *Inclusioni:*
   - UC1.1 - Inserimento e-mail.
   - UC1.2 - Inserimento password.
@@ -265,7 +266,7 @@ Quelli individuati sono:
   + Il sistema, dopo l'accettazione dell'errore da parte dell'utente non autenticato, resetta i campi e mantiene l'attore principale nella schermata di accesso per consentire ulteriori tentativi.
   + Qualora sia stata raggiunta la soglia massima di tentativi consecutivi errati, ulteriori tentativi di accesso risultano temporaneamente bloccati per l'intervallo di tempo configurato.
 - *Scenari alternativi:* 
-  - Superamento della soglia massima di tentativi falliti: Se il tentativo corrente comporta il raggiungimento del numero massimo configurato di tentativi consecutivi non riusciti (es. 3-4 tentativi nell'intervallo monitorato), il Sistema attiva un blocco temporaneo dell'accesso per la durata prestabilita (minuti/ore configurati) e mostra un messaggio che informa l'utente della sospensione temporanea, impedendo nuovi tentativi di accesso fino al termine del blocco.
+  - Superamento della soglia massima di tentativi falliti: Se il tentativo corrente comporta il raggiungimento del numero massimo configurato di tentativi consecutivi non riusciti (es. 3-4 tentativi nell'intervallo monitorato), il sistema attiva un blocco temporaneo dell'accesso per la durata prestabilita (minuti/ore configurati) e mostra un messaggio che informa l'utente della sospensione temporanea, impedendo nuovi tentativi di accesso fino al termine del blocco.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -1658,7 +1659,7 @@ Quelli individuati sono:
   oppure la confidenza è sotto la soglia configurata.
 - *Postcondizioni:*
   - L'articolo non riconosciuto o ambiguo è marcato come tale, con l'elenco degli eventuali codici candidati e i livelli di confidenza associati.
-  - Nessun codice articolo viene assegnato: la richiesta non può arrivare al sistema gestionale con un codice incerto; viene prevista in questo caso la possibilità di validazione manuale da parte dell'amministratore aziendale.
+  - Nessun codice articolo viene assegnato: la richiesta non può arrivare al sistema gestionale con un codice incerto; viene prevista in questo caso la possibilità di validazione manuale da parte dell'operatore.
   - L'anomalia è registrata nei log (UC79).
 - *Trigger:* Durante UC67 il sistema rileva che per uno o più articoli non è possibile determinare una corrispondenza con dei codici articoli validi.
 - *Scenario principale:*
@@ -1725,7 +1726,6 @@ Quelli individuati sono:
   - Schema della tipologia non disponibile: al passo 1 il sistema imposta la richiesta in errore, registra la problematica nei log (UC79) e non prosegue verso UC73 e UC76.
   - Dati mancanti o non validi, oppure articoli non riconosciuti o ambigui (UC68): il sistema completa le verifiche dei passi 2, 3 e 4 e, al termine del passo 4, attiva UC71 e non prosegue verso UC73 e UC76. Se la validazione manuale è attiva, al termine di UC71 il sistema imposta la richiesta "da validare" e la mette in coda (UC91).
   - Confidenza inferiore alla soglia e validazione manuale attiva: dopo il controllo al passo 5 il sistema imposta la richiesta "da validare", la mette in coda (UC91), registra l'evento nei log (UC79) e non avvia azioni fino all'approvazione (UC94).
-  - Confidenza inferiore alla soglia e validazione manuale non attiva: al passo 5 il sistema registra un avviso nei log (UC79) e prosegue al passo 6.
   - Errore tecnico durante il salvataggio dell'esito o del log: il sistema imposta la richiesta in errore ed emette un errore critico nel sistema di diagnostica, impedendo l'inoltro agli applicativi target.
 - *Inclusioni:*
   - UC79 - Registrazione evento nei log.
@@ -1751,7 +1751,7 @@ Quelli individuati sono:
   + Il sistema registra l'evento di errore e la motivazione nei log applicativi (UC79).
 - *Scenari alternativi:*
   - Validazione manuale attiva: al passo 3 il sistema non imposta la richiesta in errore; prosegue al passo 4 e restituisce il controllo a UC70, che mette la richiesta in coda "da validare". L'operatore potrà correggere i dati mancanti o errati (UC93).
-  - Invio risposta automatica di errore al mittente: se la funzionalità opzionale è abilitata e la richiesta non è stata messa in coda "da validare" (pertanto la funzionalità di validazione manuale è disabilitata), dopo il passo 4 il sistema attiva UC99 sullo stesso canale di arrivo.
+  - Invio risposta automatica di errore al mittente: se la funzionalità opzionale è abilitata e la richiesta non è stata messa in coda "da validare", dopo il passo 4 il sistema attiva UC99 sullo stesso canale di arrivo.
   - Errore tecnico durante il salvataggio dello stato o del log: il sistema emette un errore critico nel sistema di diagnostica, lo registra all'interno dei file di log (UC79) e non inoltra la richiesta agli applicativi target.
 - *Inclusioni:*
   - UC79 - Registrazione evento nei log.
@@ -2700,14 +2700,86 @@ Quelli individuati sono:
   - L'account dell'operatore selezionato viene rimosso dal tenant aziendale e non risulta più abilitato all'accesso del sistema.
 - *Trigger:* L'amministratore aziendale avvia la procedura di eliminazione di un operatore selezionato.
 - *Scenario principale:*
-  + L'amministratore avvia la procedura di eliminazione di un operatore selezionato.
+  + L'amministratore aziendale avvia la procedura di eliminazione di un operatore selezionato.
   + Il sistema richiede conferma dell'operazione di eliminazione.
   + L'amministratore aziendale conferma la procedura di eliminazione.
   + Il sistema rimuove l'account dell'operatore selezionato dal tenant aziendale.
 - *Scenari alternativi:*
   - Annullamento dell'eliminazione: se l'amministratore aziendale rifiuta la conferma o annulla l'operazione, il sistema interrompe la procedura mantenendo attivo l'account dell'operatore.
   - Operatore non più presente: se l'operatore selezionato è già stato rimosso in precedenza, il sistema notifica l'amministratore con un messaggio informativo e aggiorna l'elenco degli operatori.
-  - Errore interno di persistenza: se si verifica un errore durante l'eliminazione dell'account dal database, il Sistema annulla l'operazione, mostra un messaggio di errore informativo e registra l'evento nei log (UC79).
+  - Errore interno di persistenza: se si verifica un errore durante l'eliminazione dell'account dal database, il sistema annulla l'operazione, mostra un messaggio di errore informativo e registra l'evento nei log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC102 - Visualizzazione elenco amministratori aziendali
+- *#G("Attore") principale:* Amministratore di piattaforma
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore di piattaforma è autenticato nel sistema e opera a livello di piattaforma (cross-#G("tenant")) con i permessi necessari.
+- *Postcondizioni:*
+  - Il sistema mostra l'elenco degli amministratori aziendali associati al tenant selezionato.
+- *Trigger:* L'amministratore di piattaforma accede alla sezione di gestione degli amministratori aziendali di un tenant.
+- *Scenario principale:*
+  + L'amministratore di piattaforma seleziona un tenant dalla lista dei tenant registrati (UC22) ed effettua l'accesso all'elenco dei relativi amministratori aziendali.
+  + Il sistema recupera gli amministratori aziendali associati al tenant selezionato.
+  + Il sistema visualizza l'elenco mostrando per ciascun amministratore aziendale le sue informazioni principali (e.g. nominativo e indirizzo e-mail).
+- *Scenari alternativi:*
+  - Nessun amministratore aziendale presente: se per il tenant selezionato non risultano amministratori aziendali registrati (e.g. tenant appena creato tramite UC19), il sistema mostra un messaggio informativo che segnala l'assenza di amministratori aziendali.
+  - Errore nel recupero dell'elenco: se si verifica un errore interno durante il caricamento dei dati, il sistema mostra un messaggio informativo e registra l'evento nei log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC103 - Creazione amministratore aziendale
+  - UC104 - Eliminazione amministratore aziendale
+- *Specializzazioni:* -
+
+=== UC103 - Creazione amministratore aziendale
+- *#G("Attore") principale:* Amministratore di piattaforma
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore di piattaforma è autenticato nel sistema e opera a livello di piattaforma (cross-#G("tenant")) con i permessi necessari.
+  - L'Amministratore di piattaforma sta visualizzando l'elenco degli amministratori aziendali registrati per un tenant (UC102).
+- *Postcondizioni:*
+  - Un nuovo account amministratore aziendale associato al tenant selezionato viene registrato nel sistema con credenziali temporanee assegnate ed è visibile nell'elenco degli amministratori aziendali.
+- *Trigger:* L'amministratore di piattaforma avvia la creazione di un nuovo amministratore aziendale.
+- *Scenario principale:*
+  + L'amministratore di piattaforma avvia la creazione di un nuovo amministratore aziendale tramite pulsante dedicato.
+  + Il sistema richiede i dati necessari alla creazione di un nuovo account (e.g. nominativo, indirizzo e-mail e password temporanea).
+  + L'amministratore di piattaforma inserisce i dati necessari e conferma la creazione.
+  + Il sistema verifica che i dati rispettino i vincoli del sistema e che l'indirizzo e-mail non sia associato ad un account già esistente nel sistema.
+  + Il sistema registra il nuovo amministratore aziendale associandolo al tenant selezionato e aggiorna l'elenco degli amministratori aziendali.
+- *Scenari alternativi:*
+  - Dati non validi o mancanti: se l'amministratore di piattaforma inserisce valori non conformi ai vincoli del sistema (e.g. formato e-mail non valido o password temporanea non conforme ai criteri di sicurezza) o omette campi obbligatori, il sistema mostra un messaggio di errore e richiede la correzione prima del salvataggio.
+  - Account già esistente: se l'indirizzo e-mail inserito risulta già registrato nel sistema (anche in un altro tenant), il sistema annulla la creazione e segnala l'esistenza dell'account all'amministratore di piattaforma.
+  - Annullamento della creazione: se l'amministratore di piattaforma annulla l'operazione prima della conferma, il sistema interrompe la procedura senza registrare alcun nuovo amministratore aziendale.
+  - Errore interno di persistenza: se si verifica un errore durante la registrazione del nuovo account nel #G("database"), il sistema annulla l'operazione, mostra un messaggio di errore informativo e registra l'evento nei log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC104 - Eliminazione amministratore aziendale
+- *#G("Attore") principale:* Amministratore di piattaforma
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore di piattaforma è autenticato nel sistema e opera a livello di piattaforma (cross-#G("tenant")) con i permessi necessari.
+  - L'Amministratore di piattaforma sta visualizzando l'elenco degli amministratori aziendali registrati per un tenant (UC102).
+  - Esiste almeno un amministratore aziendale associato al tenant selezionato.
+- *Postcondizioni:*
+  - L'account dell'amministratore aziendale selezionato viene rimosso dal tenant e non risulta più abilitato all'accesso del sistema.
+- *Trigger:* L'amministratore di piattaforma avvia la procedura di eliminazione di un amministratore aziendale selezionato.
+- *Scenario principale:*
+  + L'amministratore di piattaforma avvia la procedura di eliminazione di un amministratore aziendale selezionato.
+  + Il sistema richiede conferma dell'operazione di eliminazione.
+  + L'amministratore di piattaforma conferma la procedura di eliminazione.
+  + Il sistema rimuove l'account dell'amministratore aziendale selezionato dal tenant.
+- *Scenari alternativi:*
+  - Unico amministratore aziendale del tenant: se l'amministratore aziendale selezionato è l'unico associato al tenant, il sistema blocca l'eliminazione prima della richiesta di conferma e segnala all'amministratore di piattaforma la necessità di crearne prima uno nuovo (UC103).
+  - Annullamento dell'eliminazione: se l'amministratore di piattaforma rifiuta la conferma o annulla l'operazione, il sistema interrompe la procedura mantenendo attivo l'account dell'amministratore aziendale.
+  - Amministratore aziendale non più presente: se l'amministratore aziendale selezionato è già stato rimosso in precedenza, il sistema notifica l'amministratore di piattaforma con un messaggio informativo e aggiorna l'elenco degli amministratori aziendali.
+  - Errore interno di persistenza: se si verifica un errore durante l'eliminazione dell'account dal #G("database"), il sistema annulla l'operazione, mostra un messaggio di errore informativo e registra l'evento nei log (UC79).
 - *Inclusioni:*
   - UC79 - Registrazione evento nei log.
 - *Estensioni:* -
