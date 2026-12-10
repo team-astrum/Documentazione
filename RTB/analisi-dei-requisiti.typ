@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.19.3", data: "2026-12-10", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"", desc: "Correzioni suggerite da verificatore di UC76-UC81."),
     (ver: "0.19.2", data: "2026-12-10", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"", desc: "Correzione UC40.2."),
     (ver: "0.19.1", data: "2026-12-09", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC85-UC90."),
     (ver: "0.19.0", data: "2026-12-09", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC102 a UC104."),
@@ -1841,7 +1842,7 @@ Quelli individuati sono:
   - UC75 - Ritentativo automatico dell'azione.
 - *Specializzazioni:* -
 
-=== UC76 - Invio notifica e-mail di conferma al mittente
+/* === UC76 - Invio notifica e-mail di conferma al mittente
 - *#G("Attore") principale:* Canale esterno (e-mail)
 - *Attori secondari:* -
 - *Precondizioni:*
@@ -1864,7 +1865,7 @@ Quelli individuati sono:
   - UC77 - Invio e-mail di notifica non riuscito.
 - *Specializzazioni:* - 
 
-=== UC77 - Invio e-mail di notifica non riuscito
+ === UC77 - Invio e-mail di notifica non riuscito
 - *#G("Attore") principale:* Canale esterno (e-mail)
 - *Attori secondari:* -
 - *Precondizioni:*
@@ -1883,8 +1884,8 @@ Quelli individuati sono:
   - UC79 - Registrazione evento nei log.
 - *Estensioni:*
   - UC75 - Ritentativo automatico dell'azione.
-- *Specializzazioni:* -
-
+- *Specializzazioni:* - 
+*/
 === UC78 - Salvataggio di richiesta e payload
 - *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
 - *Attori secondari:* -
@@ -1893,7 +1894,7 @@ Quelli individuati sono:
   - La richiesta è associata a un #G("tenant") aziendale valido e dispone di un identificativo univoco.
   - Il #G("Database") di persistenza è attivo e raggiungibile.
 - *Postcondizioni:*
-  - I dati della richiesta sono salvati in modo persistente nel database, mantenendo l'isolamento logico tra tenant.
+  - I dati della richiesta sono salvati in modo persistente nel database, mantenendo l'isolamento logico nel tenant aziendale.
   - Nessuna credenziale o #G("token") di autenticazione viene memorizzato in chiaro.
 - *Trigger:* Il flusso di un caso d'uso della pipeline di elaborazione o di esecuzione delle azioni che richiede la persistenza della richiesta raggiunge il passo di salvataggio.
 - *Scenario principale:*
@@ -1907,7 +1908,7 @@ Quelli individuati sono:
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
-
+/*
 === UC79 - Registrazione evento nei log
 - *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp), Utente autenticato
 - *Attori secondari:* -
@@ -1929,7 +1930,7 @@ Quelli individuati sono:
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
-
+*/
 === UC80 - Visualizzazione lista richieste elaborate
 - *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
@@ -1942,10 +1943,10 @@ Quelli individuati sono:
 - *Scenario principale:*
   + L'utente seleziona la voce di menu relativa all'elenco delle richieste nell'interfaccia web-based AIRA.
   + Il sistema verifica la validità della sessione e dei permessi dell'utente, identificando il tenant aziendale associato al profilo autenticato.
-  + Il sistema interroga il #G("Database") applicativo recuperando esclusivamente i record delle richieste (persistiti durante la pipeline e aggiornati tramite UC78) appartenenti al tenant corrente.
-  + Il sistema visualizza la lista strutturata delle richieste mostrando in ordine cronologico, per ciascuna voce, i metadati principali (identificativo univoco della richiesta, data e ora di ricezione, canale di provenienza, mittente censito, tipologia individuata, stato corrente ed eventuali allegati), rendendo disponibili i comandi per la consultazione del dettaglio (UC82) e per il filtraggio (UC81).
+  + Il sistema interroga il #G("Database") applicativo recuperando esclusivamente i record delle richieste (persistiti durante la pipeline e aggiornati tramite UC78) appartenenti al tenant aziendale.
+  + Il sistema visualizza la lista strutturata delle richieste mostrando in ordine cronologico, per ciascuna voce, i metadati principali rendendo disponibili i comandi per la consultazione del dettaglio (UC82) e per il filtraggio (UC81).
 - *Scenari alternativi:*
-  - Nessuna richiesta presente (lista vuota): qualora al passo 3 non risulti alcuna richiesta acquisita per il tenant corrente, il sistema visualizza una vista vuota accompagnata da un messaggio informativo che segnala l'assenza di richieste.
+  - Nessuna richiesta presente (lista vuota): qualora al passo 3 non risulti alcuna richiesta acquisita per il tenant aziendale, il sistema visualizza una vista vuota accompagnata da un messaggio informativo che segnala l'assenza di richieste.
   - Errore nel caricamento della lista: se al passo 3 si verifica un errore tecnico durante il recupero delle richieste dal database, il sistema mostra un messaggio di errore informativo all'utente e registra l'anomalia nei log applicativi (UC79).
   - Sessione scaduta o permessi non validi: se al passo 2 il #G("token") di sessione risulta scaduto o l'utente non è autorizzato ad accedere ai dati del tenant, il sistema nega l'accesso e reindirizza l'utente alla pagina di autenticazione (UC1).
 - *Inclusioni:* -
@@ -1966,7 +1967,7 @@ Quelli individuati sono:
   + L'utente accede ai controlli di filtraggio presenti nella schermata della lista delle richieste (UC80).
   + L'utente imposta uno o più criteri di ricerca disponibili: per canale (UC81.1), per tipologia (UC81.2), per stato (UC81.3), per mittente (UC81.4) o per intervallo temporale (UC81.5).
   + L'utente conferma l'applicazione dei filtri.
-  + Il sistema interroga il #G("Database") recuperando esclusivamente le richieste appartenenti al tenant corrente che soddisfano i criteri specificati.
+  + Il sistema interroga il #G("Database") recuperando esclusivamente le richieste appartenenti al tenant aziendale che soddisfano i criteri specificati.
   + Il sistema aggiorna la lista visualizzata mostrando solo le richieste corrispondenti in ordine cronologico.
 - *Scenari alternativi:*
   - Nessun risultato trovato: se nessuna richiesta soddisfa i criteri impostati, il sistema visualizza una lista vuota accompagnata da un messaggio informativo.
@@ -1988,12 +1989,12 @@ Quelli individuati sono:
   - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
   - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
 - *Postcondizioni:*
-  - Il sistema mostra esclusivamente le richieste del tenant corrente provenienti dal canale di ingresso selezionato.
+  - Il sistema mostra esclusivamente le richieste del tenant aziendale provenienti dal canale di ingresso selezionato.
 - *Trigger:* L'utente seleziona un canale specifico nei controlli di filtraggio delle richieste.
 - *Scenario principale:*
-  + L'utente seleziona il filtro relativo al canale di provenienza (e.g. e-mail, WhatsApp o specifico canale configurato nel tenant).
+  + L'utente seleziona il filtro relativo al canale di provenienza (e.g. e-mail, WhatsApp o specifico canale configurato nel tenant aziendale).
   + L'utente conferma l'applicazione del filtro.
-  + Il sistema filtra le richieste del tenant corrente mantenendo solo quelle acquisite dal canale scelto e aggiorna la lista visualizzata.
+  + Il sistema filtra le richieste del tenant aziendale mantenendo solo quelle acquisite dal canale scelto e aggiorna la lista visualizzata.
 - *Scenari alternativi:*
   - Nessuna richiesta per il canale selezionato: il sistema mostra un messaggio informativo che indica l'assenza di richieste registrate per quel canale.
 - *Inclusioni:* -
@@ -2007,12 +2008,12 @@ Quelli individuati sono:
   - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
   - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
 - *Postcondizioni:*
-  - Il sistema mostra esclusivamente le richieste del tenant corrente associate alla tipologia selezionata.
+  - Il sistema mostra esclusivamente le richieste del tenant aziendale associate alla tipologia selezionata.
 - *Trigger:* L'utente seleziona una tipologia di richiesta nei controlli di filtraggio.
 - *Scenario principale:*
   + L'utente seleziona il filtro relativo alla tipologia di richiesta (e.g. ordine d'acquisto, ticket di assistenza, prenotazione di appuntamento, opportunità commerciale, richiesta di documenti contabili).
   + L'utente conferma l'applicazione del filtro.
-  + Il sistema filtra le richieste del tenant corrente mantenendo solo quelle classificate con la tipologia selezionata e aggiorna la lista visualizzata.
+  + Il sistema filtra le richieste del tenant aziendale mantenendo solo quelle classificate con la tipologia selezionata e aggiorna la lista visualizzata.
 - *Scenari alternativi:*
   - Nessuna richiesta per la tipologia selezionata: il sistema mostra un messaggio informativo che indica l'assenza di richieste registrate per quella tipologia.
 - *Inclusioni:* -
@@ -2026,12 +2027,12 @@ Quelli individuati sono:
   - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
   - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
 - *Postcondizioni:*
-  - Il sistema mostra esclusivamente le richieste del tenant corrente che si trovano nello stato selezionato.
+  - Il sistema mostra esclusivamente le richieste del tenant aziendale che si trovano nello stato selezionato.
 - *Trigger:* L'utente seleziona uno stato di elaborazione nei controlli di filtraggio delle richieste.
 - *Scenario principale:*
   + L'utente seleziona il filtro relativo allo stato della richiesta (e.g. in elaborazione, da validare, completata, in errore, scartata).
   + L'utente conferma l'applicazione del filtro.
-  + Il sistema filtra le richieste del tenant corrente mantenendo solo quelle con lo stato selezionato e aggiorna la lista visualizzata.
+  + Il sistema filtra le richieste del tenant aziendale mantenendo solo quelle con lo stato selezionato e aggiorna la lista visualizzata.
 - *Scenari alternativi:*
   - Nessuna richiesta per lo stato selezionato: il sistema mostra un messaggio informativo che indica l'assenza di richieste nello stato selezionato.
 - *Inclusioni:* -
@@ -2045,14 +2046,14 @@ Quelli individuati sono:
   - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
   - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
 - *Postcondizioni:*
-  - Il sistema mostra esclusivamente le richieste del tenant corrente inviate dal mittente selezionato.
+  - Il sistema mostra esclusivamente le richieste del tenant aziendale inviate dal mittente selezionato.
 - *Trigger:* L'utente seleziona o inserisce un mittente nei controlli di filtraggio delle richieste.
 - *Scenario principale:*
-  + L'utente seleziona un mittente dall'anagrafica del tenant oppure inserisce il riferimento del mittente nel campo di filtro dedicato.
+  + L'utente seleziona un mittente dall'anagrafica del tenant aziendale oppure inserisce il riferimento del mittente nel campo di filtro dedicato.
   + L'utente conferma l'applicazione del filtro.
-  + Il sistema filtra le richieste del tenant corrente recuperando solo quelle associate al mittente indicato e aggiorna la lista visualizzata.
+  + Il sistema filtra le richieste del tenant aziendale recuperando solo quelle associate al mittente indicato e aggiorna la lista visualizzata.
 - *Scenari alternativi:*
-  - Nessuna richiesta per il mittente indicato: se il mittente inserito non corrisponde ad alcuna richiesta del tenant, il sistema mostra un messaggio informativo che indica l'assenza di richieste da quel mittente.
+  - Nessuna richiesta per il mittente indicato: se il mittente inserito non corrisponde ad alcuna richiesta del tenant aziendale, il sistema mostra un messaggio informativo che indica l'assenza di richieste da quel mittente.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -2064,12 +2065,12 @@ Quelli individuati sono:
   - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
   - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
 - *Postcondizioni:*
-  - Il sistema mostra esclusivamente le richieste del tenant corrente la cui data e ora di ricezione ricadono nell'intervallo temporale specificato.
+  - Il sistema mostra esclusivamente le richieste del tenant aziendale la cui data e ora di ricezione ricadono nell'intervallo temporale specificato.
 - *Trigger:* L'utente imposta una data/ora di inizio e/o di fine nei controlli di filtraggio delle richieste.
 - *Scenario principale:*
   + L'utente inserisce gli estremi dell'intervallo temporale desiderato (data e ora di inizio e/o di fine).
   + L'utente conferma l'applicazione del filtro.
-  + Il sistema verifica la validità dell'intervallo inserito, recupera le richieste del tenant corrente ricevute in tale periodo e aggiorna la lista visualizzata.
+  + Il sistema verifica la validità dell'intervallo inserito, recupera le richieste del tenant aziendale ricevute in tale periodo e aggiorna la lista visualizzata.
 - *Scenari alternativi:*
   - Intervallo temporale non valido: se la data di inizio è successiva alla data di fine, il sistema non esegue il filtraggio e mostra un messaggio di errore invitando l'utente a correggere i valori inseriti.
   - Nessuna richiesta nell'intervallo indicato: se non risultano richieste ricevute nel periodo selezionato, il sistema mostra un messaggio informativo che indica l'assenza di richieste in tale periodo.
