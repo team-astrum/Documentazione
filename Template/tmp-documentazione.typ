@@ -1,5 +1,5 @@
 /* MODELLO PER DOCUMENTAZIONE DI PROGETTO
-Il seguente modello può essere incorporato nelle presentazioni tramite comando: #import "../../Template/tmp-documentazione.typ": conf, usecase, G
+Il seguente modello può essere incorporato nelle presentazioni tramite comando: #import "../../Template/tmp-documentazione.typ": conf, usecase, G, uc-numbering
 Le variabili vengono istanziate all'inizio di ciascuna presentazione.
 */
 
@@ -64,6 +64,11 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
 #let uc-num(v) = if v.len() == 3 { "UC" + str(v.at(-1)) } else { "UC" + str(v.at(-2)) + "." + str(v.at(-1)) }
 #let uc-numbering(..n) = uc-num(n.pos()) + " -"
 
+// Numerazione automatica dei requisiti (RF-n-Obb, RNF-n-Des, ...): un contatore per tipo
+#let req-tipi = ("RF", "RNF", "RD", "RV")
+#let req(tipo, rilevanza) = figure(kind: tipo, supplement: none, numbering: "1", caption: rilevanza, [])
+#let req-codice(el) = [#el.kind\-#str(el.counter.at(el.location()).first())\-#el.caption.body]
+
 #let conf(
   titolo: none,
   status: none,   // Valori: In bozza, Approvato
@@ -78,18 +83,23 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
   set par(justify: true)
   set heading(numbering: "1.1. ")
 
+  show heading: it => {
+    set text(fill: dark-accent, weight: "bold")
+    block(below: 0.5cm, above: 0.5cm, it)
+  }
+
   // Riferimenti ai casi d'uso: solo "UCn" o "UCn.m", senza trattino
   show ref: it => {
     let el = it.element
     if el != none and el.func() == heading and el.supplement == [UC] {
       link(el.location(), uc-num(counter(heading).at(el.location())))
+    } else if el != none and el.func() == figure and el.kind in req-tipi {
+      link(el.location(), req-codice(el))
     } else { it }
   }
-  
-  show heading: it => {
-    set text(fill: dark-accent, weight: "bold")
-    block(below: 0.5cm, above: 0.5cm, it)
-  }
+
+  // Codice del requisito nella tabella: "RF-12-Obb" al posto della figura
+  show figure: it => if it.kind in req-tipi { align(start, req-codice(it)) } else { it }
 
   set list(marker: ([•], [◦], [-]))    // Formattazione punti elenco
 
