@@ -2,12 +2,32 @@
 
 #show: conf.with(
   titolo: "Analisi dei Requisiti",
-  status: "Da approvare", // Oppure "Approvato"
+  status: "In bozza", // Oppure "Approvato"
   utilizzo: "Interno", // Oppure "Esterno"
-  redazione: ("Corrado Bacco", "Gianluca Brotto", "Thomas Morettin", "Filippo De Guio", "Matteo De Col", "Gianluca Bacco"),
-  verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio"),
+  redazione: ("Corrado Bacco", "Gianluca Brotto", "Thomas Morettin", "Filippo De Guio", "Matteo De Col", "Gianluca Bacco", "Samuele Gobbi"),
+  verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.19.3", data: "2026-12-10", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzioni suggerite da verificatore di UC76-UC81."),
+    (ver: "0.19.2", data: "2026-12-10", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC40.2."),
+    (ver: "0.19.1", data: "2026-12-09", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC85-UC90."),
+    (ver: "0.19.0", data: "2026-12-09", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC102 a UC104."),
+    (ver: "0.18.3", data: "2026-12-08", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzioni suggerite da verificatore di UC99 a UC101."),
+    (ver: "0.18.2", data: "2026-12-08", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Aggiornamento changelog con le ultime modifiche apportate al documento."),
+    (ver: "0.18.1", data: "2026-12-08", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzioni suggerite da verificatore di UC76-UC81."),
+    (ver: "0.18.0", data: "2026-12-08", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC99 a UC101."),
+    (ver: "0.17.0", data: "2026-12-07", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Stesura casi d'uso da UC76 a UC81."),
+    (ver: "0.16.1", data: "2026-12-07", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzioni suggerite da verificatore di UC96-UC98."),
+    (ver: "0.16.0", data: "2026-12-07", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso UC96-UC98."),
+    (ver: "0.15.3", data: "2026-12-07", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Modifica lessico adoperato in UC65."),
+    (ver: "0.15.2", data: "2026-12-07", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Ulteriori modifiche suggerite dal verificatore da UC91 a UC95."),
+    (ver: "0.15.1", data: "2026-12-04", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Modifiche suggerite dal verificatore da UC91 a UC95."),
+    (ver: "0.15.0", data: "2026-12-04", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC82-UC84 e stesura UC85-UC90."),
+    (ver: "0.14.0", data: "2026-12-03", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Stesura casi d'uso da UC91 a UC95."),
+    (ver: "0.13.0", data: "2026-12-03", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC70 a UC74."),
+    (ver: "0.12.1", data: "2026-12-03", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Modifiche suggerite dal verificatore da UC67 a UC69."),
+    (ver: "0.12.0", data: "2026-12-03", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Stesura casi d'uso da UC82 a UC84."),
+    (ver: "0.11.0", data: "2026-12-02", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC67 a UC69."),
     (ver: "0.10.7", data: "2026-12-01", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Ulteriori modifiche suggerite dal verificatore."),
     (ver: "0.10.6", data: "2026-12-01", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Correzione UC19"),
     (ver: "0.10.5", data: "2026-12-01", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Modifiche suggerite dal verificatore."),
@@ -29,7 +49,7 @@
     (ver: "0.4.2", data: "2026-11-20", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Correzione del documento"),
     (ver: "0.4.1", data: "2026-11-20", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Inserimento diagrammi casi d'uso UC1 - UC9"),
     (ver: "0.4.0", data: "2026-11-19", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Stesura casi d'uso UC1 - UC9"),
-    (ver: "0.3.0", data: "2026-11-19", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"", desc: "Stesura Casi d'Uso da UC10 a UC19"),
+    (ver: "0.3.0", data: "2026-11-19", autore: "Corrado Bacco", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Stesura Casi d'Uso da UC10 a UC19"),
     (ver: "0.2.0", data: "2026-11-18", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Stesura Introduzione e Attori della sezione Casi d'Uso"),
     (ver: "0.1.0", data: "2026-11-09", autore: "Filippo De Guio", ruolo: "Redattore", verificatore:"Samuele Gobbi", desc: "Completamento della sezione introduttiva."),
     (ver: "0.0.1", data: "2026-11-07", autore: "Filippo De Guio", ruolo: "Redattore", verificatore:"Samuele Gobbi", desc: "Creazione e stesura della bozza iniziale di documento."),
@@ -143,8 +163,8 @@ Quelli individuati sono:
 
 - *Utente non autenticato:* soggetto che tenta di accedere all'interfaccia amministrativa prima di aver effettuato l'autenticazione.
 - *Utente autenticato:* soggetto che si è autenticato al sistema. Per garantire un accesso differenziato si specializza nei seguenti profili:
-  - *Amministratore di piattaforma:* utente con privilegi globali a livello di sistema (cross-#G("tenant")). Gestisce il ciclo di vita dei tenant (creazione, modifica ed eliminazione) e la configurazione globale dell'infrastruttura.
-  - *Amministratore aziendale:* utente associato a uno specifico tenant. Configura i canali attivi, importa e consulta l'anagrafica dei mittenti, definisce le regole operative, consulta le richieste e lo storico dei log e gestisce la persistenza locale dei dati relativi al proprio tenant.
+  - *Amministratore di piattaforma:* utente con privilegi globali a livello di sistema (cross-#G("tenant")). Gestisce il ciclo di vita dei tenant (creazione, modifica ed eliminazione) e dei relativi amministratori aziendali, e la configurazione globale dell'infrastruttura.
+  - *Amministratore aziendale:* utente associato a uno specifico tenant. Configura i canali attivi, importa e consulta l'anagrafica dei mittenti, definisce le regole operative, consulta le richieste e lo storico dei log e gestisce la persistenza locale dei dati relativi al proprio tenant (possiede gli stessi permessi e privilegi dell'Operatore).
   - *Operatore:* utente associato a uno specifico tenant che si occupa della consultazione delle richieste e dell'eventuale validazione manuale delle stesse.
   
 - *Canale e-mail:* casella di posta elettronica esterna monitorata dal sistema per l'acquisizione delle richieste (testo e allegati). Può essere utilizzata anche per l'invio delle risposte automatiche al mittente.
@@ -185,7 +205,7 @@ Quelli individuati sono:
   - Campi obbligatori mancanti: prima dell'invio dei dati e-mail e password, se mancanti, il sistema segnala i campi mancanti all'utente non autenticato e lo invita a completarli, tornando al passo 2.
   - Credenziali errate o account non riconosciuto: il sistema non autentica l'utente ed estende UC2 (mostrando un messaggio di errore generico rispettando il principio di "secure by default & by design"); il sistema riprende dal passo 1.
   - Utente già autenticato (accesso diretto): se l'utente possiede già una sessione aperta per il proprio ruolo, il sistema aggira il form di accesso e mostra direttamente l'interfaccia dedicata.
-  - Account o origine temporaneamente bloccati: Se al momento del tentativo di accesso risulta attivo un blocco temporaneo dovuto a precedenti tentativi falliti (UC2), il Sistema rifiuta l'autenticazione anche in presenza di credenziali corrette, mantiene l'utente non autenticato e segnala che l'accesso è temporaneamente sospeso fino allo scadere dell'intervallo previsto.
+  - Account o origine temporaneamente bloccati: Se al momento del tentativo di accesso risulta attivo un blocco temporaneo dovuto a precedenti tentativi falliti (UC2), il sistema rifiuta l'autenticazione anche in presenza di credenziali corrette, mantiene l'utente non autenticato e segnala che l'accesso è temporaneamente sospeso fino allo scadere dell'intervallo previsto.
 - *Inclusioni:*
   - UC1.1 - Inserimento e-mail.
   - UC1.2 - Inserimento password.
@@ -249,7 +269,7 @@ Quelli individuati sono:
   + Il sistema, dopo l'accettazione dell'errore da parte dell'utente non autenticato, resetta i campi e mantiene l'attore principale nella schermata di accesso per consentire ulteriori tentativi.
   + Qualora sia stata raggiunta la soglia massima di tentativi consecutivi errati, ulteriori tentativi di accesso risultano temporaneamente bloccati per l'intervallo di tempo configurato.
 - *Scenari alternativi:* 
-  - Superamento della soglia massima di tentativi falliti: Se il tentativo corrente comporta il raggiungimento del numero massimo configurato di tentativi consecutivi non riusciti (es. 3-4 tentativi nell'intervallo monitorato), il Sistema attiva un blocco temporaneo dell'accesso per la durata prestabilita (minuti/ore configurati) e mostra un messaggio che informa l'utente della sospensione temporanea, impedendo nuovi tentativi di accesso fino al termine del blocco.
+  - Superamento della soglia massima di tentativi falliti: Se il tentativo corrente comporta il raggiungimento del numero massimo configurato di tentativi consecutivi non riusciti (es. 3-4 tentativi nell'intervallo monitorato), il sistema attiva un blocco temporaneo dell'accesso per la durata prestabilita (minuti/ore configurati) e mostra un messaggio che informa l'utente della sospensione temporanea, impedendo nuovi tentativi di accesso fino al termine del blocco.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -997,15 +1017,15 @@ Quelli individuati sono:
   - UC40 è stato avviato.
   - Il sistema mostra il modulo di creazione della regola con la sezione dedicata alle azioni di destinazione.
 - *Postcondizioni:*
-  - Almeno un'azione di destinazione (inoltro tramite API REST verso un sistema gestionale, invio di notifica e-mail oppure entrambi) con i relativi parametri è stata acquisita dal modulo.
+  - Almeno un'azione di inoltro tramite #G("API REST") verso un sistema gestionale di destinazione con i relativi parametri è stata acquisita dal modulo.
 - *Trigger:* il flusso di UC40 raggiunge il passo 5 e richiede la configurazione delle azioni di destinazione associate alla regola.
 - *Scenario principale:*
-  + L'amministratore seleziona una o più azioni di destinazione tra quelle previste (inoltro tramite API REST verso un sistema gestionale di destinazione, invio di notifica e-mail, oppure entrambi).
-  + Per ciascuna azione selezionata, l'amministratore compila i relativi parametri di configurazione (per l'inoltro tramite API REST: URL dell'endpoint, metodo HTTP ed eventuali parametri di autenticazione; per la notifica e-mail: uno o più indirizzi destinatari, oggetto e template del messaggio).
+  + L'amministratore aggiunge almeno un'azione di inoltro tramite API REST verso un sistema gestionale di destinazione.
+  + Per ciascuna azione aggiunta, l'amministratore compila i relativi parametri di integrazione (URL dell'endpoint, metodo HTTP ed eventuali parametri di autenticazione).
   + Il sistema acquisisce le azioni e i relativi parametri nel modulo di configurazione.
 - *Scenari alternativi:*
-  - Nessuna azione selezionata: se l'amministratore non seleziona alcuna azione di destinazione, questo viene segnalato in fase di verifica in UC40 (attivando UC44).
-  - Parametri mancanti o formato non valido: se per un'azione selezionata mancano parametri obbligatori oppure i valori inseriti non rispettano il formato previsto, questo viene segnalato in fase di verifica in UC40 (attivando UC44).
+  - Nessuna azione configurata: se l'amministratore non aggiunge alcuna azione di inoltro tramite API REST, questo viene segnalato in fase di verifica in UC40 (attivando UC44).
+  - Parametri mancanti o formato non valido: se per un'azione configurata mancano parametri obbligatori oppure i valori inseriti non rispettano il formato previsto (es. URL dell'endpoint non valido), questo viene segnalato in fase di verifica in UC40 (attivando UC44).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -1135,7 +1155,7 @@ Quelli individuati sono:
 - *Estensioni:* UC50
 - *Specializzazioni:* -
 
-=== UC48.1 - Ricezione richiesta testuale via mail
+==== UC48.1 - Ricezione richiesta testuale via mail
 - *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale Mail
 - *Precondizioni:*
@@ -1153,25 +1173,6 @@ Quelli individuati sono:
   - Corpo testuale vuoto: Il mittente omette il testo nel corpo del messaggio e procede all'invio con uno o più allegati (UC50).
 - *Inclusioni:* -
 - *Estensioni:* UC50
-- *Specializzazioni:* -
-
-=== UC50 - Ricezione allegati alla richiesta via mail
-- *#G("Attore") principale:* Mittente
-- *Attori secondari:* Canale Mail
-- *Precondizioni:*
-  - Esiste almeno un canale e-mail configurato e attivo nel sistema.
-  - Il mittente ha predisposto uno o più file da allegare alla mail (es. PDF, immagini, documenti).
-- *Postcondizioni:*
-  - I file allegati sono recapitatati insieme al messaggio mail sulla casella monitorata, pronti per l'acquisizione e l'estrazione da parte dell'applicativo.
-- *Trigger:* il mittente associa uno o più file allegati alla mail di richiesta prima dell'invio.
-- *Scenario principale:*
-  + Durante la composizione della mail verso la casella monitorata, il mittente seleziona uno o più file dal proprio dispositivo e li allega al messaggio.
-  + Il mittente invia la mail (con o senza testo nel corpo del messaggio).
-  + Il canale mail riceve il messaggio completo di allegati e lo rende disponibile nell'applicativo.
-- *Scenari alternativi:* 
-  - Nessun allegato presente: Il mittente invia la mail contenente esclusivamente il testo (UC48.1).
-- *Inclusioni:* -
-- *Estensioni:* -
 - *Specializzazioni:* -
 
 === UC49 - Ricezione richiesta via WhatsApp
@@ -1192,7 +1193,7 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC49.1 - Ricezione richiesta testuale via WhatsApp
+==== UC49.1 - Ricezione richiesta testuale via WhatsApp
 - *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale WhatsApp
 - *Precondizioni:*
@@ -1210,7 +1211,7 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC49.2 - Ricezione richiesta vocale via WhatsApp
+==== UC49.2 - Ricezione richiesta vocale via WhatsApp
 - *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale WhatsApp
 - *Precondizioni:*
@@ -1228,7 +1229,7 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-=== UC49.3 - Ricezione allegati alla richiesta via WhatsApp
+==== UC49.3 - Ricezione allegati alla richiesta via WhatsApp
 - *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale WhatsApp
 - *Precondizioni:*
@@ -1242,6 +1243,25 @@ Quelli individuati sono:
   + Il mittente allega il file multimediale/immagine e invia il messaggio.
   + Il canale WhatsApp riceve l'allegato e lo notifica/inoltra all'applicativo.
 - *Scenari alternativi:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC50 - Ricezione allegati alla richiesta via mail
+- *#G("Attore") principale:* Mittente
+- *Attori secondari:* Canale Mail
+- *Precondizioni:*
+  - Esiste almeno un canale e-mail configurato e attivo nel sistema.
+  - Il mittente ha predisposto uno o più file da allegare alla mail (es. PDF, immagini, documenti).
+- *Postcondizioni:*
+  - I file allegati sono recapitatati insieme al messaggio mail sulla casella monitorata, pronti per l'acquisizione e l'estrazione da parte dell'applicativo.
+- *Trigger:* il mittente associa uno o più file allegati alla mail di richiesta prima dell'invio.
+- *Scenario principale:*
+  + Durante la composizione della mail verso la casella monitorata, il mittente seleziona uno o più file dal proprio dispositivo e li allega al messaggio.
+  + Il mittente invia la mail (con o senza testo nel corpo del messaggio).
+  + Il canale mail riceve il messaggio completo di allegati e lo rende disponibile nell'applicativo.
+- *Scenari alternativi:* 
+  - Nessun allegato presente: Il mittente invia la mail contenente esclusivamente il testo (UC48.1).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -1533,7 +1553,7 @@ Quelli individuati sono:
   - Il servizio LLM configurato è attivo e collegato tramite interfaccia modulare.
 - *Postcondizioni:*
   - Alla richiesta è stata assegnata una tipologia valida tra quelle supportate dal sistema (ordine d'acquisto, ticket di assistenza, prenotazione di appuntamento, opportunità commerciale, richiesta di documenti contabili ed eventuali altre tipologie configurate).
-  - In caso di più intenzioni nel testo, è mantenuta la sola intenzione principale mentre le secondarie risultano tracciate nei log.
+  - In caso di più intenzioni nel testo, è mantenuta la sola intenzione principale mentre le secondarie risultano tracciate nei log, ciascuna con la propria tipologia individuata.
   - La richiesta rimane nello stato di elaborazione, pronta per l'estrazione delle entità (UC66) e la classificazione è registrata nei log (UC79).
 - *Trigger:* Al termine dell'acquisizione e dell'estrazione del testo dai contenuti multimodali, la pipeline avvia la fase di elaborazione semantica per classificare la richiesta.
 - *Scenario principale:*
@@ -1569,7 +1589,7 @@ Quelli individuati sono:
   + Il sistema registra l'evento nei log applicativi specificando i metadati necessari con motivazione (tipologia non determinabile) (UC79), rendendolo consultabile dall'amministratore aziendale.
 - *Scenari alternativi:*
   - Applicazione della tipologia di ripiego su "ticket di assistenza": qualora la configurazione applicativa preveda il ticket di assistenza come tipologia di ripiego per richieste non classificabili, il sistema assegna alla richiesta la tipologia "ticket di assistenza", registra nei log il ricorso alla tipologia di ripiego (UC79) e prosegue verso UC66 per verificare la presenza dei dati minimi (passando comunque allo stato di errore solo qualora manchino i dati minimi del ticket).
-  - Invio alla coda di validazione manuale: qualora la funzionalità opzionale di validazione umana sia abilitata, anziché impostare lo stato in errore, il sistema registra lo stato da validare e accoda la richiesta affinché l'operatore possa assegnare manualmente la tipologia o scartarla.
+  - Invio alla coda di validazione manuale: qualora la funzionalità opzionale di validazione umana sia implementata, anziché impostare lo stato in errore, il sistema registra lo stato da validare e accoda la richiesta affinché l'operatore possa assegnare manualmente la tipologia o scartarla.
   - Invio risposta automatica di errore al mittente: qualora la funzionalità opzionale di notifica automatica al mittente sia abilitata e la richiesta non venga recuperata all'interno degli scenari alternativi precedenti, il sistema attiva UC99 sullo stesso canale di arrivo.
   - Errore tecnico durante il salvataggio dello stato o del log: se fallisce la persistenza su database dello stato o la scrittura del log, il sistema emette un errore critico sul canale diagnostico di sistema, garantendo che la richiesta non venga inoltrata a sistemi target.
 - *Inclusioni:*
@@ -1599,6 +1619,1149 @@ Quelli individuati sono:
   - Servizio LLM non disponibile, timeout o output non interpretabile: se il servizio LLM non è raggiungibile, supera il timeout configurato oppure restituisce un risultato tecnicamente malformato o non utilizzabile, il sistema aggiorna lo stato della richiesta in errore, registra l'errore nei log (UC79) e non prosegue verso UC69 e UC70.
   - Estrazione parziale o mancata individuazione di alcune entità: se il servizio LLM completa l'elaborazione ma non individua dal testo uno o più campi attesi (o restituisce valori incerti), il sistema acquisisce comunque le entità rilevate e prosegue verso la strutturazione e validazione (UC69 e UC70), demandando a UC70 e UC71 la rilevazione formale di eventuali dati incompleti e all'eventuale coda da validare (se attiva la validazione umana).
   - Errore tecnico durante il salvataggio delle entità o del log: se fallisce la persistenza su database dei dati estratti o la scrittura nel log, il sistema imposta lo stato in errore ed emette un errore critico nel sistema di diagnostica, impedendo l'inoltro della richiesta ai sistemi target.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC67 - Mappatura delle descrizioni prodotto su codici articolo
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* Servizio #G("LLM (Large Language Model)")
+- *Precondizioni:*
+  - La richiesta in stato di elaborazione è stata classificata come ordine d'acquisto (UC64).
+  - UC66 ha estratto le entità relative agli articoli e alle quantità. 
+  - Il catalogo articoli, prelevato tramite API dal gestionale #G("B2B (Business-to-Business)") del tenant aziendale, è disponibile nel sistema.
+- *Postcondizioni:*
+  - A ogni articolo estratto è assegnato il codice articolo ufficiale presente nel catalogo del gestionale B2B aziendale, oppure è
+  marcato come non riconosciuto o ambiguo (UC68).
+  - Le corrispondenze trovate sono salvate con la richiesta, che resta in elaborazione e pronta per la strutturazione dei dati (UC69).
+  - La mappatura degli articoli è registrata nei log applicativi (UC79).
+- *Trigger:* Al termine dell'estrazione delle entità (UC66), la pipeline individua che la richiesta è di tipo ordine d'acquisto e avvia la fase di mappatura dei codici articolo.
+- *Scenario principale:*
+  + Il sistema recupera l'elenco degli articoli e quantità estratti in UC66 e il catalogo articoli dal gestionale B2B.
+  + Per l'abbinamento tra il codice articolo a catalogo e la richiesta del mittente si individuano i seguenti scenari:
+    - in caso di articolo con codice indicato dal mittente, il sistema verifica la corrispondenza con il catalogo e lo associa direttamente;
+    - in caso di articolo con descrizione testuale (anche informale, abbreviata o con codice parziale), il sistema seleziona dal catalogo gli articoli candidati e il servizio LLM si occupa di individuare quello corrispondente, con il relativo livello di confidenza, successivamente associa l'articolo al codice ufficiale del catalogo e la confidenza della corrispondenza.
+  + Il sistema salva le corrispondenze con la richiesta e registra l'esito nei log (UC79).
+- *Scenari alternativi:*
+  - Servizio LLM non disponibile, timeout o output non interpretabile: il sistema imposta la richiesta in errore, registra la problematica nei log (UC79) e non prosegue verso UC69.
+  - Codice indicato dal mittente non presente nel catalogo, nessuna corrispondenza o più corrispondenze possibili: il sistema tratta la richiesta ugualmente, prelevando le informazioni utili e comprensibili (compresi eventuali codici validi); successivamente registra il fallimento di tracciabilità con il codice non presente a catalogo o ambiguo nei log (UC79) e attiva UC68 per gli articoli interessati.
+  - Catalogo prodotti non disponibile o vuoto: il sistema tratta la richiesta ugualmente, prelevando le informazioni utili e comprensibili, ma non esegue la mappatura, marca tutti gli articoli come non riconosciuti, registra l'errore nei log (UC79) e prosegue verso UC69.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC68 - Articolo non riconosciuto o ambiguo.
+- *Specializzazioni:* -
+
+=== UC68 - Articolo non riconosciuto o ambiguo
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* -
+- *Precondizioni:*
+  - UC67 è stato avviato per una richiesta in stato di elaborazione.
+  - Per almeno un articolo il sistema non ha trovato alcun codice nel catalogo, ne ha trovati più di uno con confidenza simile
+  oppure la confidenza è sotto la soglia configurata.
+- *Postcondizioni:*
+  - L'articolo non riconosciuto o ambiguo è marcato come tale, con l'elenco degli eventuali codici candidati e i livelli di confidenza associati.
+  - Nessun codice articolo viene assegnato: la richiesta non può arrivare al sistema gestionale con un codice incerto; viene prevista in questo caso la possibilità di validazione manuale da parte dell'operatore.
+  - L'anomalia è registrata nei log (UC79).
+- *Trigger:* Durante UC67 il sistema rileva che per uno o più articoli non è possibile determinare una corrispondenza con dei codici articoli validi.
+- *Scenario principale:*
+  + Il sistema individua l'articolo non riconosciuto (nessun codice candidato) o ambiguo (più codici con confidenza simile) e lo marca come tale.
+  + Il sistema salva l'articolo con l'elenco dei codici candidati e i livelli di confidenza associati, senza assegnare alcun codice articolo ufficiale.
+  + Il sistema registra nei log l'anomalia (UC79) e restituisce il controllo a UC67 che prosegue con i restanti articoli.
+- *Scenari alternativi:*
+  - Validazione manuale attiva: la richiesta sarà messa in coda "da validare" da UC70 e l'operatore vedrà i candidati per scegliere il codice (UC93).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC69 - Strutturazione dei dati secondo template
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* Servizio #G("LLM (Large Language Model)")
+- *Precondizioni:*
+  - La richiesta in stato di elaborazione ha tipologia valida (UC64), ha completato l'estrazione delle entità (UC66) e, se applicabile, la mappatura dei codici articolo (UC67).
+  - Il template #G("JSON (JavaScript Object Notation)") configurato per la tipologia di richiesta è disponibile nel sistema.
+- *Postcondizioni:*
+  - I dati della richiesta, estratti e mappati, sono organizzati dal servizio LLM in un oggetto JSON conforme alla struttura del template della tipologia.
+  - L'oggetto JSON è salvato con la richiesta (UC78), pronto per la validazione rispetto allo schema (UC70) e l'inoltro automatico; nel caso in cui il livello di confidenza fornito dal servizio LLM sia inferiore alla soglia configurata, l'inoltro è subordinato alla validazione manuale, se attiva.
+- *Trigger:* Al termine della mappatura dei codici articolo (UC67) o, in caso di tipologie diverse da ordine d'acquisto, al termine dell'estrazione delle entità (UC66), la pipeline avvia la fase di strutturazione dei dati secondo il template JSON.
+- *Scenario principale:*
+  + Il sistema recupera il template JSON configurato per la tipologia della richiesta.
+  + Il sistema invia al servizio LLM il template JSON, le entità estratte (UC66) e, se applicabile, i codici articolo mappati (UC67).
+  + Il servizio LLM compila il template JSON, associando e normalizzando i valori ricevuti nei campi corrispondenti, e restituisce l'oggetto JSON con il relativo livello di confidenza.
+  + Il sistema aggiunge i metadati della richiesta utili all'API degli applicativi target (e.g. identificativo, tenant, mittente, canale, data di ricezione, tipologia, confidenza, ...).
+  + Il sistema salva l'oggetto JSON risultante con la richiesta (UC78).
+  + Il sistema registra l'avvenuta strutturazione nei log applicativi (UC79).
+- *Scenari alternativi:*
+  - Servizio LLM non disponibile, timeout o output non interpretabile: il sistema imposta la richiesta in errore, registra la problematica nei log (UC79) e non prosegue verso UC70.
+  - Campi del template senza valore estratto: il servizio LLM lascia il campo vuoto e il sistema prosegue; sarà UC70 a
+  valutare se il campo è obbligatorio.
+  - Valore non normalizzabile (es. data scritta in modo non interpretabile): il servizio LLM conserva il valore
+  originale; il sistema lo marca come non normalizzato e prosegue; UC70 lo segnalerà come non valido.
+  - Template della tipologia non disponibile: il sistema imposta la richiesta in errore, registra la problematica
+  nei log (UC79) e non prosegue.
+- *Inclusioni:*
+  - UC78 - Salvataggio della richiesta.
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC70 - Validazione dei dati rispetto allo schema
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* -
+- *Precondizioni:*
+  - La richiesta in stato di elaborazione ha completato la strutturazione dei dati secondo il template #G("JSON (JavaScript Object Notation)") (UC69).
+  - Lo schema della tipologia di richiesta è disponibile nel sistema e definisce i campi obbligatori e i vincoli di formato.
+- *Postcondizioni:*
+  - L'oggetto JSON della richiesta è valido rispetto allo schema della tipologia: i campi obbligatori sono presenti, i valori rispettano i vincoli di formato e, per gli ordini d'acquisto, ogni articolo ha un codice ufficiale.
+  - La richiesta rimane in stato di elaborazione ed è pronta per l'esecuzione automatica delle azioni previste (UC73, UC76).
+  - L'esito della validazione è registrato nei log applicativi (UC79).
+- *Trigger:* Al termine della strutturazione dei dati secondo il template JSON (UC69), la pipeline avvia la validazione, prima di qualsiasi azione verso gli applicativi target.
+- *Scenario principale:*
+  + Il sistema recupera l'oggetto JSON della richiesta e lo schema della tipologia.
+  + Il sistema verifica che tutti i campi obbligatori siano valorizzati.
+  + Il sistema verifica che ogni valore rispetti il tipo e il formato previsti (e.g. quantità maggiore di zero, data interpretabile) e che nessun valore sia marcato come non normalizzato (UC69).
+  + Per gli ordini d'acquisto, il sistema verifica che a ogni articolo sia assegnato un codice articolo ufficiale (UC67).
+  + Il sistema verifica che il livello di confidenza dell'oggetto JSON (UC69) non sia inferiore alla soglia configurata.
+  + Il sistema marca la richiesta come validata e registra l'esito nei log applicativi (UC79).
+- *Scenari alternativi:*
+  - Schema della tipologia non disponibile: al passo 1 il sistema imposta la richiesta in errore, registra la problematica nei log (UC79) e non prosegue verso UC73 e UC76.
+  - Dati mancanti o non validi, oppure articoli non riconosciuti o ambigui (UC68): il sistema completa le verifiche dei passi 2, 3 e 4 e, al termine del passo 4, attiva UC71 e non prosegue verso UC73 e UC76. Se la validazione manuale è attiva, al termine di UC71 il sistema imposta la richiesta "da validare" e la mette in coda (UC91).
+  - Confidenza inferiore alla soglia e validazione manuale attiva: dopo il controllo al passo 5 il sistema imposta la richiesta "da validare", la mette in coda (UC91), registra l'evento nei log (UC79) e non avvia azioni fino all'approvazione (UC94).
+  - Errore tecnico durante il salvataggio dell'esito o del log: il sistema imposta la richiesta in errore ed emette un errore critico nel sistema di diagnostica, impedendo l'inoltro agli applicativi target.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC71 - Dati incompleti o non validi.
+- *Specializzazioni:* -
+
+=== UC71 - Dati incompleti o non validi
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* -
+- *Precondizioni:*
+  - UC70 è stato avviato per una richiesta in stato di elaborazione.
+  - Almeno un campo obbligatorio è mancante, un valore non rispetta i vincoli dello schema oppure, per gli ordini d'acquisto, un articolo è privo di codice ufficiale (UC68).
+- *Postcondizioni:*
+  - Nessuna azione verso gli applicativi target o di notifica è avviata per la richiesta.
+  - La richiesta è in stato di errore e conserva l'elenco dei campi e dei codici articolo mancanti o non validi, con il motivo di ciascuno.
+  - L'evento è registrato nei log (UC79) ed è visibile nella dashboard amministrativa.
+- *Trigger:* Durante UC70 almeno una verifica su campi obbligatori, vincoli di formato o codici articolo ha dato esito negativo.
+- *Scenario principale:*
+  + Il sistema interrompe la pipeline prima dell'esecuzione delle azioni (UC73, UC76).
+  + Il sistema salva con la richiesta l'elenco dei campi e dei codici articolo mancanti o non validi, con il motivo di ciascuno.
+  + Il sistema imposta la richiesta in errore, conservandone il contenuto originale per l'eventuale consultazione (UC82) o rielaborazione (UC83).
+  + Il sistema registra l'evento di errore e la motivazione nei log applicativi (UC79).
+- *Scenari alternativi:*
+  - Validazione manuale attiva: al passo 3 il sistema non imposta la richiesta in errore; prosegue al passo 4 e restituisce il controllo a UC70, che mette la richiesta in coda "da validare". L'operatore potrà correggere i dati mancanti o errati (UC93).
+  - Invio risposta automatica di errore al mittente: se la funzionalità opzionale è abilitata e la richiesta non è stata messa in coda "da validare", dopo il passo 4 il sistema attiva UC99 sullo stesso canale di arrivo.
+  - Errore tecnico durante il salvataggio dello stato o del log: il sistema emette un errore critico nel sistema di diagnostica, lo registra all'interno dei file di log (UC79) e non inoltra la richiesta agli applicativi target.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC99 - Invio risposta di errore al mittente.
+- *Specializzazioni:* -
+
+=== UC72 - Richiesta con più intenzioni
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* Servizio #G("LLM (Large Language Model)")
+- *Precondizioni:*
+  - UC64 è stato avviato per una richiesta in stato di elaborazione.
+  - Il servizio LLM ha individuato nella stessa richiesta due o più intenzioni distinte (e.g. un ordine d'acquisto e un reclamo).
+- *Postcondizioni:*
+  - Solo l'intenzione principale è associata alla richiesta e prosegue nella pipeline.
+  - Le intenzioni secondarie sono registrate nei log (UC79) e consultabili dall'amministratore aziendale (UC85, UC87).
+- *Trigger:* Durante UC64 il servizio LLM restituisce più di un'intenzione per la stessa richiesta.
+- *Scenario principale:*
+  + Il servizio LLM fornisce al sistema l'elenco delle intenzioni individuate, con tipologia e livello di confidenza di ciascuna, e indica quella principale.
+  + Il sistema seleziona l'intenzione principale con relativa tipologia individuata in UC64.
+  + Il sistema registra nei log le intenzioni secondarie, con tipologia, livello di confidenza e riferimento alla richiesta (UC79), senza avviare azioni per esse.
+  + Il sistema restituisce il controllo a UC64, che riprende dal passo 4 con la tipologia dell'intenzione principale; la pipeline prosegue quindi, per la sola richiesta principale, con l'estrazione delle entità (UC66), la strutturazione dei dati all'interno dello schema (UC69) e la conseguente validazione (UC70).
+- *Scenari alternativi:*
+  - Intenzione principale non determinabile: se al passo 1 il servizio LLM non indica quale intenzione sia la principale, il sistema registra nei log tutte le intenzioni individuate (UC79) e restituisce il controllo a UC64, che attiva UC65; se la validazione manuale è attiva, la richiesta è messa in coda "da validare" (UC91) e l'operatore sceglie l'intenzione da far valere (UC93), altrimenti è impostata in errore o ricondotta alla tipologia di ripiego.
+  - Errore tecnico durante la registrazione del log: il sistema imposta la richiesta in errore ed emette un errore critico nel sistema di diagnostica, impedendo di perdere traccia delle intenzioni secondarie, e lo registra all'interno dei file di log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC73 - Esecuzione chiamata API REST verso applicativo target
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* Sistema gestionale di destinazione (#G("B2B (Business-to-Business)"), #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)") o ticketing)
+- *Precondizioni:*
+  - La richiesta è stata validata dal sistema (UC70) oppure, nel caso l'opzione sia abilitata, approvata manualmente (UC94).
+  - L'oggetto #G("JSON (JavaScript Object Notation)") della richiesta è disponibile nel sistema (UC69).
+- *Postcondizioni:*
+  - Gli applicativi target previsti dalle regole d'azione hanno ricevuto i dati della richiesta e confermato l'operazione.
+  - Il payload inviato, il codice di risposta, la data e l'ora di ogni chiamata sono salvati con la richiesta (UC78) e registrati nei log (UC79).
+  - Se tutte le azioni previste sono riuscite, la richiesta è in stato completata.
+- *Trigger:* La richiesta viene validata (UC70) o approvata (UC94) e la pipeline avvia automaticamente le azioni previste per l'invio dei dati agli applicativi target.
+- *Scenario principale:*
+  + Il sistema seleziona le regole d'azione attive del #G("tenant") aziendale associate alla tipologia della richiesta e individua le azioni di inoltro tramite #G("API REST").
+  + Per ciascuna azione, il sistema prepara il payload a partire dall'oggetto JSON validato e gli associa un identificativo univoco dell'operazione.
+  + Il sistema invia la chiamata all'applicativo target su connessione cifrata HTTPS, usando l'endpoint, il metodo HTTP e gli eventuali parametri di autenticazione configurati nella regola (UC40.2).
+  + L'applicativo target esegue l'operazione richiesta e risponde con esito positivo (e.g. ordine creato nel gestionale B2B, ticket di assistenza aperto, appuntamento registrato, opportunità commerciale inserita nel CRM, documento contabile fornito dall'ERP).
+  + Il sistema salva con la richiesta il payload inviato, il codice di risposta, la data e l'ora (UC78) e registra l'esito nei log applicativi (UC79).
+  + Concluse con successo tutte le azioni previste, comprese le eventuali notifiche e-mail (UC76) inviate conseguentemente alla fase di inserimento nell'applicativo target, il sistema imposta la richiesta in stato completata.
+- *Scenari alternativi:*
+  - Nessuna regola attiva per la tipologia: al passo 1 il sistema non esegue azioni, imposta la richiesta in stato completata con l'indicazione "nessuna azione applicabile" e registra un avviso nei log (UC79).
+  - Regole attive senza inoltro tramite API REST: al passo 1 il sistema non esegue chiamate e UC73 termina; le notifiche e-mail previste sono gestite da UC76.
+  - Chiamata non riuscita: se al passo 4 l'applicativo target non risponde o restituisce un errore, il sistema attiva UC74 e non esegue le azioni successive.
+  - Esito parziale: se al passo 6 almeno un'azione risulta fallita, la richiesta è in stato di errore; questo viene segnalato all'interno della richiesta con trascrizione nei file di log (UC79) e le azioni già riuscite non vengono né annullate né ripetute.
+  - Errore tecnico durante il salvataggio dell'esito o del log: al passo 5 il sistema non ripete la chiamata già riuscita, imposta la richiesta in errore, registrandola nei file di log (UC79), ed emette un errore critico nel sistema di diagnostica.
+- *Inclusioni:*
+  - UC78 - Salvataggio di richiesta e payload.
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC74 - Chiamata API REST non riuscita.
+- *Specializzazioni:* -
+
+=== UC74 - Chiamata API REST non riuscita
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* Sistema gestionale di destinazione (#G("B2B (Business-to-Business)"), #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)") o ticketing)
+- *Precondizioni:*
+  - UC73 è stato avviato per una richiesta validata (UC70) o approvata (UC94).
+  - Una chiamata #G("API REST") non è andata a buon fine: applicativo target non raggiungibile, timeout, autenticazione rifiutata o risposta di errore.
+- *Postcondizioni:*
+  - L'azione è marcata come fallita e la richiesta è in stato di errore.
+  - Il payload inviato, l'eventuale codice di risposta, il motivo dell'errore, la data e l'ora sono salvati con la richiesta (UC78).
+  - L'errore è registrato nei log (UC79) ed è visibile nella dashboard amministrativa.
+  - Le altre azioni previste per la richiesta (e.g. invio automatico del messaggio di risposta) vengono bloccate.
+- *Trigger:* Il passo 4 di UC73 ha esito negativo.
+- *Scenario principale:*
+  + Il sistema individua il motivo del fallimento e lo registra nei log applicativi, senza riportare credenziali in chiaro (UC79).
+  + Il sistema marca l'azione come fallita e salva con la richiesta il payload inviato e i dettagli dell'errore (UC78).
+  + Il sistema imposta la richiesta in errore, conservandone i dati per l'eventuale consultazione (UC82) o rielaborazione (UC83) e blocca l'esecuzione di UC73.
+- *Scenari alternativi:*
+  - Errore temporaneo con ritentativo automatico abilitato: se al passo 1 il motivo è temporaneo (e.g. timeout, applicativo target non raggiungibile), il sistema attiva UC75. Se un ritentativo riesce, UC74 termina e UC73 riprende con le eventuali altre azioni o, se concluse, dal passo 6; altrimenti UC74 prosegue dal passo 2.
+  - Errore tecnico durante il salvataggio dell'errore o del log: il sistema emette un errore critico nel sistema di diagnostica, registra il fallimento nei file di log (UC79) e non considera riuscita l'azione.
+- *Inclusioni:*
+  - UC78 - Salvataggio della richiesta.
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC75 - Ritentativo automatico dell'azione.
+- *Specializzazioni:* -
+
+/* === UC76 - Invio notifica e-mail di conferma al mittente
+- *#G("Attore") principale:* Canale esterno (e-mail)
+- *Attori secondari:* -
+- *Precondizioni:*
+  - La richiesta è stata validata dal sistema (UC70) o approvata (UC94).
+  - Qualora la regola d'azione preveda azioni di inoltro tramite #G("API REST"), tali azioni sono state eseguite con successo (UC73).
+  - Esiste almeno una regola d'azione attiva per il #G("tenant") aziendale e per la tipologia della richiesta che prevede l'invio di una notifica e-mail (UC40.2).
+- *Postcondizioni:*
+  - I destinatari configurati nella regola d'azione (e.g. mittente della richiesta o indirizzi destinatari interni) hanno ricevuto l'e-mail di notifica generata dal sistema.
+- *Trigger:* La richiesta viene validata (UC70) o approvata (UC94) e la pipeline avvia automaticamente le azioni previste per l'invio della notifica e-mail ai destinatri configurati nella regola d'azione.
+- *Scenario principale:*
+  + Il sistema seleziona le regole d'azione attive del #G("tenant") aziendale associate alla tipologia della richiesta e individua le azioni di invio tramite e-mail di notifica configurate (UC40.2).
+  + Il sistema invia la notifica e-mail ai destinatari configurati nella regola d'azione.
+- *Scenari alternativi:*
+  - Nessuna regola attiva per la tipologia: al passo 1 il sistema non esegue azioni, registra un avviso nei log (UC79) e UC76 termina senza inviare alcuna notifica.
+  - Regole attive senza inoltro tramite e-mail: al passo 1 il sistema non esegue chiamate e UC76 termina; le azioni di inoltro tramite API REST sono gestite da UC73.
+  - Invio non riuscito: se al passo 2 il server non risponde o restituisce un errore, il sistema attiva UC77 e non esegue le azioni successive.
+  - Esito parziale su più notifiche: se la regola prevede più notifiche e-mail e al passo 2 almeno un invio fallisce dopo che altri sono già riusciti, il sistema attiva UC77 e non esegue le azioni successive; gli invii già completati non vengono né annullati né ripetuti.
+- *Inclusioni:*
+- *Estensioni:*
+  - UC77 - Invio e-mail di notifica non riuscito.
+- *Specializzazioni:* - 
+
+ === UC77 - Invio e-mail di notifica non riuscito
+- *#G("Attore") principale:* Canale esterno (e-mail)
+- *Attori secondari:* -
+- *Precondizioni:*
+  - UC76 è stato avviato per una richiesta validata (UC70) o approvata (UC94).
+  - L'invio di una e-mail di notifica non è andato a buon fine (server di posta non raggiungibile, timeout, autenticazione rifiutata, indirizzo destinatario non valido o errore di consegna).
+- *Postcondizioni:*
+  - Se l'errore è critico,viene registrato nei log (UC79) ed è visibile nella dashboard amministrativa (UC85, UC87).
+  - Le eventuali ulteriori azioni di notifica successive previste per la richiesta vengono bloccate.
+- *Trigger:* Il passo 2 di UC76 ha esito negativo durante l'invio dell'e-mail di notifica.
+- *Scenario principale:*
+  + Il sistema individua il motivo del fallimento dell'invio e, se l'errore è critico, lo registra nei log applicativi senza riportare credenziali in chiaro (UC79).
+- *Scenari alternativi:*
+  - Errore temporaneo con ritentativo automatico abilitato: se al passo 1 il motivo del fallimento è temporaneo (e.g. timeout o server di posta momentaneamente non raggiungibile) e il ritentativo automatico è abilitato, il sistema attiva UC75. Se un ritentativo riesce, UC77 termina e UC76 riprende con le eventuali altre notifiche o dal passo 2; altrimenti UC77 prosegue.
+  - Errore tecnico durante il salvataggio dell'errore o del log: al passo 1 il sistema emette un errore critico nel sistema di diagnostica e registra il fallimento nei file di log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC75 - Ritentativo automatico dell'azione.
+- *Specializzazioni:* - 
+*/
+=== UC78 - Salvataggio della richiesta
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *Attori secondari:* -
+- *Precondizioni:*
+  - È stato avviato un caso d'uso della pipeline di elaborazione o di esecuzione delle azioni che richiede la persistenza della richiesta (UC69, UC73, UC74).
+  - La richiesta è associata a un #G("tenant") aziendale valido e dispone di un identificativo univoco.
+  - Il #G("Database") di persistenza è attivo e raggiungibile.
+- *Postcondizioni:*
+  - I dati della richiesta sono salvati in modo persistente nel database, mantenendo l'isolamento logico nel tenant aziendale.
+- *Trigger:* Il flusso di un caso d'uso della pipeline di elaborazione o di esecuzione delle azioni che richiede la persistenza della richiesta raggiunge il passo di salvataggio.
+- *Scenario principale:*
+  + Il sistema acquisisce dal caso d'uso chiamante i dati della richiesta unitamente ai relativi metadati.
+  + Il sistema analizza la richiesta rimuovendo o mascherando eventuali credenziali, chiavi o token di autenticazione affinché non vengano salvati in chiaro.
+  + Il sistema salva o aggiorna nel database il record della richiesta garantendo l'isolamento dei dati nel tenant, nominando la richiesta con l'identificativo univoco e una descrizione sintetica della tipologia di richiesta per facilitare la ricerca e la gestione (UC80-UC83).
+  + Il sistema conferma l'avvenuta persistenza e restituisce il controllo al caso d'uso chiamante.
+- *Scenari alternativi:*
+  - Errore tecnico di persistenza nel database: se al passo 3 si verifica un errore di connessione, timeout o violazione di integrità durante il salvataggio nel database, il sistema annulla la transazione parziale, 
+    segnala l'errore al caso d'uso chiamante ed emette un errore critico nel sistema di diagnostica registrandolo nei log (UC79).
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+/*
+=== UC79 - Registrazione evento nei log
+- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp), Utente autenticato
+- *Attori secondari:* -
+- *Precondizioni:*
+  - È in corso l'esecuzione di un caso d'uso che include UC79 per tracciare un evento della pipeline, un'operazione amministrativa, un'anomalia o un errore di sistema (UC55-UC60, UC64-UC77, ...).
+  - Il sottosistema di logging e l'archivio dei log sono attivi.
+- *Postcondizioni:*
+  - Una nuova voce di log strutturata è memorizzata in modo persistente e consultabile nella lista dei log (UC85).
+  - Nessuna credenziale, password o #G("token") di autenticazione è riportato in chiaro nella voce di log registrata.
+- *Trigger:* Un caso d'uso base raggiunge il punto del flusso in cui è prevista la registrazione di un evento nei log applicativi.
+- *Scenario principale:*
+  + Il sistema acquisisce dal caso d'uso chiamante i dati dell'evento da tracciare.
+  + Il sistema analizza i metadati dell'evento rimuovendo o mascherando eventuali credenziali, password, token o contenuti sensibili non autorizzati.
+  + Il sistema scrive e persiste la voce di log nel #G("Database") dedicato, mantenendo l'ordinamento cronologico e l'isolamento per tenant.
+  + Il sistema restituisce il controllo al caso d'uso chiamante.
+- *Scenari alternativi:*
+  - Errore tecnico nella scrittura del log: se al passo 3 il sistema non riesce a persistere la voce di log (e.g. errore interno del database o dello storage), il sistema emette un errore critico sul canale diagnostico interno di sistema, 
+    segnala l'anomalia sulla dashboard amministrativa e restituisce il controllo al caso d'uso chiamante senza ripetere azioni esterne già eseguite.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+*/
+=== UC80 - Visualizzazione lista richieste elaborate
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nel sistema con una #G("sessione") attiva e dispone dei permessi relativi al proprio ruolo all'interno del #G("tenant") aziendale.
+- *Postcondizioni:*
+  - Il sistema mostra all'utente l'elenco cronologico delle richieste acquisite, elaborate o in corso di elaborazione appartenenti al tenant aziendale, comprensivo dei metadati principali per ciascuna richiesta.
+  - Lo stato dei dati nel sistema rimane invariato (operazione di sola lettura).
+- *Trigger:* L'utente seleziona la sezione dedicata all'elenco delle richieste dal menu dell'interfaccia web-based AIRA.
+- *Scenario principale:*
+  + L'utente seleziona la voce di menu relativa all'elenco delle richieste nell'interfaccia web-based AIRA.
+  + Il sistema verifica la validità della sessione e dei permessi dell'utente, identificando il tenant aziendale associato al profilo autenticato.
+  + Il sistema interroga il #G("Database") applicativo recuperando esclusivamente i record delle richieste (persistiti durante la pipeline e aggiornati tramite UC78) appartenenti al tenant aziendale.
+  + Il sistema visualizza la lista strutturata delle richieste mostrando in ordine cronologico, per ciascuna voce, i metadati principali rendendo disponibili i comandi per la consultazione del dettaglio (UC82) e per il filtraggio (UC81).
+- *Scenari alternativi:*
+  - Nessuna richiesta presente (lista vuota): qualora al passo 3 non risulti alcuna richiesta acquisita per il tenant aziendale, il sistema visualizza una vista vuota accompagnata da un messaggio informativo che segnala l'assenza di richieste.
+  - Errore nel caricamento della lista: se al passo 3 si verifica un errore tecnico durante il recupero delle richieste dal database, il sistema mostra un messaggio di errore informativo all'utente e registra l'anomalia nei log applicativi (UC79).
+  - Sessione scaduta o permessi non validi: se al passo 2 il #G("token") di sessione risulta scaduto o l'utente non è autorizzato ad accedere ai dati del tenant, il sistema nega l'accesso e reindirizza l'utente alla pagina di autenticazione (UC1).
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC81 - Filtraggio richieste
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nel sistema con una #G("sessione") attiva e opera nel #G("tenant") aziendale.
+  - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
+- *Postcondizioni:*
+  - Il sistema mostra all'utente il sottoinsieme delle richieste del tenant aziendale che soddisfa i criteri di filtro selezionati.
+  - Lo stato dei dati nel sistema rimane invariato (operazione di sola lettura).
+- *Trigger:* L'utente seleziona o imposta uno o più criteri di filtraggio nella schermata della lista delle richieste (UC80).
+- *Scenario principale:*
+  + L'utente accede ai controlli di filtraggio presenti nella schermata della lista delle richieste (UC80).
+  + L'utente imposta uno o più criteri di ricerca disponibili: per canale (UC81.1), per tipologia (UC81.2), per stato (UC81.3), per mittente (UC81.4) o per intervallo temporale (UC81.5).
+  + L'utente conferma l'applicazione dei filtri.
+  + Il sistema interroga il #G("Database") recuperando esclusivamente le richieste appartenenti al tenant aziendale che soddisfano i criteri specificati.
+  + Il sistema aggiorna la lista visualizzata mostrando solo le richieste corrispondenti in ordine cronologico.
+- *Scenari alternativi:*
+  - Nessun risultato trovato: se nessuna richiesta soddisfa i criteri impostati, il sistema visualizza una lista vuota accompagnata da un messaggio informativo.
+  - Rimozione dei filtri: l'utente azzera i criteri selezionati e il sistema ripristina la visualizzazione completa della lista delle richieste (UC80).
+  - Criteri di filtro non validi: se uno dei parametri inseriti non è formalmente valido (e.g. intervallo temporale incoerente in UC81.5), il sistema non esegue il filtraggio e mostra un messaggio d'errore.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:*
+  - UC81.1 - Filtraggio richieste per canale.
+  - UC81.2 - Filtraggio richieste per tipologia.
+  - UC81.3 - Filtraggio richieste per stato.
+  - UC81.4 - Filtraggio richieste per mittente.
+  - UC81.5 - Filtraggio richieste per intervallo temporale.
+
+==== UC81.1 - Filtraggio richieste per canale
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
+  - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
+- *Postcondizioni:*
+  - Il sistema mostra esclusivamente le richieste del tenant aziendale provenienti dal canale di ingresso selezionato.
+- *Trigger:* L'utente seleziona un canale specifico nei controlli di filtraggio delle richieste.
+- *Scenario principale:*
+  + L'utente seleziona il filtro relativo al canale di provenienza (e.g. e-mail, WhatsApp o specifico canale configurato nel tenant aziendale).
+  + L'utente conferma l'applicazione del filtro.
+  + Il sistema filtra le richieste del tenant aziendale mantenendo solo quelle acquisite dal canale scelto e aggiorna la lista visualizzata.
+- *Scenari alternativi:*
+  - Nessuna richiesta per il canale selezionato: il sistema mostra un messaggio informativo che indica l'assenza di richieste registrate per quel canale.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC81.2 - Filtraggio richieste per tipologia
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
+  - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
+- *Postcondizioni:*
+  - Il sistema mostra esclusivamente le richieste del tenant aziendale associate alla tipologia selezionata.
+- *Trigger:* L'utente seleziona una tipologia di richiesta nei controlli di filtraggio.
+- *Scenario principale:*
+  + L'utente seleziona il filtro relativo alla tipologia di richiesta (e.g. ordine d'acquisto, ticket di assistenza, prenotazione di appuntamento, opportunità commerciale, richiesta di documenti contabili).
+  + L'utente conferma l'applicazione del filtro.
+  + Il sistema filtra le richieste del tenant aziendale mantenendo solo quelle classificate con la tipologia selezionata e aggiorna la lista visualizzata.
+- *Scenari alternativi:*
+  - Nessuna richiesta per la tipologia selezionata: il sistema mostra un messaggio informativo che indica l'assenza di richieste registrate per quella tipologia.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC81.3 - Filtraggio richieste per stato
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
+  - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
+- *Postcondizioni:*
+  - Il sistema mostra esclusivamente le richieste del tenant aziendale che si trovano nello stato selezionato.
+- *Trigger:* L'utente seleziona uno stato di elaborazione nei controlli di filtraggio delle richieste.
+- *Scenario principale:*
+  + L'utente seleziona il filtro relativo allo stato della richiesta (e.g. in elaborazione, da validare, completata, in errore, scartata).
+  + L'utente conferma l'applicazione del filtro.
+  + Il sistema filtra le richieste del tenant aziendale mantenendo solo quelle con lo stato selezionato e aggiorna la lista visualizzata.
+- *Scenari alternativi:*
+  - Nessuna richiesta per lo stato selezionato: il sistema mostra un messaggio informativo che indica l'assenza di richieste nello stato selezionato.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC81.4 - Filtraggio richieste per mittente
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
+  - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
+- *Postcondizioni:*
+  - Il sistema mostra esclusivamente le richieste del tenant aziendale inviate dal mittente selezionato.
+- *Trigger:* L'utente seleziona o inserisce un mittente nei controlli di filtraggio delle richieste.
+- *Scenario principale:*
+  + L'utente seleziona un mittente dall'anagrafica del tenant aziendale oppure inserisce il riferimento del mittente nel campo di filtro dedicato.
+  + L'utente conferma l'applicazione del filtro.
+  + Il sistema filtra le richieste del tenant aziendale recuperando solo quelle associate al mittente indicato e aggiorna la lista visualizzata.
+- *Scenari alternativi:*
+  - Nessuna richiesta per il mittente indicato: se il mittente inserito non corrisponde ad alcuna richiesta del tenant aziendale, il sistema mostra un messaggio informativo che indica l'assenza di richieste da quel mittente.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC81.5 - Filtraggio richieste per intervallo temporale
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
+  - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
+- *Postcondizioni:*
+  - Il sistema mostra esclusivamente le richieste del tenant aziendale la cui data e ora di ricezione ricadono nell'intervallo temporale specificato.
+- *Trigger:* L'utente imposta una data/ora di inizio e/o di fine nei controlli di filtraggio delle richieste.
+- *Scenario principale:*
+  + L'utente inserisce gli estremi dell'intervallo temporale desiderato (data e ora di inizio e/o di fine).
+  + L'utente conferma l'applicazione del filtro.
+  + Il sistema verifica la validità dell'intervallo inserito, recupera le richieste del tenant aziendale ricevute in tale periodo e aggiorna la lista visualizzata.
+- *Scenari alternativi:*
+  - Intervallo temporale non valido: se la data di inizio è successiva alla data di fine, il sistema non esegue il filtraggio e mostra un messaggio di errore invitando l'utente a correggere i valori inseriti.
+  - Nessuna richiesta nell'intervallo indicato: se non risultano richieste ricevute nel periodo selezionato, il sistema mostra un messaggio informativo che indica l'assenza di richieste in tale periodo.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC82 - Visualizzazione dettaglio richiesta
+- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
+  - L'utente sta visualizzando la lista delle richieste elaborate relative al tenant aziendale (UC80).
+  - Esiste almeno una richiesta elaborata (o in elaborazione) nel database per il tenant aziendale.
+- *Postcondizioni:*
+  - Il sistema mostra all'utente la vista completa di dettaglio della richiesta selezionata, comprensiva di contenuto originale, testo estratto, dati strutturati, azioni eseguite ed eventuali allegati.
+- *Trigger:* l'utente seleziona una specifica richiesta dalla lista delle richieste elaborate.
+- *Scenario principale:*
+  + L'utente clicca su una richiesta presente nella lista delle richieste (UC80).
+  + Il sistema recupera dal database i dati associati alla richiesta selezionata, verificando che appartenga al tenant aziendale.
+  + Il sistema visualizza i metadati principali della richiesta (data di ricezione, canale, mittente, tipologia e stato).
+  + Il sistema visualizza il contenuto originale del messaggio (UC82.1), il testo estratto (UC82.2), i dati strutturati in formato JSON (UC82.3), l'elenco delle azioni eseguite con il relativo esito (UC82.4) e la sezione degli eventuali allegati originali (UC82.5).
+- *Scenari alternativi:*
+  - Richiesta priva di allegati: la sezione dedicata agli allegati originali (UC82.5) indica l'assenza di file allegati alla richiesta.
+  - Elaborazione non completata o in errore: qualora la pipeline si sia interrotta prima dell'estrazione o della strutturazione, le relative sezioni (UC82.2, UC82.3, UC82.4) mostrano uno stato vuoto o il dettaglio dell'errore riscontrato.
+- *Inclusioni:* UC82.1, UC82.2, UC82.3, UC82.4, UC82.5
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC82.1 - Visualizzazione contenuto originale della richiesta
+- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente ha aperto la schermata di dettaglio di una richiesta (UC82).
+- *Postcondizioni:*
+  - L'utente visualizza il contenuto originale della richiesta così come acquisito dal canale di ingresso.
+- *Trigger:* caricamento della vista di dettaglio della richiesta (UC82).
+- *Scenario principale:*
+  + Il sistema recupera il contenuto originale associato alla richiesta (testo dell'e-mail o del messaggio WhatsApp).
+  + Il sistema mostra il contenuto originale in modalità di sola lettura all'interno della sezione dedicata.
+- *Scenari alternativi:*
+  - Richiesta esclusivamente vocale o con soli allegati: il sistema segnala l'assenza di un corpo testuale originale e rimanda alla sezione degli allegati o del testo trascritto.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC82.2 - Visualizzazione testo estratto
+- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente ha aperto la schermata di dettaglio di una richiesta (UC82).
+- *Postcondizioni:*
+  - L'utente visualizza il testo estratto dalla richiesta tramite i processi di acquisizione, trascrizione audio (#G("STT (Speech-to-Text)")) o riconoscimento ottico (#G("OCR (Optical Character Recognition)")).
+- *Trigger:* caricamento della vista di dettaglio della richiesta (UC82).
+- *Scenario principale:*
+  + Il sistema recupera il testo normalizzato ed estratto durante la pipeline di elaborazione della richiesta.
+  + Il sistema visualizza il testo estratto in modalità di sola lettura nella sezione dedicata.
+- *Scenari alternativi:*
+  - Estrazione non disponibile: se la fase di estrazione non è ancora stata eseguita o è fallita, il sistema informa l'utente che non è presente alcun testo estratto con annessa registrazione dell'accaduto nei log.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC82.3 - Visualizzazione dati strutturati (JSON)
+- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente ha aperto la schermata di dettaglio di una richiesta (UC82).
+- *Postcondizioni:*
+  - L'utente visualizza i dati strutturati estratti dal servizio #G("LLM (Large Language Model)") in formato #G("JSON") secondo il template della tipologia rilevata.
+- *Trigger:* caricamento della vista di dettaglio della richiesta (UC82).
+- *Scenario principale:*
+  + Il sistema recupera il payload JSON generato durante la fase di strutturazione della richiesta.
+  + Il sistema renderizza i dati strutturati in formato leggibile e indentato all'interno della sezione dedicata.
+- *Scenari alternativi:*
+  - Dati strutturati non disponibili: se la richiesta è stata scartata o l'elaborazione semantica è fallita, il sistema segnala l'assenza del payload strutturato.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC82.4 - Visualizzazione azioni eseguite ed esito
+- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente ha aperto la schermata di dettaglio di una richiesta (UC82).
+- *Postcondizioni:*
+  - L'utente visualizza l'elenco delle azioni automatiche eseguite dal sistema per la richiesta selezionata e il relativo esito.
+- *Trigger:* caricamento della vista di dettaglio della richiesta (UC82).
+- *Scenario principale:*
+  + Il sistema recupera lo storico delle azioni associate alla richiesta (regola applicata, tipologia di azione, timestamp di esecuzione, esito ed eventuale codice di risposta o messaggio di errore).
+  + Il sistema mostra l'elenco cronologico delle azioni eseguite e il loro stato nella sezione dedicata.
+- *Scenari alternativi:*
+  - Nessuna azione eseguita: se per la richiesta non è ancora stata avviata alcuna azione, il sistema indica che non risultano azioni eseguite.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC82.5 - Visualizzazione allegati originali
+- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente ha aperto la schermata di dettaglio di una richiesta (UC82).
+  - La richiesta dispone di almeno un allegato originale salvato dal sistema.
+- *Postcondizioni:*
+  - L'utente consulta o scarica gli allegati originali associati alla richiesta.
+- *Trigger:* l'utente accede alla sezione allegati nella vista di dettaglio della richiesta e seleziona un allegato.
+- *Scenario principale:*
+  + Il sistema elenca gli allegati originali associati alla richiesta, mostrando nome del file, formato e dimensione.
+  + L'utente seleziona un allegato dall'elenco per visualizzarne l'anteprima o effettuarne il download.
+  + Il sistema recupera il file persistito e lo rende disponibile all'utente.
+- *Scenari alternativi:*
+  - Allegato non più disponibile: se il file è stato rimosso, il sistema mostra un avviso che l'allegato non è più consultabile.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC85 - Visualizzazione lista log
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera nel #G("tenant") aziendale, con i permessi ad esso dedicati.
+- *Postcondizioni:*
+  - Il sistema mostra all'Amministratore aziendale la lista cronologica dello storico dei log relativi al proprio tenant, comprensiva degli eventi della pipeline, degli eventuali errori di sistema e delle segnalazioni di richieste secondarie rilevate.
+- *Trigger:* l'Amministratore aziendale accede alla sezione dedicata allo storico dei log nell'interfaccia amministrativa.
+- *Scenario principale:*
+  + L'Amministratore aziendale seleziona la voce di menu relativa allo storico dei log nell'interfaccia amministrativa.
+  + Il sistema recupera dal database i log registrati associati al tenant aziendale a cui afferisce l'amministratore, ordinandoli in senso cronologico.
+  + Il sistema visualizza la lista strutturata dei log, riportando per ciascuna voce i metadati principali: timestamp, livello dell'evento, canale, riferimento alla richiesta (se applicabile) e una descrizione sintetica dell'evento registrato (inclusi eventuali errori di sistema e presenze di intenzioni secondarie).
+- *Scenari alternativi:*
+  - Nessun log presente: qualora non sia ancora stato registrato alcun evento per il tenant corrente, il sistema visualizza un messaggio informativo che segnala l'assenza di log disponibili.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC86 - Filtraggio log
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera nel #G("tenant") aziendale, con i permessi ad esso dedicati.
+  - L'Amministratore aziendale sta visualizzando la lista dello storico dei log relativi al proprio tenant (UC85).
+- *Postcondizioni:*
+  - Il sistema mostra all'Amministratore aziendale il sottoinsieme di log del proprio tenant che soddisfa i criteri di filtro selezionati.
+- *Trigger:* l'Amministratore aziendale imposta uno o più criteri di filtraggio nella schermata dello storico dei log.
+- *Scenario principale:*
+  + L'Amministratore aziendale accede ai controlli di filtraggio presenti nella schermata della lista dei log (UC85).
+  + L'Amministratore aziendale imposta uno o più criteri di ricerca disponibili: per livello (UC86.1), per canale (UC86.2), per richiesta (UC86.3) o per intervallo temporale (UC86.4).
+  + L'Amministratore aziendale conferma l'applicazione dei filtri.
+  + Il sistema interroga il database recuperando esclusivamente i log appartenenti al tenant corrente che soddisfano i criteri specificati.
+  + Il sistema aggiorna la lista visualizzata mostrando solo le voci di log corrispondenti in ordine cronologico.
+- *Scenari alternativi:*
+  - Nessun risultato trovato: se nessun log soddisfa i criteri impostati, il sistema visualizza una lista vuota accompagnata da un messaggio informativo.
+  - Rimozione dei filtri: l'Amministratore aziendale azzera i criteri selezionati e il sistema ripristina la visualizzazione completa dello storico dei log (UC85).
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:*
+  - UC86.1 - Filtraggio log per livello di severità.
+  - UC86.2 - Filtraggio log per canale.
+  - UC86.3 - Filtraggio log per richiesta.
+  - UC86.4 - Filtraggio log per intervallo temporale.
+
+==== UC86.1 - Filtraggio log per livello di severità
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera nel #G("tenant") aziendale, con i permessi ad esso dedicati.
+  - L'Amministratore aziendale sta visualizzando la lista dello storico dei log relativi al proprio tenant (UC85).
+- *Postcondizioni:*
+  - Il sistema mostra esclusivamente i log del tenant corrente associati al livello di severità selezionato.
+- *Trigger:* l'Amministratore aziendale seleziona un livello di severità dei log nei controlli di filtraggio.
+- *Scenario principale:*
+  + L'Amministratore aziendale seleziona il filtro relativo al livello di severità dell'evento.
+  + L'Amministratore aziendale conferma l'applicazione del filtro.
+  + Il sistema filtra i log del tenant corrente mantenendo solo gli eventi con il livello selezionato e aggiorna la lista visualizzata.
+- *Scenari alternativi:*
+  - Nessun log per il livello selezionato: il sistema mostra un messaggio informativo che indica l'assenza di eventi registrati per quel livello.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC86.2 - Filtraggio log per canale
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera nel #G("tenant") aziendale, con i permessi ad esso dedicati.
+  - L'Amministratore aziendale sta visualizzando la lista dello storico dei log relativi al proprio tenant (UC85).
+- *Postcondizioni:*
+  - Il sistema mostra esclusivamente i log del tenant corrente associati al canale di ingresso selezionato.
+- *Trigger:* l'Amministratore aziendale seleziona un canale specifico nei controlli di filtraggio dei log.
+- *Scenario principale:*
+  + L'Amministratore aziendale seleziona il filtro relativo al canale di provenienza tra quelli associati al proprio tenant.
+  + L'Amministratore aziendale conferma l'applicazione del filtro.
+  + Il sistema filtra i log del tenant corrente mantenendo solo gli eventi relativi al canale scelto e aggiorna la lista visualizzata.
+- *Scenari alternativi:*
+  - Nessun log per il canale selezionato: il sistema mostra un messaggio informativo che indica l'assenza di eventi registrati per quel canale.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC86.3 - Filtraggio log per richiesta
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera nel #G("tenant") aziendale, con i permessi ad esso dedicati.
+  - L'Amministratore aziendale sta visualizzando la lista dello storico dei log relativi al proprio tenant (UC85).
+- *Postcondizioni:*
+  - Il sistema mostra esclusivamente i log del tenant corrente associati alla richiesta specificata.
+- *Trigger:* l'Amministratore aziendale digita l'identificativo (o parte di esso) di una richiesta nell'apposito campo di ricerca con completamento automatico dei controlli di filtraggio dei log.
+- *Scenario principale:*
+  + L'Amministratore aziendale inserisce il riferimento o l'identificativo univoco della richiesta nel campo di filtro dedicato.
+  + L'Amministratore aziendale conferma l'applicazione del filtro.
+  + Il sistema filtra i log del tenant corrente recuperando tutti gli eventi della pipeline associati alla richiesta indicata e aggiorna la lista visualizzata.
+- *Scenari alternativi:*
+  - Richiesta inesistente o priva di log: se l'identificativo inserito non corrisponde ad alcuna richiesta del tenant o non presenta eventi registrati, il sistema mostra un messaggio informativo di assenza di risultati.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC86.4 - Filtraggio log per intervallo temporale
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera nel #G("tenant") aziendale, con i permessi ad esso dedicati.
+  - L'Amministratore aziendale sta visualizzando la lista dello storico dei log relativi al proprio tenant (UC85).
+- *Postcondizioni:*
+  - Il sistema mostra esclusivamente i log del tenant corrente il cui timestamp ricade nell'intervallo temporale specificato.
+- *Trigger:* l'Amministratore aziendale imposta una data/ora di inizio e/o di fine nei controlli di filtraggio dei log.
+- *Scenario principale:*
+  + L'Amministratore aziendale inserisce gli estremi dell'intervallo temporale desiderato (data e ora di inizio e/o di fine).
+  + L'Amministratore aziendale conferma l'applicazione del filtro.
+  + Il sistema verifica la validità dell'intervallo inserito, recupera i log del tenant corrente compresi in tale periodo e aggiorna la lista visualizzata.
+- *Scenari alternativi:*
+  - Intervallo temporale non valido: se la data di inizio è successiva alla data di fine, il sistema non esegue il filtraggio e mostra un messaggio di errore invitando l'Amministratore aziendale a correggere i valori inseriti.
+  - Nessun log nell'intervallo indicato: se non risultano eventi registrati nel periodo selezionato, il sistema mostra un messaggio informativo di assenza di risultati.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC87 - Visualizzazione dettaglio log
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera nel #G("tenant") aziendale, con i permessi ad esso dedicati.
+  - L'Amministratore aziendale sta visualizzando la lista dello storico dei log relativi al proprio tenant (UC85) o un suo sottoinsieme filtrato (UC86).
+  - Esiste almeno una voce di log registrata nel sistema per il tenant corrente.
+- *Postcondizioni:*
+  - Il sistema mostra all'Amministratore aziendale la vista di dettaglio completa della voce di log selezionata, senza esporre credenziali in chiaro.
+- *Trigger:* l'Amministratore aziendale seleziona una specifica voce di log dalla lista dello storico dei log.
+- *Scenario principale:*
+  + L'Amministratore aziendale clicca su una voce presente nella lista dello storico dei log (UC85).
+  + Il sistema recupera dal database tutte le informazioni associate all'evento di log selezionato.
+  + Il sistema visualizza il dettaglio del log in modalità di sola lettura, mostrando timestamp completo, livello di severità, fase della pipeline interessata, canale di provenienza, eventuale identificativo della richiesta associata e descrizione estesa dell'evento (inclusi eventuali dettagli di errore di sistema o segnalazioni di intenzioni secondarie rilevate).
+- *Scenari alternativi:*
+  - Log non più disponibile: qualora il log selezionato sia stato rimosso nel frattempo, il sistema mostra un messaggio informativo che segnala l'indisponibilità della voce e aggiorna la lista.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC88 - Esportazione di un sottoinsieme di log
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera nel #G("tenant") aziendale, con i permessi ad esso dedicati.
+  - L'Amministratore aziendale sta visualizzando la lista dello storico dei log relativi al proprio tenant (UC85) oppure un suo sottoinsieme filtrato (UC86).
+  - Esiste almeno una voce di log esportabile nella vista corrente.
+- *Postcondizioni:*
+  - Il sistema genera e rende disponibile per il download un file strutturato in formato #G("JSON (JavaScript Object Notation)") contenente le voci di log del tenant corrente corrispondenti alla selezione attiva, privo di credenziali in chiaro.
+- *Trigger:* l'Amministratore aziendale seleziona il comando di esportazione nella schermata dello storico dei log.
+- *Scenario principale:*
+  + L'Amministratore aziendale clicca sul pulsante di esportazione nella schermata dello storico dei log (UC85 o UC86).
+  + L'Amministratore aziendale conferma l'operazione di esportazione visualizzando un recap di ciò che sta scaricando (e.g. nome del file preimpostato e dimensione).
+  + Il sistema recupera dal database tutte le voci di log corrispondenti alla vista corrente.
+  + Il sistema genera il file strutturato includendo i campi previsti per ciascun evento (timestamp, livello, canale, riferimento alla richiesta e descrizione dell'evento) e ne avvia il download sul dispositivo dell'Amministratore aziendale.
+- *Scenari alternativi:*
+  - Nessun log da esportare: se la vista corrente (o il risultato dei filtri applicati) non contiene alcuna voce di log, il sistema non avvia l'esportazione e mostra un messaggio informativo.
+  - Errore durante l'esportazione: qualora si verifichi un errore nella generazione o nel trasferimento del file, il sistema interrompe l'operazione e visualizza un messaggio di errore all'Amministratore aziendale.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC89 - Eliminazione manuale di dati persistiti
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera nel #G("tenant") aziendale, con i permessi ad esso dedicati.
+  - L'Amministratore aziendale ha effettuato l'accesso alla sezione dedicata alla gestione della persistenza locale dei dati del proprio tenant.
+  - Esistono dati persistiti (richieste salvate, allegati originali, payload o log) associati al tenant corrente.
+- *Postcondizioni:*
+  - I dati persistiti selezionati vengono rimossi definitivamente dal database e dall'archiviazione locale cifrata, garantendo l'isolamento rispetto agli altri tenant, e l'operazione viene registrata nello storico dei log.
+- *Trigger:* l'Amministratore aziendale seleziona uno o più dati persistiti (o un insieme di dati tramite criteri di selezione) e avvia il comando di eliminazione manuale.
+- *Scenario principale:*
+  + L'Amministratore aziendale accede alla sezione di gestione dei dati persistiti relativi al proprio tenant.
+  + L'Amministratore aziendale seleziona gli elementi da eliminare (singole richieste, relativi allegati, payload o voci secondo criteri temporali/di tipologia) e clicca sul comando di eliminazione.
+  + Il sistema richiede la conferma esplicita dell'operazione (UC89.1).
+  + Ricevuta la conferma, il sistema procede alla loro cancellazione definitiva dal database e dallo storage locale.
+  + Il sistema registra l'avvenuta eliminazione nei log di audit, aggiorna la vista corrente e mostra un messaggio di conferma all'Amministratore aziendale.
+- *Scenari alternativi:*
+  - Nessun dato da eliminare: se per il tenant corrente o per i criteri di selezione impostati non risultano dati persistiti disponibili, il sistema non avvia l'eliminazione e mostra un messaggio informativo.
+  - Errore durante l'eliminazione: qualora si verifichi un errore tecnico durante la rimozione dal database o dall'archivio dei file allegati, il sistema interrompe l'operazione, mantiene uno stato coerente dei dati, registra l'errore nei log e visualizza un messaggio di errore.
+- *Inclusioni:*
+  - UC89.1 - Conferma eliminazione di dati persistiti.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC89.1 - Conferma eliminazione di dati persistiti
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale ha avviato la procedura di eliminazione manuale di dati persistiti (UC89).
+- *Postcondizioni:*
+  - La conferma dell'Amministratore aziendale viene acquisita dal sistema per autorizzare la cancellazione definitiva dei dati selezionati.
+- *Trigger:* il sistema intercetta la richiesta di eliminazione manuale dei dati persistiti (UC89).
+- *Scenario principale:*
+  + Il sistema mostra una finestra di dialogo di conferma che riepiloga i dati selezionati per l'eliminazione e avvisa l'Amministratore aziendale dell'irreversibilità dell'operazione.
+  + L'Amministratore aziendale verifica il riepilogo (non modificabile da questa finestra) e seleziona il comando di conferma definitiva.
+  + Il sistema registra l'esito positivo della conferma e restituisce il controllo al flusso principale di eliminazione (UC89).
+- *Scenari alternativi:*
+  - Rifiuto o annullamento della conferma: l'Amministratore aziendale clicca sul comando di annullamento o chiude la finestra di dialogo; il sistema chiude il prompt senza autorizzare l'eliminazione dei dati.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC90 - Esportazione dati persistiti
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera nel #G("tenant") aziendale, con i permessi ad esso dedicati.
+  - L'Amministratore aziendale ha effettuato l'accesso alla sezione dedicata alla gestione della persistenza locale dei dati del proprio tenant.
+  - Esistono dati persistiti (richieste salvate, dati estratti, payload o allegati originali) associati al tenant corrente.
+- *Postcondizioni:*
+  - Il sistema genera e rende disponibile per il download un file strutturato in formato #G("JSON (JavaScript Object Notation)") o un archivio contenente i dati persistiti selezionati del tenant corrente (privi di credenziali in chiaro) e registra l'operazione nello storico dei log.
+- *Trigger:* l'Amministratore aziendale seleziona il comando di esportazione dei dati persistiti nella sezione dedicata.
+- *Scenario principale:*
+  + L'Amministratore aziendale accede alla sezione di gestione della persistenza locale dei dati relativi al proprio tenant.
+  + L'Amministratore aziendale seleziona i dati da esportare (specificando eventuali criteri come tipologia di dati o intervallo temporale).
+  + L'Amministratore aziendale conferma l'avvio dell'esportazione.
+  + Il sistema recupera i record dal database e decifra gli eventuali documenti e allegati originali dallo storage locale per la consultazione autorizzata.
+  + Il sistema genera il file o l'archivio di esportazione, registra l'avvenuta esportazione nei log e ne avvia il download sul dispositivo dell'Amministratore aziendale.
+- *Scenari alternativi:*
+  - Nessun dato da esportare: se per il tenant corrente o per i criteri di selezione impostati non risultano dati persistiti disponibili, il sistema non avvia l'esportazione e mostra un messaggio informativo.
+  - Errore durante l'esportazione: qualora si verifichi un errore tecnico durante il recupero, la decifratura, la generazione o il trasferimento del file, il sistema interrompe l'operazione, registra l'errore nei log e visualizza un messaggio di errore all'Amministratore aziendale.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC91 - Visualizzazione coda richieste da validare
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
+  - L'Operatore si trova nella schermata principale dell'interfaccia web di AIRA.
+  - Esistono richieste la cui elaborazione automatica ha prodotto un grado di confidenza inferiore alla soglia configurata, risultando pertanto nello stato "Da validare".
+- *Postcondizioni:*
+  - Il sistema mostra all'Operatore la coda delle richieste da validare appartenenti al Tenant aziendale.
+- *Trigger:* l'Operatore accede alla sezione dedicata alle richieste da validare.
+- *Scenario principale:*
+  + L'Operatore accede alla sezione delle richieste in attesa di validazione.
+  + Il sistema recupera le richieste nello stato "Da validare" associate al Tenant aziendale dell'Operatore.
+  + Il sistema visualizza la coda delle richieste da validare mostrandone le informazioni principali (identificativo, canale di provenienza, mittente, data e ora di ricezione, categoria suggerita e grado di confidenza).
+- *Scenari alternativi:*
+  - Coda vuota: se non sono presenti richieste "Da validare", il sistema visualizza un messaggio informativo che indica l'assenza di richieste.
+  - Errore nel recupero delle richieste: se si verifica un errore interno durante il caricamento della coda, il sistema mostra un messaggio di errore informativo e registra l'evento nei log.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC92 - Visualizzazione richiesta da validare
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
+  - L'Operatore sta visualizzando la coda delle richieste in attesa di revisione manuale per bassa confidenza (UC91).
+  - Esiste almeno una richiesta da validare.
+- *Postcondizioni:*
+  - La richiesta selezionata viene visualizzata nell'interfaccia utente assieme a tutti i suoi dettagli (metadati estratti, contenuto originale, proposta di categorizzazione elaborato dal motore AI).
+- *Trigger:* l'Operatore seleziona una specifica richiesta dalla coda delle richieste da validare.
+- *Scenario principale:*
+  + L'Operatore seleziona una richiesta dall'elenco delle richieste da validare (UC91).
+  + Il sistema recupera i dati associati alla richiesta selezionata.
+  + Il sistema visualizza le informazioni generali della richiesta (e.g. identificativo, canale di provenienza, mittente, data e ora di ricezione).
+  + Il sistema visualizza il contenuto elaborato della richiesta (testo della e-mail, trascrizione #G("Speech-to-Text") o testo estratto tramite #G("OCR (Optical Character Recognition)")) e l'eventuale allegato multimediale originale (file audio o immagine).
+  + Il sistema visualizza l'esito dell'elaborazione semantica (categoria suggerita, entità estratte, livello di confidenza e azione di destinazione proposta)
+- *Scenari alternativi:*
+  - Richiesta non più disponibile: se la richiesta selezionata è già stata validata o presa in carico da un altro operatore o rimossa prima del caricamento, il sistema notifica l'Operatore e aggiorna la coda.
+  - Errore nel recupero dei dati: se si verifica un errore durante il recupero dei dettagli della richiesta, il sistema mostra un messaggio di errore informativo e registra l'evento nei log.
+  - Assenza di allegati multimediali: se la richiesta è di carattere puramente testuale, il sistema omette l'anteprima dell'immagine o del file audio.
+- *Inclusioni:* -
+- *Estensioni:* 
+  - UC93 - Modifica dati estratti
+  - UC94 - Approvazione richiesta
+  - UC95 - Scarto richiesta
+- *Specializzazioni:* -
+
+=== UC93 - Modifica dei dati estratti
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
+  - L'Operatore sta visualizzando il dettaglio di una richiesta in attesa di validazione (UC92).
+- *Postcondizioni:*
+  - I dati modificati dall'Operatore vengono salvati nel sistema e associati alla richiesta, che rimane disponibile per la validazione finale.
+  - Il sistema registra l'evento di modifica nei log applicativi (UC79).
+- *Trigger:* l'Operatore avvia la modifica dei dati estratti della richiesta visualizzata.
+- *Scenario principale:*
+  + L'Operatore ha intenzione di modificare i dati estratti della richiesta visualizzata.
+  + Il sistema rende modificabili i campi relativi all'elaborazione (e.g. testo estratto/trascritto, categoria assegnata, entità identificate e azione di destinazione).
+  + L'Operatore modifica uno o più campi e conferma il salvataggio delle modifiche.
+  + Il sistema verifica la validità dei dati inseriti dall'Operatore.
+  + Il sistema salva le modifiche apportate alla richiesta.
+  + Il sistema mostra la vista di dettaglio con i valori aggiornati.
+- *Scenari alternativi:*
+  - Dati non validi: se l'Operatore inserisce valori non conformi ai vincoli del sistema, viene mostrato un messaggio di errore e viene richiesta la correzione prima del salvataggio.
+  - Annullamento della modifica: se l'Operatore annulla la modifica prima del salvataggio, il sistema ripristina i valori precedenti dei dati.
+  - Errore durante il salvataggio: se si verifica un errore interno durante il salvataggio dei dati modificati, il sistema notifica l'Operatore, ripristina i valori precedenti e registra l'errore nei log.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC94 - Approvazione richiesta
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* Sistema target esterno (e.g. #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"))
+- *Precondizioni:*
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
+  - L'Operatore sta visualizzando il dettaglio di una richiesta in attesa di validazione (UC92).
+- *Postcondizioni:*
+  - Lo stato della richiesta viene aggiornato in "Approvata" nel sistema di persistenza.
+  - Il sistema inoltra la richiesta ed esegue le azioni configurate verso il sistema target esterno.
+  - L'operazione viene registrata nei log applicativi (UC79) con l'identificativo dell'Operatore che ha effettuato la validazione.
+- *Trigger:* l'Operatore approva la richiesta visualizzata.
+- *Scenario principale:*
+  + L'Operatore approva la richiesta visualizzata.
+  + Il sistema aggiorna lo stato della richiesta in "Approvata" e registra l'Operatore che ha effettuato la validazione.
+  + Il sistema avvia l'esecuzione dell'azione di destinazione configurata ed inoltra il payload strutturato al sistema target esterno.
+  + Il sistema target esterno conferma la ricezione ed elaborazione della richiesta.
+  + Il sistema notifica all'Operatore l'avvenuta approvazione e rimuove la richiesta dalla coda delle richieste in attesa di validazione.
+- *Scenari alternativi:*
+  - Errore di comunicazione con il sistema target: se l'inoltro della richiesta al sistema target fallisce, il sistema registra l'errore nei log, imposta la richiesta in uno stato di errore di consegna e notifica l'anomalia all'Operatore.
+  - Richiesta già gestita: se la richiesta è stata approvata o scartata da un altro operatore, il sistema annulla l'operazione, informa l'Operatore e aggiorna lo stato visualizzato.
+  - Errore interno di persistenza: se si verifica un errore durante l'aggiornamento dello stato nel #G("Database"), il sistema annulla l'inoltro verso il target esterno e mostra un messaggio di errore all'Operatore.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC95 - Scarto richiesta
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
+  - L'Operatore sta visualizzando il dettaglio di una richiesta in attesa di validazione (UC92).
+- *Postcondizioni:*
+  - Lo stato della richiesta viene aggiornato in "Scartata" nel sistema di persistenza, senza effettuare alcun inoltro verso i sistemi target esterni.
+  - La motivazione dello scarto e l'identificativo dell'Operatore vengono registrati nei log applicativi (UC79).
+  - La richiesta viene rimossa dalla coda delle richieste in attesa di validazione.
+- *Trigger:* l'Operatore avvia la procedura di scarto della richiesta.
+- *Scenario principale:*
+  + L'Operatore avvia la procedura di scarto della richiesta.
+  + L'Operatore fornisce una motivazione per lo scarto della richiesta (UC95.1).
+  + Il sistema aggiorna lo stato della richiesta in "Scartata", associandovi la motivazione fornita e l'identificativo dell'Operatore.
+  + Il sistema notifica all'Operatore l'avvenuto scarto e rimuove la richiesta dalla coda delle richieste in attesa di validazione.
+- *Scenari alternativi:*
+  - Annullamento dello scarto: se l'Operatore annulla l'operazione prima della conferma, il sistema interrompe la procedura ripristinando la richiesta nello stato "Da validare".
+  - Richiesta già gestita: se la richiesta è stata approvata o scartata da un altro operatore, il sistema annulla l'operazione, informa l'Operatore e aggiorna lo stato visualizzato.
+  - Errore interno di persistenza: se si verifica un errore durante l'aggiornamento dello stato nel #G("Database"), il sistema annulla l'inoltro verso il target esterno e mostra un messaggio di errore all'Operatore.
+- *Inclusioni:*
+  - UC95.1 - Inserimento motivazione scarto
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== UC95.1 - Inserimento motivazione scarto
+- *#G("Attore") principale:* Operatore
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
+  - L'Operatore ha avviato la procedura di scarto di una richiesta (UC95).
+- *Postcondizioni:*
+  - Il sistema acquisisce e valida una motivazione non vuota per lo scarto della richiesta.
+- *Trigger:* Il sistema richiede all'Operatore di specificare la causa dello scarto.
+- *Scenario principale:*
+  + Il sistema richiede all'Operatore la possibilità di specificare la motivazione dello scarto.
+  + L'Operatore inserisce la motivazione e conferma.
+  + Il sistema verifica che la motivazione sia stata compilata correttamente e la restituisce al flusso principale dell'operazione di scarto.
+- *Scenari alternativi:*
+  - Motivazione mancante o non valida: se l'Operatore tenta di confermare lo scarto senza aver fornito una motivazione valida (e.g. campo vuoto), il sistema blocca la conferma e chiede nuovamente la compilazione del campo.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC96 - Visualizzazione impostazioni risposte automatiche per canale
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera all'interno del #G("tenant") aziendale con i permessi necessari.
+- *Postcondizioni:*
+  - Il sistema mostra lo stato di attivazione e i #G("template") di risposta automatica configurati per ciascuna tipologia di canale del tenant aziendale.
+- *Trigger:* L'amministratore aziendale accede alla sezione dedicata alla configurazione dei messaggi di risposta automatica.
+- *Scenario principale:*
+  + L'amministratore aziendale richiede l'accesso alla configurazione dei template di risposta automatica.
+  + Il sistema recupera le informazioni di attivazione e i template associati alle diverse tipologie di canale (e.g. email, canale di messaggistica).
+  + Il sistema visualizza, per ciascuna tipologia di canale, lo stato di abilitazione del servizio assieme ai relativi template configurati per gli esiti di successo, fallimento e attesa validazione.
+- *Scenari alternativi:*
+  - Errore nel recupero della configurazione: se si verifica un errore interno durante il recupero dei dati di configurazione, il sistema mostra un messaggio informativo e registra l'evento nei log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC97 - Modifica stato abilitazione risposte automatiche
+  - UC98 - Modifica template di risposta automatica
+- *Specializzazioni:* -
+
+=== UC97 - Modifica stato abilitazione risposte automatiche
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera all'interno del #G("tenant") aziendale con i permessi necessari.
+  - L'Amministratore aziendale sta visualizzando le impostazioni delle risposte automatiche di un canale (UC96).
+- *Postcondizioni:*
+  - Lo stato di abilitazione dell'invio automatico di messaggi per la tipologia di canale selezionata viene aggiornato e salvato nel sistema.
+- *Trigger:* L'amministratore aziendale modifica lo stato di attivazione delle risposte automatiche per una tipologia di canale.
+- *Scenario principale:*
+  + L'amministratore aziendale attiva o disattiva il servizio di risposta automatica per una tipologia di canale.
+  + Il sistema aggiorna il campo e, al salvataggio delle impostazione da parte dell'Amministratore aziendale, salva le preferenze per il tenant di riferimento.
+  + Il sistema visualizza lo stato di abilitazione aggiornato (rendendo attivi o inattivi i relativi template).
+- *Scenari alternativi:*
+  - Errore durante il salvataggio: se si verifica un errore interno durante l'aggiornamento dello stato di abilitazione, il sistema ripristina lo stato precedente, mostra un messaggio informativo e registra l'evento nei log (UC79).
+  - Intenzione di modifica dei template standard: nel caso in cui l'Amministratore aziendale volesse modificare le risposte automatiche (per tipologia di canale) ha la possibilità di farlo attivando UC98.
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC98 - Modifica template di risposta automatica.
+- *Specializzazioni:* -
+
+=== UC98 - Modifica template di risposta automatica
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera all'interno del #G("tenant") aziendale con i permessi necessari.
+  - L'Amministratore aziendale sta visualizzando le impostazioni delle risposte automatiche per canale (UC96).
+  - La funzionalità di risposta automatica è abilitata nella tipologia di canale selezionata.
+- *Postcondizioni:*
+  - Il nuovo testo di template per lo specifico esito (successo, fallimento o attesa di validazione) e canale viene salvato nel sistema.
+- *Trigger:* L'amministratore aziendale avvia la modifica di uno dei template di risposta automatica selezionando la casella di testo corrispondente.
+- *Scenario principale:*
+  + L'amministratore aziendale seleziona il template relativo a uno specifico esito e tipologia di canale per avviarne la modifica.
+  + Il sistema rende modificabile il contenuto testuale del template.
+  + L'amministratore aziendale inserisce il nuovo testo e conferma il salvataggio.
+  + Il sistema verifica che il contenuto del template rispetti i vincoli del sistema.
+  + Il sistema aggiorna il campo modificato e, al salvataggio delle impostazione da parte dell'Amministratore aziendale, salva le preferenze per il tenant di riferimento.
+- *Scenari alternativi:*
+  - Testo non valido: se l'amministratore aziendale inserisce un contenuto vuoto o non conforme ai vincoli del sistema, il sistema mostra un messaggio informativo e richiede la correzione prima di effettuare il salvataggio delle modifiche.
+  - Annullamento della modifica: se l'amministratore aziendale annulla l'operazione prima della conferma, il sistema ne scarta le modifiche e ripristina il template precedente.
+  - Errore durante il salvataggio: se si verifica un errore interno durante il salvataggio del nuovo template, il sistema mostra un messaggio informativo e registra l'evento nei log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC99 - Visualizzazione elenco operatori
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera all'interno del #G("tenant") aziendale con i permessi necessari.
+- *Postcondizioni:*
+  - Il sistema mostra l'elenco degli operatori associati al tenant aziendale.
+- *Trigger:* L'amministratore aziendale accede alla sezione di gestione degli operatori.
+- *Scenario principale:*
+  + L'amministratore aziendale effettua l'accesso all'elenco degli operatori.
+  + Il sistema recupera gli operatori associati al tenant aziendale.
+  + Il sistema visualizza l'elenco mostrando per ciascun operatore le sue informazioni principali.
+- *Scenari alternativi:*
+  - Nessun operatore presente: se per il tenant corrente non risultano operatori registrati, il sistema mostra un messaggio informativo che segnala l'assenza di operatori.
+  - Errore nel recupero dell'elenco: se si verifica un errore interno durante il caricamento dei dati, il sistema mostra un messaggio informativo e registra l'evento nei log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC100 - Creazione operatore
+  - UC101 - Eliminazione operatore
+- *Specializzazioni:* -
+
+=== UC100 - Creazione operatore
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera all'interno del #G("tenant") aziendale con i permessi necessari.
+  - L'Amministratore aziendale sta visualizzando l'elenco degli operatori registrati (UC99).
+- *Postcondizioni:*
+  - Un nuovo account operatore associato al tenant aziendale viene registrato nel sistema con credenziali temporanee assegnate ed è visibile nell'elenco degli operatori.
+- *Trigger:* L'amministratore aziendale avvia la creazione di un nuovo operatore.
+- *Scenario principale:*
+  + L'amministratore aziendale avvia la creazione di un nuovo operatore tramite pulsante dedicato.
+  + Il sistema richiede i dati necessari alla creazione di un nuovo account (e.g. nominativo, indirizzo e-mail e password temporanea).
+  + L'amministratore aziendale inserisce i dati necessari e conferma la creazione.
+  + Il sistema verifica che i dati rispettino i vincoli del sistema e che l'indirizzo e-mail non sia associato ad un account già esistente nel tenant aziendale.
+  + Il sistema registra il nuovo operatore associandolo al tenant aziendale.
+- *Scenari alternativi:*
+  - Dati non validi o mancanti: se l'amministratore aziendale inserisce valori non conformi ai vincoli del sistema (e.g. formato e-mail non valido o password temporanea non conforme ai criteri di sicurezza) o omette campi obbligatori, il sistema mostra un messaggio di errore e richiede la correzione prima del salvataggio.
+  - Operatore già esistente: se l'indirizzo e-mail inserito risulta già registrato nel tenant aziendale, il sistema annulla la creazione e segnala l'esistenza dell'account all'amministratore aziendale.
+  - Annullamento della creazione: se l'amministratore aziendale annulla l'operazione prima della conferma, il sistema interrompe la procedura senza registrare alcun nuovo operatore.
+  - Errore interno di persistenza: se si verifica un errore durante la registrazione del nuovo account nel #G("database"), il sistema annulla l'operazione, mostra un messaggio di errore informativo e registra l'evento nei log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC101 - Eliminazione operatore
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore aziendale è autenticato nel sistema e opera all'interno del #G("tenant") aziendale con i permessi necessari.
+  - L'Amministratore aziendale sta visualizzando l'elenco degli operatori registrati (UC99).
+  - Esiste almeno un operatore associato al tenant aziendale.
+- *Postcondizioni:*
+  - L'account dell'operatore selezionato viene rimosso dal tenant aziendale e non risulta più abilitato all'accesso del sistema.
+- *Trigger:* L'amministratore aziendale avvia la procedura di eliminazione di un operatore selezionato.
+- *Scenario principale:*
+  + L'amministratore aziendale avvia la procedura di eliminazione di un operatore selezionato.
+  + Il sistema richiede conferma dell'operazione di eliminazione.
+  + L'amministratore aziendale conferma la procedura di eliminazione.
+  + Il sistema rimuove l'account dell'operatore selezionato dal tenant aziendale.
+- *Scenari alternativi:*
+  - Annullamento dell'eliminazione: se l'amministratore aziendale rifiuta la conferma o annulla l'operazione, il sistema interrompe la procedura mantenendo attivo l'account dell'operatore.
+  - Operatore non più presente: se l'operatore selezionato è già stato rimosso in precedenza, il sistema notifica l'amministratore con un messaggio informativo e aggiorna l'elenco degli operatori.
+  - Errore interno di persistenza: se si verifica un errore durante l'eliminazione dell'account dal database, il sistema annulla l'operazione, mostra un messaggio di errore informativo e registra l'evento nei log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC102 - Visualizzazione elenco amministratori aziendali
+- *#G("Attore") principale:* Amministratore di piattaforma
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore di piattaforma è autenticato nel sistema e opera a livello di piattaforma (cross-#G("tenant")) con i permessi necessari.
+- *Postcondizioni:*
+  - Il sistema mostra l'elenco degli amministratori aziendali associati al tenant selezionato.
+- *Trigger:* L'amministratore di piattaforma accede alla sezione di gestione degli amministratori aziendali di un tenant.
+- *Scenario principale:*
+  + L'amministratore di piattaforma seleziona un tenant dalla lista dei tenant registrati (UC22) ed effettua l'accesso all'elenco dei relativi amministratori aziendali.
+  + Il sistema recupera gli amministratori aziendali associati al tenant selezionato.
+  + Il sistema visualizza l'elenco mostrando per ciascun amministratore aziendale le sue informazioni principali (e.g. nominativo e indirizzo e-mail).
+- *Scenari alternativi:*
+  - Nessun amministratore aziendale presente: se per il tenant selezionato non risultano amministratori aziendali registrati (e.g. tenant appena creato tramite UC19), il sistema mostra un messaggio informativo che segnala l'assenza di amministratori aziendali.
+  - Errore nel recupero dell'elenco: se si verifica un errore interno durante il caricamento dei dati, il sistema mostra un messaggio informativo e registra l'evento nei log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:*
+  - UC103 - Creazione amministratore aziendale
+  - UC104 - Eliminazione amministratore aziendale
+- *Specializzazioni:* -
+
+=== UC103 - Creazione amministratore aziendale
+- *#G("Attore") principale:* Amministratore di piattaforma
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore di piattaforma è autenticato nel sistema e opera a livello di piattaforma (cross-#G("tenant")) con i permessi necessari.
+  - L'Amministratore di piattaforma sta visualizzando l'elenco degli amministratori aziendali registrati per un tenant (UC102).
+- *Postcondizioni:*
+  - Un nuovo account amministratore aziendale associato al tenant selezionato viene registrato nel sistema con credenziali temporanee assegnate ed è visibile nell'elenco degli amministratori aziendali.
+- *Trigger:* L'amministratore di piattaforma avvia la creazione di un nuovo amministratore aziendale.
+- *Scenario principale:*
+  + L'amministratore di piattaforma avvia la creazione di un nuovo amministratore aziendale tramite pulsante dedicato.
+  + Il sistema richiede i dati necessari alla creazione di un nuovo account (e.g. nominativo, indirizzo e-mail e password temporanea).
+  + L'amministratore di piattaforma inserisce i dati necessari e conferma la creazione.
+  + Il sistema verifica che i dati rispettino i vincoli del sistema e che l'indirizzo e-mail non sia associato ad un account già esistente nel sistema.
+  + Il sistema registra il nuovo amministratore aziendale associandolo al tenant selezionato e aggiorna l'elenco degli amministratori aziendali.
+- *Scenari alternativi:*
+  - Dati non validi o mancanti: se l'amministratore di piattaforma inserisce valori non conformi ai vincoli del sistema (e.g. formato e-mail non valido o password temporanea non conforme ai criteri di sicurezza) o omette campi obbligatori, il sistema mostra un messaggio di errore e richiede la correzione prima del salvataggio.
+  - Account già esistente: se l'indirizzo e-mail inserito risulta già registrato nel sistema (anche in un altro tenant), il sistema annulla la creazione e segnala l'esistenza dell'account all'amministratore di piattaforma.
+  - Annullamento della creazione: se l'amministratore di piattaforma annulla l'operazione prima della conferma, il sistema interrompe la procedura senza registrare alcun nuovo amministratore aziendale.
+  - Errore interno di persistenza: se si verifica un errore durante la registrazione del nuovo account nel #G("database"), il sistema annulla l'operazione, mostra un messaggio di errore informativo e registra l'evento nei log (UC79).
+- *Inclusioni:*
+  - UC79 - Registrazione evento nei log.
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== UC104 - Eliminazione amministratore aziendale
+- *#G("Attore") principale:* Amministratore di piattaforma
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'Amministratore di piattaforma è autenticato nel sistema e opera a livello di piattaforma (cross-#G("tenant")) con i permessi necessari.
+  - L'Amministratore di piattaforma sta visualizzando l'elenco degli amministratori aziendali registrati per un tenant (UC102).
+  - Esiste almeno un amministratore aziendale associato al tenant selezionato.
+- *Postcondizioni:*
+  - L'account dell'amministratore aziendale selezionato viene rimosso dal tenant e non risulta più abilitato all'accesso del sistema.
+- *Trigger:* L'amministratore di piattaforma avvia la procedura di eliminazione di un amministratore aziendale selezionato.
+- *Scenario principale:*
+  + L'amministratore di piattaforma avvia la procedura di eliminazione di un amministratore aziendale selezionato.
+  + Il sistema richiede conferma dell'operazione di eliminazione.
+  + L'amministratore di piattaforma conferma la procedura di eliminazione.
+  + Il sistema rimuove l'account dell'amministratore aziendale selezionato dal tenant.
+- *Scenari alternativi:*
+  - Unico amministratore aziendale del tenant: se l'amministratore aziendale selezionato è l'unico associato al tenant, il sistema blocca l'eliminazione prima della richiesta di conferma e segnala all'amministratore di piattaforma la necessità di crearne prima uno nuovo (UC103).
+  - Annullamento dell'eliminazione: se l'amministratore di piattaforma rifiuta la conferma o annulla l'operazione, il sistema interrompe la procedura mantenendo attivo l'account dell'amministratore aziendale.
+  - Amministratore aziendale non più presente: se l'amministratore aziendale selezionato è già stato rimosso in precedenza, il sistema notifica l'amministratore di piattaforma con un messaggio informativo e aggiorna l'elenco degli amministratori aziendali.
+  - Errore interno di persistenza: se si verifica un errore durante l'eliminazione dell'account dal #G("database"), il sistema annulla l'operazione, mostra un messaggio di errore informativo e registra l'evento nei log (UC79).
 - *Inclusioni:*
   - UC79 - Registrazione evento nei log.
 - *Estensioni:* -
