@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.22.0", data: "2026-12-10", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Stesura e modifica di UC9, UC9.4, UC46-UC46.3, UC49, UC51."),
     (ver: "0.20.0", data: "2026-12-10", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Ristrutturazione numerazione dei casi d'uso."),
     (ver: "0.19.3", data: "2026-12-10", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzioni suggerite da verificatore di UC76-UC81."),
     (ver: "0.19.2", data: "2026-12-10", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC40.2."),
@@ -158,7 +159,7 @@ Gli attori rappresentano le entità esterne al sistema che interagiscono diretta
 Quelli individuati sono:
 
 - *Mittente (#G("attore") generalizzato):* soggetto esterno che invia richieste al sistema tramite i canali previsti.
-  - *Cliente censito:* mittente presente nell'anagrafica. Invia richieste (e-mail con allegati, messaggi WhatsApp testuali e vocali) che il sistema deve elaborare. Può ricevere risposte automatiche in caso di ricezione o errore nella ricezione.
+  - *Mittente censito:* mittente presente nell'anagrafica. Invia richieste (e-mail con allegati, messaggi WhatsApp testuali e vocali) che il sistema deve elaborare. Può ricevere risposte automatiche in caso di ricezione o errore nella ricezione.
   - *Mittente non censito:* mittente non presente nell'anagrafica. Le sue richieste devono essere bloccate dal Filtro Sicurezza.
 
 - *Utente non autenticato:* soggetto che tenta di accedere all'interfaccia amministrativa prima di aver effettuato l'autenticazione.
@@ -483,7 +484,7 @@ Quelli individuati sono:
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'amministratore aziendale è autenticato nell'interfaccia amministrativa web-based AIRA con una #G("sessione") attiva e dispone dei permessi relativi al proprio ruolo.
-  - Il connettore per la gestione del canale e-mail è predisposto nel sistema; l'amministratore si trova nella sezione di configurazione dei canali (@uc-lista-canali).
+  - L'amministratore si trova nella sezione di configurazione dei canali (@uc-lista-canali).
 - *Postcondizioni:*
   - La nuova configurazione di canale e-mail è registrata nel sistema in stato iniziale disattivo, con le relative credenziali memorizzate in forma protetta (rispettando il principio di "secure by default & by design").
   - Il nuovo canale compare nella lista dei canali (associata al #G("tenant") aziendale dell'amministratore), rendendo disponibile l'eventuale test di connessione (@uc-test-connessione) e l'attivazione (@uc-attivazione-canale).
@@ -576,8 +577,26 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// NUOVO: da scrivere (vedi la scheda nella bozza AdR 3). Note: ex UC10 "Impostazione frequenza di controllo", commentato in fondo al file
+//ex UC10 "Impostazione frequenza di controllo", commentato in fondo al file
 ==== Frequenza di controllo <uc-frequenza-controllo>
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - @uc-aggiunta-canale-email è stato avviato.
+  - Il sistema sta mostrando il modulo di configurazione del canale e-mail con il campo dedicato alla frequenza di controllo.
+- *Postcondizioni:*
+  - L'intervallo di controllo della casella (specificato dall'amministratore aziendale oppure mantenuto sul valore predefinito) è stato acquisito dal modulo ed è pronto per la validazione e il salvataggio in @uc-aggiunta-canale-email.
+- *Trigger:* il flusso di @uc-aggiunta-canale-email raggiunge il passo 7 e richiede l'indicazione della frequenza di controllo della casella.
+- *Scenario principale:*
+  + Il sistema presenta il campo relativo alla frequenza di controllo, preimpostato sul valore predefinito.
+  + L'amministratore aziendale inserisce o modifica l'intervallo con cui il sistema controlla la presenza di nuovi messaggi nella casella.
+  + Il sistema acquisisce il valore indicato dall'amministratore aziendale.
+- *Scenari alternativi:*
+  - Conferma del valore predefinito: se l'amministratore aziendale lascia invariato il valore proposto, il sistema utilizza la frequenza predefinita.
+  - Valore non valido: se il campo è vuoto, non numerico o fuori dai limiti minimo e massimo consentiti, l'anomalia viene segnalata in fase di validazione in @uc-aggiunta-canale-email (attivando @uc-config-canale-ko).
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
 
 // ex UC9
 === Aggiunta canale WhatsApp <uc-aggiunta-canale-whatsapp>
@@ -1470,74 +1489,128 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// NUOVO: da scrivere (vedi la scheda nella bozza AdR 3). Note: caso d'uso generale della pipeline: attore principale Mittente censito; scenario, estensioni e specializzazioni nella scheda della bozza. Assorbe gli ex UC49, UC52-UC39, UC64, UC66, UC67, UC69, UC70, UC78, UC79 (commentati in fondo al file).
+
 == Elaborazione delle richieste
+ex UC49, UC52-UC39, UC64, UC66, UC67, UC69, UC70, UC78, UC79 (commentati in fondo al file).
 === Invio richiesta <uc-invio-richiesta>
 
+- *#G("Attore") principale:* Mittente censito
+- *Attori secondari:* Canale e-mail, Canale WhatsApp, Servizio #G("LLM (Large Language Model)")
+- *Precondizioni:*
+  - Esiste almeno un canale di ingresso attivo associato al #G("tenant") aziendale.
+  - Il mittente è presente nell'anagrafica del tenant con l'indirizzo e-mail o il numero WhatsApp da cui scrive.
+- *Postcondizioni:*
+  - La richiesta è salvata con il contenuto originale, il testo ricavato, la tipologia con il relativo livello di confidenza, i dati strutturati in formato #G("JSON (JavaScript Object Notation)") validati e lo stato "completata".
+  - Le azioni previste dalle regole d'azione attive del tenant per la tipologia della richiesta sono state eseguite.
+  - Le fasi dell'elaborazione e il loro esito sono registrati nei log.
+- *Trigger:* il canale di ingresso rende disponibile un nuovo messaggio (controllo periodico della casella per l'e-mail, notifica tramite webhook per WhatsApp).
+- *Scenario principale:*
+  + Il mittente censito invia una richiesta al recapito aziendale di un canale attivo (@uc-invio-email, @uc-invio-whatsapp-testo, @uc-invio-whatsapp-vocale).
+  + Il sistema acquisisce il messaggio dal canale e ne ricava l'identificativo del mittente e il contenuto (testo ed eventuali allegati o audio), secondo la specializzazione.
+  + Il sistema identifica il mittente nell'anagrafica del tenant a cui appartiene il canale, tramite indirizzo e-mail o numero WhatsApp, e associa la richiesta al tenant.
+  + Il sistema verifica che il messaggio non sia spam né un duplicato di una richiesta già acquisita e salva la richiesta nello stato "in elaborazione".
+  + Il sistema compone il testo completo della richiesta, unendo nell'ordine il testo del messaggio e i testi estratti da allegati o audio.
+  + Il servizio LLM classifica la tipologia della richiesta (e.g. ordine d'acquisto, ticket di assistenza) e ne restituisce il livello di confidenza.
+  + Il servizio LLM estrae le entità previste per la tipologia riconosciuta; per gli ordini d'acquisto il sistema associa ogni articolo al codice ufficiale del catalogo letto dal gestionale #G("B2B (Business-to-Business)") del tenant.
+  + Il sistema organizza i dati secondo il template JSON della tipologia e li valida rispetto allo schema: campi obbligatori presenti, valori nel formato previsto, codice ufficiale per ogni articolo e livello di confidenza non inferiore alla soglia configurata (@uc-soglia-confidenza).
+  + Il sistema seleziona le regole d'azione attive del tenant per la tipologia della richiesta ed esegue le azioni di inoltro previste (@uc-chiamata-rest).
+  + Il sistema imposta la richiesta come completata e registra l'esito nei log.
+- *Scenari alternativi:*
+  - Nessun contenuto utile: se al passo 5 la richiesta non contiene testo né allegati elaborabili, il sistema imposta la richiesta in errore con il motivo e registra l'evento nei log.
+  - Servizio LLM non disponibile, in timeout o con risposta non interpretabile: ai passi 6, 7 o 8 il sistema imposta la richiesta in errore, registra l'evento nei log e non esegue alcuna azione.
+  - Catalogo articoli non disponibile: al passo 7 il sistema marca tutti gli articoli come non riconosciuti e prosegue; al passo 8 attiva @uc-dati-incompleti.
+  - Template o schema della tipologia non disponibile: al passo 8 il sistema imposta la richiesta in errore e registra l'evento nei log.
+  - Nessuna regola attiva per la tipologia: al passo 9 il sistema non esegue azioni, imposta la richiesta come completata con l'indicazione "nessuna azione applicabile" e registra un avviso nei log.
+  - Errore tecnico nel salvataggio della richiesta o dei log: il sistema imposta la richiesta in errore, segnala un errore critico nell'interfaccia amministrativa e non esegue azioni verso gli applicativi target.
+- *Inclusioni:* -
+- *Estensioni:*
+  - @uc-mittente-non-censito - Richiesta da mittente non censito.
+  - @uc-spam - Richiesta classificata come spam.
+  - @uc-richiesta-duplicata - Richiesta duplicata.
+  - @uc-tipologia-ko - Tipologia non determinabile.
+  - @uc-piu-intenzioni - Richiesta con più intenzioni.
+  - @uc-dati-incompleti - Dati incompleti o non validi.
+  - @uc-attesa-validazione - Richiesta in attesa di validazione manuale.
+  - @uc-chiamata-rest - Esecuzione chiamata API REST verso applicativo target.
+  - @uc-risposta-automatica - Invio risposta automatica al mittente.
+- *Specializzazioni:*
+  - @uc-invio-email - Invio richiesta via e-mail.
+  - @uc-invio-whatsapp-testo - Invio richiesta testuale via WhatsApp.
+  - @uc-invio-whatsapp-vocale - Invio nota vocale via WhatsApp.
+
 // ex UC48
-// DA MODIFICARE (ex UC48 "Ricezione richiesta via mail"): diventa la specializzazione e-mail di @uc-invio-richiesta e assorbe gli ex UC48.1 e UC50 (commentati in fondo al file). Riscrivere lo scenario dal punto di vista del sistema.
 ==== Invio richiesta via e-mail <uc-invio-email>
 
-- *#G("Attore") principale:* Mittente
-- *Attori secondari:* Canale Mail
+- *#G("Attore") principale:* Mittente censito
+- *Attori secondari:* Canale e-mail
 - *Precondizioni:*
-  - Esiste almeno un canale mail configurato e attivo nell'applicativo.
-  - Il mittente dispone di un indirizzo di posta elettronica.
+  - Esiste almeno un canale e-mail attivo associato al #G("Tenant") aziendale.
+  - L'indirizzo e-mail del mittente è presente nell'anagrafica del tenant.
 - *Postcondizioni:*
-  - Il messaggio di posta elettronica (con eventuale corpo testuale e/o allegati) è recapitato sulla casella monitorata e risulta pronto per essere rilevato e acquisito dall'applicativo.
-- *Trigger:* il mittente ha necessità di inoltrare una richiesta aziendale (es. ordine, ticket di assistenza, appuntamento, documento contabile) tramite posta elettronica.
+  - Mittente, oggetto, corpo e allegati della mail sono acquisiti e collegati alla richiesta, che prosegue con l'elaborazione secondo @uc-invio-richiesta.
+- *Trigger:* il controllo periodico della casella, eseguito con la frequenza configurata (@uc-frequenza-controllo), rileva un nuovo messaggio.
 - *Scenario principale:*
-  + Il mittente redige un nuovo messaggio mail indirizzato alla casella aziendale configurata nell'applicativo.
-  + Il mittente inserisce il testo della richiesta nel corpo della mail.
-  + Il mittente allega eventuali file di supporto alla richiesta, come documenti PDF o immagini.
-  + Il mittente invia la mail tramite il proprio client/server di posta.
-  + Il canale mail riceve e rende disponibile il messaggio.
+  + Il mittente invia una e-mail alla casella aziendale monitorata, con la richiesta nel corpo del messaggio e/o in uno o più allegati.
+  + Il sistema rileva il nuovo messaggio durante il controllo periodico.
+  + Il sistema legge l'indirizzo del mittente, l'oggetto, il corpo del messaggio e l'elenco degli allegati.
+  + Il sistema verifica formato e dimensione di ciascun allegato e acquisisce gli allegati validi collegandoli alla richiesta.
+  + Il sistema prosegue con l'identificazione del mittente (@uc-invio-richiesta, passo 3).
 - *Scenari alternativi:*
-  - Mail con soli allegati: Il mittente lascia vuoto il corpo del messaggio e invia esclusivamente uno o più allegati (@uc-invio-email).
-  - Mail senza allegati: Il mittente invia esclusivamente il testo del messaggio (@uc-invio-email) senza allegare file.
-- *Inclusioni:* @uc-invio-email
-- *Estensioni:* @uc-invio-email
+  - E-mail con soli allegati: se il corpo del messaggio è vuoto, il testo della richiesta viene ricavato esclusivamente dagli allegati.
+  - E-mail senza allegati: se non ci sono allegati, il testo della richiesta viene ricavato esclusivamente dal corpo del messaggio.
+  - Casella non raggiungibile: se al momento del controllo periodico il server di posta non risponde o rifiuta le credenziali, il sistema registra l'errore nei log e riprova al successivo controllo periodico.
+- *Inclusioni:*
+- *Estensioni:*
+  - @uc-estrazione-immagine - Estrazione testo da immagine (allegati immagine o PDF scansionati).
+  - @uc-estrazione-pdf - Estrazione testo da documento PDF (allegati PDF).
+  - @uc-trascrizione - Trascrizione nota vocale (allegati audio).
+  - @uc-allegato-ko - Allegato non elaborabile (formato non supportato o dimensione eccessiva).
 - *Specializzazioni:* -
 
 // ex UC49.1
-// DA MODIFICARE (ex UC49.1 "Ricezione richiesta testuale via WhatsApp"): diventa una specializzazione di @uc-invio-richiesta.
 ==== Invio richiesta testuale via WhatsApp <uc-invio-whatsapp-testo>
 
-- *#G("Attore") principale:* Mittente
+- *#G("Attore") principale:* Mittente censito
 - *Attori secondari:* Canale WhatsApp
 - *Precondizioni:*
-  - Esiste almeno un canale WhatsApp configurato e attivo con un numero aziendale monitorato.
-  - Il mittente dispone di un account WhatsApp attivo.
+  - Esiste almeno un canale WhatsApp attivo associato al #G("Tenant") aziendale.
+  - Il numero WhatsApp del mittente è presente nell'anagrafica del tenant.
 - *Postcondizioni:*
-  - Il messaggio testuale è recapitato al servizio di messaggistica aziendale ed è inoltrato all'applicativo per l'acquisizione.
-- *Trigger:* il mittente digita e invia un messaggio di testo verso il numero WhatsApp aziendale.
+  - Il numero del mittente e il testo del messaggio sono acquisiti e collegati alla richiesta, che prosegue con l'elaborazione secondo @uc-invio-richiesta.
+- *Trigger:* il canale WhatsApp notifica al sistema, tramite webhook, la ricezione di un nuovo messaggio testuale sul numero aziendale.
 - *Scenario principale:*
-  + Il mittente apre la chat associata al numero WhatsApp aziendale configurato.
-  + Il mittente digita il testo della richiesta (es. descrizione di un problema, richiesta di ordine) e preme il comando di invio.
-  + Il canale WhatsApp riceve il messaggio e lo notifica/inoltra all'applicativo.
+  + Il mittente invia in messaggio testuale al numero WhatsApp aziendale.
+  + Il canale WhatsApp notifica al sistema la ricezione del messaggio.
+  + Il sistema legge il numero del mittente e il testo del messaggio.
+  + Il sistema prosegue con l'identificazione del mittente (@uc-invio-richiesta, passo 3).
 - *Scenari alternativi:* -
+  - Messaggio con allegati: il sistema li ignora, registra l'evento nei log e prosegue con l'elaborazione del testo.
+  - Messaggi consecutivi dello stesso mittente (opzionale): se il mittente invia altri messaggi testuali o note vocali entro la durata fissa del buffer di aggregazione, il sistema li unisce nell'ordine di arrivo in un'unica richiesta e prosegue al passo 4 alla scadenza del buffer.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 // ex UC49.2
-// DA MODIFICARE (ex UC49.2 "Ricezione richiesta vocale via WhatsApp"): diventa una specializzazione di @uc-invio-richiesta e include @uc-trascrizione.
 ==== Invio nota vocale via WhatsApp <uc-invio-whatsapp-vocale>
 
-- *#G("Attore") principale:* Mittente
+- *#G("Attore") principale:* Mittente censito
 - *Attori secondari:* Canale WhatsApp
 - *Precondizioni:*
-  - Esiste almeno un canale WhatsApp configurato e attivo con un numero aziendale monitorato.
-  - Il mittente dispone di un account WhatsApp e di un microfono abilitato.
+  - Esiste almeno un canale WhatsApp attivo associato al #G("Tenant") aziendale.
+  - Il numero WhatsApp del mittente è presente nell'anagrafica del tenant.
 - *Postcondizioni:*
-  - La nota vocale è recapitata al canale WhatsApp e resa disponibile al sistema per l'acquisizione e la trascrizione.
-- *Trigger:* il mittente registra e invia una nota vocale verso il numero WhatsApp aziendale.
+  - Il numero del mittente, il file audio della nota vocale e la sua trascrizione sono acquisiti e collegati alla richiesta, che prosegue con l'elaborazione secondo @uc-invio-richiesta.
+- *Trigger:* il canale WhatsApp notifica al sistema, tramite webhook, la ricezione di un nuovo messaggio testuale sul numero aziendale.
 - *Scenario principale:*
-  + Il mittente apre la chat associata al numero WhatsApp aziendale configurato.
-  + Il mittente registra vocalmente la propria richiesta tramite la funzione di nota vocale e la invia.
-  + Il canale WhatsApp riceve il file audio della nota vocale e lo inoltra al sistema.
+  + Il mittente registra e invia una nota vocale al numero WhatsApp aziendale.
+  + Il canale WhatsApp notifica al sistema la ricezione del messaggio.
+  + Il sistema legge il numero del mittente e scarica il file audio della nota vocale.
+  + Il sistema trascrive la nota vocale in testo (@uc-trascrizione).
+  + Il sistema prosegue con l'identificazione del mittente (@uc-invio-richiesta, passo 3), usando la trascrizione come testo della richiesta.
 - *Scenari alternativi:* -
+  - Messaggi consecutivi dello stesso mittente (opzionale): se il mittente invia altri messaggi testuali o note vocali entro la durata fissa del buffer di aggregazione, il sistema li unisce nell'ordine di arrivo in un'unica richiesta e prosegue al passo 4 alla scadenza del buffer.
 - *Inclusioni:* -
+  - @uc-trascrizione - Trascrizione nota vocale.
 - *Estensioni:* -
 - *Specializzazioni:* -
 
@@ -1595,38 +1668,33 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 // ex UC59
-// DA MODIFICARE (ex UC59 "Estrazione testo da un'immagine (#G("OCR (Optical Character Recognition)"))"): assorbe l'ex UC61 "Interpretazione visiva di etichette e cataloghi" (commentato in fondo al file); titolo "Estrazione testo da immagine con OCR e visione"; vale solo per gli allegati e-mail.
-=== Estrazione testo da un'immagine (#G("OCR (Optical Character Recognition)")) <uc-estrazione-immagine>
+=== Estrazione testo da immagine con OCR e visione <uc-estrazione-immagine>
 
 - *#G("Attore") principale:* Canale esterno (e-mail)
-- *Attori secondari:* Servizio OCR
+- *Attori secondari:* Servizio #G("OCR (Optical Character Recognition)"), Servizio #G("LLM (Large Language Model)")
 - *Precondizioni:*
-  - Una richiesta contenente almeno un allegato immagine (e.g. JPG o PNG) oppure un'immagine di pagina estratta da un documento PDF scansionato (@uc-estrazione-pdf) è stata acquisita (@uc-invio-richiesta) e ha superato il filtro di sicurezza e duplicazione (@uc-invio-richiesta, @uc-mittente-non-censito e @uc-richiesta-duplicata).
-  - La richiesta si trova nello stato di elaborazione.
-  - Il motore OCR configurato è abilitato nel sistema.
+  - La richiesta è stata ricevuta via e-mail (@uc-invio-email) e si trova nello stato "in elaborazione" (@uc-invio-richiesta).
+  - La richiesta contiene almeno un allegato immagine (e.g. JPG, PNG) con formato e dimensione validi, oppure una pagina scansionata ricavata da un documento PDF (@uc-estrazione-pdf).
 - *Postcondizioni:*
-  - Il testo presente nell'immagine o scansione è stato estratto tramite tecnologia OCR.
-  - Il testo estratto è associato alla richiesta corrente e salvato in forma protetta, pronto per essere combinato con eventuale testo del corpo messaggio ed elaborato dal servizio OCR, nonché consultato nel dettaglio della richiesta (@uc-dettaglio-richiesta).
-  - La richiesta rimane nello stato di elaborazione e l'avvenuta estrazione è tracciata nei log applicativi.
-- *Trigger:* durante la fase di estrazione dei contenuti multimodali della pipeline, il sistema rileva un allegato immagine (oppure una pagina PDF scansionata in @uc-estrazione-pdf) da sottoporre a riconoscimento ottico dei caratteri.
+  - Il testo e le informazioni visive ricavati dall'immagine (e.g. codici e descrizioni di etichette o cataloghi) sono associati alla richiesta e consultabili nel suo dettaglio (@uc-dettaglio-richiesta).
+  - L'esito dell'estrazione è registrato nei log.
+- *Trigger:* durante la composizione del testo della richiesta (@uc-invio-richiesta) il sistema rileva un allegato immagine, o una pagina scansionata di un PDF, da cui ricavare il testo.
 - *Scenario principale:*
-  + Il sistema individua l'allegato immagine (o l'immagine di pagina estratta in @uc-estrazione-pdf) associato alla richiesta in stato di elaborazione.
-  + Il sistema verifica che il formato del file (e.g. JPG o PNG) e la sua dimensione rispettino i vincoli configurati.
-  + Il sistema applica eventuali operazioni preliminari di normalizzazione dell'immagine e la elabora mediante il motore OCR configurato.
-  + Il sistema riceve il testo estratto dall'OCR e lo integra in modo ordinato con l'eventuale testo già acquisito dal corpo del messaggio (@uc-invio-richiesta) o da altri allegati.
-  + Il sistema salva il testo estratto associandolo alla richiesta (in forma protetta) e registra il completamento dell'estrazione OCR nei log di sistema.
+  + Il sistema individua l'immagine da elaborare tra gli allegati della richiesta o tra le pagine scansionate di un PDF.
+  + Il sistema normalizza l'immagine (e.g. orientamento, contrasto) e la invia al servizio OCR.
+  + Il servizio OCR restituisce il testo riconosciuto nell'immagine.
+  + Il servizio LLM analizza l'immagine con un modello di visione e ricava gli elementi che l'OCR non restituisce come testo ordinato (e.g. codici e descrizioni su etichette, righe di un catalogo o di una tabella).
+  + Il sistema unisce il testo riconosciuto e le informazioni visive, li associa alla richiesta e registra l'esito nei log.
+  + Il sistema restituisce il testo a @uc-invio-richiesta, che lo usa per comporre il testo completo della richiesta.
 - *Scenari alternativi:*
   - Formato immagine non supportato o dimensione eccessiva: se il file immagine presenta un formato non supportato oppure supera la dimensione massima consentita, il sistema non esegue il motore OCR e attiva @uc-allegato-ko e @uc-allegato-ko.
-  - Motore OCR non disponibile, errore tecnico o timeout: se il servizio OCR esterno non è raggiungibile, va in timeout o il modulo genera un errore tecnico, il sistema registra l'errore nei log e aggiorna lo stato della richiesta in errore.
-  - Immagine corrotta, illeggibile o privo di testo riconoscibile: se il file immagine è danneggiato o il motore OCR non estrae alcun testo leggibile:
-    - se la richiesta contiene già un corpo testuale valido (@uc-invio-richiesta) o altri allegati estratti con successo, il sistema registra nei log l'avviso sull'immagine non leggibile e prosegue l'elaborazione sul contenuto disponibile;
-    - se l'immagine era l'unica fonte informativa utile della richiesta, il sistema imposta lo stato su errore, registra l'errore nei log ed eventualmente attiva @uc-risposta-errore.
-  - Presenza di più immagini o pagine scansionate: se la richiesta contiene più allegati immagine (o più pagine scansionate di un PDF), il sistema ripete i passi 2-4 per ciascuna immagine valida e concatena ordinatamente i testi estratti nella stessa richiesta.
+  - Immagine di solo testo: se l'immagine contiene solo testo continuo (e.g. una lettera fotografata), il sistema salta il passo 4.
+  - Servizio OCR non disponibile o in timeout: ai passi 2 o 3 il sistema registra l'errore nei log e prosegue al passo 4 usando il solo modello di visione.
+  - Servizio LLM non disponibile o in timeout: al passo 4 il sistema registra un avviso nei log e prosegue al passo 5 con il solo testo riconosciuto dall'OCR.
+  - Immagine corrotta o senza testo riconoscibile: se l'immagine è danneggiata, se nessuno dei due servizi ricava testo o se entrambi non sono disponibili, il sistema registra un avviso nei log e prosegue senza il contenuto dell'immagine. Se la richiesta non ha altro contenuto utile, si applica lo scenario "Nessun contenuto utile" di @uc-invio-richiesta.
+  - Più immagini: se la richiesta contiene più immagini o più pagine scansionate, il sistema ripete i passi 1-5 per ciascuna, rispettando l'ordine degli allegati e delle pagine.
 - *Inclusioni:* -
-- *Estensioni:*
-  - @uc-allegato-ko - Formato allegato non supportato.
-  - @uc-allegato-ko - Dimensione allegato eccessiva.
-  - @uc-risposta-automatica - Invio risposta automatica al mittente.
+- *Estensioni:* -
 - *Specializzazioni:* -
 
 // ex UC60
@@ -1664,21 +1732,25 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 // ex UC62
-// DA MODIFICARE (ex UC62 "Formato allegato non supportato"): unico caso per formato non supportato e dimensione eccessiva: assorbe l'ex UC63 (commentato in fondo al file); la soglia viene da @uc-dimensione-allegati.
 === Allegato non elaborabile <uc-allegato-ko>
 
-- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
-- *Attori secondari:* -
+- *#G("Attore") principale:* Mittente censito
+- *Attori secondari:* Canale e-mail
 - *Precondizioni:*
-  - Il canale ha fornito una richiesta con allegati e il sistema sta verificando/acquisendo gli allegati (@uc-invio-richiesta, @uc-estrazione-immagine).
+  - Il sistema sta verificando gli allegati di una richiesta ricevuta via e-mail (@uc-invio-email).
 - *Postcondizioni:*
-  - L'allegato con formato non supportato viene escluso dall'estrazione multimodale, l'anomalia viene registrata nei log e l'elaborazione del resto della richiesta prosegue senza interruzioni.
-- *Trigger:* rilevamento di un allegato con formato non supportato durante l'acquisizione avviata dalla richiesta sul canale. 
+  - L'allegato non elaborabile è escluso dall'estrazione del testo.
+  - Nome, formato, dimensione e motivo dell'esclusione sono registrati nei log e consultabili nel dettaglio della richiesta (@uc-dettaglio-richiesta).
+- *Trigger:* durante la verifica degli allegati (@uc-invio-email) il sistema rileva un allegato con formato non supportato o con dimensione superiore al limite configurato (@uc-dimensione-allegati). 
 - *Scenario principale:*  
-  + Durante la verifica degli allegati della richiesta (@uc-invio-richiesta, @uc-estrazione-immagine), viene rilevato un file con formato non supportato.
-  + L'anomalia viene segnalata e registrata nei log.
-  + L'elaborazione del testo e degli eventuali allegati validi prosegue verso i servizi dedicati senza interrompere il flusso dell'elaborazione della richiesta.
+  + Il sistema rileva che un allegato ha un formato diverso da quelli supportati (documenti PDF, immagini, file audio) oppure supera la dimensione massima configurata.
+  + Il sistema esclude l'allegato dall'estrazione del testo.
+  + Il sistema registra l'esclusione nei log, indicando nome, formato, dimensione e motivo.
+  + Il sistema associa alla richiesta l'indicazione dell'allegato escluso e del motivo, consultabile nel dettaglio della richiesta.
+  + Il sistema prosegue con la verifica degli altri allegati (@uc-invio-email).
 - *Scenari alternativi:* -
+  - Formato dichiarato non coerente con il contenuto: se l'estensione indica un formato supportato ma il contenuto del file non corrisponde (e.g. un file eseguibile rinominato in .pdf), il sistema lo tratta come formato non supportato.
+  - Nessun contenuto utile rimasto: se il corpo del messaggio è vuoto e tutti gli allegati sono stati esclusi, la richiesta prosegue e viene impostata in errore secondo lo scenario "Nessun contenuto utile" di @uc-invio-richiesta.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
