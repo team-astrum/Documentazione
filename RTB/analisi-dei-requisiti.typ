@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.19.2", data: "2026-12-10", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"", desc: "Correzione UC40.2."),
     (ver: "0.19.1", data: "2026-12-09", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC85-UC90."),
     (ver: "0.19.0", data: "2026-12-09", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC102 a UC104."),
     (ver: "0.18.3", data: "2026-12-08", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzioni suggerite da verificatore di UC99 a UC101."),
@@ -1015,15 +1016,15 @@ Quelli individuati sono:
   - UC40 è stato avviato.
   - Il sistema mostra il modulo di creazione della regola con la sezione dedicata alle azioni di destinazione.
 - *Postcondizioni:*
-  - Almeno un'azione di destinazione (inoltro tramite API REST verso un sistema gestionale, invio di notifica e-mail oppure entrambi) con i relativi parametri è stata acquisita dal modulo.
+  - Almeno un'azione di inoltro tramite #G("API REST") verso un sistema gestionale di destinazione con i relativi parametri è stata acquisita dal modulo.
 - *Trigger:* il flusso di UC40 raggiunge il passo 5 e richiede la configurazione delle azioni di destinazione associate alla regola.
 - *Scenario principale:*
-  + L'amministratore seleziona una o più azioni di destinazione tra quelle previste (inoltro tramite API REST verso un sistema gestionale di destinazione, invio di notifica e-mail, oppure entrambi).
-  + Per ciascuna azione selezionata, l'amministratore compila i relativi parametri di configurazione (per l'inoltro tramite API REST: URL dell'endpoint, metodo HTTP ed eventuali parametri di autenticazione; per la notifica e-mail: uno o più indirizzi destinatari, oggetto e template del messaggio).
+  + L'amministratore aggiunge almeno un'azione di inoltro tramite API REST verso un sistema gestionale di destinazione.
+  + Per ciascuna azione aggiunta, l'amministratore compila i relativi parametri di integrazione (URL dell'endpoint, metodo HTTP ed eventuali parametri di autenticazione).
   + Il sistema acquisisce le azioni e i relativi parametri nel modulo di configurazione.
 - *Scenari alternativi:*
-  - Nessuna azione selezionata: se l'amministratore non seleziona alcuna azione di destinazione, questo viene segnalato in fase di verifica in UC40 (attivando UC44).
-  - Parametri mancanti o formato non valido: se per un'azione selezionata mancano parametri obbligatori oppure i valori inseriti non rispettano il formato previsto, questo viene segnalato in fase di verifica in UC40 (attivando UC44).
+  - Nessuna azione configurata: se l'amministratore non aggiunge alcuna azione di inoltro tramite API REST, questo viene segnalato in fase di verifica in UC40 (attivando UC44).
+  - Parametri mancanti o formato non valido: se per un'azione configurata mancano parametri obbligatori oppure i valori inseriti non rispettano il formato previsto (es. URL dell'endpoint non valido), questo viene segnalato in fase di verifica in UC40 (attivando UC44).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
