@@ -1702,7 +1702,7 @@ Quelli individuati sono:
   - Template della tipologia non disponibile: il sistema imposta la richiesta in errore, registra la problematica
   nei log (UC79) e non prosegue.
 - *Inclusioni:*
-  - UC78 - Salvataggio di richiesta e payload.
+  - UC78 - Salvataggio della richiesta.
   - UC79 - Registrazione evento nei log.
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -1836,7 +1836,7 @@ Quelli individuati sono:
   - Errore temporaneo con ritentativo automatico abilitato: se al passo 1 il motivo è temporaneo (e.g. timeout, applicativo target non raggiungibile), il sistema attiva UC75. Se un ritentativo riesce, UC74 termina e UC73 riprende con le eventuali altre azioni o, se concluse, dal passo 6; altrimenti UC74 prosegue dal passo 2.
   - Errore tecnico durante il salvataggio dell'errore o del log: il sistema emette un errore critico nel sistema di diagnostica, registra il fallimento nei file di log (UC79) e non considera riuscita l'azione.
 - *Inclusioni:*
-  - UC78 - Salvataggio di richiesta e payload.
+  - UC78 - Salvataggio della richiesta.
   - UC79 - Registrazione evento nei log.
 - *Estensioni:*
   - UC75 - Ritentativo automatico dell'azione.
