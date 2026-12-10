@@ -9,7 +9,8 @@
   approvazione: " ",
   changelog: (
     (ver: "0.22.0", data: "2026-12-10", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Stesura e modifica di UC9, UC9.4, UC46-UC46.3, UC49, UC51."),
-    (ver: "0.20.0", data: "2026-12-10", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Ristrutturazione numerazione dei casi d'uso."),
+    (ver: "0.21.0", data: "2026-12-10", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso UC3, UC60, UC60.1, UC60.2, UC61 e riscrittura UC59."),
+    (ver: "0.20.0", data: "2026-12-10", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Ristrutturazione numerazione dei casi d'uso."),
     (ver: "0.19.3", data: "2026-12-10", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzioni suggerite da verificatore di UC76-UC81."),
     (ver: "0.19.2", data: "2026-12-10", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC40.2."),
     (ver: "0.19.1", data: "2026-12-09", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC85-UC90."),
@@ -224,6 +225,7 @@ Quelli individuati sono:
   - @uc-inserimento-password - Inserimento password.
 - *Estensioni:*
   - @uc-autenticazione-ko - Autenticazione non riuscita.
+  - @uc-cambio-password-primo-accesso - Cambio password al primo accesso
 - *Specializzazioni:* -
 
 // ex UC1.1
@@ -293,8 +295,30 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// NUOVO: da scrivere (vedi la scheda nella bozza AdR 3). Note: estende @uc-autenticazione
 === Cambio password al primo accesso <uc-cambio-password-primo-accesso>
+- *#G("Attore") principale:* Utente non autenticato
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'utente non autenticato ha inserito credenziali valide in @uc-autenticazione.
+  - L'account associato alle credenziali risulta contrassegnato con una password temporanea.
+- *Postcondizioni:*
+  - La password temporanea viene sostituita definitivamente dalla nuova password scelta dall'utente.
+  - L'account non risulta più in stato di primo accesso e l'utente dispone di una #G("sessione") attiva valida nel sistema.
+- *Trigger:* il flusso di @uc-autenticazione rileva che le credenziali valide inserite corrispondono ad un account in primo accesso.
+- *Scenario principale:*
+  + Il sistema sospende l'apertura della sessione web e richiede all'utente l'inserimento di una nuova password definitiva.
+  + L'utente non autenticato inserisce la nuova password (include @uc-inserimento-nuova-password) e conferma l'operazione.
+  + Il sistema verifica che la nuova password rispetti i criteri di sicurezza previsti e sia diversa dalla password temporanea corrente.
+  + Il sistema salva la nuova password associandola all'account.
+  + Il sistema completa la procedura di autenticazione avviando la sessione per l'utente.
+- *Scenari alternativi:*
+  - Nuova password non valida: se la nuova password non soddisfa i requisiti minimi di sicurezza previsti oppure coincide con la password temporanea assegnata, il sistema non applica la modifica, mostra un messaggio informativo che elenca i requisiti richiesti e invita l'utente a inserirne una diversa, tornando al passo 2.
+  - Annullamento della procedura: se l'utente non autenticato interrompe o annulla l'operazione prima della conferma, il sistema mantiene attiva la password temporanea e l'utente rimane non autenticato.
+  - Errore interno di persistenza: se si verifica un errore durante l'aggiornamento delle credenziali nel database, il sistema annulla l'autenticazione, mantiene la password temporanea precedente e mostra un messaggio di errore informativo.
+- *Inclusioni:*
+  - @uc-inserimento-nuova-password - Inserimento nuova password.
+- *Estensioni:* -
+- *Specializzazioni:* -
 
 // ex UC3
 === Logout <uc-logout>
@@ -341,7 +365,7 @@ Quelli individuati sono:
   + L'utente autenticato inserisce la vecchia password (include @uc-inserimento-vecchia-password).
   + L'utente autenticato inserisce la nuova password (include @uc-inserimento-nuova-password) e invia la richiesta di modifica.
   + Il sistema verifica la validità della sessione, controlla che la vecchia password corrisponda a quella attualmente memorizzata per l'utente e verifica che la nuova password rispetti i criteri di validità previsti.
-  + Il sistema memorizza la nuova password mediante hashing con salt sostituendo la precedente e visualizza un messaggio di conferma dell'avvenuto aggiornamento.
+  + Il sistema memorizza la nuova password criptata sostituendo la precedente e visualizza un messaggio di conferma dell'avvenuto aggiornamento.
 - *Scenari alternativi:*
   - Campi obbligatori mancanti: se uno o più campi richiesti risultano vuoti al momento dell'invio, il sistema evidenzia i campi mancanti, impedisce l'invio e invita l'utente a completarli, tornando al passo 3.
   - Annullamento dell'operazione: se l'utente annulla l'operazione o chiude il modulo prima di confermare, il sistema interrompe la procedura mantenendo invariata la password attuale.
@@ -381,7 +405,7 @@ Quelli individuati sono:
 - *#G("Attore") principale:* Utente autenticato
 - *Attori secondari:* -
 - *Precondizioni:*
-  - @uc-modifica-password è stato avviato.
+  - @uc-modifica-password o @uc-cambio-password-primo-accesso è stato avviato.
   - Il sistema sta visualizzando il modulo di modifica password con il campo dedicato alla nuova password.
 - *Postcondizioni:*
   - La nuova password e la relativa conferma di cambio password sono state acquisite dal modulo ed è possibile procedere con l'invio e la validazione finale per @uc-modifica-password.
@@ -1409,9 +1433,6 @@ Quelli individuati sono:
 // NUOVO: da scrivere (vedi la scheda nella bozza AdR 3)
 ==== Tipologia di ripiego <uc-tipologia-ripiego>
 
-// NUOVO: da scrivere (vedi la scheda nella bozza AdR 3). Note: opzionale
-==== Attivazione validazione manuale <uc-attivazione-validazione>
-
 // NUOVO: da scrivere (vedi la scheda nella bozza AdR 3)
 ==== Dimensione massima degli allegati <uc-dimensione-allegati>
 
@@ -1923,46 +1944,123 @@ ex UC49, UC52-UC39, UC64, UC66, UC67, UC69, UC70, UC78, UC79 (commentati in fond
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC71
-// DA MODIFICARE (ex UC71 "Dati incompleti o non validi"): assorbe l'ex UC68 "Articolo non riconosciuto o ambiguo" (commentato in fondo al file); l'invio in validazione manuale passa da @uc-attesa-validazione.
-// DA MODIFICARE: togliere i riferimenti agli ex UC76/UC77 (notifiche e-mail), commentati nel file di progetto.
 === Dati incompleti o non validi <uc-dati-incompleti>
 
 - *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
 - *Attori secondari:* -
 - *Precondizioni:*
   - @uc-invio-richiesta è stato avviato per una richiesta in stato di elaborazione.
-  - Almeno un campo obbligatorio è mancante, un valore non rispetta i vincoli dello schema oppure, per gli ordini d'acquisto, un articolo è privo di codice ufficiale (@uc-dati-incompleti).
+  - Almeno un campo obbligatorio risulta mancante, un valore non rispetta i vincoli del sistema oppure, per gli ordini d'acquisto, almeno un articolo non è associabile in modo univoco a un codice ufficiale del catalogo (nessun codice trovato, più codici candidati con confidenza simile o confidenza inferiore alla soglia configurata in @uc-soglia-confidenza).
 - *Postcondizioni:*
-  - Nessuna azione verso gli applicativi target o di notifica è avviata per la richiesta.
-  - La richiesta è in stato di errore e conserva l'elenco dei campi e dei codici articolo mancanti o non validi, con il motivo di ciascuno.
-  - L'evento è registrato nei log ed è visibile nella dashboard amministrativa.
-- *Trigger:* Durante @uc-invio-richiesta almeno una verifica su campi obbligatori, vincoli di formato o codici articolo ha dato esito negativo.
+  - Nessuna azione verso gli applicativi target (@uc-chiamata-rest) viene eseguata fino all'eventuale approvazione da parte di un operatore (@uc-approvazione).
+  - La richiesta conserva il dettaglio delle anomalie rilevate (campi mancanti o non validi ed eventuali articoli non riconosciuti o ambigui).
+  - La richiesta viene posta in attesa di revisione manuale (@uc-attesa-validazione) e inserita nella coda di validazione (@uc-coda-validazione).
+  - L'evento e le relative motivazioni sono registrati nei log applicativi.
+- *Trigger:* durante la fase di elaborazione di @uc-invio-richiesta, almeno una verifica su campi obbligatori, vincoli di formato o corrispondenza dei codici articolo ha esito negativo.
 - *Scenario principale:*
-  + Il sistema interrompe la pipeline prima dell'esecuzione delle azioni (@uc-chiamata-rest, ex UC76).
-  + Il sistema salva con la richiesta l'elenco dei campi e dei codici articolo mancanti o non validi, con il motivo di ciascuno.
-  + Il sistema imposta la richiesta in errore, conservandone il contenuto originale per l'eventuale consultazione (@uc-dettaglio-richiesta).
-  + Il sistema registra l'evento di errore e la motivazione nei log applicativi.
+  + Il sistema interrompe l'inoltro automatico verso i sistemi gestionali di destinazione (@uc-chiamata-rest).
+  + Il sistema associa alla richiesta il dettaglio delle anomalie rilevate: campi obbligatori mancanti, valori non conformi ai vincoli del sistema ed eventuali articoli non riconosciuti o ambigui (corredati dall'elenco dei codici candidati e dei rispettivi livelli di confidenza, senza assegnare alcun codice ufficiale incerto).
+  + Il sistema attiva @uc-attesa-validazione, impostando lo stato della richiesta su "Da validare" e inserendola nella coda di validazione manuale (@uc-coda-validazione).
+  + Il sistema registra l'evento e le relative motivazioni nei log applicativi.
 - *Scenari alternativi:*
-  - Validazione manuale attiva: al passo 3 il sistema non imposta la richiesta in errore; prosegue al passo 4 e restituisce il controllo a @uc-invio-richiesta, che mette la richiesta in coda "da validare". L'operatore potrà correggere i dati mancanti o errati (@uc-modifica-dati-estratti).
-  - Invio risposta automatica di errore al mittente: se la funzionalità opzionale è abilitata e la richiesta non è stata messa in coda "da validare", dopo il passo 4 il sistema attiva @uc-risposta-errore sullo stesso canale di arrivo.
-  - Errore tecnico durante il salvataggio dello stato o del log: il sistema emette un errore critico nel sistema di diagnostica, lo registra all'interno dei file di log e non inoltra la richiesta agli applicativi target.
+  - *Errore tecnico durante il salvataggio dello stato o del log:* se si verifica un errore interno durante il salvataggio su #G("database") o la scrittura del log, il sistema emette un errore critico sul canale diagnostico interno e impedisce qualsiasi inoltro parziale verso il sistema target esterno.
+- *Inclusioni:* -
+- *Estensioni:*
+  - @uc-risposta-automatica - Invio risposta automatica al mittente.
+  - @uc-attesa-validazione - Richiesta in attesa di validazione manuale.
+- *Specializzazioni:* -
+
+// requisito opzionale
+=== Invio risposta automatica al mittente <uc-risposta-automatica>
+- *#G("Attore") principale:* Mittente censito
+- *Attori secondari:* Canale e-mail, Canale WhatsApp
+- *Precondizioni:*
+  - Una richiesta proveniente da un mittente censito è stata acquisita dal sistema (@uc-invio-richiesta).
+  - Le risposte automatiche risultano abilitate nel #G("tenant") aziendale per la tipologia del canale di provenienza della richiesta (@uc-abilitazione-risposte).
+- *Postcondizioni:*
+  - Il mittente censito riceve sullo stesso canale di provenienza il messaggio automatico generato dal #G("template") configurato (@uc-template-risposta).
+  - L'esito dell'invio della risposta automatica viene registrato nei log applicativi.
+- *Trigger:* il flusso di @uc-invio-richiesta richiede l'invio di un riscontro automatico al mittente.
+- *Scenario principale:*
+  + Il sistema verifica che per il #G("tenant") aziendale e per la tipologia del canale di provenienza (canale e-mail o canale WhatsApp) l'invio delle risposte automatiche sia attivo.
+  + Il sistema seleziona il template configurato corrispondente all'esito dell'elaborazione della richiesta.
+  + Il sistema compone il messaggio di risposta e lo inoltra al mittente censito attraverso lo stesso canale utilizzato dal mittente per l'invio della richiesta.
+  + Il canale esterno conferma la presa in carico del messaggio.
+  + Il sistema registra nei log applicativi l'avvenuto invio della risposta automatica.
+- *Scenari alternativi:*
+  - Invio non riuscito: se il canale esterno non è raggiungibile o restituisce un errore durante l'inoltro del messaggio di risposta, il sistema registra l'errore nei log applicativi senza effettuare nuovi tentativi e senza compromettere lo stato della richiesta principale.
+  - Risposte automatiche disabilitate: se per la tipologia di canale del tenant aziendale il servizio di risposta automatica risulta disattivato, il sistema non invia alcun messaggio e prosegue il flusso principale.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:*
+  - @uc-conferma-ricezione - Conferma di ricezione.
+  - @uc-risposta-errore - Risposta di errore.
+
+==== Conferma di ricezione <uc-conferma-ricezione>
+
+- *#G("Attore") principale:* Mittente censito
+- *Attori secondari:* Canale e-mail, Canale WhatsApp
+- *Precondizioni:*
+  - La richiesta inviata dal mittente censito ha completato con successo l'elaborazione e la validazione automatica in @uc-invio-richiesta (con livello di confidenza adeguato).
+  - Le risposte automatiche sono abilitate nel #G("tenant") aziendale per la tipologia del canale di provenienza della richiesta (@uc-abilitazione-risposte).
+- *Postcondizioni:*
+  - Il mittente censito riceve sullo stesso canale di provenienza della richiesta il messaggio di conferma di avvenuta elaborazione con successo.
+  - L'invio della conferma di ricezione è registrato nei log applicativi.
+- *Trigger:* la richiesta completa con successo la fase di elaborazione in @uc-invio-richiesta.
+- *Scenario principale:*
+  + Il sistema recupera il #G("template") di successo configurato per il canale di provenienza (@uc-template-risposta).
+  + Il sistema invia il messaggio di conferma al mittente censito tramite il canale di comunicazione iniziale della richiesta (Canale e-mail o Canale WhatsApp).
+  + Il sistema registra l'esito positivo dell'invio nei log applicativi.
+- *Scenari alternativi:*
+  - Invio non riuscito: se l'inoltro verso il canale esterno fallisce, il sistema registra l'anomalia nei log applicativi senza effettuare ulteriori tentativi di reinoltro.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== Risposta di errore <uc-risposta-errore>
+
+- *#G("Attore") principale:* Mittente censito
+- *Attori secondari:* Canale e-mail, Canale WhatsApp
+- *Precondizioni:*
+  - L'elaborazione della richiesta inviata dal mittente censito è terminata in errore (e.g. @uc-trascrizione-ko, @uc-tipologia-ko o @uc-dati-incompleti) e la richiesta non è stata posta in attesa di validazione manuale (@uc-attesa-validazione).
+  - Le risposte automatiche sono abilitate nel #G("tenant") aziendale per la tipologia del canale di provenienza della richiesta (@uc-abilitazione-risposte).
+- *Postcondizioni:*
+  - Il mittente censito riceve sullo stesso canale di provenienza il messaggio automatico di segnalazione errore generato dal #G("template") configurato (@uc-template-risposta).
+  - L'invio della risposta di errore è registrato nei log applicativi.
+- *Trigger:* una fase dell'elaborazione della richiesta termina con uno stato di errore e richiede la notifica automatica al mittente.
+- *Scenario principale:*
+  + Il sistema recupera il #G("template") di fallimento configurato per il canale di provenienza (@uc-template-risposta).
+  + Il sistema invia il messaggio automatico di errore al mittente censito tramite il canale di comunicazione iniziale della richiesta (canale e-mail o WhatsApp).
+  + Il sistema registra l'avvenuto invio della risposta di errore nei log applicativi.
+- *Scenari alternativi:*
+  - Invio non riuscito: se l'inoltro verso il canale esterno fallisce, il sistema registra l'errore nei log applicativi senza effettuare ulteriori tentativi di reinoltro.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== Richiesta in attesa di validazione manuale <uc-attesa-validazione>
+
+- *#G("Attore") principale:* Mittente censito
+- *Attori secondari:* -
+- *Precondizioni:*
+  - Una richiesta proveniente da un mittente censito è stata acquisita ed elaborata dalla pipeline (@uc-invio-richiesta).
+  - L'elaborazione automatica ha restituito un grado di confidenza inferiore alla soglia configurata (@uc-soglia-confidenza) oppure ha rilevato dati incompleti o non determinabili (@uc-dati-incompleti, @uc-tipologia-ko).
+- *Postcondizioni:*
+  - Lo stato della richiesta viene impostato su "Da validare" e la richiesta è inserita nella coda di revisione manuale (@uc-coda-validazione).
+  - Nessuna azione automatica verso i sistemi gestionali di destinazione viene eseguita fino all'eventuale approvazione da parte di un operatore (@uc-approvazione).
+  - L'inserimento della richiesta nella lista delle richieste in validazione manuale viene registrato nei log applicativi.
+- *Trigger:* il flusso di @uc-invio-richiesta rileva la necessità di intervento manuale per bassa confidenza dell'elaborazione eseguita.
+- *Scenario principale:*
+  + Il sistema sospende l'inoltro automatico della richiesta verso i sistemi target esterni.
+  + Il sistema imposta lo stato della richiesta su "Da validare" e la inserisce nella coda di validazione manuale del tenant aziendale (@uc-coda-validazione).
+  + Il sistema registra l'aggiunta della richiesta alla coda di validazione manuale nei log applicativi.
+- *Scenari alternativi:*
+  - *Invio risposta automatica di attesa validazione al mittente:* se l'invio di risposte automatiche è abilitato per la tipologia del canale di provenienza (@uc-abilitazione-risposte), il sistema attiva @uc-risposta-automatica utilizzando il #G("template") configurato per l'attesa di validazione (@uc-template-risposta).
+  - *Errore interno di persistenza:* se si verifica un errore durante l'aggiornamento dello stato della richiesta o la scrittura del log nel #G("database"), il sistema emette un errore critico sul canale diagnostico interno e impedisce qualsiasi inoltro parziale ai sistemi target esterni.
 - *Inclusioni:* -
 - *Estensioni:*
   - @uc-risposta-automatica - Invio risposta automatica al mittente.
 - *Specializzazioni:* -
-
-// NUOVO: da scrivere (vedi la scheda nella bozza AdR 3). Note: opzionale; estende @uc-invio-richiesta
-=== Invio risposta automatica al mittente <uc-risposta-automatica>
-
-// NUOVO: da scrivere (vedi la scheda nella bozza AdR 3)
-==== Conferma di ricezione <uc-conferma-ricezione>
-
-// NUOVO: da scrivere (vedi la scheda nella bozza AdR 3)
-==== Risposta di errore <uc-risposta-errore>
-
-// NUOVO: da scrivere (vedi la scheda nella bozza AdR 3). Note: opzionale; estende @uc-invio-richiesta
-=== Richiesta in attesa di validazione manuale <uc-attesa-validazione>
 
 == Visualizzazione e gestione dei dati
 // ex UC80
@@ -2939,30 +3037,6 @@ Testo e numerazione del file di progetto attuale (analisi-dei-requisiti.typ), co
   - UC79 - Registrazione evento nei log.
 - *Estensioni:*
   - UC68 - Articolo non riconosciuto o ambiguo.
-- *Specializzazioni:* -
-
-// ex UC68: assorbito da Dati incompleti o non validi
-=== UC68 - Articolo non riconosciuto o ambiguo
-- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
-- *Attori secondari:* -
-- *Precondizioni:*
-  - UC67 è stato avviato per una richiesta in stato di elaborazione.
-  - Per almeno un articolo il sistema non ha trovato alcun codice nel catalogo, ne ha trovati più di uno con confidenza simile
-  oppure la confidenza è sotto la soglia configurata.
-- *Postcondizioni:*
-  - L'articolo non riconosciuto o ambiguo è marcato come tale, con l'elenco degli eventuali codici candidati e i livelli di confidenza associati.
-  - Nessun codice articolo viene assegnato: la richiesta non può arrivare al sistema gestionale con un codice incerto; viene prevista in questo caso la possibilità di validazione manuale da parte dell'operatore.
-  - L'anomalia è registrata nei log (UC79).
-- *Trigger:* Durante UC67 il sistema rileva che per uno o più articoli non è possibile determinare una corrispondenza con dei codici articoli validi.
-- *Scenario principale:*
-  + Il sistema individua l'articolo non riconosciuto (nessun codice candidato) o ambiguo (più codici con confidenza simile) e lo marca come tale.
-  + Il sistema salva l'articolo con l'elenco dei codici candidati e i livelli di confidenza associati, senza assegnare alcun codice articolo ufficiale.
-  + Il sistema registra nei log l'anomalia (UC79) e restituisce il controllo a UC67 che prosegue con i restanti articoli.
-- *Scenari alternativi:*
-  - Validazione manuale attiva: la richiesta sarà messa in coda "da validare" da UC70 e l'operatore vedrà i candidati per scegliere il codice (UC93).
-- *Inclusioni:*
-  - UC79 - Registrazione evento nei log.
-- *Estensioni:* -
 - *Specializzazioni:* -
 
 // ex UC69: diventa un passo dello scenario di Invio richiesta
