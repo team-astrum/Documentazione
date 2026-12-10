@@ -8,7 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
-    (ver: "0.19.3", data: "2026-12-10", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"", desc: "Correzioni suggerite da verificatore di UC76-UC81."),
+    (ver: "0.19.3", data: "2026-12-10", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzioni suggerite da verificatore di UC76-UC81."),
     (ver: "0.19.2", data: "2026-12-10", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC40.2."),
     (ver: "0.19.1", data: "2026-12-09", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC85-UC90."),
     (ver: "0.19.0", data: "2026-12-09", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura casi d'uso da UC102 a UC104."),
@@ -1886,7 +1886,7 @@ Quelli individuati sono:
   - UC75 - Ritentativo automatico dell'azione.
 - *Specializzazioni:* - 
 */
-=== UC78 - Salvataggio di richiesta e payload
+=== UC78 - Salvataggio della richiesta
 - *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
 - *Attori secondari:* -
 - *Precondizioni:*
@@ -1895,12 +1895,11 @@ Quelli individuati sono:
   - Il #G("Database") di persistenza è attivo e raggiungibile.
 - *Postcondizioni:*
   - I dati della richiesta sono salvati in modo persistente nel database, mantenendo l'isolamento logico nel tenant aziendale.
-  - Nessuna credenziale o #G("token") di autenticazione viene memorizzato in chiaro.
 - *Trigger:* Il flusso di un caso d'uso della pipeline di elaborazione o di esecuzione delle azioni che richiede la persistenza della richiesta raggiunge il passo di salvataggio.
 - *Scenario principale:*
   + Il sistema acquisisce dal caso d'uso chiamante i dati della richiesta unitamente ai relativi metadati.
   + Il sistema analizza la richiesta rimuovendo o mascherando eventuali credenziali, chiavi o token di autenticazione affinché non vengano salvati in chiaro.
-  + Il sistema salva o aggiorna nel database il record della richiesta garantendo l'isolamento dei dati per tenant, nominando la richiesta con l'identificativo univoco e una descrizione sintetica della tipologia di richiesta per facilitare la ricerca e la gestione (UC80-UC83).
+  + Il sistema salva o aggiorna nel database il record della richiesta garantendo l'isolamento dei dati nel tenant, nominando la richiesta con l'identificativo univoco e una descrizione sintetica della tipologia di richiesta per facilitare la ricerca e la gestione (UC80-UC83).
   + Il sistema conferma l'avvenuta persistenza e restituisce il controllo al caso d'uso chiamante.
 - *Scenari alternativi:*
   - Errore tecnico di persistenza nel database: se al passo 3 si verifica un errore di connessione, timeout o violazione di integrità durante il salvataggio nel database, il sistema annulla la transazione parziale, 
@@ -1937,7 +1936,7 @@ Quelli individuati sono:
 - *Precondizioni:*
   - L'utente è autenticato nel sistema con una #G("sessione") attiva e dispone dei permessi relativi al proprio ruolo all'interno del #G("tenant") aziendale.
 - *Postcondizioni:*
-  - Il sistema mostra all'utente l'elenco cronologico delle richieste acquisite ed elaborate (o in corso di elaborazione) appartenenti al tenant aziendale, comprensivo dei metadati principali per ciascuna richiesta.
+  - Il sistema mostra all'utente l'elenco cronologico delle richieste acquisite, elaborate o in corso di elaborazione appartenenti al tenant aziendale, comprensivo dei metadati principali per ciascuna richiesta.
   - Lo stato dei dati nel sistema rimane invariato (operazione di sola lettura).
 - *Trigger:* L'utente seleziona la sezione dedicata all'elenco delle richieste dal menu dell'interfaccia web-based AIRA.
 - *Scenario principale:*
