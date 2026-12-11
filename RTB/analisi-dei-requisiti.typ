@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.22.1", data: "2026-12-11", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzioni minori."),
     (ver: "0.22.0", data: "2026-12-10", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Stesura e modifica di UC9, UC9.4, UC46-UC46.3, UC49, UC51."),
     (ver: "0.21.0", data: "2026-12-10", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso UC3, UC60, UC60.1, UC60.2, UC61 e riscrittura UC59."),
     (ver: "0.20.0", data: "2026-12-10", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Ristrutturazione numerazione dei casi d'uso."),
@@ -763,8 +764,7 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC14
-// DA MODIFICARE (ex UC14 "Eliminazione del canale di comunicazione "): aggiungere l'inclusione del sotto-caso "Conferma eliminazione".
+
 === Eliminazione del canale di comunicazione  <uc-eliminazione-canale>
 
 - *#G("Attore") principale:* Amministratore aziendale
@@ -784,9 +784,6 @@ Quelli individuati sono:
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
-
-// NUOVO: da scrivere (vedi la scheda nella bozza AdR 3). Note: incluso da @uc-eliminazione-canale
-==== Conferma eliminazione canale <uc-conferma-eliminazione-canale>
 
 // ex UC15
 // DA MODIFICARE (ex UC15 "Connessione al canale di comunicazione "): riscrivere come test avviato dall'Amministratore aziendale dal dettaglio del canale o durante @uc-attivazione-canale (vedi scheda nella bozza).
@@ -1431,9 +1428,6 @@ Quelli individuati sono:
 ==== Soglia di confidenza <uc-soglia-confidenza>
 
 // NUOVO: da scrivere (vedi la scheda nella bozza AdR 3)
-==== Tipologia di ripiego <uc-tipologia-ripiego>
-
-// NUOVO: da scrivere (vedi la scheda nella bozza AdR 3)
 ==== Dimensione massima degli allegati <uc-dimensione-allegati>
 
 // NUOVO: da scrivere (vedi la scheda nella bozza AdR 3). Note: estende @uc-modifica-parametri
@@ -1903,7 +1897,7 @@ ex UC49, UC52-UC39, UC64, UC66, UC67, UC69, UC70, UC78, UC79 (commentati in fond
   - Il servizio #G("LLM (Large Language Model)") ha completato l'analisi senza errori tecnici di comunicazione, ma non è riuscito a ricondurre il contenuto ad alcuna delle tipologie previste (o ha prodotto una classificazione ambigua/non valida) oppure restituisce una classificazione con livello di confidenza inferiore alla soglia minima accettabile (qualora configurata).
 - *Postcondizioni:*
   - La richiesta non viene inoltrata automaticamente verso alcun applicativo target con una tipologia incerta o errata.
-  - Lo stato della richiesta è registrato in stato di errore (marcata come tipologia non elaborata per tipologia non determinabile), conservando il contenuto originale protetto per eventuale consultazione (@uc-dettaglio-richiesta) ("ticket di assistenza" come opzione di default se abilitata dall'amministratore aziendale).
+  - Lo stato della richiesta è registrato in stato di errore (marcata come tipologia non elaborata per tipologia non determinabile), conservando il contenuto originale protetto per eventuale consultazione (@uc-dettaglio-richiesta).
   - L'evento e la motivazione sono registrati nei log di sistema e resi visibili nella dashboard amministrativa.
 - *Trigger:* Durante @uc-invio-richiesta il sistema rileva che la classificazione restituita dal servizio LLM non individua alcuna tipologia valida tra quelle configurate oppure restituisce una classificazione con livello di confidenza inferiore alla soglia minima accettabile (qualora configurata).
 - *Scenario principale:*
@@ -1911,7 +1905,6 @@ ex UC49, UC52-UC39, UC64, UC66, UC67, UC69, UC70, UC78, UC79 (commentati in fond
   + Il sistema conserva il riferimento e il contenuto originale della richiesta in forma protetta e ne aggiorna lo stato in errore (non elaborata per tipologia non determinabile).
   + Il sistema registra l'evento nei log applicativi specificando i metadati necessari con motivazione (tipologia non determinabile), rendendolo consultabile dall'amministratore aziendale.
 - *Scenari alternativi:*
-  - Applicazione della tipologia di ripiego su "ticket di assistenza": qualora la configurazione applicativa preveda il ticket di assistenza come tipologia di ripiego per richieste non classificabili, il sistema assegna alla richiesta la tipologia "ticket di assistenza", registra nei log il ricorso alla tipologia di ripiego e prosegue verso @uc-invio-richiesta per verificare la presenza dei dati minimi (passando comunque allo stato di errore solo qualora manchino i dati minimi del ticket).
   - Invio alla coda di validazione manuale: qualora la funzionalità opzionale di validazione umana sia implementata, anziché impostare lo stato in errore, il sistema registra lo stato da validare e accoda la richiesta affinché l'operatore possa assegnare manualmente la tipologia o scartarla.
   - Invio risposta automatica di errore al mittente: qualora la funzionalità opzionale di notifica automatica al mittente sia abilitata e la richiesta non venga recuperata all'interno degli scenari alternativi precedenti, il sistema attiva @uc-risposta-errore sullo stesso canale di arrivo.
   - Errore tecnico durante il salvataggio dello stato o del log: se fallisce la persistenza su database dello stato o la scrittura del log, il sistema emette un errore critico sul canale diagnostico di sistema, garantendo che la richiesta non venga inoltrata a sistemi target.
