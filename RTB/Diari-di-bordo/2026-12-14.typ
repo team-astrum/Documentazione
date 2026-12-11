@@ -18,11 +18,17 @@
 
 *Attività svolte nel periodo di riferimento:*
 
-- Stesura verbale esterno dell'incontro con l'azienda in data 2026-11-27;
+- stesura verbale esterno dell'incontro con l'azienda in data 2026-11-27;
 
-- Invio del verbale esterno all'azienda per l'approvazione;
+- invio del verbale esterno all'azienda e conseguente approvazione;
 
-- Completamento stesura dei casi d'uso nel documento _Analisi dei Requisiti_.
+- stesura verbale interno dell'incontro del 2026-12-11;
+
+- implementazione numerazione automatizzata dei casi d'uso nel documento _Analisi dei Requisiti_;
+
+- continuazione stesura del _Piano di Progetto_ da parte del Responsabile;
+
+- completamento stesura dei casi d'uso nel documento _Analisi dei Requisiti_.
 
 #pagebreak()
 
@@ -30,9 +36,11 @@
 
 *Attività da svolgere nel prossimo periodo:*
 
-- Stesura di tutti i requisiti funzionali, di qualità e di dominio nel documento _Analisi dei Requisiti_.;
+- stesura di tutti i requisiti funzionali, di qualità e di dominio nel documento _Analisi dei Requisiti_;
 
-- Inizio stesura del documento _Piano di Qualifica_.
+- inizio stesura del documento _Piano di Qualifica_;
+
+- incontro con l'azienda in data 2026-12-17 per chiarimento sulla gestione delle API con relativa stesura del verbale esterno.
 
 #pagebreak()
 
@@ -40,9 +48,9 @@
 
 *Difficoltà riscontrate:*\
 
-- revisione di alcuni casi d'uso: circa 20 casi d'uso descrivevano singole fasi interne dell'elaborazione anziché obiettivi di un attore e sono stati rimossi o accorpati in pochi casi d'uso principali, richiedendo la riscrittura dei casi d'uso coinvolti.
+- revisione di alcuni casi d'uso: circa 20 casi d'uso descrivevano singole fasi interne dell'elaborazione anziché obiettivi di un attore e sono stati rimossi o accorpati in pochi casi d'uso principali, richiedendo la riscrittura dei casi d'uso coinvolti;
 
-- riallineamento dell'intero documento dopo la revisione: rinumerazione dei casi d'uso, correzione dei riferimenti incrociati e punti di estensione con i nuovi casi d'uso principali.
+- riallineamento dell'intero documento dopo la revisione: rinumerazione dei casi d'uso, correzione dei riferimenti incrociati e punti di estensione con i nuovi casi d'uso principali;
 
 - ritardo di una settimana per il completamento del documento _Analisi dei Requisiti_.
 
@@ -110,7 +118,7 @@
       task([*PoC*: studio tecnologie],
         (d(12, 7), d(12, 31)), style: barra(poc2))
       task([*PoC*: sviluppo],
-        (from: d(1, 1), to: d(1, 31), style: barra(poc)))
+        (from: d(12, 21), to: d(1, 31), style: barra(poc)))
       task([*Documento PoC*, README, video],
         (d(1, 25), d(2, 6)), style: barra(poc))
     })
