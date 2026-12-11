@@ -9,8 +9,8 @@
   approvazione: " ",
   changelog: (
     (ver: "0.22.1", data: "2026-12-11", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzioni minori."),
-    (ver: "0.22.0", data: "2026-12-10", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Stesura e modifica di UC9, UC9.4, UC46-UC46.3, UC49, UC51."),
-    (ver: "0.21.0", data: "2026-12-10", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso UC3, UC60, UC60.1, UC60.2, UC61 e riscrittura UC59."),
+    (ver: "0.22.0", data: "2026-12-10", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura e modifica di UC9, UC9.4, UC46-UC46.3, UC49, UC51."),
+    (ver: "0.21.0", data: "2026-12-10", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Stesura casi d'uso UC3, UC60, UC60.1, UC60.2, UC61 e riscrittura UC59."),
     (ver: "0.20.0", data: "2026-12-10", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Ristrutturazione numerazione dei casi d'uso."),
     (ver: "0.19.3", data: "2026-12-10", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzioni suggerite da verificatore di UC76-UC81."),
     (ver: "0.19.2", data: "2026-12-10", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC40.2."),
@@ -1804,7 +1804,6 @@ ex UC49, UC52-UC39, UC64, UC66, UC67, UC69, UC70, UC78, UC79 (commentati in fond
 - *Specializzazioni:* -
 
 // ex UC74
-// DA MODIFICARE (ex UC74 "Chiamata API REST non riuscita"): togliere lo scenario e l'estensione sul ritentativo automatico (UC??), che non si fa più.
 === Chiamata API REST non riuscita <uc-chiamata-rest-ko>
 
 - *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
@@ -1823,15 +1822,13 @@ ex UC49, UC52-UC39, UC64, UC66, UC67, UC69, UC70, UC78, UC79 (commentati in fond
   + Il sistema marca l'azione come fallita e salva con la richiesta il payload inviato e i dettagli dell'errore.
   + Il sistema imposta la richiesta in errore, conservandone i dati per l'eventuale consultazione (@uc-dettaglio-richiesta) e blocca l'esecuzione di @uc-chiamata-rest.
 - *Scenari alternativi:*
-  - Errore temporaneo con ritentativo automatico abilitato: se al passo 1 il motivo è temporaneo (e.g. timeout, applicativo target non raggiungibile), il sistema attiva UC?? (Ritentativo automatico dell'azione). Se un ritentativo riesce, @uc-chiamata-rest-ko termina e @uc-chiamata-rest riprende con le eventuali altre azioni o, se concluse, dal passo 6; altrimenti @uc-chiamata-rest-ko prosegue dal passo 2.
   - Errore tecnico durante il salvataggio dell'errore o del log: il sistema emette un errore critico nel sistema di diagnostica, registra il fallimento nei file di log e non considera riuscita l'azione.
 - *Inclusioni:* -
 - *Estensioni:*
-  - UC?? - Ritentativo automatico dell'azione.
 - *Specializzazioni:* -
 
 // ex UC55
-// DA MODIFICARE (ex UC55 "Mittente non riconosciuto"): attore principale "Mittente non censito"; togliere il riconoscimento avanzato (UC??) e la risposta automatica al mittente.
+// DA MODIFICARE (ex UC55 "Mittente non riconosciuto"): attore principale "Mittente non censito".
 === Richiesta da mittente non censito <uc-mittente-non-censito>
 
 - *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
@@ -1850,12 +1847,10 @@ ex UC49, UC52-UC39, UC64, UC66, UC67, UC69, UC70, UC78, UC79 (commentati in fond
   + Il sistema marca la richiesta come bloccata, senza persistere il contenuto del messaggio o gli allegati.
   + Il sistema registra l'evento di blocco nei log applicativi riportandone i soli metadati.
 - *Scenari alternativi:*
-  - Tentativo di riconoscimento avanzato del mittente: se il mittente non è censito in anagrafica e la funzionalità opzionale di riconoscimento avanzato è attiva, il sistema attiva UC?? (Riconoscimento avanzato di mittente non censito).
   - Invio risposta automatica di errore al mittente: solo qualora venga abilitata la funzionalità opzionale di notifica automatica al mittente, il sistema attiva l'estensione @uc-risposta-errore sullo stesso canale di arrivo.
   - Errore tecnico durante la registrazione del log: se il sistema incontra un errore nella scrittura del log, il sistema segnala l'errore interno di logging sulla dashboard amministrativa senza bloccare né elaborare la richiesta.
 - *Inclusioni:* -
 - *Estensioni:*
-  - UC?? - Riconoscimento avanzato di mittente non censito.
   - @uc-risposta-automatica - Invio risposta automatica al mittente.
 - *Specializzazioni:* -
 
