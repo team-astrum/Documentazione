@@ -1,5 +1,5 @@
 /* MODELLO PER DOCUMENTAZIONE DI PROGETTO
-Il seguente modello può essere incorporato nelle presentazioni tramite comando: #import "../../Template/tmp-documentazione.typ": conf, usecase, G
+Il seguente modello può essere incorporato nelle presentazioni tramite comando: #import "../../Template/tmp-documentazione.typ": conf, usecase, G, uc-numbering
 Le variabili vengono istanziate all'inizio di ciascuna presentazione.
 */
 
@@ -60,6 +60,15 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
   )
 }
 
+// Numerazione automatica dei casi d'uso (UCn / UCn.m) nei titoli e nell'indice
+#let uc-num(v) = if v.len() == 3 { "UC" + str(v.at(-1)) } else { "UC" + str(v.at(-2)) + "." + str(v.at(-1)) }
+#let uc-numbering(..n) = uc-num(n.pos()) + " -"
+
+// Numerazione automatica dei requisiti (RF-n-Obb, RNF-n-Des, ...): un contatore per tipo
+#let req-tipi = ("RF", "RNF", "RD", "RV")
+#let req(tipo, rilevanza) = figure(kind: tipo, supplement: none, numbering: "1", caption: rilevanza, [])
+#let req-codice(el) = [#el.kind\-#str(el.counter.at(el.location()).first())\-#el.caption.body]
+
 #let conf(
   titolo: none,
   status: none,   // Valori: In bozza, Approvato
@@ -78,6 +87,19 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
     set text(fill: dark-accent, weight: "bold")
     block(below: 0.5cm, above: 0.5cm, it)
   }
+
+  // Riferimenti ai casi d'uso: solo "UCn" o "UCn.m", senza trattino
+  show ref: it => {
+    let el = it.element
+    if el != none and el.func() == heading and el.supplement == [UC] {
+      link(el.location(), uc-num(counter(heading).at(el.location())))
+    } else if el != none and el.func() == figure and el.kind in req-tipi {
+      link(el.location(), req-codice(el))
+    } else { it }
+  }
+
+  // Codice del requisito nella tabella: "RF-12-Obb" al posto della figura
+  show figure: it => if it.kind in req-tipi { align(start, req-codice(it)) } else { it }
 
   set list(marker: ([•], [◦], [-]))    // Formattazione punti elenco
 
@@ -199,21 +221,24 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
       // Mappatura delle voci
       ..changelog.map(entry => (
         table.cell(
-          breakable: false,
+          stroke: (bottom: none), // Rimuove la linea separatrice sotto
+          inset: (bottom: 4pt),
           align: center + top
-        )[
-          #set par(spacing: 12pt)
-          #text(weight: "bold")[v#entry.ver]
-
-          #text(size: 10pt, fill: txt-gray)[#entry.data]
-        ],
+        )[#text(weight: "bold")[v#entry.ver]],
         table.cell(
-          breakable: false,
+          stroke: (bottom: none),
+          inset: (bottom: 4pt),
           align: left + top
+        )[#entry.desc],
+        
+        table.cell(
+          stroke: (top: none),
+          align: center + bottom
+        )[#text(size: 10pt, fill: txt-gray)[#entry.data]],
+        table.cell(
+          stroke: (top: none),
+          align: left + bottom
         )[
-          #set par(spacing: 12pt)
-          #entry.desc
-
           #text(size: 10pt, fill: txt-gray)[
             #entry.ruolo: #entry.autore
             #if "verificatore" in entry and entry.verificatore != none [
@@ -231,6 +256,13 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
   // Indice
   heading(numbering: none, outlined: false)[Indice]
   set outline.entry(fill: repeat(text(fill: deco-line)[ . ]))
+  // Casi d'uso nell'indice: numero e titolo affiancati, senza colonna allineata
+  show outline.entry: it => {
+    let el = it.element
+    if el.func() == heading and el.supplement == [UC] {
+      it.indented(none, [#it.prefix() #it.inner()])
+    } else { it }
+  }
   outline(title: none, indent: auto)    // Rimozione di titolo preimpostato
   pagebreak()
 
