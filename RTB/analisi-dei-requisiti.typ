@@ -8,7 +8,8 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
-    (ver: "0.24.0", data: "2026-12-12", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Correzzioni suggerite dal verificatore, stesura UC55 e modifiche a UC52, UC53 e UC 57."),
+    (ver: "0.24.1", data: "2026-12-12", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"", desc: "Modifiche a UC12, UC15 e UC17"),
+    (ver: "0.24.0", data: "2026-12-12", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Correzioni suggerite dal verificatore, stesura UC55 e modifiche a UC52, UC53 e UC57."),
     (ver: "0.23.0", data: "2026-12-12", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso UC40, UC41, UC41.1, UC41.2 e UC42."),
     (ver: "0.22.1", data: "2026-12-11", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzioni minori."),
     (ver: "0.22.0", data: "2026-12-10", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura e modifica di UC9, UC9.4, UC46-UC46.3, UC49, UC51."),
@@ -742,10 +743,13 @@ Quelli individuati sono:
 - *Scenario principale:* 
    + L'amministratore aziendale individua un canale disattivo nella lista dei canali configurati nell'applicativo.
    + L'amministratore aziendale seleziona l'opzione di attivazione del canale.
-   + L'applicativo verifica la validità della configurazione e aggiorna lo stato del canale ad "attivo".
+   + L'applicativo verifica la validità della configurazione con esito positivo.
+   + L'applicativo esegue il test di connessione al canale con esito positivo.
+   + L'applicativo imposta lo stato su "attivo" e avvia la ricezione di nuove richieste da quel canale.
 - *Scenari alternativi:* 
    - Configurazione incompleta: se il canale non possiede tutti i parametri validi, l'applicativo impedisce l'attivazione e mostra un errore.
-- *Inclusioni:* -
+   - Connessione non riuscita: se il test di connessione fallisce, l'applicativo impedisce l'attivazione e mostra un errore.
+- *Inclusioni:* @uc-test-connessione
 - *Specializzazioni:* -
 - *Estensioni:* @uc-config-canale-ko
 
@@ -799,14 +803,14 @@ Quelli individuati sono:
   - l'amministratore aziendale è autenticato nell'interfaccia web-based ed ha inserito i parametri di configurazione del canale.
 - *Postcondizioni:* 
   - l'amministratore aziendale riceve riscontro immediato sull'esito della connettività verso il servizio esterno.
-- *Trigger:* l'amministratore aziendale imposta "attivo" il canale e viene avviata la connessione.
+- *Trigger:* l'amministratore aziendale imposta come "attivo" il canale o avvia il test di connessione.
 - *Scenario principale:* 
-   + L'amministratore aziendale attiva un canale di comunicazione configurato nell'applicativo.
+   + L'amministratore aziendale attiva un canale di comunicazione configurato nell'applicativo o avvia il test di connessione.
    + L'applicativo tenta la connessione al canale selezionato attraverso i parametri configurati.
    + La connessione ha esito positivo e l'applicativo mostra un messaggio di successo.
 - *Scenari alternativi:* 
    - Parametri non validi: se i parametri inseriti nella configurazione del canale non sono corretti, la connessione viene rifiutata.
-   - Connessione non riuscita: se il servizio esterno non è raggiungibile o rifiuta i parametri inseriti, la connessione non viene stabilita.
+   - Connessione non riuscita: se il servizio esterno non è raggiungibile, la connessione non viene stabilita.
 - *Inclusioni:* -
 - *Specializzazioni:* -
 - *Estensioni:* @uc-connessione-ko, @uc-config-canale-ko
@@ -833,7 +837,7 @@ Quelli individuati sono:
 // DA MODIFICARE (ex UC17 "Configurazione del canale di comunicazione non valida"): l'attore principale diventa "Amministratore aziendale".
 === Configurazione del canale di comunicazione non valida <uc-config-canale-ko>
 
-- *#G("Attore") principale:* Amministratore 
+- *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:* 
   - tentativo di salvataggio di una configurazione di canale con dati mancanti o errati.
