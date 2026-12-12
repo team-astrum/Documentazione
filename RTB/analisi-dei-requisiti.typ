@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.23.0", data: "2026-12-12", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso UC40, UC41, UC41.1, UC41.2 e UC42."),
     (ver: "0.22.1", data: "2026-12-11", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzioni minori."),
     (ver: "0.22.0", data: "2026-12-10", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Stesura e modifica di UC9, UC9.4, UC46-UC46.3, UC49, UC51."),
     (ver: "0.21.0", data: "2026-12-10", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Stesura casi d'uso UC3, UC60, UC60.1, UC60.2, UC61 e riscrittura UC59."),
@@ -1418,20 +1419,119 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 == Parametri e risposte automatiche
-// NUOVO: da scrivere (vedi la scheda nella bozza AdR 3)
+
 === Visualizzazione parametri di elaborazione <uc-visualizzazione-parametri>
 
-// NUOVO: da scrivere (vedi la scheda nella bozza AdR 3). Note: include i quattro sotto-casi seguenti; estensione @uc-parametro-ko
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'amministratore è autenticato nell'interfaccia amministrativa.
+- *Postcondizioni:*
+  - L'amministratore visualizza i valori correnti dei parametri di elaborazione del proprio #G("tenant"): soglia di confidenza e dimensione massima degli allegati.
+  - Lo stato dei dati e delle configurazioni nel sistema rimane invariato (operazione di sola lettura).
+- *Trigger:* l'amministratore seleziona la sezione dedicata ai parametri di elaborazione dal menu dell'interfaccia amministrativa.
+- *Scenario principale:*
+  + Il sistema recupera i parametri di elaborazione configurati per il #G("tenant").
+  + Il sistema visualizza la soglia di confidenza e la dimensione massima degli allegati (in MB), indicando per ciascun parametro l'intervallo di valori ammesso.
+  + Il sistema rende disponibile il comando per la modifica dei parametri (@uc-modifica-parametri).
+- *Scenari alternativi:*
+  - Parametri mai modificati: se l'amministratore non ha ancora personalizzato i parametri del #G("tenant"), il sistema visualizza i valori predefiniti, segnalandoli come tali.
+  - Errore nel recupero dei parametri: se si verifica un errore interno durante la lettura della configurazione, il sistema mostra un messaggio informativo e registra l'evento nei log.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
 === Modifica parametri di elaborazione <uc-modifica-parametri>
 
-// NUOVO: da scrivere (vedi la scheda nella bozza AdR 3)
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - L'amministratore è autenticato nell'interfaccia amministrativa.
+  - L'amministratore sta visualizzando i parametri di elaborazione del #G("tenant") (@uc-visualizzazione-parametri).
+- *Postcondizioni:*
+  - I parametri di elaborazione del #G("tenant") (soglia di confidenza e/o dimensione massima degli allegati) sono aggiornati e si applicano alle sole richieste ricevute dopo il salvataggio.
+  - L'operazione viene registrata nei log.
+- *Trigger:* l'amministratore seleziona il comando di modifica dalla vista dei parametri di elaborazione (@uc-visualizzazione-parametri).
+- *Scenario principale:*
+  + L'amministratore attiva la modalità di modifica dei parametri di elaborazione.
+  + Il sistema presenta il modulo precompilato con i valori attualmente configurati.
+  + L'amministratore imposta la soglia di confidenza (include @uc-soglia-confidenza).
+  + L'amministratore imposta la dimensione massima degli allegati (include @uc-dimensione-allegati) e conferma il salvataggio.
+  + Il sistema verifica che ciascun valore sia presente e compreso nell'intervallo ammesso.
+  + Il sistema salva i nuovi parametri, che vengono applicati alle richieste ricevute dopo il salvataggio, e registra l'operazione nei log.
+- *Scenari alternativi:*
+  - Annullamento dell'operazione: se l'amministratore annulla prima di confermare, il sistema mantiene invariati i parametri.
+  - Parametro non valido: se uno o più valori sono mancanti, non numerici o fuori dall'intervallo ammesso, il sistema impedisce il salvataggio e attiva @uc-parametro-ko.
+  - Richieste già in elaborazione: le richieste ricevute prima del salvataggio completano l'elaborazione con i parametri in vigore al momento della loro ricezione.
+  - Errore durante il salvataggio: se si verifica un errore interno durante il salvataggio, il sistema mantiene i parametri precedenti, mostra un messaggio informativo e registra l'evento nei log.
+- *Inclusioni:*
+  - @uc-soglia-confidenza - Soglia di confidenza.
+  - @uc-dimensione-allegati - Dimensione massima degli allegati.
+- *Estensioni:*
+  - @uc-parametro-ko - Parametro di elaborazione non valido.
+- *Specializzazioni:* -
+
 ==== Soglia di confidenza <uc-soglia-confidenza>
 
-// NUOVO: da scrivere (vedi la scheda nella bozza AdR 3)
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - @uc-modifica-parametri è stato avviato.
+  - Il sistema mostra il modulo dei parametri di elaborazione con il campo dedicato alla soglia di confidenza.
+- *Postcondizioni:*
+  - La soglia di confidenza (specificata dall'amministratore oppure mantenuta sul valore corrente) è stata acquisita dal modulo ed è pronta per la verifica e il salvataggio in @uc-modifica-parametri.
+- *Trigger:* il flusso di @uc-modifica-parametri raggiunge il passo 3 e richiede l'indicazione della soglia di confidenza.
+- *Scenario principale:*
+  + Il sistema presenta il campo relativo alla soglia di confidenza, preimpostato sul valore corrente, indicando l'intervallo ammesso.
+  + L'amministratore inserisce o modifica il livello minimo di confidenza sotto il quale l'esito dell'elaborazione automatica del Servizio #G("LLM (Large Language Model)") non viene considerato affidabile.
+  + Il sistema acquisisce il valore indicato dall'amministratore.
+- *Scenari alternativi:*
+  - Conferma del valore corrente: se l'amministratore lascia invariato il valore proposto, il sistema mantiene la soglia attualmente configurata.
+  - Valore non valido: se il campo è vuoto, non numerico o fuori dall'intervallo ammesso, l'anomalia viene segnalata in fase di verifica in @uc-modifica-parametri (attivando @uc-parametro-ko).
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
 ==== Dimensione massima degli allegati <uc-dimensione-allegati>
 
-// NUOVO: da scrivere (vedi la scheda nella bozza AdR 3). Note: estende @uc-modifica-parametri
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - @uc-modifica-parametri è stato avviato.
+  - Il sistema mostra il modulo dei parametri di elaborazione con il campo dedicato alla dimensione massima degli allegati.
+- *Postcondizioni:*
+  - La dimensione massima degli allegati (specificata dall'amministratore oppure mantenuta sul valore corrente) è stata acquisita dal modulo ed è pronta per la verifica e il salvataggio in @uc-modifica-parametri.
+- *Trigger:* il flusso di @uc-modifica-parametri raggiunge il passo 4 e richiede l'indicazione della dimensione massima degli allegati.
+- *Scenario principale:*
+  + Il sistema presenta il campo relativo alla dimensione massima degli allegati, espressa in MB e preimpostata sul valore corrente, indicando i limiti minimo e massimo consentiti.
+  + L'amministratore inserisce o modifica la dimensione oltre la quale un allegato ricevuto non viene elaborato (@uc-allegato-ko).
+  + Il sistema acquisisce il valore indicato dall'amministratore.
+- *Scenari alternativi:*
+  - Conferma del valore corrente: se l'amministratore lascia invariato il valore proposto, il sistema mantiene la dimensione massima attualmente configurata.
+  - Valore non valido: se il campo è vuoto, non numerico o fuori dai limiti minimo e massimo consentiti, l'anomalia viene segnalata in fase di verifica in @uc-modifica-parametri (attivando @uc-parametro-ko).
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
 === Parametro di elaborazione non valido <uc-parametro-ko>
+
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* -
+- *Precondizioni:*
+  - @uc-modifica-parametri è stato avviato.
+  - Uno o più parametri di elaborazione inseriti sono mancanti, non numerici o fuori dall'intervallo ammesso.
+- *Postcondizioni:*
+  - L'operazione di modifica non viene eseguita e i parametri di elaborazione del #G("tenant") restano invariati.
+  - L'amministratore visualizza il dettaglio dei parametri non validi e dell'intervallo ammesso per ciascuno.
+- *Trigger:* la verifica dei parametri di elaborazione, eseguita in @uc-modifica-parametri, ha esito negativo.
+- *Scenario principale:*
+  + Il sistema interrompe l'operazione avviata in @uc-modifica-parametri senza salvare alcuna modifica.
+  + Il sistema mostra un messaggio di errore che evidenzia i campi non validi e l'intervallo di valori ammesso per ciascuno.
+  + Il sistema mantiene i valori inseriti nel modulo, consentendo all'amministratore di correggerli e riprovare.
+- *Scenari alternativi:* -
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
 
 // ex UC96
 === Visualizzazione impostazioni risposte automatiche per canale <uc-impostazioni-risposte>
