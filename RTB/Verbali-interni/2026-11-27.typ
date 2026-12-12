@@ -48,13 +48,13 @@ Il primo punto all'o.d.g. viene chiuso con la seguente suddivisione dei ruoli pe
 
 = Rendicontazione delle ore lavorate
 Come da documento di Piano di Progetto, durante lo sprint S2 (2026-11-16 - 2026-11-27) i membri del gruppo hanno lavorato le seguenti ore:
-- *Corrado Bacco* (analista): 12 ore;
-- *Gianluca Bacco* (responsabile): 3 ore;
-- *Gianluca Brotto* (analista): 15 ore;
-- *Matteo De Col* (verificatore): 6 ore;
-- *Filippo De Guio* (verificatore): 4 ore;
-- *Samuele Gobbi* (amministratore): 5 ore;
-- *Thomas Morettin* (analista): 14 ore.
+- *Corrado Bacco* (analista): 8 ore;
+- *Gianluca Bacco* (responsabile): 1 ora;
+- *Gianluca Brotto* (analista): 9 ore;
+- *Matteo De Col* (verificatore): 3 ore;
+- *Filippo De Guio* (verificatore): 3 ore;
+- *Samuele Gobbi* (amministratore): 4 ore;
+- *Thomas Morettin* (analista): 8 ore.
 
 = Redazione collettiva del Diario di Bordo
 Alla luce dell'avanzamento lavorativo del team, dalla data 2026-11-16 al 2026-11-27, la rendicontazione consta dei seguenti punti:
