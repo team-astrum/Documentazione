@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.24.2", data: "2026-12-13", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"", desc: "Correzione UC60"),
     (ver: "0.24.2", data: "2026-12-13", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"", desc: "Correzione UC12 e modifiche a UC54, UC60 e UC64 (e sottocasi)."),
     (ver: "0.24.1", data: "2026-12-12", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"", desc: "Modifiche a UC12, UC15 e UC17"),
     (ver: "0.24.0", data: "2026-12-12", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Correzioni suggerite dal verificatore, stesura UC55 e modifiche a UC52, UC53 e UC57."),
@@ -2065,13 +2066,13 @@ Quelli individuati sono:
   - Una richiesta proveniente da un mittente censito è stata acquisita dal sistema (@uc-invio-richiesta).
   - Le risposte automatiche risultano abilitate nel #G("tenant") aziendale per la tipologia del canale di provenienza della richiesta (@uc-abilitazione-risposte).
 - *Postcondizioni:*
-  - I destinatari ricevono il messaggio automatico generato dal #G("template") configurato (@uc-template-risposta).
+  - Il mittente riceve il messaggio automatico generato dal #G("template") configurato (@uc-template-risposta).
   - L'esito dell'invio della risposta automatica viene registrato nei log applicativi.
-- *Trigger:* il flusso di @uc-invio-richiesta richiede l'invio di un riscontro automatico ai destinatari.
+- *Trigger:* il flusso di @uc-invio-richiesta richiede l'invio di un riscontro automatico al mittente.
 - *Scenario principale:*
   + Il sistema verifica che per il #G("tenant") aziendale e per la tipologia del canale di provenienza (canale e-mail o canale WhatsApp) l'invio delle risposte automatiche sia attivo.
   + Il sistema seleziona il template configurato corrispondente all'esito dell'elaborazione della richiesta.
-  + Il sistema compone il messaggio di risposta e lo inoltra ai destinatari.
+  + Il sistema compone il messaggio di risposta e lo inoltra al mittente.
   + Il canale esterno conferma la presa in carico del messaggio.
   + Il sistema registra nei log applicativi l'avvenuto invio della risposta automatica.
 - *Scenari alternativi:*
