@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.24.2", data: "2026-12-13", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"", desc: "Correzione UC12 e modifiche a UC54, UC60 e UC64 (e sottocasi)."),
     (ver: "0.24.1", data: "2026-12-12", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"", desc: "Modifiche a UC12, UC15 e UC17"),
     (ver: "0.24.0", data: "2026-12-12", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Correzioni suggerite dal verificatore, stesura UC55 e modifiche a UC52, UC53 e UC57."),
     (ver: "0.23.0", data: "2026-12-12", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Stesura casi d'uso UC40, UC41, UC41.1, UC41.2 e UC42."),
@@ -747,8 +748,8 @@ Quelli individuati sono:
    + L'applicativo esegue il test di connessione al canale con esito positivo.
    + L'applicativo imposta lo stato su "attivo" e avvia la ricezione di nuove richieste da quel canale.
 - *Scenari alternativi:* 
-   - Configurazione incompleta: se il canale non possiede tutti i parametri validi, l'applicativo impedisce l'attivazione e mostra un errore.
-   - Connessione non riuscita: se il test di connessione fallisce, l'applicativo impedisce l'attivazione e mostra un errore.
+   - Configurazione incompleta: se il canale non possiede tutti i parametri validi, il canale rimane disattivo e mostra un errore.
+   - Connessione non riuscita: se il test di connessione fallisce, il canale rimane disattivo e mostra un errore.
 - *Inclusioni:* @uc-test-connessione
 - *Specializzazioni:* -
 - *Estensioni:* @uc-config-canale-ko
@@ -1654,7 +1655,7 @@ Quelli individuati sono:
   - @uc-dati-incompleti - Dati incompleti o non validi.
   - @uc-attesa-validazione - Richiesta in attesa di validazione manuale.
   - @uc-chiamata-rest - Esecuzione chiamata API REST verso applicativo target.
-  - @uc-risposta-automatica - Invio risposta automatica al mittente.
+  - @uc-risposta-automatica - Invio notifica e-mail.
 - *Specializzazioni:*
   - @uc-invio-email - Invio richiesta via e-mail.
   - @uc-invio-whatsapp - Invio richiesta via WhatsApp.
@@ -1764,11 +1765,11 @@ Quelli individuati sono:
   + Il sistema aggiorna lo stato della richiesta impostandolo su errore e mantiene i riferimenti al contenuto originale acquisito.
   + Il sistema registra nei log applicativi l'evento di errore di trascrizione con i metadati necessari, rendendolo consultabile dall'interfaccia amministrativa.
 - *Scenari alternativi:*
-  - Invio risposta automatica di errore al mittente: qualora la funzionalità opzionale di risposta automatica al mittente sia abilitata e il fallimento sia dovuto a nota vocale corrotta o incomprensibile, il sistema attiva @uc-risposta-errore sullo stesso canale di ricezione.
+  - Invio notifica e-mail di errore al mittente: qualora la funzionalità opzionale di notifica e-mail sia abilitata e il fallimento sia dovuto a nota vocale corrotta o incomprensibile, il sistema attiva @uc-risposta-errore sullo stesso canale di ricezione.
   - Errore tecnico durante il salvataggio dello stato o la registrazione del log: se fallisce la persistenza su database dello stato o la scrittura del log, il sistema registra un errore critico sul log, garantendo che la richiesta non venga inoltrata in modo parziale ai sistemi target.
 - *Inclusioni:* -
 - *Estensioni:*
-  - @uc-risposta-automatica - Invio risposta automatica al mittente.
+  - @uc-risposta-automatica - Invio notifica e-mail.
 - *Specializzazioni:* -
 
 // ex UC59
@@ -1830,7 +1831,7 @@ Quelli individuati sono:
 - *Estensioni:*
   - @uc-estrazione-immagine - Estrazione testo da immagine OCR.
   - @uc-allegato-ko - Formato allegato non supportato o dimensione eccessiva.
-  - @uc-risposta-automatica - Invio risposta automatica al mittente.
+  - @uc-risposta-automatica - Invio notifica e-mail.
 - *Specializzazioni:* -
 
 // ex UC62
@@ -1913,27 +1914,25 @@ Quelli individuati sono:
 // DA MODIFICARE (ex UC55 "Mittente non riconosciuto"): attore principale "Mittente non censito".
 === Richiesta da mittente non censito <uc-mittente-non-censito>
 
-- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *#G("Attore") principale:* Mittente non censito 
 - *Attori secondari:* -
 - *Precondizioni:*
   - Il canale di ingresso è attivo e ha consegnato un nuovo messaggio (rilevato tramite polling periodico per e-mail o notificato via webhook per WhatsApp).
   - @uc-invio-richiesta è stato avviato ed è stato estratto l'identificativo del mittente (indirizzo e-mail o numero WhatsApp) da una nuova richiesta rilevata.
-  - Il confronto con l'anagrafica dei mittenti registrati (interna al #G("tenant") aziendale proprietario del canale di ingresso) e con le autorizzazioni del canale ha dato esito negativo.
+  - Il confronto con l'anagrafica dei mittenti registrati (interna al #G("tenant") aziendale proprietario del canale di ingresso) ha dato esito negativo.
 - *Postcondizioni:*
   - La richiesta viene bloccata e non prosegue le fasi successive della pipeline (estrazione multimodale, elaborazione #G("LLM (Large Language Model)"), esecuzione di azioni verso applicativi target o invio di notifiche), prevenendo accessi non autorizzati.
   - Il contenuto e gli eventuali allegati della richiesta non vengono salvati nel sistema.
   - L'evento di blocco e la relativa motivazione sono registrati nei log di sistema con i soli metadati essenziali (mittente, canale, data/ora e motivo del blocco).
-- *Trigger:* il flusso di @uc-invio-richiesta completa la verifica del mittente sull'anagrafica e sulle regole di autorizzazione con esito negativo.
+- *Trigger:* il flusso di @uc-invio-richiesta completa la verifica del mittente sull'anagrafica con esito negativo.
 - *Scenario principale:*
-  + Il sistema interrompe l'elaborazione della richiesta corrente, impedendo l'accesso alle fasi successive della pipeline (estrazione allegati/audio, elaborazione LLM e chiamate verso applicativi target).
+  + Il sistema interrompe l'elaborazione della richiesta corrente, impedendo l'accesso alle fasi successive della pipeline.
   + Il sistema marca la richiesta come bloccata, senza persistere il contenuto del messaggio o gli allegati.
   + Il sistema registra l'evento di blocco nei log applicativi riportandone i soli metadati.
 - *Scenari alternativi:*
-  - Invio risposta automatica di errore al mittente: solo qualora venga abilitata la funzionalità opzionale di notifica automatica al mittente, il sistema attiva l'estensione @uc-risposta-errore sullo stesso canale di arrivo.
   - Errore tecnico durante la registrazione del log: se il sistema incontra un errore nella scrittura del log, il sistema segnala l'errore interno di logging sulla dashboard amministrativa senza bloccare né elaborare la richiesta.
 - *Inclusioni:* -
 - *Estensioni:*
-  - @uc-risposta-automatica - Invio risposta automatica al mittente.
 - *Specializzazioni:* -
 
 === Richiesta classificata come spam <uc-spam>
@@ -2005,7 +2004,7 @@ Quelli individuati sono:
   - Errore tecnico durante il salvataggio dello stato o del log: se fallisce la persistenza su database dello stato o la scrittura del log, il sistema emette un errore critico sul canale diagnostico di sistema, garantendo che la richiesta non venga inoltrata a sistemi target.
 - *Inclusioni:* -
 - *Estensioni:*
-  - @uc-risposta-automatica - Invio risposta automatica al mittente.
+  - @uc-risposta-automatica - Invio notifica e-mail.
 - *Specializzazioni:* -
 
 // ex UC72
@@ -2054,25 +2053,25 @@ Quelli individuati sono:
   - *Errore tecnico durante il salvataggio dello stato o del log:* se si verifica un errore interno durante il salvataggio su #G("database") o la scrittura del log, il sistema emette un errore critico sul canale diagnostico interno e impedisce qualsiasi inoltro parziale verso il sistema target esterno.
 - *Inclusioni:* -
 - *Estensioni:*
-  - @uc-risposta-automatica - Invio risposta automatica al mittente.
+  - @uc-risposta-automatica - Invio notifica e-mail al mittente.
   - @uc-attesa-validazione - Richiesta in attesa di validazione manuale.
 - *Specializzazioni:* -
 
 // requisito opzionale
-=== Invio risposta automatica al mittente <uc-risposta-automatica>
+=== Invio notifica e-mail <uc-risposta-automatica>
 - *#G("Attore") principale:* Mittente censito
 - *Attori secondari:* Canale e-mail, Canale WhatsApp
 - *Precondizioni:*
   - Una richiesta proveniente da un mittente censito è stata acquisita dal sistema (@uc-invio-richiesta).
   - Le risposte automatiche risultano abilitate nel #G("tenant") aziendale per la tipologia del canale di provenienza della richiesta (@uc-abilitazione-risposte).
 - *Postcondizioni:*
-  - Il mittente censito riceve sullo stesso canale di provenienza il messaggio automatico generato dal #G("template") configurato (@uc-template-risposta).
+  - I destinatari ricevono il messaggio automatico generato dal #G("template") configurato (@uc-template-risposta).
   - L'esito dell'invio della risposta automatica viene registrato nei log applicativi.
-- *Trigger:* il flusso di @uc-invio-richiesta richiede l'invio di un riscontro automatico al mittente.
+- *Trigger:* il flusso di @uc-invio-richiesta richiede l'invio di un riscontro automatico ai destinatari.
 - *Scenario principale:*
   + Il sistema verifica che per il #G("tenant") aziendale e per la tipologia del canale di provenienza (canale e-mail o canale WhatsApp) l'invio delle risposte automatiche sia attivo.
   + Il sistema seleziona il template configurato corrispondente all'esito dell'elaborazione della richiesta.
-  + Il sistema compone il messaggio di risposta e lo inoltra al mittente censito attraverso lo stesso canale utilizzato dal mittente per l'invio della richiesta.
+  + Il sistema compone il messaggio di risposta e lo inoltra ai destinatari.
   + Il canale esterno conferma la presa in carico del messaggio.
   + Il sistema registra nei log applicativi l'avvenuto invio della risposta automatica.
 - *Scenari alternativi:*
@@ -2143,11 +2142,11 @@ Quelli individuati sono:
   + Il sistema imposta lo stato della richiesta su "Da validare" e la inserisce nella coda di validazione manuale del tenant aziendale (@uc-coda-validazione).
   + Il sistema registra l'aggiunta della richiesta alla coda di validazione manuale nei log applicativi.
 - *Scenari alternativi:*
-  - *Invio risposta automatica di attesa validazione al mittente:* se l'invio di risposte automatiche è abilitato per la tipologia del canale di provenienza (@uc-abilitazione-risposte), il sistema attiva @uc-risposta-automatica utilizzando il #G("template") configurato per l'attesa di validazione (@uc-template-risposta).
+  - *Invio notifica e-mail di attesa validazione:* se l'invio di notifiche e-mail è abilitato per la tipologia del canale di provenienza (@uc-abilitazione-risposte), il sistema attiva @uc-risposta-automatica utilizzando il #G("template") configurato per l'attesa di validazione (@uc-template-risposta).
   - *Errore interno di persistenza:* se si verifica un errore durante l'aggiornamento dello stato della richiesta o la scrittura del log nel #G("database"), il sistema emette un errore critico sul canale diagnostico interno e impedisce qualsiasi inoltro parziale ai sistemi target esterni.
 - *Inclusioni:* -
 - *Estensioni:*
-  - @uc-risposta-automatica - Invio risposta automatica al mittente.
+  - @uc-risposta-automatica - Invio notifica e-mail.
 - *Specializzazioni:* -
 
 == Visualizzazione e gestione dei dati
@@ -2316,7 +2315,7 @@ Quelli individuati sono:
 // DA MODIFICARE (ex UC82 "Visualizzazione dettaglio richiesta"): attore principale solo "Operatore" (l'Amministratore aziendale ne è una specializzazione), anche nei sotto-casi.
 === Visualizzazione dettaglio richiesta <uc-dettaglio-richiesta>
 
-- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'utente è autenticato nel sistema e opera nel #G("tenant") aziendale.
@@ -2340,7 +2339,7 @@ Quelli individuati sono:
 // ex UC82.1
 ==== Visualizzazione contenuto originale della richiesta <uc-dettaglio-contenuto>
 
-- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'utente ha aperto la schermata di dettaglio di una richiesta (@uc-dettaglio-richiesta).
@@ -2359,7 +2358,7 @@ Quelli individuati sono:
 // ex UC82.2
 ==== Visualizzazione testo estratto <uc-dettaglio-testo>
 
-- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'utente ha aperto la schermata di dettaglio di una richiesta (@uc-dettaglio-richiesta).
@@ -2378,7 +2377,7 @@ Quelli individuati sono:
 // ex UC82.3
 ==== Visualizzazione dati strutturati (JSON) <uc-dettaglio-json>
 
-- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'utente ha aperto la schermata di dettaglio di una richiesta (@uc-dettaglio-richiesta).
@@ -2397,7 +2396,7 @@ Quelli individuati sono:
 // ex UC82.4
 ==== Visualizzazione azioni eseguite ed esito <uc-dettaglio-azioni>
 
-- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'utente ha aperto la schermata di dettaglio di una richiesta (@uc-dettaglio-richiesta).
@@ -2416,7 +2415,7 @@ Quelli individuati sono:
 // ex UC82.5
 ==== Visualizzazione allegati originali <uc-dettaglio-allegati>
 
-- *#G("Attore") principale:* Amministratore aziendale, Operatore
+- *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'utente ha aperto la schermata di dettaglio di una richiesta (@uc-dettaglio-richiesta).
