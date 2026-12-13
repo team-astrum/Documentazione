@@ -8,7 +8,8 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
-    (ver: "0.24.2", data: "2026-12-13", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"", desc: "Correzione UC60"),
+    (ver: "0.24.4", data: "2026-12-13", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"", desc: "Modifica lessico riguardante le risposte automatiche"),
+    (ver: "0.24.3", data: "2026-12-13", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"", desc: "Correzione UC60"),
     (ver: "0.24.2", data: "2026-12-13", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"", desc: "Correzione UC12 e modifiche a UC54, UC60 e UC64 (e sottocasi)."),
     (ver: "0.24.1", data: "2026-12-12", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"", desc: "Modifiche a UC12, UC15 e UC17"),
     (ver: "0.24.0", data: "2026-12-12", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Correzioni suggerite dal verificatore, stesura UC55 e modifiche a UC52, UC53 e UC57."),
@@ -1656,7 +1657,7 @@ Quelli individuati sono:
   - @uc-dati-incompleti - Dati incompleti o non validi.
   - @uc-attesa-validazione - Richiesta in attesa di validazione manuale.
   - @uc-chiamata-rest - Esecuzione chiamata API REST verso applicativo target.
-  - @uc-risposta-automatica - Invio notifica e-mail.
+  - @uc-risposta-automatica - Invio notifica di risposta automatica.
 - *Specializzazioni:*
   - @uc-invio-email - Invio richiesta via e-mail.
   - @uc-invio-whatsapp - Invio richiesta via WhatsApp.
@@ -1766,11 +1767,11 @@ Quelli individuati sono:
   + Il sistema aggiorna lo stato della richiesta impostandolo su errore e mantiene i riferimenti al contenuto originale acquisito.
   + Il sistema registra nei log applicativi l'evento di errore di trascrizione con i metadati necessari, rendendolo consultabile dall'interfaccia amministrativa.
 - *Scenari alternativi:*
-  - Invio notifica e-mail di errore al mittente: qualora la funzionalità opzionale di notifica e-mail sia abilitata e il fallimento sia dovuto a nota vocale corrotta o incomprensibile, il sistema attiva @uc-risposta-errore sullo stesso canale di ricezione.
+  - Invio notifica di risposta automatica di errore al mittente: qualora la funzionalità opzionale di notifica di risposta automatica sia abilitata e il fallimento sia dovuto a nota vocale corrotta o incomprensibile, il sistema attiva @uc-risposta-errore sullo stesso canale di ricezione.
   - Errore tecnico durante il salvataggio dello stato o la registrazione del log: se fallisce la persistenza su database dello stato o la scrittura del log, il sistema registra un errore critico sul log, garantendo che la richiesta non venga inoltrata in modo parziale ai sistemi target.
 - *Inclusioni:* -
 - *Estensioni:*
-  - @uc-risposta-automatica - Invio notifica e-mail.
+  - @uc-risposta-automatica - Invio notifica di risposta automatica.
 - *Specializzazioni:* -
 
 // ex UC59
@@ -1832,7 +1833,7 @@ Quelli individuati sono:
 - *Estensioni:*
   - @uc-estrazione-immagine - Estrazione testo da immagine OCR.
   - @uc-allegato-ko - Formato allegato non supportato o dimensione eccessiva.
-  - @uc-risposta-automatica - Invio notifica e-mail.
+  - @uc-risposta-automatica - Invio notifica di risposta automatica.
 - *Specializzazioni:* -
 
 // ex UC62
@@ -2005,7 +2006,7 @@ Quelli individuati sono:
   - Errore tecnico durante il salvataggio dello stato o del log: se fallisce la persistenza su database dello stato o la scrittura del log, il sistema emette un errore critico sul canale diagnostico di sistema, garantendo che la richiesta non venga inoltrata a sistemi target.
 - *Inclusioni:* -
 - *Estensioni:*
-  - @uc-risposta-automatica - Invio notifica e-mail.
+  - @uc-risposta-automatica - Invio notifica di risposta automatica.
 - *Specializzazioni:* -
 
 // ex UC72
@@ -2054,12 +2055,12 @@ Quelli individuati sono:
   - *Errore tecnico durante il salvataggio dello stato o del log:* se si verifica un errore interno durante il salvataggio su #G("database") o la scrittura del log, il sistema emette un errore critico sul canale diagnostico interno e impedisce qualsiasi inoltro parziale verso il sistema target esterno.
 - *Inclusioni:* -
 - *Estensioni:*
-  - @uc-risposta-automatica - Invio notifica e-mail al mittente.
+  - @uc-risposta-automatica - Invio notifica di risposta automatica al mittente.
   - @uc-attesa-validazione - Richiesta in attesa di validazione manuale.
 - *Specializzazioni:* -
 
 // requisito opzionale
-=== Invio notifica e-mail <uc-risposta-automatica>
+=== Invio notifica di risposta automatica <uc-risposta-automatica>
 - *#G("Attore") principale:* Mittente censito
 - *Attori secondari:* Canale e-mail, Canale WhatsApp
 - *Precondizioni:*
@@ -2143,11 +2144,11 @@ Quelli individuati sono:
   + Il sistema imposta lo stato della richiesta su "Da validare" e la inserisce nella coda di validazione manuale del tenant aziendale (@uc-coda-validazione).
   + Il sistema registra l'aggiunta della richiesta alla coda di validazione manuale nei log applicativi.
 - *Scenari alternativi:*
-  - *Invio notifica e-mail di attesa validazione:* se l'invio di notifiche e-mail è abilitato per la tipologia del canale di provenienza (@uc-abilitazione-risposte), il sistema attiva @uc-risposta-automatica utilizzando il #G("template") configurato per l'attesa di validazione (@uc-template-risposta).
+  - *Invio notifica di risposta automatica per attesa validazione:* se l'invio di notifiche automatiche è abilitato per la tipologia del canale di provenienza (@uc-abilitazione-risposte), il sistema attiva @uc-risposta-automatica utilizzando il #G("template") configurato per l'attesa di validazione (@uc-template-risposta).
   - *Errore interno di persistenza:* se si verifica un errore durante l'aggiornamento dello stato della richiesta o la scrittura del log nel #G("database"), il sistema emette un errore critico sul canale diagnostico interno e impedisce qualsiasi inoltro parziale ai sistemi target esterni.
 - *Inclusioni:* -
 - *Estensioni:*
-  - @uc-risposta-automatica - Invio notifica e-mail.
+  - @uc-risposta-automatica - Invio notifica di risposta automatica.
 - *Specializzazioni:* -
 
 == Visualizzazione e gestione dei dati
