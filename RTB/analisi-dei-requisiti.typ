@@ -8,7 +8,8 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
-    (ver: "0.24.2", data: "2026-12-13", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzione UC60"),
+    (ver: "0.24.4", data: "2026-12-13", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Correzioni di UC40-UC42."),
+    (ver: "0.24.3", data: "2026-12-13", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzione UC60"),
     (ver: "0.24.2", data: "2026-12-13", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzione UC12 e modifiche a UC54, UC60 e UC64 (e sottocasi)."),
     (ver: "0.24.1", data: "2026-12-12", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Modifiche a UC12, UC15 e UC17"),
     (ver: "0.24.0", data: "2026-12-12", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Correzioni suggerite dal verificatore, stesura UC55 e modifiche a UC52, UC53 e UC57."),
@@ -1434,7 +1435,7 @@ Quelli individuati sono:
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'amministratore è autenticato nell'interfaccia amministrativa.
+  - L'amministratore è autenticato nell'interfaccia amministrativa con i permessi necessari.
 - *Postcondizioni:*
   - L'amministratore visualizza i valori correnti dei parametri di elaborazione del proprio #G("tenant"): soglia di confidenza e dimensione massima degli allegati.
   - Lo stato dei dati e delle configurazioni nel sistema rimane invariato (operazione di sola lettura).
@@ -1455,7 +1456,7 @@ Quelli individuati sono:
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'amministratore è autenticato nell'interfaccia amministrativa.
+  - L'amministratore è autenticato nell'interfaccia amministrativa con i permessi necessari.
   - L'amministratore sta visualizzando i parametri di elaborazione del #G("tenant") (@uc-visualizzazione-parametri).
 - *Postcondizioni:*
   - I parametri di elaborazione del #G("tenant") (soglia di confidenza e/o dimensione massima degli allegati) sono aggiornati e si applicano alle sole richieste ricevute dopo il salvataggio.
@@ -1512,12 +1513,12 @@ Quelli individuati sono:
   - La dimensione massima degli allegati (specificata dall'amministratore oppure mantenuta sul valore corrente) è stata acquisita dal modulo ed è pronta per la verifica e il salvataggio in @uc-modifica-parametri.
 - *Trigger:* il flusso di @uc-modifica-parametri raggiunge il passo 4 e richiede l'indicazione della dimensione massima degli allegati.
 - *Scenario principale:*
-  + Il sistema presenta il campo relativo alla dimensione massima degli allegati, espressa in MB e preimpostata sul valore corrente, indicando i limiti minimo e massimo consentiti.
+  + Il sistema presenta il campo relativo alla dimensione massima degli allegati, espressa in MB e preimpostata sul valore corrente, indicandone il limite massimo consentito.
   + L'amministratore inserisce o modifica la dimensione oltre la quale un allegato ricevuto non viene elaborato (@uc-allegato-ko).
   + Il sistema acquisisce il valore indicato dall'amministratore.
 - *Scenari alternativi:*
   - Conferma del valore corrente: se l'amministratore lascia invariato il valore proposto, il sistema mantiene la dimensione massima attualmente configurata.
-  - Valore non valido: se il campo è vuoto, non numerico o fuori dai limiti minimo e massimo consentiti, l'anomalia viene segnalata in fase di verifica in @uc-modifica-parametri (attivando @uc-parametro-ko).
+  - Valore non valido: se il campo è vuoto, non numerico, non positivo o superiore al limite massimo consentito, l'anomalia viene segnalata in fase di verifica in @uc-modifica-parametri (attivando @uc-parametro-ko).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
