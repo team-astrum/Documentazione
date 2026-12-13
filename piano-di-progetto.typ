@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Gianluca Brotto, Corrado Bacco"),
   approvazione: "",
   changelog: (
+    (ver: "0.3.1", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Redattore", verificatore: "", desc: "Modifiche al documento consigliate dal verificatore"),
     (ver: "0.3.0", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Redattore", verificatore: "", desc: "Stesura Sprint 3"),
     (ver: "0.2.5", data: "2026-12-06", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione typo"),
     (ver: "0.2.4", data: "2026-12-05", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione rendicontazione ore."),
@@ -754,13 +755,13 @@ Il gruppo ha svolto la *Sprint Retrospective* in data 2026-12-11. Sebbene durant
 Le principali cause di tale ritardo sono riconducibili ai seguenti fattori:
 - *Revisione profonda dei casi d'uso:* durante il lavoro di verifica e revisione è emerso che circa 20 casi d'uso descrivevano singole fasi interne dell'elaborazione del sistema anziché obiettivi concreti di un attore. È stato pertanto necessario rimuoverli o accorparli in pochi casi d'uso principali e riscrivere le sezioni coinvolte;
 - *Riallineamento del documento:* la ristrutturazione dei casi d'uso ha richiesto la rinumerazione del documento e l'aggiornamento dei riferimenti interni, sottraendo tempo alla redazione dei requisiti; tale criticità ha tuttavia spinto il gruppo ad automatizzare il processo di numerazione nel template documentale, così da ridurre interventi manuali e possibili errori in futuro;
-- *Passaggio di consegne tra analisti:* a seguito della rotazione del ruolo, i nuovi analisti hanno dovuto rivedere e modificare casi d'uso modellati in precedenza da altri componenti, impiegando tempo aggiuntivo per comprenderne scelte modellistiche e dipendenze con il resto del documento.
+- *Passaggio di consegne tra analisti:* proseguendo con lo sviluppo del progetto, i nuovi analisti, per rispettare alcuni criteri emersi durante l'analisi del core di AIRA, hanno dovuto adattare alcuni casi d'uso modellati dai precedenti analisti, impiegando tempo aggiuntivo per comprenderne scelte modellistiche e dipendenze con il resto del documento.
 
 ==== Rischi occorsi
 Durante lo Sprint 3 si sono concretizzati due rischi organizzativi individuati nella sezione di analisi dei rischi:
 - *Rischio 2.2.2 (Errata pianificazione, stima dei tempi e rotazioni):* la complessità della revisione dei casi d'uso e il subentro dei nuovi analisti hanno evidenziato una sottostima del lavoro necessario rispetto a quanto pianificato. Il rischio ha avuto un impatto medio; per affrontarlo nello sprint successivo il gruppo ha previsto di suddividere le attività residue (stesura dei requisiti, aggiornamento dei casi d'uso e realizzazione dei diagrammi UML) tra sei analisti in parallelo con verifica circolare;
-- *Rischio 2.2.1 (Mancato rispetto delle scadenze prefissate):* come diretta conseguenza del rischio precedente, la stesura completa dell'*Analisi dei Requisiti* è slittata allo Sprint 4. A ciò si è aggiunto il chiarimento del committente (Prof. Cardin) sulla rappresentazione UML dei casi d'uso, secondo cui gli errori non vanno modellati tramite relazioni `<<extends>>` ma in una sezione dedicata agli *scenari di errore*, rendendo necessaria un'ulteriore modifica dei casi d'uso. Il ritardo, analizzato in retrospettiva, ha avuto un impatto medio poiché ha richiesto di dedicare gran parte delle risorse della prima parte dello Sprint 4 al completamento del documento, rallentando l'avvio delle attività successive (*Piano di Qualifica* e *PoC*).
+- *Rischio 2.2.1 (Mancato rispetto delle scadenze prefissate):* come diretta conseguenza del rischio precedente, la stesura completa dell'*Analisi dei Requisiti* è slittata allo Sprint 4. A ciò si è aggiunto il chiarimento del committente (Prof. Cardin) sulla rappresentazione UML dei casi d'uso, secondo cui gli errori non vanno modellati tramite relazioni `<<extends>>` ma in una sezione dedicata agli *scenari di errore*, rendendo necessaria la pianificazione di una futura modifica dei casi d'uso. Il ritardo, analizzato in retrospettiva, ha avuto un impatto medio poiché ha richiesto di dedicare gran parte delle risorse della prima parte dello Sprint 4 al completamento del documento, rallentando l'avvio delle attività successive (*Piano di Qualifica* e *PoC*).
 
 == Sprint 4
-Inizio: 2026-12-13 \
+Inizio: 2026-12-14 \
 Fine: 2026-12-23
