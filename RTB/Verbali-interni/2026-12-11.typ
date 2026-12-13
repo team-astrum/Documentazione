@@ -13,7 +13,9 @@
   redattore: "Gianluca Brotto",
   verificatore: none,
   changelog: (
-    (ver: "0.0.1", data: "2026-12-12", autore: "Gianluca Brotto", ruolo: "Amministratore", desc: "Stesura iniziale del documento."),
+    (ver: "1.0.0", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Responsabile", desc: "Approvazione verbale."),
+    (ver: "0.0.2", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Amministratore", verificatore: "Corrado Bacco", desc: "Correzione rendicontazione ore"),
+    (ver: "0.0.1", data: "2026-12-12", autore: "Gianluca Brotto", ruolo: "Amministratore", verificatore: "Corrado Bacco", desc: "Stesura iniziale del documento."),
   )
 )
 
@@ -30,13 +32,13 @@ Il presente verbale interno è costruito sui seguenti punti:
 
 = Rendicontazione delle ore lavorate
 Come da documento di _Piano di Progetto_, durante lo sprint S3 (2026-11-27 - 2026-12-11) i membri del gruppo hanno lavorato le seguenti ore:
-- *Corrado Bacco* (verificatore):
-- *Gianluca Bacco* (analista):
+- *Corrado Bacco* (verificatore): 5 ore;
+- *Gianluca Bacco* (analista): 3 ore;
 - *Gianluca Brotto* (responsabile): 1 ora; (amministratore): 3 ore;
 - *Matteo De Col* (analista): 6 ore; (amministratore): 2 ore;
-- *Filippo De Guio* (analista): 
-- *Samuele Gobbi* (analista):  
-- *Thomas Morettin* (verificatore):  
+- *Filippo De Guio* (analista): 6 ore;
+- *Samuele Gobbi* (analista): 6 ore;
+- *Thomas Morettin* (verificatore): 4 ore.
 
 = Redazione collettiva del Diario di Bordo
 Alla luce dell'avanzamento lavorativo del team durante lo sprint S3 (2026-11-27 - 2026-12-11), la rendicontazione delle attività svolte consta dei seguenti punti:
