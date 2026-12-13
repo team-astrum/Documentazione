@@ -11,9 +11,9 @@
   assenti: (),
   responsabile: "Gianluca Brotto",
   redattore: "Gianluca Brotto",
-  verificatore: none,
+  verificatore: "Corrado Bacco",
   changelog: (
-    (ver: "1.0.0", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Responsabile", desc: "Approvazione verbale."),
+    (ver: "1.0.0", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Responsabile",verificatore: "Corrado Bacco", desc: "Approvazione verbale."),
     (ver: "0.0.2", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Amministratore", verificatore: "Corrado Bacco", desc: "Correzione rendicontazione ore"),
     (ver: "0.0.1", data: "2026-12-12", autore: "Gianluca Brotto", ruolo: "Amministratore", verificatore: "Corrado Bacco", desc: "Stesura iniziale del documento."),
   )
