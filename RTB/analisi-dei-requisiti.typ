@@ -2852,6 +2852,8 @@ La presente sezione descrive i requisiti richiesti dalla azienda proponente _San
 
 == Requisiti non funzionali
 
+== Requisiti di vincolo
+
 == Requisiti di dominio
 
 == Tracciamento requisito/caso d'uso
