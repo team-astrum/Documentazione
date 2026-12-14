@@ -9,8 +9,8 @@
   approvazione: "",
   changelog: (
     (ver: "0.3.2", data: "2026-12-14", autore: "Gianluca Brotto", ruolo: "Redattore", verificatore: "", desc: "Modifica struttura tabella"),
-    (ver: "0.3.1", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Redattore", verificatore: "", desc: "Modifiche al documento consigliate dal verificatore"),
-    (ver: "0.3.0", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Redattore", verificatore: "", desc: "Stesura Sprint 3"),
+    (ver: "0.3.1", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Modifiche al documento consigliate dal verificatore"),
+    (ver: "0.3.0", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Stesura Sprint 3"),
     (ver: "0.2.5", data: "2026-12-06", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione typo"),
     (ver: "0.2.4", data: "2026-12-05", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione rendicontazione ore."),
     (ver: "0.2.3", data: "2026-12-05", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Aggiunto collegamenti al glossario mancanti."),
