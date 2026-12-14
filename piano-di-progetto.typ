@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Gianluca Brotto, Corrado Bacco"),
   approvazione: "",
   changelog: (
+    (ver: "0.3.2", data: "2026-12-14", autore: "Gianluca Brotto", ruolo: "Redattore", verificatore: "", desc: "Modifica struttura tabella"),
     (ver: "0.3.1", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Redattore", verificatore: "", desc: "Modifiche al documento consigliate dal verificatore"),
     (ver: "0.3.0", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Redattore", verificatore: "", desc: "Stesura Sprint 3"),
     (ver: "0.2.5", data: "2026-12-06", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione typo"),
@@ -434,30 +435,30 @@ Il gruppo ha svolto con successo i seguenti compiti:
 )
 \
 \
-==== Aggiornamento ore rimanenti 
+==== Consuntivo cumulativo e ore rimanenti 
 #figure(
   table(
-    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, auto),
     align: (col, row) => if col == 0 { left } else { center },
     inset: 4.5pt,
     stroke: 0.3pt + gray.lighten(50%),
     
     table.header(
       [*Nome*], [*RE*], [*AM*], [*AN*], 
-      [*PG*], [*PM*], [*VE*], [*Totale*]
+      [*PG*], [*PM*], [*VE*], [*Ore rimanenti*]
     ),
     
-    "Corrado Bacco", "2(-1)", "-", "-", "-", "-", "-", [*93*],
-    "Gianluca Bacco", "-", "-", "(-1)", "-", "-", "-", [*95*],
-    "Gianluca Brotto", "-", "-", "-", "-", "-", "2(-1)", [*93*],
-    "Matteo De Col", "-", "-", "(-1)", "-", "-", "-", [*95*],
-    "Filippo De Guio", "-", "-", "2(+1)", "-", "-", "-", [*93*],
-    "Samuele Gobbi", "-", "-", "-", "-", "-", "1(-2)", [*94*],
+    "Corrado Bacco", "2", "-", "-", "-", "-", "-", [*93*],
+    "Gianluca Bacco", "-", "-", "-", "-", "-", "-", [*95*],
+    "Gianluca Brotto", "-", "-", "-", "-", "-", "2", [*93*],
+    "Matteo De Col", "-", "-", "-", "-", "-", "-", [*95*],
+    "Filippo De Guio", "-", "-", "2", "-", "-", "-", [*93*],
+    "Samuele Gobbi", "-", "-", "-", "-", "-", "1", [*94*],
     "Thomas Morettin", "-", "5", "-", "-", "-", "-", [*90*],
     
-      table.footer([*TOTALE*], [*2*], [*5*], [*2*], [*0*], [*0*], [*3*], [*653*]),
+    table.footer([*TOTALE*], [*2*], [*5*], [*2*], [*0*], [*0*], [*3*], [*653*]),
   ),
-  caption: [Sprint 1 - Aggiornamento ore rimanenti]
+  caption: [Sprint 1 - Consuntivo cumulativo e ore rimanenti]
 )
 
 ==== Aggiornamento costi
@@ -560,30 +561,30 @@ Il gruppo ha individuato i seguenti compiti da svolgere:
 \
 \
 
-=== Aggiornamento ore rimanenti 
+==== Consuntivo cumulativo e ore rimanenti 
 #figure(
   table(
-    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, auto),
     align: (col, row) => if col == 0 { left } else { center },
     inset: 4.5pt,
     stroke: 0.3pt + gray.lighten(50%),
     
     table.header(
       [*Nome*], [*RE*], [*AM*], [*AN*], 
-      [*PG*], [*PM*], [*VE*], [*Totale*]
+      [*PG*], [*PM*], [*VE*], [*Ore rimanenti*]
     ),
     
-    "Corrado Bacco", "-", "-", "8", "-", "-", "-", [*85*],
-    "Gianluca Bacco", "1(-1)", "-", "-", "-", "-", "-", [*94*],
-    "Gianluca Brotto", "-", "-", "9(+1)", "-", "-", "-", [*84*],
-    "Matteo De Col", "-", "-", "-", "-", "-", "3(+1)", [*92*],
-    "Filippo De Guio", "-", "-", "-", "-", "-", "3(+1)", [*90*],
-    "Samuele Gobbi", "-", "4(+1)", "-", "-", "-", "-", [*90*],
-    "Thomas Morettin", "-", "-", "8", "-", "-", "-", [*82*],
+    "Corrado Bacco", "2", "-", "8", "-", "-", "-", [*85*],
+    "Gianluca Bacco", "1", "-", "-", "-", "-", "-", [*94*],
+    "Gianluca Brotto", "-", "-", "9", "-", "-", "2", [*84*],
+    "Matteo De Col", "-", "-", "-", "-", "-", "3", [*92*],
+    "Filippo De Guio", "-", "-", "2", "-", "-", "3", [*90*],
+    "Samuele Gobbi", "-", "4", "-", "-", "-", "1", [*90*],
+    "Thomas Morettin", "-", "5", "8", "-", "-", "-", [*82*],
     
-    table.footer([*TOTALE*], [*1*], [*4*], [*25*], [*0*], [*0*], [*6*], [*617*]),
+    table.footer([*TOTALE*], [*3*], [*9*], [*27*], [*0*], [*0*], [*9*], [*617*]),
   ),
-  caption: [Sprint 2 - Aggiornamento ore rimanenti]
+  caption: [Sprint 2 - Consuntivo cumulativo e ore rimanenti]
 )
 #pagebreak()
 ==== Aggiornamento costi
@@ -698,30 +699,30 @@ Il gruppo ha individuato i seguenti compiti da svolgere:
 )
 \
 \
-==== Aggiornamento ore rimanenti
+==== Consuntivo cumulativo e ore rimanenti
 #figure(
   table(
-    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, auto),
     align: (col, row) => if col == 0 { left } else { center },
     inset: 4.5pt,
     stroke: 0.3pt + gray.lighten(50%),
     
     table.header(
       [*Nome*], [*RE*], [*AM*], [*AN*], 
-      [*PG*], [*PM*], [*VE*], [*Totale*]
+      [*PG*], [*PM*], [*VE*], [*Ore rimanenti*]
     ),
     
-    "Corrado Bacco", "-", "-", "-", "-", "-", "5(+2)", [*80*],
-    "Gianluca Bacco", "-", "-", "3(-4)", "-", "-", "-", [*91*],
-    "Gianluca Brotto", "1", "3(-1)", "-", "-", "-", "-", [*80*],
-    "Matteo De Col", "-", "2(+2)", "6(-1)", "-", "-", "-", [*84*],
-    "Filippo De Guio", "-", "-", "6(-1)", "-", "-", "-", [*84*],
-    "Samuele Gobbi", "-", "-", "6(-1)", "-", "-", "-", [*84*],
-    "Thomas Morettin", "-", "-", "-", "-", "-", "4(+1)", [*78*],
+    "Corrado Bacco", "2", "-", "8", "-", "-", "5", [*80*],
+    "Gianluca Bacco", "1", "-", "3", "-", "-", "-", [*91*],
+    "Gianluca Brotto", "1", "3", "9", "-", "-", "2", [*80*],
+    "Matteo De Col", "-", "2", "6", "-", "-", "3", [*84*],
+    "Filippo De Guio", "-", "-", "8", "-", "-", "3", [*84*],
+    "Samuele Gobbi", "-", "4", "6", "-", "-", "1", [*84*],
+    "Thomas Morettin", "-", "5", "8", "-", "-", "4", [*78*],
     
-    table.footer([*TOTALE*], [*1*], [*5*], [*21*], [*0*], [*0*], [*9*], [*581*]),
+    table.footer([*TOTALE*], [*4*], [*14*], [*48*], [*0*], [*0*], [*18*], [*581*]),
   ),
-  caption: [Sprint 3 - Aggiornamento ore rimanenti]
+  caption: [Sprint 3 - Consuntivo cumulativo e ore rimanenti]
 )
 #pagebreak()
 ==== Aggiornamento costi
