@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.24.5", data: "2026-12-14", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Nuova stesura UC3 e minore aggiunta ad UC1."),
     (ver: "0.24.4", data: "2026-12-13", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Correzioni di UC40-UC42."),
     (ver: "0.24.3", data: "2026-12-13", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzione UC60"),
     (ver: "0.24.2", data: "2026-12-13", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzione UC12 e modifiche a UC54, UC60 e UC64 (e sottocasi)."),
@@ -213,7 +214,7 @@ Quelli individuati sono:
   - L'utente non ha attualmente una #G("sessione", def: "Intervallo di tempo in cui un utente interagisce con un sito web o un'applicazione, dall'accesso fino all'uscita o alla scadenza.") autenticata attiva.
 - *Postcondizioni:*
   - L'utente è autenticato nel sistema (sessione attiva associata a un #G("token", def: "Una stringa di dati crittografata che viene rilasciata da un server dopo il login dell'utente; permette all'utente di navigare tra diverse pagine o servizi senza dover reinserire ogni volta le proprie credenziali.") valido).
-  - Il sistema ha caricato i permessi necessari associati alla figura di che ha effettuato il login (amministratore aziendale, di piattaforma o operatore); l'utente viene quindi reindirizzato all'interfaccia amministrativa con le proprie funzionalità attive.
+  - Il sistema ha caricato i permessi necessari associati alla figura di che ha effettuato il login (amministratore aziendale, di piattaforma o operatore); l'utente viene quindi reindirizzato all'interfaccia amministrativa con le proprie funzionalità attive (salvo in caso di primo accesso, gestito tramite @uc-cambio-password-primo-accesso).
 - *Trigger:* L'utente non autenticato effettua l'accesso all'interfaccia web-based AIRA inserendo e-mail e password.
 - *Scenario principale:*
   + Il sistema mostra all'utente la pagina di autenticazione dove è possibile inserire e-mail e password.
@@ -303,25 +304,26 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === Cambio password al primo accesso <uc-cambio-password-primo-accesso>
-- *#G("Attore") principale:* Utente non autenticato
+- *#G("Attore") principale:* Utente autenticato
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'utente non autenticato ha inserito credenziali valide in @uc-autenticazione.
-  - L'account associato alle credenziali risulta contrassegnato con una password temporanea.
+  - L'utente ha effettuato l'accesso in @uc-autenticazione utilizzando credenziali temporanee valide e dispone di una #G("sessione") attiva vincolata al solo aggiornamento obbligatorio della password.
 - *Postcondizioni:*
-  - La password temporanea viene sostituita definitivamente dalla nuova password scelta dall'utente.
-  - L'account non risulta più in stato di primo accesso e l'utente dispone di una #G("sessione") attiva valida nel sistema.
-- *Trigger:* il flusso di @uc-autenticazione rileva che le credenziali valide inserite corrispondono ad un account in primo accesso.
+  - La password temporanea viene sostituita dalla nuova password scelta dall'utente.
+  - Il vincolo di cambio password al primo accesso viene rimosso e l'utente ottiene l'accesso completo alle funzionalità previste per il proprio ruolo nell'interfaccia amministrativa.
+- *Trigger:* il flusso di @uc-autenticazione rileva che l'account autenticato sta effettuando il suo primo accesso.
 - *Scenario principale:*
-  + Il sistema sospende l'apertura della sessione web e richiede all'utente l'inserimento di una nuova password definitiva.
-  + L'utente non autenticato inserisce la nuova password (include @uc-inserimento-nuova-password) e conferma l'operazione.
+  + Il sistema limita la sessione corrente al solo aggiornamento delle credenziali, impedendo l'accesso alle altre sezioni dell'interfaccia amministrativa.
+  + Il sistema richiede all'utente l'inserimento di una nuova password definitiva.
+  + L'utente autenticato inserisce la nuova password (include @uc-inserimento-nuova-password) e conferma l'operazione.
   + Il sistema verifica che la nuova password rispetti i criteri di sicurezza previsti e sia diversa dalla password temporanea corrente.
-  + Il sistema salva la nuova password associandola all'account.
-  + Il sistema completa la procedura di autenticazione avviando la sessione per l'utente.
+  + Il sistema salva la nuova password associandola all'account e rimuove il vincolo di primo accesso.
+  + Il sistema abilita la sessione completa per l'utente e lo reindirizza all'interfaccia amministrativa.
 - *Scenari alternativi:*
   - Nuova password non valida: se la nuova password non soddisfa i requisiti minimi di sicurezza previsti oppure coincide con la password temporanea assegnata, il sistema non applica la modifica, mostra un messaggio informativo che elenca i requisiti richiesti e invita l'utente a inserirne una diversa, tornando al passo 2.
-  - Annullamento della procedura: se l'utente non autenticato interrompe o annulla l'operazione prima della conferma, il sistema mantiene attiva la password temporanea e l'utente rimane non autenticato.
-  - Errore interno di persistenza: se si verifica un errore durante l'aggiornamento delle credenziali nel database, il sistema annulla l'autenticazione, mantiene la password temporanea precedente e mostra un messaggio di errore informativo.
+  - Annullamento della procedura: se l'utente interrompe l'operazione prima della conferma o tenta di accedere ad altre funzionalità del sistema, il sistema mantiene attiva la password temporanea e blocca la navigazione mantenendo l'utente nella schermata di cambio password (o consentendo il solo @uc-logout).
+  - Sessione scaduta durante la procedura: se al momento della conferma la sessione risulta scaduta, il sistema rifiuta l'operazione senza modificare la password e reindirizza l'utente a @uc-autenticazione.
+  - Errore interno di persistenza: se si verifica un errore durante l'aggiornamento delle credenziali nel #G("database"), il sistema mantiene attiva la password temporanea precedente e mostra un messaggio di errore informativo.
 - *Inclusioni:*
   - @uc-inserimento-nuova-password - Inserimento nuova password.
 - *Estensioni:* -
