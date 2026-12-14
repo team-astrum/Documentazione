@@ -55,10 +55,10 @@ Per segnalare che una determinata parola o un concetto possiede una definizione 
 - *Capitolato d'appalto C0:*
  - #underline[https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C0-AIRA.pdf]  
 
-- *Norme di Progetto v.1.2.1:*
+- *Norme di Progetto:*
  - #underline[https://team-astrum.github.io/Documentazione/norme-di-progetto.pdf]
 
-- *Piano di Progetto v.0.3.2:*
+- *Piano di Progetto:*
  - #underline[https://team-astrum.github.io/Documentazione/piano-di-progetto.pdf] 
 
 
