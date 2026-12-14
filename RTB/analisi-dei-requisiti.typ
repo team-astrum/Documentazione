@@ -1,4 +1,4 @@
-#import "../Template/tmp-documentazione.typ": conf, usecase, G, uc-numbering, req
+#import "../Template/tmp-documentazione.typ": conf, usecase, G, uc-numbering, req, deco-line
 
 #show: conf.with(
   titolo: "Analisi dei Requisiti",
@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.25.0", data: "2026-12-14", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"", desc: "Struttura del capitolo sui requisiti e redazione introduzione."),
     (ver: "0.24.6", data: "2026-12-14", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC55."),
     (ver: "0.24.5", data: "2026-12-14", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Nuova stesura UC3 e minore aggiunta ad UC1."),
     (ver: "0.24.4", data: "2026-12-13", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzioni di UC40-UC42."),
@@ -2843,18 +2844,56 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 ]
 
+#pagebreak()
+
 = Requisiti
-La presente sezione descrive i requisiti richiesti dalla azienda proponente _Sanmarco Informatica S.p.A._, individuati sia dal capitolato presentato che dagli incontri svoltisi in data
+La presente sezione descrive i requisiti richiesti dalla azienda proponente _Sanmarco Informatica S.p.A._, individuati sia dal capitolato presentato che dagli incontri svoltisi in data 2026-10-20 e 2026-11-27.
+
+Ciascun #G("requisito", def: "Definito come la capacità necessaria a un sistema per rispondere a un'aspettativa.") presente all'interno di questa sezione è identificato da un codice univoco nella seguente forma: `[Tipo]-[Numero]-[Rilevanza]`. I campi possono presentare le seguenti variabili:
+- `Tipologia`:
+  - *F* (funzionale);
+  - *NF* (non funzionale);
+  - *D* (dominio);
+  - *V* (vincolo);
+- `Numero`: identificativo incrementale per ciascuna tipologia di requisiti;
+- `Rilevanza`:
+  - *OB* (obbligatorio);
+  - *DE* (desiderabile);
+  - *OP* (opzionale);
 
 == Definizione di requisito
 
 == Requisiti funzionali
 
+#table(
+  columns: (auto, 1fr, auto),
+  stroke: deco-line + 0.5pt,
+  table.header([*Codice*], [*Descrizione*], [*Fonti*]),
+)
+
 == Requisiti non funzionali
+
+#table(
+  columns: (auto, 1fr, auto),
+  stroke: deco-line + 0.5pt,
+  table.header([*Codice*], [*Descrizione*], [*Fonti*]),
+)
 
 == Requisiti di vincolo
 
+#table(
+  columns: (auto, 1fr, auto),
+  stroke: deco-line + 0.5pt,
+  table.header([*Codice*], [*Descrizione*], [*Fonti*]),
+)
+
 == Requisiti di dominio
+
+#table(
+  columns: (auto, 1fr, auto),
+  stroke: deco-line + 0.5pt,
+  table.header([*Codice*], [*Descrizione*], [*Fonti*]),
+)
 
 == Tracciamento requisito/caso d'uso
 

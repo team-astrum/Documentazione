@@ -65,7 +65,7 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
 #let uc-numbering(..n) = uc-num(n.pos()) + " -"
 
 // Numerazione automatica dei requisiti (RF-n-Obb, RNF-n-Des, ...): un contatore per tipo
-#let req-tipi = ("RF", "RNF", "RD", "RV")
+#let req-tipi = ("F", "NF", "D", "V")
 #let req(tipo, rilevanza) = figure(kind: tipo, supplement: none, numbering: "1", caption: rilevanza, [])
 #let req-codice(el) = [#el.kind\-#str(el.counter.at(el.location()).first())\-#el.caption.body]
 
