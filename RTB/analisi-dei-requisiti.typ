@@ -8,7 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
-    (ver: "0.24.5", data: "2026-12-14", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Correzione UC55."),
+    (ver: "0.24.6", data: "2026-12-14", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC55."),
     (ver: "0.24.5", data: "2026-12-14", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Nuova stesura UC3 e minore aggiunta ad UC1."),
     (ver: "0.24.4", data: "2026-12-13", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzioni di UC40-UC42."),
     (ver: "0.24.3", data: "2026-12-13", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzione UC60"),
