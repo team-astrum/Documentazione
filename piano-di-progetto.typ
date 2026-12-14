@@ -1,13 +1,16 @@
-#import "/Template/tmp-documentazione.typ": conf, G, deco-line
+#import "./Template/tmp-documentazione.typ": conf, G, deco-line
 
 #show: conf.with(
   titolo: "Piano di Progetto",
   status: "In bozza",
   utilizzo: "Esterno",
-  redazione: ("Corrado Bacco, Gianluca Bacco",),
+  redazione: ("Corrado Bacco", "Gianluca Bacco", "Gianluca Brotto"),
   verifica: ("Samuele Gobbi", "Gianluca Brotto, Corrado Bacco"),
   approvazione: "",
   changelog: (
+    (ver: "0.3.2", data: "2026-12-14", autore: "Gianluca Brotto", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Modifica struttura tabella"),
+    (ver: "0.3.1", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Modifiche al documento consigliate dal verificatore"),
+    (ver: "0.3.0", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Stesura Sprint 3"),
     (ver: "0.2.5", data: "2026-12-06", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione typo"),
     (ver: "0.2.4", data: "2026-12-05", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzione rendicontazione ore."),
     (ver: "0.2.3", data: "2026-12-05", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Aggiunto collegamenti al glossario mancanti."),
@@ -432,30 +435,30 @@ Il gruppo ha svolto con successo i seguenti compiti:
 )
 \
 \
-==== Aggiornamento ore rimanenti 
+==== Consuntivo cumulativo e ore rimanenti 
 #figure(
   table(
-    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, auto),
     align: (col, row) => if col == 0 { left } else { center },
     inset: 4.5pt,
     stroke: 0.3pt + gray.lighten(50%),
     
     table.header(
       [*Nome*], [*RE*], [*AM*], [*AN*], 
-      [*PG*], [*PM*], [*VE*], [*Totale*]
+      [*PG*], [*PM*], [*VE*], [*Ore rimanenti*]
     ),
     
-    "Corrado Bacco", "2(-1)", "-", "-", "-", "-", "-", [*93*],
-    "Gianluca Bacco", "-", "-", "(-1)", "-", "-", "-", [*95*],
-    "Gianluca Brotto", "-", "-", "-", "-", "-", "2(-1)", [*93*],
-    "Matteo De Col", "-", "-", "(-1)", "-", "-", "-", [*95*],
-    "Filippo De Guio", "-", "-", "2(+1)", "-", "-", "-", [*93*],
-    "Samuele Gobbi", "-", "-", "-", "-", "-", "1(-2)", [*94*],
+    "Corrado Bacco", "2", "-", "-", "-", "-", "-", [*93*],
+    "Gianluca Bacco", "-", "-", "-", "-", "-", "-", [*95*],
+    "Gianluca Brotto", "-", "-", "-", "-", "-", "2", [*93*],
+    "Matteo De Col", "-", "-", "-", "-", "-", "-", [*95*],
+    "Filippo De Guio", "-", "-", "2", "-", "-", "-", [*93*],
+    "Samuele Gobbi", "-", "-", "-", "-", "-", "1", [*94*],
     "Thomas Morettin", "-", "5", "-", "-", "-", "-", [*90*],
     
-      table.footer([*TOTALE*], [*2*], [*5*], [*2*], [*0*], [*0*], [*3*], [*653*]),
+    table.footer([*TOTALE*], [*2*], [*5*], [*2*], [*0*], [*0*], [*3*], [*653*]),
   ),
-  caption: [Sprint 1 - Aggiornamento ore rimanenti]
+  caption: [Sprint 1 - Consuntivo cumulativo e ore rimanenti]
 )
 
 ==== Aggiornamento costi
@@ -558,30 +561,30 @@ Il gruppo ha individuato i seguenti compiti da svolgere:
 \
 \
 
-=== Aggiornamento ore rimanenti 
+==== Consuntivo cumulativo e ore rimanenti 
 #figure(
   table(
-    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, auto),
     align: (col, row) => if col == 0 { left } else { center },
     inset: 4.5pt,
     stroke: 0.3pt + gray.lighten(50%),
     
     table.header(
       [*Nome*], [*RE*], [*AM*], [*AN*], 
-      [*PG*], [*PM*], [*VE*], [*Totale*]
+      [*PG*], [*PM*], [*VE*], [*Ore rimanenti*]
     ),
     
-    "Corrado Bacco", "-", "-", "8", "-", "-", "-", [*85*],
-    "Gianluca Bacco", "1(-1)", "-", "-", "-", "-", "-", [*94*],
-    "Gianluca Brotto", "-", "-", "9(+1)", "-", "-", "-", [*84*],
-    "Matteo De Col", "-", "-", "-", "-", "-", "3(+1)", [*92*],
-    "Filippo De Guio", "-", "-", "-", "-", "-", "3(+1)", [*90*],
-    "Samuele Gobbi", "-", "4(+1)", "-", "-", "-", "-", [*90*],
-    "Thomas Morettin", "-", "-", "8", "-", "-", "-", [*82*],
+    "Corrado Bacco", "2", "-", "8", "-", "-", "-", [*85*],
+    "Gianluca Bacco", "1", "-", "-", "-", "-", "-", [*94*],
+    "Gianluca Brotto", "-", "-", "9", "-", "-", "2", [*84*],
+    "Matteo De Col", "-", "-", "-", "-", "-", "3", [*92*],
+    "Filippo De Guio", "-", "-", "2", "-", "-", "3", [*90*],
+    "Samuele Gobbi", "-", "4", "-", "-", "-", "1", [*90*],
+    "Thomas Morettin", "-", "5", "8", "-", "-", "-", [*82*],
     
-    table.footer([*TOTALE*], [*1*], [*4*], [*25*], [*0*], [*0*], [*6*], [*617*]),
+    table.footer([*TOTALE*], [*3*], [*9*], [*27*], [*0*], [*0*], [*9*], [*617*]),
   ),
-  caption: [Sprint 2 - Aggiornamento ore rimanenti]
+  caption: [Sprint 2 - Consuntivo cumulativo e ore rimanenti]
 )
 #pagebreak()
 ==== Aggiornamento costi
@@ -623,13 +626,15 @@ Il rischio, nonostante non sia stato rilevato in anticipo, ha avuto un impatto b
 
 == Sprint 3
 Inizio: 2026-11-27 \
-Fine: 2026-12-11
+Fine: 2026-12-13
 
-Questo terzo #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.")ha lo scopo di continuare lo studio delle varie tecnologie e terminare la stesura dell' *Analisi dei Requisiti*. 
+Questo terzo sprint ha lo scopo di continuare lo studio delle varie tecnologie e terminare la stesura dell'*Analisi dei Requisiti*.
+
 === Compiti da svolgere
 Il gruppo ha individuato i seguenti compiti da svolgere:
-- Continuazione studio delle tecnologie necessarie per la realizzazione del prodotto finale;
-- Completamento della stesura dell' *Analisi dei Requisiti* da parte degli analisti.
+- Continuazione dello studio delle tecnologie;
+- Conclusione della stesura dei casi d'uso e specifica dei requisiti funzionali, di qualità, di dominio e di vincolo nel documento *Analisi dei Requisiti* da parte degli analisti;
+- Implementazione del flusso di gestione e pubblicazione dei verbali esterni firmati dalla proponente e aggiornamento delle *Norme di Progetto*.
 
 
 ==== Preventivo risorse da utilizzare
@@ -645,16 +650,119 @@ Il gruppo ha individuato i seguenti compiti da svolgere:
       [*PG*], [*PM*], [*VE*], [*Totale*]
     ),
     
-    "Corrado Bacco", "-", "-", "", "-", "-", "3", [*3*],
+    "Corrado Bacco", "-", "-", "-", "-", "-", "3", [*3*],
     "Gianluca Bacco", "-", "-", "7", "-", "-", "-", [*7*],
-    "Gianluca Brotto", "4", "1", "-", "-", "-", "", [*5*],
+    "Gianluca Brotto", "1", "4", "-", "-", "-", "-", [*5*],
     "Matteo De Col", "-", "-", "7", "-", "-", "-", [*7*],
     "Filippo De Guio", "-", "-", "7", "-", "-", "-", [*7*],
     "Samuele Gobbi", "-", "-", "7", "-", "-", "-", [*7*],
-    "Thomas Morettin", "-", "", "-", "-", "-", "3", [*3*],
+    "Thomas Morettin", "-", "-", "-", "-", "-", "3", [*3*],
     
-    table.footer([*TOTALE*], [*4*], [*1*], [*28*], [*0*], [*0*], [*6*], [*39*]),
+    table.footer([*TOTALE*], [*1*], [*4*], [*28*], [*0*], [*0*], [*6*], [*39*]),
   ),
   caption: [Sprint 3 - Risorse da utilizzare]
 )
 \
+=== Compiti svolti
+- Continuazione dello studio autonomo delle tecnologie;
+- Allineamento iniziale degli analisti subentranti, con spiegazione da parte di uno degli analisti uscenti del lavoro svolto e delle modalità con cui proseguire la stesura dell'*Analisi dei Requisiti*;
+- Completamento della stesura dei casi d'uso nell'*Analisi dei Requisiti*;
+- Implementazione della numerazione automatizzata dei casi d'uso nel template documentale e ristrutturazione completa della numerazione ;
+- Implementazione della pipeline di CI/CD per la pubblicazione automatica dei verbali esterni firmati, con relativo aggiornamento delle *Norme di Progetto* e miglioramenti ai template documentali;
+- Stesura, verifica e approvazione del verbale interno e del verbale esterno relativi agli incontri del 2026-11-27, con invio e approvazione del verbale esterno da parte della proponente;
+- Aggiornamento del *Piano di Progetto* con il consuntivo e la retrospettiva dello Sprint 2 e aggiornamento delle ore produttive e del grafico del budget sul sito cruscotto.
+
+==== Consuntivo di periodo
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    align: (col, row) => if col == 0 { left } else { center },
+    inset: 4.5pt,
+    stroke: 0.3pt + gray.lighten(50%),
+    
+    table.header(
+      [*Nome*], [*RE*], [*AM*], [*AN*], 
+      [*PG*], [*PM*], [*VE*], [*Totale*]
+    ),
+        
+    "Corrado Bacco", "-", "-", "-", "-", "-", "5", [*5*],
+    "Gianluca Bacco", "-", "-", "3", "-", "-", "-", [*3*],
+    "Gianluca Brotto", "1", "3", "-", "-", "-", "-", [*4*],
+    "Matteo De Col", "-", "2", "6", "-", "-", "-", [*8*],
+    "Filippo De Guio", "-", "-", "6", "-", "-", "-", [*6*],
+    "Samuele Gobbi", "-", "-", "6", "-", "-", "-", [*6*],
+    "Thomas Morettin", "-", "-", "-", "-", "-", "4", [*4*],
+    
+    table.footer([*TOTALE*], [*1*], [*5*], [*21*], [*0*], [*0*], [*9*], [*36*]),
+  ),
+  caption: [Sprint 3 - Risorse utilizzate]
+)
+\
+\
+==== Consuntivo cumulativo e ore rimanenti
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, auto),
+    align: (col, row) => if col == 0 { left } else { center },
+    inset: 4.5pt,
+    stroke: 0.3pt + gray.lighten(50%),
+    
+    table.header(
+      [*Nome*], [*RE*], [*AM*], [*AN*], 
+      [*PG*], [*PM*], [*VE*], [*Ore rimanenti*]
+    ),
+    
+    "Corrado Bacco", "2", "-", "8", "-", "-", "5", [*80*],
+    "Gianluca Bacco", "1", "-", "3", "-", "-", "-", [*91*],
+    "Gianluca Brotto", "1", "3", "9", "-", "-", "2", [*80*],
+    "Matteo De Col", "-", "2", "6", "-", "-", "3", [*84*],
+    "Filippo De Guio", "-", "-", "8", "-", "-", "3", [*84*],
+    "Samuele Gobbi", "-", "4", "6", "-", "-", "1", [*84*],
+    "Thomas Morettin", "-", "5", "8", "-", "-", "4", [*78*],
+    
+    table.footer([*TOTALE*], [*4*], [*14*], [*48*], [*0*], [*0*], [*18*], [*581*]),
+  ),
+  caption: [Sprint 3 - Consuntivo cumulativo e ore rimanenti]
+)
+#pagebreak()
+==== Aggiornamento costi
+Nella tabella di aggiornamento dei costi i valori indicati tra parentesi fanno riferimento alle risorse utilizzate nello #G("sprint", def: "Periodo breve e definito a monte (solitamente 1-2 settimane) in cui il team sviluppa un incremento di prodotto.") analizzato.
+
+#figure(
+  table(
+    columns: (1fr, 1fr, 1fr),
+    inset: 10pt,
+    stroke: 0.5pt + deco-line,
+    align: (col, _) => if col == 0 { left } else { center },
+    table.header(
+      [*Ruolo*], [*Ore rimanenti*], [*Budget rimanente*]
+    ),
+    [Responsabile], [51 (-1)], [1.530€ (-30€)],
+    [Amministratore], [41 (-5)], [820€ (-100€)],
+    [Analista], [22 (-21)], [550€ (-525€)],
+    [Progettista], [100], [2.500€],
+    [Programmatore], [195], [2.925€],
+    [Verificatore], [172 (-9)], [2.580€ (-135€)],
+    table.footer(
+      table.cell(align: right)[*TOTALE*], [*581 (-36)*], [*10.905€ (-790€)*]
+    ),
+  ),
+  caption: [Sprint 3 - Aggiornamento costi]
+)
+
+=== Retrospettiva
+Il gruppo ha svolto la *Sprint Retrospective* in data 2026-12-11. Sebbene durante lo sprint siano stati portati a termine con successo i compiti gestionali e infrastrutturali previsti (tra cui la pipeline per i verbali esterni firmati, l'aggiornamento del *Piano di Progetto* e del sito cruscotto e l'introduzione della numerazione automatizzata dei casi d'uso), il team non è riuscito a completare la redazione dei requisiti nel documento *Analisi dei Requisiti* entro la scadenza prefissata, dovendo quindi posticipare tale attività allo sprint successivo.
+
+Le principali cause di tale ritardo sono riconducibili ai seguenti fattori:
+- *Revisione profonda dei casi d'uso:* durante il lavoro di verifica e revisione è emerso che circa 20 casi d'uso descrivevano singole fasi interne dell'elaborazione del sistema anziché obiettivi concreti di un attore. È stato pertanto necessario rimuoverli o accorparli in pochi casi d'uso principali e riscrivere le sezioni coinvolte;
+- *Riallineamento del documento:* la ristrutturazione dei casi d'uso ha richiesto la rinumerazione del documento e l'aggiornamento dei riferimenti interni, sottraendo tempo alla redazione dei requisiti; tale criticità ha tuttavia spinto il gruppo ad automatizzare il processo di numerazione nel template documentale, così da ridurre interventi manuali e possibili errori in futuro;
+- *Passaggio di consegne tra analisti:* proseguendo con lo sviluppo del progetto, i nuovi analisti, per rispettare alcuni criteri emersi durante l'analisi del core di AIRA, hanno dovuto adattare alcuni casi d'uso modellati dai precedenti analisti, impiegando tempo aggiuntivo per comprenderne scelte modellistiche e dipendenze con il resto del documento.
+
+==== Rischi occorsi
+Durante lo Sprint 3 si sono concretizzati due rischi organizzativi individuati nella sezione di analisi dei rischi:
+- *Rischio 2.2.2 (Errata pianificazione, stima dei tempi e rotazioni):* la complessità della revisione dei casi d'uso e il subentro dei nuovi analisti hanno evidenziato una sottostima del lavoro necessario rispetto a quanto pianificato. Il rischio ha avuto un impatto medio; per affrontarlo nello sprint successivo il gruppo ha previsto di suddividere le attività residue (stesura dei requisiti, aggiornamento dei casi d'uso e realizzazione dei diagrammi UML) tra sei analisti in parallelo con verifica circolare;
+- *Rischio 2.2.1 (Mancato rispetto delle scadenze prefissate):* come diretta conseguenza del rischio precedente, la stesura completa dell'*Analisi dei Requisiti* è slittata allo Sprint 4. A ciò si è aggiunto il chiarimento del committente (Prof. Cardin) sulla rappresentazione UML dei casi d'uso, secondo cui gli errori non vanno modellati tramite relazioni `<<extends>>` ma in una sezione dedicata agli *scenari di errore*, rendendo necessaria la pianificazione di una futura modifica dei casi d'uso. Il ritardo, analizzato in retrospettiva, ha avuto un impatto medio poiché ha richiesto di dedicare gran parte delle risorse della prima parte dello Sprint 4 al completamento del documento, rallentando l'avvio delle attività successive (*Piano di Qualifica* e *PoC*).
+
+== Sprint 4
+Inizio: 2026-12-14 \
+Fine: 2026-12-23
