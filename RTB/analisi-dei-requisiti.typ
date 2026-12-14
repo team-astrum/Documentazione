@@ -2841,8 +2841,20 @@ Quelli individuati sono:
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
-
 ]
+
+= Requisiti
+La presente sezione descrive i requisiti richiesti dalla azienda proponente _Sanmarco Informatica S.p.A._, individuati sia dal capitolato presentato che dagli incontri svoltisi in data
+
+== Definizione di requisito
+
+== Requisiti funzionali
+
+== Requisiti non funzionali
+
+== Requisiti di dominio
+
+== Tracciamento requisito/caso d'uso
 
 /* ===================== CASI D'USO RIMOSSI =====================
 Testo e numerazione del file di progetto attuale (analisi-dei-requisiti.typ), conservati per riferimento.
