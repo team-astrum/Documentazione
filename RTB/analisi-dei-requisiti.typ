@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.24.5", data: "2026-12-14", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Correzione UC55."),
     (ver: "0.24.5", data: "2026-12-14", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Nuova stesura UC3 e minore aggiunta ad UC1."),
     (ver: "0.24.4", data: "2026-12-13", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzioni di UC40-UC42."),
     (ver: "0.24.3", data: "2026-12-13", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzione UC60"),
@@ -1915,7 +1916,6 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 // ex UC55
-// DA MODIFICARE (ex UC55 "Mittente non riconosciuto"): attore principale "Mittente non censito".
 === Richiesta da mittente non censito <uc-mittente-non-censito>
 
 - *#G("Attore") principale:* Mittente non censito 
@@ -1948,13 +1948,13 @@ Quelli individuati sono:
 - *Postcondizioni:*
   - La richiesta è salvata nello stato di errore con motivo spam, senza essere elaborata dal servizio #G("LLM (Large Language Model)") e senza eseguire alcuna azione.
   - Al mittente non viene inviata la risposta automatica di errore (@uc-risposta-errore).
-  - Mittente, canale, data e ora, e criterio che ha classificato il messaggio come spam sono registrati nei log.
+  - Mittente, canale, data e ora e criterio che ha classificato il messaggio come spam sono registrati nei log.
 - *Trigger:* al passo 4 di @uc-invio-richiesta il messaggio soddisfa uno dei criteri antispam del sistema.
 - *Scenario principale:*
   + Il sistema rileva che il messaggio soddisfa un criterio antispam (e.g. messaggio segnalato come spam dal server di posta, invio massivo come una newsletter).
   + Il sistema interrompe @uc-invio-richiesta prima della composizione del testo (passo 5).
   + Il sistema salva la richiesta con il contenuto originale nello stato di errore, con motivo spam.
-  + Il sistema registra l'evento nei log con mittente, canale, data e ora, e criterio soddisfatto.
+  + Il sistema registra l'evento nei log con mittente, canale, data e ora e criterio soddisfatto.
 - *Scenari alternativi:* -
 - *Inclusioni:* -
 - *Estensioni:* -
