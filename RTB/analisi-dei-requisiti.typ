@@ -8,10 +8,10 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
-    (ver: "0.31.1", data: "2026-12-15", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Correzioni requisiti funzionali 178-214 e non funzionali 1-7, uniformazione del termine tenant aziendale nei requisiti funzionali e correzione UC64.3."),
+    (ver: "0.31.1", data: "2026-12-15", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzioni requisiti funzionali 178-214 e non funzionali 1-7, uniformazione del termine tenant aziendale nei requisiti funzionali e correzione UC64.3."),
     (ver: "0.31.0", data: "2026-12-15", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"", desc: "Redazione requisiti non funzionali 8-29, requisiti di dominio 1-10, requisiti di vincolo 1-13."),
     (ver: "0.30.0", data: "2026-12-15", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Redazione requisiti funzionali 90-134."),
-    (ver: "0.29.0", data: "2026-12-15", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Redazione requisiti funzionali 178-208 (209-214 della dashboard commentati in attesa dei casi d'uso) e requisiti non funzionali 1-7."),
+    (ver: "0.29.0", data: "2026-12-15", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Redazione requisiti funzionali 178-208 (209-214 della dashboard commentati in attesa dei casi d'uso) e requisiti non funzionali 1-7."),
     (ver: "0.28.1", data: "2026-12-15", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"", desc: "Riformulazione nomenclatura errata dei requisiti 1-45."),
     (ver: "0.28.0", data: "2026-12-15", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Redazione requisiti funzionali 46-89."),
     (ver: "0.27.0", data: "2026-12-15", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Redazione requisiti funzionali 135-177."),
@@ -2489,13 +2489,13 @@ Quelli individuati sono:
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:*
-  - @uc-filtro-log-livello - Filtraggio log per livello di severità.
+  - @uc-filtro-log-livello - Filtraggio log per livello di criticità.
   - @uc-filtro-log-canale - Filtraggio log per canale.
   - @uc-filtro-log-richiesta - Filtraggio log per richiesta.
   - @uc-filtro-log-intervallo - Filtraggio log per intervallo temporale.
 
 // ex UC86.1
-==== Filtraggio log per livello di severità <uc-filtro-log-livello>
+==== Filtraggio log per livello di criticità <uc-filtro-log-livello>
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -2503,10 +2503,10 @@ Quelli individuati sono:
   - L'Amministratore aziendale è autenticato nel sistema e opera nel #G("tenant") aziendale, con i permessi ad esso dedicati.
   - L'Amministratore aziendale sta visualizzando la lista dello storico dei log relativi al proprio tenant (@uc-lista-log).
 - *Postcondizioni:*
-  - Il sistema mostra esclusivamente i log del tenant corrente associati al livello di severità selezionato.
-- *Trigger:* l'Amministratore aziendale seleziona un livello di severità dei log nei controlli di filtraggio.
+  - Il sistema mostra esclusivamente i log del tenant corrente associati al livello di criticità selezionato.
+- *Trigger:* l'Amministratore aziendale seleziona un livello di criticità dei log nei controlli di filtraggio.
 - *Scenario principale:*
-  + L'Amministratore aziendale seleziona il filtro relativo al livello di severità dell'evento.
+  + L'Amministratore aziendale seleziona il filtro relativo al livello di criticità dell'evento.
   + L'Amministratore aziendale conferma l'applicazione del filtro.
   + Il sistema filtra i log del tenant corrente mantenendo solo gli eventi con il livello selezionato e aggiorna la lista visualizzata.
 - *Scenari alternativi:*
@@ -2594,7 +2594,7 @@ Quelli individuati sono:
 - *Scenario principale:*
   + L'Amministratore aziendale clicca su una voce presente nella lista dello storico dei log (@uc-lista-log).
   + Il sistema recupera dal database tutte le informazioni associate all'evento di log selezionato.
-  + Il sistema visualizza il dettaglio del log in modalità di sola lettura, mostrando timestamp completo, livello di severità, fase della pipeline interessata, canale di provenienza, eventuale identificativo della richiesta associata e descrizione estesa dell'evento (inclusi eventuali dettagli di errore di sistema o segnalazioni di intenzioni secondarie rilevate).
+  + Il sistema visualizza il dettaglio del log in modalità di sola lettura, mostrando timestamp completo, livello di criticità, fase della pipeline interessata, canale di provenienza, eventuale identificativo della richiesta associata e descrizione estesa dell'evento (inclusi eventuali dettagli di errore di sistema o segnalazioni di intenzioni secondarie rilevate).
 - *Scenari alternativi:*
   - Log non più disponibile: qualora il log selezionato sia stato rimosso nel frattempo, il sistema mostra un messaggio informativo che segnala l'indisponibilità della voce e aggiorna la lista.
 - *Inclusioni:* -
@@ -3086,7 +3086,7 @@ Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostant
   req("F", "OB"), [L'amministratore aziendale deve poter visualizzare in ordine cronologico lo storico dei log del tenant aziendale.], [@uc-lista-log, Capitolato],
   req("F", "OB"), [L'amministratore aziendale deve poter visualizzare nei log gli errori di sistema.], [@uc-lista-log, @uc-dettaglio-log, VE-10-20],
   req("F", "OB"), [L'amministratore aziendale deve poter consultare nei log le intenzioni secondarie rilevate nelle richieste, con la relativa tipologia e il livello di confidenza.], [@uc-lista-log, @uc-dettaglio-log, @uc-piu-intenzioni, VE-10-20],
-  req("F", "DE"), [L'amministratore aziendale deve poter filtrare i log per livello di severità.], [@uc-filtraggio-log, @uc-filtro-log-livello],
+  req("F", "DE"), [L'amministratore aziendale deve poter filtrare i log per livello di criticità.], [@uc-filtraggio-log, @uc-filtro-log-livello],
   req("F", "DE"), [L'amministratore aziendale deve poter filtrare i log per canale.], [@uc-filtraggio-log, @uc-filtro-log-canale],
   req("F", "DE"), [L'amministratore aziendale deve poter filtrare i log per richiesta.], [@uc-filtraggio-log, @uc-filtro-log-richiesta],
   req("F", "DE"), [L'amministratore aziendale deve poter filtrare i log per intervallo temporale.], [@uc-filtraggio-log, @uc-filtro-log-intervallo],
