@@ -2879,13 +2879,14 @@ Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostant
 #pagebreak()
 
 #set table.cell(breakable: false)
+#show table.cell.where(x: 2): set par(justify: false)
 
 == Requisiti funzionali
 
 #table(
   columns: (auto, 1fr, 100pt),
   stroke: deco-line + 0.5pt,
-  align: (horizon, left, horizon),
+  align: (horizon, horizon, horizon),
   table.header([*Codice*], [*Descrizione*], [*Fonti*]),
 
   req("F", "OB"), [L'utente non autenticato deve potersi autenticare all'interno dell'applicativo.], [@uc-autenticazione, VE-11-27],
