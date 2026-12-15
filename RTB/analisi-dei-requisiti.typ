@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.29.0", data: "2026-12-15", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Redazione requisiti funzionali 178-208 (209-214 della dashboard commentati in attesa dei casi d'uso) e requisiti non funzionali 1-7."),
     (ver: "0.28.1", data: "2026-12-15", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"", desc: "Riformulazione nomenclatura errata dei requisiti 1-45."),
     (ver: "0.28.0", data: "2026-12-15", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"", desc: "Redazione requisiti funzionali 46-89."),
     (ver: "0.27.0", data: "2026-12-15", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Redazione requisiti funzionali 135-177."),
@@ -3025,6 +3026,47 @@ Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostant
   req("F", "DE"), [L'operatore deve poter filtrare le richieste per canale], [@uc-filtraggio-richieste, @uc-filtro-richieste-canale],
   req("F", "DE"), [L'operatore deve poter filtrare le richieste per tipologia], [@uc-filtraggio-richieste, @uc-filtro-richieste-tipologia],
   req("F", "DE"), [L'operatore deve poter filtrare le richieste per stato], [@uc-filtraggio-richieste, @uc-filtro-richieste-stato],
+
+  //RF178-RF208
+  req("F", "DE"), [L'operatore deve poter filtrare le richieste per mittente.], [@uc-filtraggio-richieste, @uc-filtro-richieste-mittente],
+  req("F", "DE"), [L'operatore deve poter filtrare le richieste per intervallo temporale di ricezione.], [@uc-filtraggio-richieste, @uc-filtro-richieste-intervallo],
+  req("F", "DE"), [Il sistema deve mostrare un messaggio di errore, senza applicare il filtro, se la data di inizio dell'intervallo temporale è successiva alla data di fine.], [@uc-filtraggio-richieste, @uc-filtro-richieste-intervallo, @uc-filtro-log-intervallo],
+  req("F", "OB"), [L'operatore deve poter visualizzare il dettaglio di una richiesta del proprio #G("tenant"), con data di ricezione, canale, mittente, tipologia e stato.], [@uc-dettaglio-richiesta],
+  req("F", "DE"), [L'operatore, nel dettaglio di una richiesta, deve vedere il contenuto originale del messaggio.], [@uc-dettaglio-contenuto],
+  req("F", "DE"), [L'operatore, nel dettaglio di una richiesta, deve vedere il testo estratto, comprese le trascrizioni delle note vocali e il testo ricavato dagli allegati.], [@uc-dettaglio-testo],
+  req("F", "OB"), [L'operatore, nel dettaglio di una richiesta, deve vedere i dati strutturati in formato #G("JSON (JavaScript Object Notation)").], [@uc-dettaglio-json, Capitolato],
+  req("F", "OB"), [L'operatore, nel dettaglio di una richiesta, deve vedere le azioni eseguite con regola applicata, data e ora di esecuzione, esito ed eventuale codice di risposta o messaggio di errore.], [@uc-dettaglio-azioni, Capitolato],
+  req("F", "DE"), [L'operatore, nel dettaglio di una richiesta, deve poter consultare e scaricare gli allegati originali.], [@uc-dettaglio-allegati],
+  req("F", "OB"), [L'amministratore aziendale deve poter visualizzare in ordine cronologico lo storico dei log del proprio tenant.], [@uc-lista-log, Capitolato],
+  req("F", "OB"), [L'amministratore aziendale deve poter visualizzare nei log gli errori di sistema.], [@uc-lista-log, @uc-dettaglio-log, VE-10-20],
+  req("F", "OB"), [L'amministratore aziendale deve poter consultare nei log le intenzioni secondarie rilevate nelle richieste, con la relativa tipologia e il livello di confidenza.], [@uc-lista-log, @uc-dettaglio-log, @uc-piu-intenzioni, VE-10-20],
+  req("F", "DE"), [L'amministratore aziendale deve poter filtrare i log per livello di severità.], [@uc-filtraggio-log, @uc-filtro-log-livello],
+  req("F", "DE"), [L'amministratore aziendale deve poter filtrare i log per canale.], [@uc-filtraggio-log, @uc-filtro-log-canale],
+  req("F", "DE"), [L'amministratore aziendale deve poter filtrare i log per richiesta.], [@uc-filtraggio-log, @uc-filtro-log-richiesta],
+  req("F", "DE"), [L'amministratore aziendale deve poter filtrare i log per intervallo temporale.], [@uc-filtraggio-log, @uc-filtro-log-intervallo],
+  req("F", "DE"), [L'amministratore aziendale deve poter visualizzare il dettaglio di una voce di log, con la descrizione estesa dell'evento.], [@uc-dettaglio-log],
+  req("F", "OP"), [L'amministratore aziendale deve poter esportare in un file #G("JSON (JavaScript Object Notation)") le voci di log visualizzate, eventualmente filtrate.], [@uc-esportazione-log],
+  req("F", "OB"), [L'amministratore aziendale deve poter eliminare manualmente i dati persistiti delle richieste del proprio tenant.], [@uc-eliminazione-dati, Capitolato],
+  req("F", "OB"), [Il sistema, eliminando una richiesta, deve eliminare definitivamente anche i relativi allegati, payload e voci di log.], [@uc-eliminazione-dati],
+  req("F", "DE"), [Il sistema deve chiedere conferma, mostrando il riepilogo dei dati selezionati, prima di eliminare dati persistiti.], [@uc-eliminazione-dati, @uc-conferma-eliminazione-dati],
+  req("F", "DE"), [L'amministratore aziendale deve poter esportare i dati persistiti delle richieste del proprio tenant in un file #G("JSON (JavaScript Object Notation)") o in un archivio.], [@uc-esportazione-dati, Capitolato],
+  req("F", "OP"), [L'operatore deve poter visualizzare la coda delle richieste da validare del proprio tenant.], [@uc-coda-validazione, VE-10-20],
+  req("F", "OP"), [L'operatore, nella coda di validazione, deve vedere per ciascuna richiesta identificativo, canale, mittente, data e ora di ricezione, tipologia suggerita e livello di confidenza.], [@uc-coda-validazione],
+  req("F", "OP"), [L'operatore deve poter visualizzare una richiesta da validare con contenuto, allegati originali, tipologia suggerita, entità estratte, livello di confidenza e azione di destinazione proposta.], [@uc-richiesta-da-validare],
+  req("F", "OP"), [L'operatore deve poter modificare i dati estratti di una richiesta da validare.], [@uc-modifica-dati-estratti],
+  req("F", "OP"), [L'operatore deve poter approvare una richiesta da validare, avviando le azioni previste dalle regole d'azione attive del tenant.], [@uc-approvazione, @uc-chiamata-rest],
+  req("F", "OP"), [L'operatore deve poter scartare una richiesta da validare.], [@uc-scarto],
+  req("F", "OP"), [L'operatore, scartando una richiesta, deve inserirne la motivazione.], [@uc-scarto, @uc-motivazione-scarto],
+  req("F", "OP"), [Il sistema deve registrare nei log l'identificativo dell'operatore che approva o scarta una richiesta.], [@uc-approvazione, @uc-scarto],
+  req("F", "OP"), [Il sistema deve impedire a un operatore di approvare o scartare una richiesta già gestita da un altro operatore, informandolo dell'accaduto.], [@uc-richiesta-da-validare, @uc-approvazione, @uc-scarto],
+
+  // DA DECIDERE: RF209-RF214 (dashboard analitica, OP) - riguardano UC78-UC79
+  // req("F", "OP"), [L'amministratore aziendale deve poter visualizzare una #G("dashboard") analitica dei flussi di lavoro del proprio tenant.], [Capitolato],
+  // req("F", "OP"), [L'amministratore aziendale, nella dashboard, deve vedere il numero di richieste ricevute per canale.], [Capitolato],
+  // req("F", "OP"), [L'amministratore aziendale, nella dashboard, deve vedere il numero di richieste ricevute per tipologia.], [Capitolato],
+  // req("F", "OP"), [L'amministratore aziendale, nella dashboard, deve vedere il numero di azioni eseguite riuscite e fallite.], [Capitolato],
+  // req("F", "OP"), [L'amministratore aziendale, nella dashboard, deve vedere il numero di risposte automatiche inviate al mittente e di quelle non riuscite.], [Capitolato],
+  // req("F", "OP"), [L'amministratore aziendale deve poter filtrare i dati della dashboard per intervallo temporale.], [Capitolato],
 )
 
 == Requisiti non funzionali
@@ -3034,6 +3076,15 @@ Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostant
   stroke: deco-line + 0.5pt,
   align: (horizon, left, horizon),
   table.header([*Codice*], [*Descrizione*], [*Fonti*]),
+
+  //RNF1-RNF7
+  req("NF", "OB"), [Il sistema deve disporre di test di unità e di integrazione che coprano tutte le fasi della pipeline di elaborazione delle richieste, per verificarne l'affidabilità ed evitare regressioni.], [Capitolato],
+  req("NF", "DE"), [I test automatici devono raggiungere una #G("code coverage") di almeno il 70% del codice sorgente.], [Capitolato],
+  req("NF", "OB"), [L'architettura del sistema deve essere scalabile, così da sostenere l'elaborazione di elevati volumi di richieste e di dati sensibili.], [Capitolato],
+  req("NF", "OB"), [La struttura del sistema deve essere modulare, così da consentire l'integrazione di nuovi canali di ingresso o di nuove funzionalità senza modificare i moduli esistenti.], [Capitolato, VE-10-20],
+  req("NF", "OB"), [L'interfaccia verso i servizi di intelligenza artificiale (Servizio LLM, Servizio OCR e Servizio STT) deve essere modulare, così da consentire la sostituzione del modello utilizzato senza modificare la pipeline di elaborazione.], [VE-10-20],
+  req("NF", "OB"), [I parametri di elaborazione, i canali e le regole d'azione devono essere configurabili senza modificare il codice sorgente del sistema.], [@uc-modifica-parametri, @uc-modifica-canale, @uc-modifica-regola, Capitolato],
+  req("NF", "OB"), [I dati in transito tra il sistema, l'interfaccia amministrativa e i servizi esterni devono essere cifrati tramite protocollo #G("TLS (Transport Layer Security)", def: "Protocollo crittografico che protegge i dati scambiati in rete, garantendone riservatezza e integrità durante la trasmissione.") in versione 1.2 o superiore.], [@uc-chiamata-rest, VE-11-27],
 )
 
 == Requisiti di vincolo
