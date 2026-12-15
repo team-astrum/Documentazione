@@ -5,11 +5,11 @@
   status: "In bozza",
   utilizzo: "Esterno",
   redazione: ("Corrado Bacco",),
-  verifica: ("",),
+  verifica: ("Matteo De Col",),
   approvazione: "",
   changelog: (
-    (ver: "0.0.2", data: "2026-12-15", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "", desc: "Correzioni suggerite dal verificatore."),
-    (ver: "0.0.1", data: "2026-12-14", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "", desc: "Stesura iniziale del documento."),
+    (ver: "0.0.2", data: "2026-12-15", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Matteo De Col", desc: "Correzioni suggerite dal verificatore."),
+    (ver: "0.0.1", data: "2026-12-14", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Matteo De Col", desc: "Stesura iniziale del documento."),
   )
 )
 
