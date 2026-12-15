@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.31.0", data: "2026-12-15", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"", desc: "Redazione requisiti non funzionali 8-29, requisiti di dominio 1-10, requisiti di vincolo 1-13."),
     (ver: "0.30.0", data: "2026-12-15", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Redazione requisiti funzionali 90-134."),
     (ver: "0.29.0", data: "2026-12-15", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Redazione requisiti funzionali 178-208 (209-214 della dashboard commentati in attesa dei casi d'uso) e requisiti non funzionali 1-7."),
     (ver: "0.28.1", data: "2026-12-15", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"", desc: "Riformulazione nomenclatura errata dei requisiti 1-45."),
@@ -3129,6 +3130,30 @@ Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostant
   req("NF", "OB"), [L'interfaccia verso i servizi di intelligenza artificiale (Servizio LLM, Servizio OCR e Servizio STT) deve essere modulare, così da consentire la sostituzione del modello utilizzato senza modificare la pipeline di elaborazione.], [VE-10-20],
   req("NF", "OB"), [I parametri di elaborazione, i canali e le regole d'azione devono essere configurabili senza modificare il codice sorgente del sistema.], [@uc-modifica-parametri, @uc-modifica-canale, @uc-modifica-regola, Capitolato],
   req("NF", "OB"), [I dati in transito tra il sistema, l'interfaccia amministrativa e i servizi esterni devono essere cifrati tramite protocollo #G("TLS (Transport Layer Security)", def: "Protocollo crittografico che protegge i dati scambiati in rete, garantendone riservatezza e integrità durante la trasmissione.") in versione 1.2 o superiore.], [@uc-chiamata-rest, VE-11-27],
+  req("NF", "OB"), [I dati applicativi persistiti, inclusi i file allegati, devono essere cifrati a riposo mediante algoritmo simmetrico AES-256 (o equivalente standard approvato)], [VE-10-20],
+  req("NF", "OB"), [Tutte le credenziali di accesso a canali e applicativi target (password, API key, token) devono essere cifrate a riposo (es. AES-256) e devono essere mascherate nei file di log e negli output di errore.], [Capitolato],
+  req("NF", "OB"), [Le password degli utenti devono essere memorizzate nel database esclusivamente in forma non reversibile tramite algoritmi di hashing crittografico robusti con salt univoco generato casualmente per ciascun utente.], [Capitolato, VE-10-20],
+  req("NF", "DE"), [L'accesso alle funzionalità protette dell'interfaccia utente deve essere autenticato tramite token di sessione dotati di tempo di scadenza configurabile (TTL) e invalidazione al logout.], [Capitolato],
+  req("NF", "OB"), [Il sistema deve garantire l'isolamento logico multi-tenant dei dati: nessun utente o processo appartenente a un tenant deve poter visualizzare, interrogare, modificare o elaborare dati o allegati appartenenti a un altro tenant.], [Capitolato],
+  req("NF", "OB"), [Il trattamento dei dati sensibili deve rispettare i principi di _Privacy & Security by Design e by Default_: minimizzazione dei dati raccolti, permessi impostati al livello minimo necessario e cifratura attiva per impostazione predefinita.], [VE-10-20],
+  req("NF", "OB"), [Su un dataset rappresentativo di richieste valide, almeno l'80\% delle elaborazioni avviate dal sistema deve completarsi con successo senza errori bloccanti di sistema.], [VE-10-20],
+  req("NF", "DE"), [L'accuratezza dell'estrazione dei dati deve essere misurata mediante test empirici su un campione di documenti concordato, producendo un report comparativo tra output atteso ed estratto (senza vincolo di soglia minima contrattuale in questa fase).], [VE-10-20],
+  req("NF", "DE"), [Una singola richiesta testuale priva di allegati, in condizioni di carico nominale, deve essere elaborata dal sistema entro 30 secondi dalla ricezione (esclusi eventuali tempi di latenza imputabili a servizi esterni).], [Capitolato],
+  req("NF", "DE"), [Il sistema deve supportare l'elaborazione concorrente di almeno `[N]` richieste parallele senza che il tempo medio di risposta aumenti di oltre il `[X%]` rispetto al tempo rilevato su richiesta singola.], [Capitolato],
+  req("NF", "DE"), [Il sistema deve garantire la persistenza delle richieste ricevute , assicurando che nessuna richiesta vada persa in caso di errore applicativo o riavvio del servizio.], [Capitolato],
+  req("NF", "DE"), [Ogni chiamata verso servizi o API esterne deve prevedere un timeout configurabile e una gestione isolata degli errori, impedendo che l'indisponibilità di un servizio esterno blocchi l'elaborazione delle altre richieste.], [Capitolato],
+  req("NF", "DE"), [L'interfaccia web deve garantire la piena funzionalità e corretta resa grafica sulle ultime due versioni stabili dei browser Google Chrome, Mozilla Firefox, Microsoft Edge e Apple Safari (su sistemi desktop).], [Capitolato],
+  req("NF", "DE"), [Tutti gli elementi dell'interfaccia utente devono essere localizzati in lingua italiana corretta e coerente.], [Capitolato],
+  req("NF", "OP"), [L'interfaccia web dovrebbe essere conforme alle linee guida per l'accessibilità WCAG 2.1 livello AA.], [Capitolato],
+  req("NF", "OP"), [L'intero sistema e i suoi componenti applicativi dovrebbero poter essere pacchettizzati e distribuibili tramite container standard OCI/Docker, accompagnati dai relativi file di configurazione per l'avvio.], [Capitolato],
+  req("NF", "OB"), [_Astrum_ deve consegnare i diagrammi UML dei casi d'uso aggiornati all'ultima versione rilasciata del sistema.], [Capitolato],
+  req("NF", "OB"), [_Astrum_ deve consegnare lo schema aggiornato della base dati e la documentazione tecnica delle API esposte e richiamate.], [Capitolato],
+  req("NF", "OB"), [_Astrum_ deve consegnare il piano dei casi di test eseguiti e la relativa reportistica dei risultati ottenuti in fase di verifica.], [Capitolato],
+  req("NF", "OB"), [_Astrum_ deve consegnare il registro dei difetti (bug) rilevati e risolti durante il ciclo di sviluppo e collaudo.], [Capitolato],
+  req("NF", "OB"), [_Astrum_ deve consegnare l'intero codice sorgente del sistema, inclusi gli script di build e deploy, su un repository Git ospitato su GitHub o Bitbucket, completo della cronologia dei commit e dei tag di rilascio.], [Capitolato],
+  req("NF", "DE"), [_Astrum_ deve consegnare un manuale utente per l'utilizzo delle funzionalità dell'interfaccia e la documentazione tecnica del codice.], [Capitolato],
+
+
 )
 
 == Requisiti di vincolo
@@ -3138,6 +3163,19 @@ Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostant
   stroke: deco-line + 0.5pt,
   align: (horizon, left, horizon),
   table.header([*Codice*], [*Descrizione*], [*Fonti*]),
+req("V", "OB"), [L'interfaccia amministrativa deve essere web-based.], [Capitolato],
+  req("V", "OB"), [La persistenza deve usare un database relazionale interno.], [Capitolato],
+  req("V", "DE"), [Il database deve essere SQLite, MariaDB o PostgreSQL.], [Capitolato],
+  req("V", "DE"), [Il motore di elaborazione deve essere in Java con Spring Boot, con pipeline modulare event-driven.], [Capitolato],
+  req("V", "DE"), [L'interfaccia amministrativa deve essere sviluppata con Angular e TypeScript.], [Capitolato],
+  req("V", "DE"), [L'orchestrazione dei modelli linguistici deve usare LangChain4j.], [Capitolato],
+  req("V", "DE"), [La trascrizione audio deve usare Whisper o Google Speech.], [Capitolato],
+  req("V", "DE"), [L'OCR deve usare Tesseract o EasyOCR.], [Capitolato],
+  req("V", "DE"), [Le configurazioni devono essere esternalizzate in file JSON o YAML.], [Capitolato],
+  req("V", "DE"), [Il monitoraggio dei canali deve usare IMAP per l'e-mail e webhook per WhatsApp.], [Capitolato],
+  req("V", "OB"), [Il progetto deve seguire la metodologia Agile.], [Capitolato],
+  req("V", "OB"), [I modelli linguistici devono essere open-weight e accessibili tramite API aperte o compatibili standard.], [VE-11-27],
+  req("V", "OB"), [I modelli linguistici devono essere eseguiti su server in region europee.], [VE-10-20],
 )
 
 == Requisiti di dominio
@@ -3147,8 +3185,18 @@ Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostant
   stroke: deco-line + 0.5pt,
   align: (horizon, left, horizon),
   table.header([*Codice*], [*Descrizione*], [*Fonti*]),
-)
 
+  req("D", "OB"), [Il sistema opera in un contesto B2B in cui le informazioni arrivano tramite più canali di comunicazione (in particolare e-mail con allegati e WhatsApp con messaggi testuali e vocali per l'MVP.], [Capitolato, VE-10-20],
+  req("D", "OB"), [Le richieste comprendono ordini d'acquisto, ticket di assistenza, prenotazioni di appuntamenti, opportunità commerciali e richieste di documenti contabili.], [Capitolato],
+  req("D", "OB"), [Le informazioni in ingresso non sono strutturate: testo informale, abbreviazioni, codici incompleti, audio, immagini e PDF.], [Capitolato],
+  req("D", "OB"), [L'esito dell'elaborazione è un dato strutturato (JSON o record di database).], [Capitolato],
+  req("D", "OB"), [L'inoltro ai sistemi gestionali di destinazione (portali B2B, ERP, CRM, sistemi di ticketing) avviene tramite API REST.], [Capitolato],
+  req("D", "OB"), [Il cliente è identificato tramite i recapiti del mittente (indirizzo e-mail o numero WhatsApp) verificati sull'anagrafica di riferimento (CRM) del tenant.], [Capitolato, VE-11-27],
+  req("D", "OB"), [Per gli ordini d'acquisto, le descrizioni o i riferimenti dei prodotti vanno ricondotti ai codici articolo ufficiali del catalogo del tenant.], [Capitolato],
+  req("D", "OB"), [I dati sono separati logicamente per tenant secondo il modello SaaS.], [Capitolato],
+  req("D", "OB"), [Il trattamento dei dati personali e sensibili deve rispettare il GDPR e i principi di _privacy and security by design and by default_, includendo l'esecuzione dell'elaborazione LLM su server in region europee.], [VE-10-20],
+  req("D", "DE"), [Le richieste in ingresso sono redatte in lingua italiana (con eventuale supporto alla lingua inglese).], [Capitolato],
+)
 == Tracciamento requisito/caso d'uso
 
 /* ===================== CASI D'USO RIMOSSI =====================
