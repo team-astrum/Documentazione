@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.26.0", data: "2026-12-14", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"", desc: "Redazione requisiti funzionali 1-45."),
     (ver: "0.25.0", data: "2026-12-14", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"", desc: "Struttura del capitolo sui requisiti e redazione introduzione."),
     (ver: "0.24.6", data: "2026-12-14", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC55."),
     (ver: "0.24.5", data: "2026-12-14", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Nuova stesura UC3 e minore aggiunta ad UC1."),
@@ -2847,28 +2848,88 @@ Quelli individuati sono:
 #pagebreak()
 
 = Requisiti
-La presente sezione descrive i requisiti richiesti dalla azienda proponente _Sanmarco Informatica S.p.A._, individuati sia dal capitolato presentato che dagli incontri svoltisi in data 2026-10-20 e 2026-11-27.
+La presente sezione descrive i requisiti richiesti dalla azienda proponente _Sanmarco Informatica S.p.A._, individuati sia dal capitolato presentato che dagli incontri svoltisi in data 2026-10-20 e 2026-11-27. I verbali vengono identificati rispettivamente con i codici VE-10-20 e VE-11-27.
 
 Ciascun #G("requisito", def: "Definito come la capacità necessaria a un sistema per rispondere a un'aspettativa.") presente all'interno di questa sezione è identificato da un codice univoco nella seguente forma: `[Tipo]-[Numero]-[Rilevanza]`. I campi possono presentare le seguenti variabili:
 - `Tipologia`:
-  - *F* (funzionale);
-  - *NF* (non funzionale);
-  - *D* (dominio);
-  - *V* (vincolo);
+  - *F* (funzionale), i quali indicano cosa deve fare il sistema, come reagisce agli input e quali servizi offre (e.g. login, salvataggio dati, invio notifiche);
+  - *NF* (non funzionale), i quali definiscono come deve comportarsi e quali qualità o vincoli deve rispettare il sistema (e.g. prestazioni, sicurezza, usabilità);
+  - *D* (dominio), derivanti dal contesto applicativo e da regole o vincoli propri del settore (e.g. norme sul salvataggio di dati in applicativi target);
+  - *V* (vincolo), ovvero limiti imposti a priori dal team di lavoro e consigliati dall'azienda proponente (e.g. stack tecnologico, standard, normative);
 - `Numero`: identificativo incrementale per ciascuna tipologia di requisiti;
 - `Rilevanza`:
-  - *OB* (obbligatorio);
-  - *DE* (desiderabile);
-  - *OP* (opzionale);
+  - *OB* (obbligatorio), fondamentale per il funzionamento base dell'applicativo;
+  - *DE* (desiderabile), il quale apporta valore aggiunto, ma non risulta vitale per il funzionamento dell'applicativo;
+  - *OP* (opzionale), possibile sviluppo futuro, non previsto della fase di creazione del #G("MVP (Minimum Viable Product)") ;
 
 == Definizione di requisito
+
+La definizione formale di #G("requisito") è riportata all'interno del documento #link("https://team-astrum.github.io/Documentazione/glossario.pdf")[_Glossario_].
+
+Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostanti rispettano i cinque requisiti SMART:
+- *S* (specific): il requisito è chiaro e preciso, non presentando giri di parole o requisiti accorpati;
+- *M* (measurable): il requisito include criteri oggettivi o soglie che permettono di capire con certezza quando è soddisfatto;
+- *A* (achievable): il requisito è realistico rispetto a budget, tempi, vincoli tecnici e risorse disponibili;
+- *R* (relevant): il requisito risponde a un bisogno reale dell'utente o a una priorità di business;
+- *T* (traceable): il requisito presenta una scadenza o un periodo di validità.
+
+#pagebreak()
+
+#set table.cell(breakable: false)
 
 == Requisiti funzionali
 
 #table(
-  columns: (auto, 1fr, auto),
+  columns: (auto, 1fr, 100pt),
   stroke: deco-line + 0.5pt,
+  align: (horizon, left, horizon),
   table.header([*Codice*], [*Descrizione*], [*Fonti*]),
+
+  req("F", "O"), [L'utente non autenticato deve potersi autenticare all'interno dell'applicativo.], [@uc-autenticazione, VE-11-27],
+  req("F", "O"), [L'utente non autenticato deve inserire il proprio indirizzo e-mail per autenticarsi.], [@uc-inserimento-email],
+  req("F", "O"), [L'utente non autenticato deve inserire la propria password per autenticarsi.], [@uc-inserimento-password],
+  req("F", "O"), [Il sistema deve mostrare un messaggio di errore generico, senza indicare il campo errato, se le credenziali non sono valide.], [@uc-inserimento-password],
+  req("F", "D"), [Il sistema deve bloccare temporaneamente l'accesso dopo un numero configurato di tentativi di accesso consecutivi falliti.], [@uc-autenticazione-ko],
+  req("F", "O"), [Il sistema rende disponibili a ciascun utente solo le funzionalità del proprio ruolo e i dati del proprio tenant.], [@uc-autenticazione, VE-10-20, VE-11-27],
+  req("F", "O"), [L'utente con password temporanea deve impostare una nuova password al primo accesso, prima di poter accedere all'interfaccia dell'applicativo.], [@uc-cambio-password-primo-accesso],
+  req("F", "O"), [L'utente autenticato deve poter effettuare il logout.], [@uc-logout],
+  req("F", "O"), [L'utente autenticato deve poter modificare la propria password.], [@uc-modifica-password],
+  req("F", "O"), [L'utente autenticato, modificando la password, deve inserire la vecchia password.], [@uc-inserimento-vecchia-password],
+  req("F", "O"), [L'utente autenticato, modificando la password, deve inserire due volte la nuova password.], [@uc-inserimento-nuova-password],
+  req("F", "O"), [Il sistema deve mostrare un messaggio di errore se la vecchia password non è corretta.], [@uc-vecchia-password-errata],
+  req("F", "O"), [Il sistema rifiuta una nuova password che non rispetta i criteri di sicurezza o coincide con la precedente.], [@uc-cambio-password-primo-accesso, @uc-modifica-password],
+  req("F", "O"), [L'amministratore aziendale deve poter visualizzare la lista dei canali associati al tenant aziendale.], [@uc-lista-canali, Capitolato],
+  req("F", "O"), [L'amministratore aziendale, nella lista, deve vedere per ciascun canale tipologia, nome e stato (attivo/disattivo).], [@uc-lista-canali],
+  req("F", "O"), [L'amministratore aziendale deve poter visualizzare il dettaglio di un canale, con credenziali, token mascherati e le informazioni già visibili nel listato dei canali.], [@uc-dettaglio-canale],
+  req("F", "O"), [L'amministratore aziendale deve poter aggiungere un canale e-mail.], [@uc-aggiunta-canale-email, Capitolato, VE-10-20],
+  req("F", "O"), [L'amministratore aziendale, aggiungendo un canale, deve inserirne il nome identificativo.], [@uc-aggiunta-canale-whatsapp],
+  req("F", "O"), [L'amministratore aziendale, aggiungendo un canale e-mail, deve inserire #G("host") e porta del server di posta.], [@uc-host-porta],
+  req("F", "O"), [L'amministratore aziendale, aggiungendo un canale e-mail, deve inserire le credenziali della casella.], [@uc-credenziali-casella],
+  req("F", "O"), [L'amministratore aziendale, aggiungendo un canale e-mail, deve poter indicare la cartella da monitorare.], [@uc-cartella-monitorata],
+  req("F", "O"), [L'amministratore aziendale, aggiungendo un canale e-mail, deve poter impostare la frequenza di controllo.], [@uc-frequenza-controllo, Capitolato],
+  req("F", "D"), [L'amministratore aziendale deve poter aggiungere un canale WhatsApp.], [@uc-aggiunta-canale-whatsapp, Capitolato, VE-10-20],
+  req("F", "O"), [L'amministratore aziendale, aggiungendo un canale WhatsApp, deve inserire le credenziali o il token di accesso #G("API (Application Programming Interface)").], [@uc-token-whatsapp],
+  req("F", "O"), [L'amministratore aziendale, aggiungendo un canale WhatsApp, deve inserire il numero aziendale da monitorare.], [@uc-numero-aziendale],
+  req("F", "D"), [Il sistema deve salvare un nuovo canale nello stato disattivo.], [@uc-aggiunta-canale-email, @uc-aggiunta-canale-whatsapp],
+  req("F", "O"), [Il sistema deve segnalare un conflitto se la casella o il numero aziendale sono già configurati.], [@uc-aggiunta-canale-email, @uc-aggiunta-canale-whatsapp],
+  req("F", "O"), [L'amministratore aziendale deve poter modificare la configurazione di un canale.], [@uc-modifica-canale, Capitolato],
+  req("F", "O"), [L'amministratore aziendale deve poter attivare un canale.], [@uc-attivazione-canale, Capitolato],
+  req("F", "O"), [L'amministratore aziendale deve poter disattivare un canale.], [@uc-disattivazione-canale, Capitolato],
+  req("F", "O"), [L'amministratore aziendale deve poter eliminare un canale.], [@uc-eliminazione-canale],
+  req("F", "D"), [Il sistema richiede una conferma prima di poter eliminare un canale.], [@uc-eliminazione-canale],
+  req("F", "O"), [L'amministratore aziendale deve poter testare la connessione a un canale.], [@uc-test-connessione],
+  req("F", "O"), [Il sistema deve verificare la connessione prima di attivare un canale e lasciarlo disattivo nel caso la verifica fallisca.], [@uc-attivazione-canale, @uc-test-connessione],
+  req("F", "O"), [Il sistema deve mostrare un messaggio di errore se la connessione al canale non riesce.], [@uc-connessione-ko],
+  req("F", "O"), [Il sistema deve mostrare un messaggio di errore se la configurazione di un canale è incompleta o non valida.], [@uc-config-canale-ko],
+  req("F", "O"), [Il sistema associa ogni canale al tenant di cui fa parte l'amministratore aziendale che lo configura.], [@uc-aggiunta-canale-email, @uc-aggiunta-canale-whatsapp, Capitolato],
+  req("F", "O"), [L'amministratore di piattaforma deve poter creare un tenant.], [@uc-creazione-tenant, Capitolato],
+  req("F", "O"), [L'amministratore di piattaforma, creando un nuovo tenant, deve inserirne il nome identificativo.], [@uc-creazione-tenant],
+  req("F", "O"), [L'amministratore di piattaforma deve poter visualizzare la lista dei tenant con nome e numero di canali associati.], [@uc-lista-tenant],
+  req("F", "O"), [L'amministratore di piattaforma deve poter modificare il nome di un tenant.], [@uc-modifica-tenant],
+  req("F", "O"), [Il sistema deve mostrare un messaggio di errore se il nome del tenant è già stato utilizzato.], [@uc-nome-tenant-ko],
+  req("F", "O"), [L'amministratore di piattaforma deve poter eliminare un tenant.], [@uc-eliminazione-tenant],
+  req("F", "O"), [Il sistema deve impedire l'eliminazione di un tenant a cui sono associati canali.], [@uc-eliminazione-tenant-ko],
+  req("F", "O"), [L'amministratore di piattaforma deve poter visualizzare gli amministratori aziendali di un tenant.], [@uc-lista-admin-aziendali, VE-11-27],
 )
 
 == Requisiti non funzionali
@@ -2876,6 +2937,7 @@ Ciascun #G("requisito", def: "Definito come la capacità necessaria a un sistema
 #table(
   columns: (auto, 1fr, auto),
   stroke: deco-line + 0.5pt,
+  align: (horizon, left, horizon),
   table.header([*Codice*], [*Descrizione*], [*Fonti*]),
 )
 
@@ -2884,6 +2946,7 @@ Ciascun #G("requisito", def: "Definito come la capacità necessaria a un sistema
 #table(
   columns: (auto, 1fr, auto),
   stroke: deco-line + 0.5pt,
+  align: (horizon, left, horizon),
   table.header([*Codice*], [*Descrizione*], [*Fonti*]),
 )
 
@@ -2892,6 +2955,7 @@ Ciascun #G("requisito", def: "Definito come la capacità necessaria a un sistema
 #table(
   columns: (auto, 1fr, auto),
   stroke: deco-line + 0.5pt,
+  align: (horizon, left, horizon),
   table.header([*Codice*], [*Descrizione*], [*Fonti*]),
 )
 
