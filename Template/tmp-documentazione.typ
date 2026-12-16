@@ -266,6 +266,11 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
   outline(title: none, indent: auto)    // Rimozione di titolo preimpostato
   pagebreak()
 
+  // Indice delle tabelle
+  heading(numbering: none, outlined: false)[Indice delle tabelle]
+  outline(title: none, target: figure.where(kind: table))
+  pagebreak()
+
   set page(numbering: "1 / 1")
   counter(page).update(1)   // Reset del conteggio
   

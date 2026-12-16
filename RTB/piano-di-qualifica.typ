@@ -1,4 +1,4 @@
-#import "./Template/tmp-documentazione.typ": conf, G, deco-line
+#import "../Template/tmp-documentazione.typ": conf, G, deco-line
 
 #show: conf.with(
   titolo: "Piano di Qualifica",
