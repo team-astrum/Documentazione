@@ -9,7 +9,7 @@
   approvazione: " ",
   changelog: (
     (ver: "0.31.5", data: "2026-12-16", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Correzione requisiti funzionali 90-134."),
-    (ver: "0.31.4", data: "2026-12-16", autore: "Matteo De Col", ruolo: "Analista", verificatore:"", desc: "Correzione requisiti funzionali 135-177."),
+    (ver: "0.31.4", data: "2026-12-16", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Samuele Gobbi", desc: "Correzione requisiti funzionali 135-177."),
     (ver: "0.31.3", data: "2026-12-15", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Gianluca Bacco", desc: "Correzione dei requisiti come da verifica."),
     (ver: "0.31.2", data: "2026-12-15", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione dei requisiti, con aggiunte di termini importanti a glossario."),
     (ver: "0.31.1", data: "2026-12-15", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzioni requisiti funzionali 178-214 e non funzionali 1-7, uniformazione del termine tenant aziendale nei requisiti funzionali e correzione UC64.3."),
