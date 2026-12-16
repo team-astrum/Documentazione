@@ -2988,7 +2988,7 @@ Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostant
   req("F", "OB"), [Il sistema deve ricevere le note vocali WhatsApp.], [@uc-invio-whatsapp, Capitolato, VE-10-20],
   req("F", "OP"), [Il sistema deve poter aggregare in un'unica richiesta i messaggi WhatsApp consecutivi inviati dallo stesso mittente entro la finestra temporale del buffer di aggregazione.], [@uc-invio-whatsapp, VE-11-27],
   //RF90-134
-  req("F", "OP"), [Il sistema deve ricevere allegati tramite WhatsApp.], [@invio-whatsapp, Capitolato],
+  req("F", "OP"), [Il sistema deve ricevere allegati tramite WhatsApp.], [@uc-invio-whatsapp, Capitolato],
   req("F", "OB"), [Il sistema deve rilevare il mittente di ogni richiesta.], [@uc-invio-richiesta, Capitolato],
   req("F", "OB"), [Il sistema deve leggere il testo di ogni richiesta.], [@uc-invio-richiesta, Capitolato],
   req("F", "OB"), [Il sistema deve leggere gli allegati delle e-mail.], [@uc-invio-email, Capitolato],
