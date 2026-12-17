@@ -8,6 +8,7 @@
   verifica: ("Matteo De Col",),
   approvazione: "",
   changelog: (
+    (ver: "0.1.0", data: "2026-12-17", autore: "Thomas Morettin", ruolo: "Redattore", verificatore: "", desc: "Stesura delle metriche di qualità del processo, inclusi valori di soglia."),
     (ver: "0.0.2", data: "2026-12-15", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Matteo De Col", desc: "Correzioni suggerite dal verificatore."),
     (ver: "0.0.1", data: "2026-12-14", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Matteo De Col", desc: "Stesura iniziale del documento."),
   )
@@ -82,19 +83,167 @@ Per segnalare che una determinata parola o un concetto possiede una definizione 
 - *Glossario:*
   - #underline[https://team-astrum.github.io/Documentazione/glossario.pdf]
 \
-= Qualità di Processo
-Le metriche di qualità del processo quantificano l'efficacia, l'efficienza e il controllo delle attività di sviluppo del prodotto finale. Il loro obiettivo è il monitoraggio costante del rispetto della pianificazione, della stabilità dei costi e del miglioramento continuo dei risultati del progetto. Queste metriche non valutano direttamente il prodotto finale, ma piuttosto il processo di sviluppo e la gestione del progetto.\
+
+#set table.cell(breakable: false)
+#show table.cell.where(x: 1): set par(justify: false)
+
+= Qualità di processo
+Le metriche di qualità del processo quantificano l'efficacia, l'efficienza e il controllo delle attività di sviluppo del prodotto finale. Il loro obiettivo è il monitoraggio costante del rispetto della pianificazione, della stabilità dei costi e del miglioramento continuo dei risultati del progetto, evitando così che provochino danni irreversibili. Queste metriche non valutano direttamente il prodotto finale, ma piuttosto il processo di sviluppo e la gestione del progetto.\
 In base allo standard ISO/IEC 12207:1995, i processi del ciclo di vita del software sono suddivisi in tre categorie principali:
 - Processi primari;
 - Processi di supporto;
 - Processi organizzativi.
+Per ciascuna di queste metriche vengono riportate due soglie:
+- *soglia accettabile*, ovvero il limite minimo di tolleranza; non rispettare questa soglia fa scattare obbligatoriamente una misura correttiva, in quanto viene segnalata una criticità;
+- *soglia ottimale*, ovvero l'obiettivo di eccellenza a cui il team tende tramite il miglioramento continuo e il raffinamento incrementale delle proprie pratiche.
+Il posizionamento di una misurazione nell'intervallo compreso tra la soglia accettabile e quella ottimale attesta la conformità del processo, evidenziando al contempo possibili margini di ottimizzazione per gli sprint successivi.\
+Le metriche presentate nei paragrafi successivi presenteranno la seguente struttura di codice identificativo: MPC-[Acronimo].
+
+== Parametri di progetto
+Nel seguente paragrafo si riportano i valori che costituiscono la base per il calcolo delle metriche presentate successivamente, recuperati dai documenti #link("https://team-astrum.github.io/Documentazione/piano-di-progetto.pdf")[_Piano di Progetto_] e #link("https://team-astrum.github.io/Documentazione/Candidatura/Generale/dichiarazione-impegni.pdf")[_Dichiarazione Impegni_].
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Parametro*], [*Descrizione*], [*Valore*]),
+
+      [Componenti], [Numero di membri nel gruppo], [7],
+      [Ore componente], [Ore preventivate per membro], [95],
+      [Ore totali], [Monte ore complessivo], [665 ore],
+      [BAC (Budget At Completion)], [Costo totale preventivato], [12.775€],
+      [DP (Durata pianificata)], [Giorni di lavoro totali], [164 giorni],
+      [Scadenza progetto], [Data per la consegna finale], [2027-04-16],
+    ),
+    caption: [Parametri di base del progetto]
+  ) <parametri-progetto>
+]
+Inoltre, si presentano di seguito i parametri stabiliti dal regolamento di progetto, ovvero i ruoli e i costi ad essi associati:
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Ruolo*], [*Costo orario*]),
+
+      [Responsabile], [30€],
+      [Amministratore], [20€],
+      [Analista], [25€],
+      [Progettista], [25€],
+      [Programmatore], [15€],
+      [Verificatore], [15€],
+    ),
+    caption: [Parametri da regolamento del progetto]
+  ) <costi-ruoli>
+]
+
 == Processi primari
-I processi primari sono direttamente coinvolti nello sviluppo del prodotto finale e generano valore diretto per il cliente. Essi comprendono attività come l'analisi dei requisiti, la progettazione, l'implementazione, il testing e la manutenzione del software. Le metriche associate quantificano l'efficacia dell'intero ciclo vita del prodotto, al fine di garantire il soddisfacimento delle aspettative aziendali e rispetti gli standard qualitativi stabiliti.
+I processi primari sono direttamente coinvolti nello sviluppo del prodotto finale e generano valore diretto per il cliente. Essi comprendono attività come l'analisi dei requisiti, la progettazione, l'implementazione, il testing e la manutenzione del software. Le metriche associate quantificano l'efficacia dell'intero ciclo vita del prodotto, al fine di garantire il soddisfacimento delle aspettative aziendali e il rispetto degli standard qualitativi stabiliti.
+
+=== Fornitura
+Per il compito di fornitura il gruppo _Astrum_ fa riferimento alle seguenti metriche, corredate di valore soglia accettabile e ottimale:
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto, auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Codice*], [*Metrica*], [*Soglia accettabile*], [*Soglia ottimale*]),
+
+      [MPC-PV], [Planned Value], [> 0€], [#sym.lt.eq BAC],
+      [MPC-EV], [Earned Value], [#sym.gt.eq 0,85 #sym.dot.op PV], [#sym.gt.eq PV],
+      [MPC-AC], [Actual Cost], [#sym.lt.eq 1,10 #sym.dot.op PV], [#sym.lt.eq EV],
+      [MPC-SV], [Schedule Variance], [#sym.gt.eq -0,15 #sym.dot.op PV], [#sym.gt.eq 0€],
+      [MPC-CV], [Cost Variance], [#sym.gt.eq -0,10 #sym.dot.op AC], [#sym.gt.eq 0€],
+      [MPC-SPI], [Schedule Performance Index], [#sym.gt.eq 0,85], [#sym.gt.eq 1,00],
+      [MPC-CPI], [Cost Performance Index], [#sym.gt.eq 0,90], [#sym.gt.eq 1,00],
+      [MPC-ETC], [Estimate To Complete], [#sym.gt.eq 0€], [#sym.lt.eq BAC - AC],
+      [MPC-EAC], [Estimate At Completion], [#sym.gt.eq 12.000€ & #sym.lt.eq BAC], [#sym.gt.eq 0,95 #sym.dot.op BAC\ & #sym.lt.eq BAC],
+      [MPC-TEAC], [Time Estimate At Completion], [#sym.lt.eq 1,10 #sym.dot.op DP], [#sym.lt.eq DP],
+      [MPC-VO], [Varianza impegno Orario], [#sym.plus.minus 10% (#sym.plus.minus 15% ss.)], [#sym.plus.minus 0%],
+    ),
+    caption: [Metriche dei processi primari per la qualità della fornitura]
+  ) <mpc-fornitura>
+]
+
+=== Sviluppo
+Per il compito di sviluppo il gruppo _Astrum_ fa riferimento alle seguenti metriche:
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto, auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Codice*], [*Metrica*], [*Soglia accettabile*], [*Soglia ottimale*]),
+
+      [MPC-TCR], [Task Completion Rate], [#sym.gt.eq 80%], [100%],
+      [MPC-RSI], [Requirements Stability Index], [*RTB*: #sym.gt.eq 75%\ *PB*: #sym.gt.eq 90%], [100%],
+    ),
+    caption: [Metriche dei processi primari per la qualità dello sviluppo]
+  ) <mpc-sviluppo>
+]
+
 == Processi di supporto
 I processi di supporto forniscono le risorse e le condizioni necessarie per il corretto svolgimento dei processi primari. Rientrano in questa categoria attività come la gestione della configurazione, il rispetto della qualità, la verifica e l'approvazione. Le metriche associate a questi processi valutano l'efficienza e l'efficacia delle attività di supporto, contribuendo a garantire che i processi primari possano essere eseguiti in modo ottimale.
+
+=== Documentazione
+Per il compito di redazione della documentazione il gruppo _Astrum_ fa riferimento alle seguenti metriche:
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto, auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Codice*], [*Metrica*], [*Soglia accettabile*], [*Soglia ottimale*]),
+
+      [MPC-IG], [Indice di Gulpease], [#sym.gt.eq 40], [#sym.gt.eq 55],
+      [MPC-EO], [Errori ortografici], [0], [0],
+    ),
+    caption: [Metriche dei processi di supporto per la qualità della documentazione]
+  ) <mpc-documentazione>
+]
+
+=== Verifica
+Per il compito di verifica, in coordinamento con le metriche di qualità di prodotto, il gruppo _Astrum_ fa riferimento alle seguenti metriche:
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto, auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Codice*], [*Metrica*], [*Soglia accettabile*], [*Soglia ottimale*]),
+
+      [MPC-CI], [Successo build CI], [#sym.gt.eq 90% (100% a merge)], [100%],
+      [MPC-TSR], [Test Success Rate], [*OB*: 100%\ *SV*: #sym.gt.eq 90%], [100%],
+    ),
+    caption: [Metriche dei processi di supporto per la qualità della verifica]
+  ) <mpc-verifica>
+]
+
 == Processi organizzativi
-I processi organizzativi determinano le strategie e si concentrano sulla gestione complessiva del progetto e sull'ottimizzazione delle risorse. Essi includono attività come la pianificazione, il monitoraggio, il miglioramento dei processi, la formazione, la gestione dei rischi e la comunicazione tra i membri del team. Le metriche associate a questi processi valutano quanto l'organizzazione sia in grado di gestire il progetto e adattarsi ai cambiamenti, contribuendo a garantire che il tutto sia completato nei tempi previsti e con le risorse pianificate.
-= Qualità di Prodotto
+I processi organizzativi determinano le strategie e si concentrano sulla gestione complessiva del progetto e sull'ottimizzazione delle risorse. Essi includono attività come la pianificazione, il monitoraggio, il miglioramento dei processi, la formazione, la gestione dei rischi e la comunicazione tra i membri del team. Le metriche associate a questi processi valutano quanto l'organizzazione sia in grado di gestire il progetto e adattarsi ai cambiamenti, contribuendo a garantire che il progetto sia completato nei tempi previsti e con le risorse pianificate.\
+Si riportano di seguito le metriche alle quali il gruppo _Astrum_ fa riferimento:
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto, auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Codice*], [*Metrica*], [*Soglia accettabile*], [*Soglia ottimale*]),
+
+      [MPC-WSD], [Work Distribution (cumulata)], [#sym.lt.eq 10%], [#sym.lt.eq 5%],
+      [MPC-RISK], [Rischi inattesi], [#sym.lt.eq 1 per sprint], [0],
+      [MPC-MIT], [Mitigazioni insufficienti], [#sym.lt.eq 1 per sprint], [0],
+      [MPC-ACT], [Risoluzione azioni correttive], [#sym.gt.eq 80%], [100%],
+      [MPC-QMS], [Quality Metrics Satisfied], [#sym.gt.eq 75%], [100%],
+    ),
+    caption: [Metriche dei processi organizzativi]
+  ) <mpc-organizzativi>
+]
+
+= Qualità di prodotto
 Le metriche di qualità del prodotto quantificano le proprietà e le caratteristiche del prodotto finale: affidabilità, comportamenti funzionali, usabilità, efficienza, manutenibilità e sicurezza. Il loro obiettivo è verificare che il prodotto soddisfi i requisiti che l'utente finale si aspetta, la robustezza del software e quanto questo può essere compreso, modificato e mantenuto nel tempo. Queste metriche valutano direttamente la qualità del prodotto finale applicato in scenari e circostanze reali.
 == Funzionabilità
 La funzionabilità del prodotto finale, fa riferimento alla capacità del software di eseguire le funzioni richieste in modo corretto e di rispondere adeguatamente alle esigenze dell'utente finale. 
@@ -103,7 +252,3 @@ L'affidabilità rappresenta la capacità del prodotto finale di operare in modo 
 == Manutenibilità
 La manutenibilità esprime la facilità con cui il prodotto finale può essere modificato, aggiornato, corretto o migliorato nel tempo.
 = Metodi di testing
-
-
-#pagebreak()
-
