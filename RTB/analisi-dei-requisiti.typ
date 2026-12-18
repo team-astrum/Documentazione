@@ -161,7 +161,7 @@ Per facilitare la lettura e la tracciabilità, la prima occorrenza di un termine
 == Introduzione
 La presente sezione descrive le funzionalità offerte dal sistema _AIRA_ dal punto di vista degli utenti e dei sistemi esterni che interagiscono con esso, attraverso diagrammi dei #G("Casi d'Uso", def: "Un Caso d'Uso è un insieme di scenari (sequenze di azioni) che hanno in comune uno scopo finale (obiettivo) per un utente (attore).") e delle relative descrizioni testuali.
 
-Per garantire uniformità e tracciabilità rispetto ai requisiti, ogni Caso d'Uso è identificato da un codice univoco con formato _UCn_, dove _n_ è un numero intero progressivo. Questa notazione si applica ai Casi d'Uso autonomi e a quelli che estendono un altro Caso d'Uso tramite relazione di estensione («extend»).
+Per garantire uniformità e tracciabilità rispetto ai requisiti, ogni Caso d'Uso è identificato da un codice univoco con formato _UCn_, dove _n_ è un numero intero progressivo. Questa notazione si applica ai Casi d'Uso autonomi, a quelli che estendono un altro Caso d'Uso tramite relazione di estensione («extend») e ai Casi d'Uso che descrivono gli scenari di errore.
 
 I Casi d'Uso che dipendono strutturalmente da un Caso d'Uso di riferimento, ovvero quelli ottenuti tramite relazione di inclusione («include») o di generalizzazione, adottano invece la notazione _UCn.m_, dove _n_ indica il Caso d'Uso di riferimento (rispettivamente, quello che include e quello generalizzato) e _m_ un numero progressivo interno ad esso.
 
@@ -172,10 +172,11 @@ Ciascun Caso d'Uso è corredato da una scheda strutturata che riporta:
 + *Postcondizioni:* condizioni che risultano vere al termine dello scenario principale, a seguito del suo completamento con successo;
 + *Trigger:* l'evento che dà inizio all'esecuzione del Caso d'Uso;
 + *Scenario principale:* sequenza di passi che descrive il caso in cui l'obiettivo dell'#G("attore") principale viene raggiunto senza deviazioni;
-+ *Scenari alternativi:* deviazioni dallo scenario principale, ciascuna associata alla condizione che la determina;
++ *Scenari alternativi:* varianti dallo scenario principale, ciascuna associata alla condizione che la determina e che conducono comunque al raggiungimento delle postcondizioni principali;
++ *Scenari di errore:* deviazioni, anomalie, violazioni di vincoli o annullamenti che interrompono il flusso e impediscono il raggiungimento delle postcondizioni dello scenario principale;
 + *Inclusioni:* Casi d'Uso inclusi dal Caso d'Uso corrente (relazione «include»). Il loro comportamento viene eseguito sempre e incondizionatamente durante lo scenario del Caso d'Uso base, che non può completarsi senza di essi;
-+ *Estensioni:* Casi d'Uso che estendono il Caso d'Uso corrente (relazione «extend»). Vengono eseguiti solo al verificarsi di una condizione specifica;
-+ *Specializzazioni:* varianti del Caso d'Uso generale e sono tra loro mutualmente esclusive, senza imporre un percorso di esecuzione obbligatorio;
++ *Estensioni:* Casi d'Uso che estendono il Caso d'Uso corrente (relazione «extend»). Vengono eseguiti solo al verificarsi di una condizione specifica e riportano sempre alle postcondizioni del Caso d'Uso esteso;
++ *Specializzazioni:* varianti del Caso d'Uso generale, tra loro mutualmente esclusive, senza imporre un percorso di esecuzione obbligatorio.
 
 == Attori 
 Gli attori rappresentano le entità esterne al sistema che interagiscono direttamente con esso.
