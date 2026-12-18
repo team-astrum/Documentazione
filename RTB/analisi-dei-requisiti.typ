@@ -1,4 +1,4 @@
-#import "../Template/tmp-documentazione.typ": conf, usecase, G, uc-numbering, req
+#import "../Template/tmp-documentazione.typ": conf, usecase, G, uc-numbering, req, deco-line
 
 #show: conf.with(
   titolo: "Analisi dei Requisiti",
@@ -8,6 +8,19 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.31.5", data: "2026-12-16", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Correzione requisiti funzionali 90-134."),
+    (ver: "0.31.4", data: "2026-12-16", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Samuele Gobbi", desc: "Correzione requisiti funzionali 135-177."),
+    (ver: "0.31.3", data: "2026-12-15", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Gianluca Bacco", desc: "Correzione dei requisiti come da verifica."),
+    (ver: "0.31.2", data: "2026-12-15", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione dei requisiti, con aggiunte di termini importanti a glossario."),
+    (ver: "0.31.1", data: "2026-12-15", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Correzioni requisiti funzionali 178-214 e non funzionali 1-7, uniformazione del termine tenant aziendale nei requisiti funzionali e correzione UC64.3."),
+    (ver: "0.31.0", data: "2026-12-15", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Redazione requisiti non funzionali 8-29, requisiti di dominio 1-10, requisiti di vincolo 1-13."),
+    (ver: "0.30.0", data: "2026-12-15", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Gianluca Brotto", desc: "Redazione requisiti funzionali 90-134."),
+    (ver: "0.29.0", data: "2026-12-15", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Redazione requisiti funzionali 178-208 (209-214 della dashboard commentati in attesa dei casi d'uso) e requisiti non funzionali 1-7."),
+    (ver: "0.28.1", data: "2026-12-15", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Gianluca Bacco", desc: "Riformulazione nomenclatura errata dei requisiti 1-45."),
+    (ver: "0.28.0", data: "2026-12-15", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Filippo De Guio", desc: "Redazione requisiti funzionali 46-89."),
+    (ver: "0.27.0", data: "2026-12-15", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Samuele Gobbi", desc: "Redazione requisiti funzionali 135-177."),
+    (ver: "0.26.0", data: "2026-12-14", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Gianluca Bacco", desc: "Redazione requisiti funzionali 1-45."),
+    (ver: "0.25.0", data: "2026-12-14", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Gianluca Bacco", desc: "Struttura del capitolo sui requisiti e redazione introduzione."),
     (ver: "0.24.6", data: "2026-12-14", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione UC55."),
     (ver: "0.24.5", data: "2026-12-14", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Corrado Bacco", desc: "Nuova stesura UC3 e minore aggiunta ad UC1."),
     (ver: "0.24.4", data: "2026-12-13", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzioni di UC40-UC42."),
@@ -2332,7 +2345,7 @@ Quelli individuati sono:
   + L'utente clicca su una richiesta presente nella lista delle richieste (@uc-lista-richieste).
   + Il sistema recupera dal database i dati associati alla richiesta selezionata, verificando che appartenga al tenant aziendale.
   + Il sistema visualizza i metadati principali della richiesta (data di ricezione, canale, mittente, tipologia e stato).
-  + Il sistema visualizza il contenuto originale del messaggio (@uc-dettaglio-contenuto), il testo estratto (@uc-dettaglio-testo), i dati strutturati in formato JSON (@uc-dettaglio-json), l'elenco delle azioni eseguite con il relativo esito (@uc-dettaglio-azioni) e la sezione degli eventuali allegati originali (@uc-dettaglio-allegati).
+  + Il sistema visualizza il contenuto originale del messaggio (@uc-dettaglio-contenuto), il testo estratto (@uc-dettaglio-testo), i dati strutturati estratti (@uc-dettaglio-json), l'elenco delle azioni eseguite con il relativo esito (@uc-dettaglio-azioni) e la sezione degli eventuali allegati originali (@uc-dettaglio-allegati).
 - *Scenari alternativi:*
   - Richiesta priva di allegati: la sezione dedicata agli allegati originali (@uc-dettaglio-allegati) indica l'assenza di file allegati alla richiesta.
   - Elaborazione non completata o in errore: qualora la pipeline si sia interrotta prima dell'estrazione o della strutturazione, le relative sezioni (@uc-dettaglio-testo, @uc-dettaglio-json, @uc-dettaglio-azioni) mostrano uno stato vuoto o il dettaglio dell'errore riscontrato.
@@ -2379,20 +2392,20 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 // ex UC82.3
-==== Visualizzazione dati strutturati (JSON) <uc-dettaglio-json>
+==== Visualizzazione dati strutturati <uc-dettaglio-json>
 
 - *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'utente ha aperto la schermata di dettaglio di una richiesta (@uc-dettaglio-richiesta).
 - *Postcondizioni:*
-  - L'utente visualizza i dati strutturati estratti dal servizio #G("LLM (Large Language Model)") in formato #G("JSON") secondo il template della tipologia rilevata.
+  - L'utente visualizza i dati strutturati estratti dal servizio #G("LLM (Large Language Model)") secondo il template della tipologia rilevata, presentati in forma leggibile come elenco di campi con i relativi valori.
 - *Trigger:* caricamento della vista di dettaglio della richiesta (@uc-dettaglio-richiesta).
 - *Scenario principale:*
   + Il sistema recupera il payload JSON generato durante la fase di strutturazione della richiesta.
-  + Il sistema renderizza i dati strutturati in formato leggibile e indentato all'interno della sezione dedicata.
+  + Il sistema converte il payload in un elenco di campi con i relativi valori e lo mostra all'interno della sezione dedicata.
 - *Scenari alternativi:*
-  - Dati strutturati non disponibili: se la richiesta è stata scartata o l'elaborazione semantica è fallita, il sistema segnala l'assenza del payload strutturato.
+  - Dati strutturati non disponibili: se la richiesta è stata scartata o l'elaborazione semantica è fallita, il sistema segnala l'assenza dei dati strutturati.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -2480,13 +2493,13 @@ Quelli individuati sono:
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:*
-  - @uc-filtro-log-livello - Filtraggio log per livello di severità.
+  - @uc-filtro-log-livello - Filtraggio log per livello di criticità.
   - @uc-filtro-log-canale - Filtraggio log per canale.
   - @uc-filtro-log-richiesta - Filtraggio log per richiesta.
   - @uc-filtro-log-intervallo - Filtraggio log per intervallo temporale.
 
 // ex UC86.1
-==== Filtraggio log per livello di severità <uc-filtro-log-livello>
+==== Filtraggio log per livello di criticità <uc-filtro-log-livello>
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -2494,10 +2507,10 @@ Quelli individuati sono:
   - L'Amministratore aziendale è autenticato nel sistema e opera nel #G("tenant") aziendale, con i permessi ad esso dedicati.
   - L'Amministratore aziendale sta visualizzando la lista dello storico dei log relativi al proprio tenant (@uc-lista-log).
 - *Postcondizioni:*
-  - Il sistema mostra esclusivamente i log del tenant corrente associati al livello di severità selezionato.
-- *Trigger:* l'Amministratore aziendale seleziona un livello di severità dei log nei controlli di filtraggio.
+  - Il sistema mostra esclusivamente i log del tenant corrente associati al livello di criticità selezionato.
+- *Trigger:* l'Amministratore aziendale seleziona un livello di criticità dei log nei controlli di filtraggio.
 - *Scenario principale:*
-  + L'Amministratore aziendale seleziona il filtro relativo al livello di severità dell'evento.
+  + L'Amministratore aziendale seleziona il filtro relativo al livello di criticità dell'evento.
   + L'Amministratore aziendale conferma l'applicazione del filtro.
   + Il sistema filtra i log del tenant corrente mantenendo solo gli eventi con il livello selezionato e aggiorna la lista visualizzata.
 - *Scenari alternativi:*
@@ -2585,7 +2598,7 @@ Quelli individuati sono:
 - *Scenario principale:*
   + L'Amministratore aziendale clicca su una voce presente nella lista dello storico dei log (@uc-lista-log).
   + Il sistema recupera dal database tutte le informazioni associate all'evento di log selezionato.
-  + Il sistema visualizza il dettaglio del log in modalità di sola lettura, mostrando timestamp completo, livello di severità, fase della pipeline interessata, canale di provenienza, eventuale identificativo della richiesta associata e descrizione estesa dell'evento (inclusi eventuali dettagli di errore di sistema o segnalazioni di intenzioni secondarie rilevate).
+  + Il sistema visualizza il dettaglio del log in modalità di sola lettura, mostrando timestamp completo, livello di criticità, fase della pipeline interessata, canale di provenienza, eventuale identificativo della richiesta associata e descrizione estesa dell'evento (inclusi eventuali dettagli di errore di sistema o segnalazioni di intenzioni secondarie rilevate).
 - *Scenari alternativi:*
   - Log non più disponibile: qualora il log selezionato sia stato rimosso nel frattempo, il sistema mostra un messaggio informativo che segnala l'indisponibilità della voce e aggiorna la lista.
 - *Inclusioni:* -
@@ -2841,8 +2854,349 @@ Quelli individuati sono:
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
-
 ]
+
+#pagebreak()
+
+= Requisiti
+La presente sezione descrive i requisiti richiesti dalla azienda proponente _Sanmarco Informatica S.p.A._, individuati sia dal capitolato presentato che dagli incontri svoltisi in data 2026-10-20 e 2026-11-27. I verbali vengono identificati rispettivamente con i codici VE-10-20 e VE-11-27.
+
+Ciascun #G("requisito", def: "Definito come la capacità necessaria a un sistema per rispondere a un'aspettativa.") presente all'interno di questa sezione è identificato da un codice univoco nella seguente forma: `[Tipo]-[Numero]-[Rilevanza]`. I campi possono presentare le seguenti variabili:
+- `Tipologia`:
+  - *F* (funzionale), i quali indicano cosa deve fare il sistema, come reagisce agli input e quali servizi offre (e.g. login, salvataggio dati, invio notifiche);
+  - *NF* (non funzionale), i quali definiscono come deve comportarsi e quali qualità o vincoli deve rispettare il sistema (e.g. prestazioni, sicurezza, usabilità);
+  - *D* (dominio), derivanti dal contesto applicativo e da regole o vincoli propri del settore (e.g. norme sul salvataggio di dati in applicativi target);
+  - *V* (vincolo), ovvero limiti imposti a priori dal team di lavoro e consigliati dall'azienda proponente (e.g. stack tecnologico, standard, normative);
+- `Numero`: identificativo incrementale per ciascuna tipologia di requisiti;
+- `Rilevanza`:
+  - *OB* (obbligatorio), fondamentale per il funzionamento base dell'applicativo;
+  - *DE* (desiderabile), il quale apporta valore aggiunto, ma non risulta vitale per il funzionamento dell'applicativo;
+  - *OP* (opzionale), possibile sviluppo futuro, non previsto della fase di creazione del #G("MVP (Minimum Viable Product)") ;
+
+== Definizione di requisito
+
+La definizione formale di #G("requisito") è riportata all'interno del documento #link("https://team-astrum.github.io/Documentazione/glossario.pdf")[_Glossario_].
+
+Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostanti rispettano i cinque requisiti SMART:
+- *S* (specific): il requisito è chiaro e preciso, non presentando giri di parole o requisiti accorpati;
+- *M* (measurable): il requisito include criteri oggettivi o soglie che permettono di capire con certezza quando è soddisfatto;
+- *A* (achievable): il requisito è realistico rispetto a budget, tempi, vincoli tecnici e risorse disponibili;
+- *R* (relevant): il requisito risponde a un bisogno reale dell'utente o a una priorità di business;
+- *T* (traceable): il requisito presenta una scadenza o un periodo di validità.
+
+#pagebreak()
+
+#set table.cell(breakable: false)
+#show table.cell.where(x: 2): set par(justify: false)
+
+== Requisiti funzionali
+
+#table(
+  columns: (auto, 1fr, 100pt),
+  stroke: deco-line + 0.5pt,
+  align: (horizon, horizon, horizon),
+  table.header([*Codice*], [*Descrizione*], [*Fonti*]),
+
+  req("F", "OB"), [L'utente non autenticato deve potersi autenticare all'interno dell'applicativo.], [@uc-autenticazione, VE-11-27],
+  req("F", "OB"), [L'utente non autenticato deve inserire il proprio indirizzo e-mail per autenticarsi.], [@uc-inserimento-email],
+  req("F", "OB"), [L'utente non autenticato deve inserire la propria password per autenticarsi.], [@uc-inserimento-password],
+  req("F", "OB"), [Il sistema deve mostrare un messaggio di errore generico, senza indicare il campo errato, se le credenziali non sono valide.], [@uc-inserimento-password],
+  req("F", "DE"), [Il sistema deve bloccare temporaneamente l'accesso dopo un numero configurato di tentativi di accesso consecutivi falliti.], [@uc-autenticazione-ko],
+  req("F", "OB"), [Il sistema rende disponibili a ciascun utente solo le funzionalità del proprio ruolo e i dati del proprio tenant.], [@uc-autenticazione, VE-10-20, VE-11-27],
+  req("F", "OB"), [L'utente con password temporanea deve impostare una nuova password al primo accesso, prima di poter accedere all'interfaccia dell'applicativo.], [@uc-cambio-password-primo-accesso],
+  req("F", "OB"), [L'utente autenticato deve poter effettuare il logout.], [@uc-logout],
+  req("F", "OB"), [L'utente autenticato deve poter modificare la propria password.], [@uc-modifica-password],
+  req("F", "OB"), [L'utente autenticato, modificando la password, deve inserire la vecchia password.], [@uc-inserimento-vecchia-password],
+  req("F", "OB"), [L'utente autenticato, modificando la password, deve inserire due volte la nuova password.], [@uc-inserimento-nuova-password],
+  req("F", "OB"), [Il sistema deve mostrare un messaggio di errore se la vecchia password non è corretta.], [@uc-vecchia-password-errata],
+  req("F", "OB"), [Il sistema rifiuta una nuova password che non rispetta i criteri di sicurezza o coincide con la precedente.], [@uc-cambio-password-primo-accesso, @uc-modifica-password],
+  req("F", "OB"), [L'amministratore aziendale deve poter visualizzare la lista dei canali associati al tenant aziendale.], [@uc-lista-canali, Capitolato],
+  req("F", "OB"), [L'amministratore aziendale, nella lista, deve vedere per ciascun canale tipologia, nome e stato (attivo/disattivo).], [@uc-lista-canali],
+  req("F", "OB"), [L'amministratore aziendale deve poter visualizzare il dettaglio di un canale, con credenziali, token mascherati e le informazioni già visibili nel listato dei canali.], [@uc-dettaglio-canale],
+  req("F", "OB"), [L'amministratore aziendale deve poter aggiungere un canale e-mail.], [@uc-aggiunta-canale-email, Capitolato, VE-10-20],
+  req("F", "OB"), [L'amministratore aziendale, aggiungendo un canale, deve inserirne il nome identificativo.], [@uc-aggiunta-canale-whatsapp],
+  req("F", "OB"), [L'amministratore aziendale, aggiungendo un canale e-mail, deve inserire #G("host") e porta del server di posta.], [@uc-host-porta],
+  req("F", "OB"), [L'amministratore aziendale, aggiungendo un canale e-mail, deve inserire le credenziali della casella.], [@uc-credenziali-casella],
+  req("F", "OB"), [L'amministratore aziendale, aggiungendo un canale e-mail, deve poter indicare la cartella da monitorare.], [@uc-cartella-monitorata],
+  req("F", "OB"), [L'amministratore aziendale, aggiungendo un canale e-mail, deve poter impostare la frequenza di controllo.], [@uc-frequenza-controllo, Capitolato],
+  req("F", "OB"), [L'amministratore aziendale deve poter aggiungere un canale WhatsApp.], [@uc-aggiunta-canale-whatsapp, Capitolato, VE-10-20],
+  req("F", "OB"), [L'amministratore aziendale, aggiungendo un canale WhatsApp, deve inserire le credenziali o il token di accesso #G("API (Application Programming Interface)").], [@uc-token-whatsapp],
+  req("F", "OB"), [L'amministratore aziendale, aggiungendo un canale WhatsApp, deve inserire il numero aziendale da monitorare.], [@uc-numero-aziendale],
+  req("F", "OB"), [Il sistema deve salvare un nuovo canale nello stato disattivo.], [@uc-aggiunta-canale-email, @uc-aggiunta-canale-whatsapp],
+  req("F", "OB"), [Il sistema deve segnalare un conflitto se la casella o il numero aziendale sono già configurati.], [@uc-aggiunta-canale-email, @uc-aggiunta-canale-whatsapp],
+  req("F", "OB"), [L'amministratore aziendale deve poter modificare la configurazione di un canale.], [@uc-modifica-canale, Capitolato],
+  req("F", "OB"), [L'amministratore aziendale deve poter attivare un canale.], [@uc-attivazione-canale, Capitolato],
+  req("F", "OB"), [L'amministratore aziendale deve poter disattivare un canale.], [@uc-disattivazione-canale, Capitolato],
+  req("F", "OB"), [L'amministratore aziendale deve poter eliminare un canale.], [@uc-eliminazione-canale],
+  req("F", "DE"), [Il sistema richiede una conferma prima di poter eliminare un canale.], [@uc-eliminazione-canale],
+  req("F", "OB"), [L'amministratore aziendale deve poter testare la connessione a un canale.], [@uc-test-connessione],
+  req("F", "OB"), [Il sistema deve verificare la connessione prima di attivare un canale e lasciarlo disattivo nel caso la verifica fallisca.], [@uc-attivazione-canale, @uc-test-connessione],
+  req("F", "OB"), [Il sistema deve mostrare un messaggio di errore se la connessione al canale non riesce.], [@uc-connessione-ko],
+  req("F", "OB"), [Il sistema deve mostrare un messaggio di errore se la configurazione di un canale è incompleta o non valida.], [@uc-config-canale-ko],
+  req("F", "OB"), [Il sistema associa ogni canale al tenant di cui fa parte l'amministratore aziendale che lo configura.], [@uc-aggiunta-canale-email, @uc-aggiunta-canale-whatsapp, Capitolato],
+  req("F", "OB"), [L'amministratore di piattaforma deve poter creare un tenant.], [@uc-creazione-tenant, Capitolato],
+  req("F", "OB"), [L'amministratore di piattaforma, creando un nuovo tenant, deve inserirne il nome identificativo.], [@uc-creazione-tenant],
+  req("F", "OB"), [L'amministratore di piattaforma deve poter visualizzare la lista dei tenant con nome e numero di canali associati.], [@uc-lista-tenant],
+  req("F", "OB"), [L'amministratore di piattaforma deve poter modificare il nome di un tenant.], [@uc-modifica-tenant],
+  req("F", "OB"), [Il sistema deve mostrare un messaggio di errore se il nome del tenant è già stato utilizzato.], [@uc-nome-tenant-ko],
+  req("F", "OB"), [L'amministratore di piattaforma deve poter eliminare un tenant.], [@uc-eliminazione-tenant],
+  req("F", "OB"), [Il sistema deve impedire l'eliminazione di un tenant a cui sono associati canali.], [@uc-eliminazione-tenant-ko],
+  req("F", "OB"), [L'amministratore di piattaforma deve poter visualizzare gli amministratori aziendali di un tenant.], [@uc-lista-admin-aziendali, VE-11-27],
+  // da RF46 a RF73 rispetto alla bozza
+  req("F", "OB"), [L'amministratore di piattaforma deve poter creare un amministratore aziendale indicando nominativo, indirizzo e-mail e password temporanea.], [@uc-creazione-admin-aziendale, VE-11-27],
+  req("F", "OB"), [Il sistema deve mostrare un messaggio di errore se l'indirizzo e-mail del nuovo account è già registrato.], [@uc-creazione-admin-aziendale, @uc-creazione-operatore],
+  req("F", "OB"), [Il sistema deve mostrare un messaggio di errore e impedire il salvataggio se i dati inseriti per la creazione di un nuovo account sono mancanti o non conformi ai vincoli di sistema.], [@uc-creazione-admin-aziendale, @uc-creazione-operatore],
+  req("F", "DE"), [L'amministratore di piattaforma deve poter eliminare un amministratore aziendale.], [@uc-eliminazione-admin-aziendale],
+  req("F", "DE"), [Il sistema deve chiedere conferma prima di eliminare un amministratore aziendale.], [@uc-eliminazione-admin-aziendale],
+  req("F", "OB"), [Il sistema deve impedire l'eliminazione dell'unico amministratore aziendale di un tenant.], [@uc-eliminazione-admin-aziendale],
+  req("F", "OB"), [L'amministratore aziendale deve poter visualizzare gli operatori del tenant aziendale.], [@uc-lista-operatori, VE-10-20],
+  req("F", "OB"), [L'amministratore aziendale deve poter creare un operatore indicando nominativo, indirizzo e-mail e password temporanea.], [@uc-creazione-operatore],
+  req("F", "DE"), [L'amministratore aziendale deve poter eliminare un operatore.], [@uc-eliminazione-operatore],
+  req("F", "DE"), [Il sistema deve chiedere conferma prima di eliminare un operatore.], [@uc-eliminazione-operatore],
+  req("F", "OB"), [L'amministratore aziendale deve poter importare l'anagrafica dei mittenti da un file esportato dal gestionale esterno.], [@uc-importazione-anagrafica, VE-10-20],
+  req("F", "OB"), [L'amministratore aziendale, importando l'anagrafica, deve selezionare il file da importare.], [@uc-selezione-file-anagrafica],
+  req("F", "OB"), [Il sistema deve sostituire integralmente l'anagrafica del tenant, chiedendo conferma se ne esiste già una.], [@uc-importazione-anagrafica],
+  req("F", "OB"), [Il sistema deve validare formato e record del file di anagrafica e non importare alcun dato se la validazione fallisce.], [@uc-importazione-anagrafica, @uc-importazione-anagrafica-ko],
+  req("F", "DE"), [Il sistema deve mostrare il riepilogo degli errori riscontrati nel file di anagrafica, indicando tipo e posizione di ciascuno.], [@uc-importazione-anagrafica-ko],
+  req("F", "OB"), [L'amministratore aziendale deve poter visualizzare l'anagrafica, con denominazione, indirizzi e-mail e numeri WhatsApp di ciascun mittente.], [@uc-lista-anagrafica],
+  req("F", "OB"), [L'amministratore aziendale deve poter visualizzare la lista delle regole d'azione con nome identificativo, condizione di attivazione, azioni di destinazione e stato.], [@uc-lista-regole],
+  req("F", "OB"), [L'amministratore aziendale deve poter creare una regola d'azione.], [@uc-creazione-regola],
+  req("F", "OB"), [L'amministratore aziendale, creando una regola d'azione, deve inserirne il nome identificativo.], [@uc-creazione-regola],
+  req("F", "OB"), [L'amministratore aziendale, creando una regola d'azione, deve indicare la tipologia di richiesta che la attiva.], [@uc-condizione-regola],
+  req("F", "OB"), [L'amministratore aziendale, creando una regola d'azione, deve configurare una o più azioni di inoltro tramite API REST verso un sistema gestionale di destinazione.], [@uc-azioni-regola],
+  req("F", "OB"), [L'amministratore aziendale, per ciascuna azione REST, deve indicare l'URL dell'endpoint, il metodo HTTP e gli eventuali parametri di autenticazione.], [@uc-azioni-regola],
+  req("F", "DE"), [Il sistema deve salvare una nuova regola d'azione nello stato disattivo.], [@uc-creazione-regola],
+  req("F", "OB"), [L'amministratore aziendale deve poter modificare una regola d'azione.], [@uc-modifica-regola],
+  req("F", "OB"), [L'amministratore aziendale deve poter attivare e disattivare una regola d'azione.], [@uc-stato-regola],
+  req("F", "OB"), [L'amministratore aziendale deve poter eliminare una regola d'azione.], [@uc-eliminazione-regola],
+  req("F", "DE"), [Il sistema deve chiedere conferma prima di eliminare una regola d'azione.], [@uc-eliminazione-regola],
+  req("F", "OB"), [Il sistema deve mostrare un messaggio di errore se la configurazione della regola d'azione è incompleta o non valida.], [@uc-config-regola-ko],
+  req("F", "OB"), [Il sistema deve mostrare un messaggio di errore se il nome della regola d'azione è già utilizzato nel tenant.], [@uc-nome-regola-ko],
+  req("F", "OB"), [L'amministratore aziendale deve poter visualizzare i parametri di elaborazione del tenant aziendale.], [@uc-visualizzazione-parametri, VE-11-27],
+  req("F", "DE"), [L'amministratore aziendale deve poter modificare i parametri di elaborazione del tenant aziendale.], [@uc-modifica-parametri],
+  req("F", "DE"), [L'amministratore aziendale deve poter impostare la soglia di confidenza.], [@uc-soglia-confidenza],
+  req("F", "DE"), [L'amministratore aziendale deve poter impostare la dimensione massima degli allegati.], [@uc-dimensione-allegati],
+  req("F", "DE"), [Il sistema deve mostrare un messaggio di errore se un parametro di elaborazione è mancante, non numerico o fuori dall'intervallo ammesso.], [@uc-parametro-ko],
+  req("F", "DE"), [Il sistema deve applicare i nuovi parametri di elaborazione solo alle richieste ricevute dopo il salvataggio.], [@uc-modifica-parametri],
+  req("F", "OP"), [L'amministratore aziendale deve poter visualizzare, per tipologia di canale, lo stato di abilitazione e i template delle risposte automatiche.], [@uc-impostazioni-risposte],
+  req("F", "OP"), [L'amministratore aziendale deve poter abilitare e disabilitare le risposte automatiche per tipologia di canale.], [@uc-abilitazione-risposte],
+  req("F", "OP"), [L'amministratore aziendale deve poter modificare i template di risposta automatica per gli esiti di successo, fallimento e attesa di validazione.], [@uc-template-risposta, VE-11-27],
+  req("F", "OP"), [Il sistema deve mostrare un messaggio di errore se il contenuto del template di risposta automatica è vuoto o non valido.], [@uc-template-risposta],
+  req("F", "OB"), [Il sistema deve monitorare in modo continuo i canali attivi.], [@uc-invio-richiesta, Capitolato],
+  req("F", "OB"), [Il sistema deve ricevere le e-mail, con testo e allegati, dalle caselle configurate.], [@uc-invio-email, Capitolato, VE-10-20],
+  req("F", "OB"), [Il sistema deve ricevere i messaggi testuali WhatsApp.], [@uc-invio-whatsapp, VE-10-20],
+  req("F", "OB"), [Il sistema deve ricevere le note vocali WhatsApp.], [@uc-invio-whatsapp, Capitolato, VE-10-20],
+  req("F", "OP"), [Il sistema deve poter aggregare in un'unica richiesta i messaggi WhatsApp consecutivi inviati dallo stesso mittente entro la finestra temporale del buffer di aggregazione.], [@uc-invio-whatsapp, VE-11-27],
+  //RF90-134
+  req("F", "OP"), [Il sistema deve ricevere allegati tramite WhatsApp.], [@uc-invio-whatsapp, Capitolato],
+  req("F", "OB"), [Il sistema deve rilevare il mittente di ogni richiesta.], [@uc-invio-richiesta, Capitolato],
+  req("F", "OB"), [Il sistema deve leggere il testo di ogni richiesta.], [@uc-invio-richiesta, Capitolato],
+  req("F", "OB"), [Il sistema deve leggere gli allegati delle e-mail.], [@uc-invio-email, Capitolato],
+  req("F", "OB"), [Il sistema deve identificare il cliente nell'anagrafica tramite l'indirizzo e-mail o il numero WhatsApp del mittente.], [@uc-invio-richiesta, Capitolato],
+  req("F", "OB"), [Il sistema deve associare ogni richiesta proveniente da un mittente riconosciuto al tenant del canale di ingresso], [@uc-invio-richiesta, Capitolato],
+  req("F", "OB"), [Il sistema deve bloccare le richieste dei mittenti non censiti senza salvarne contenuto e allegati.], [@uc-mittente-non-censito, Capitolato],
+  req("F", "OB"), [Il sistema deve registrare nei log mittente, canale, data e motivo di ogni richiesta bloccata.], [@uc-mittente-non-censito, VE-10-20],
+  req("F", "OB"), [Il sistema deve porre in stato di errore le richieste classificate come spam senza elaborarle.], [@uc-spam, VE-10-20],
+  req("F", "OB"), [Il sistema deve riconoscere le richieste già acquisite ed evitare di elaborarle di nuovo.], [@uc-richiesta-duplicata, VE-10-20],
+  req("F", "DE"), [Il sistema deve registrare nei log le richieste scartate come spam o duplicate.], [@uc-spam, @uc-richiesta-duplicata],
+  req("F", "OB"), [Il sistema deve trascrivere in testo le note vocali tramite il servizio #G("Speech-to-Text").], [@uc-trascrizione, Capitolato],
+  req("F", "OB"), [Il sistema deve impostare la richiesta in errore se la trascrizione non riesce, conservando l'audio originale.], [@uc-trascrizione-ko],
+  req("F", "OB"), [Il sistema deve estrarre il testo da immagini e documenti scansionati tramite #G("OCR (Optical Character Recognition)").], [@uc-estrazione-immagine, Capitolato],
+  req("F", "OB"), [Il sistema deve interpretare etichette e foto di cataloghi tramite #G("OCR (Optical Character Recognition)") e servizi #G("LLM. (Large Language Model)")], [@uc-estrazione-immagine, Capitolato],
+  req("F", "OB"), [Il sistema deve estrarre il testo digitale nativo dagli allegati in formato PDF.], [@uc-estrazione-pdf, Capitolato],
+  req("F", "OB"), [Qualora un allegato PDF contenga pagine scansionate prive di testo digitale nativo, il sistema deve estrarne il contenuto testuale tramite #G("OCR (Optical Character Recognition)").], [@uc-estrazione-immagine, @uc-estrazione-pdf],
+  req("F", "DE"), [Il sistema deve escludere gli allegati non supportati o oltre la dimensione massima senza interrompere l'elaborazione.], [@uc-allegato-ko],
+  req("F", "DE"), [Il sistema deve unire, nell'ordine, il testo del messaggio e i testi estratti dagli allegati.], [@uc-invio-richiesta],
+  req("F", "OB"), [Il sistema deve elaborare semanticamente le richieste tramite il servizio #G("LLM (Large Language Model)").], [@uc-invio-richiesta, Capitolato],
+  req("F", "OB"), [Il sistema deve classificare la tipologia di ogni richiesta.], [@uc-invio-richiesta, Capitolato],
+  req("F", "OB"), [Il sistema deve riconoscere gli ordini d'acquisto.], [@uc-invio-richiesta, Capitolato],
+  req("F", "OB"), [Il sistema deve riconoscere i ticket di assistenza.], [@uc-invio-richiesta, Capitolato, VE-10-20],
+  req("F", "OB"), [Il sistema deve trattare come ticket di assistenza ogni e-mail semplice priva di altre intenzioni.], [@uc-invio-richiesta, VE-10-20],
+  req("F", "DE"), [Il sistema deve riconoscere le prenotazioni di appuntamento.], [@uc-invio-richiesta, Capitolato],
+  req("F", "DE"), [Il sistema deve riconoscere le segnalazioni di opportunità commerciale.], [@uc-invio-richiesta, Capitolato],
+  req("F", "DE"), [Il sistema deve riconoscere le richieste di documenti contabili o di fatturazione.], [@uc-invio-richiesta, Capitolato],
+  req("F", "OB"), [Il sistema deve associare un livello di confidenza alla classificazione e ai dati estratti.], [@uc-invio-richiesta, VE-10-20, VE-11-27],
+  req("F", "OB"), [Il sistema deve impostare in errore e registrare nei log le richieste di tipologia non determinabile.], [@uc-tipologia-ko],
+  req("F", "OB"), [Il sistema, se una richiesta contiene più intenzioni, deve elaborare solo quella principale.], [@uc-piu-intenzioni, VE-10-20],
+  req("F", "OB"), [Il sistema deve registrare nei log le intenzioni secondarie con la relativa tipologia.], [@uc-piu-intenzioni, VE-10-20],
+  req("F", "OB"), [Il sistema deve impostare in errore la richiesta se il servizio #G("LLM (Large Language Model)") non è disponibile o va in timeout.], [@uc-invio-richiesta],
+  req("F", "OB"), [Il sistema deve estrarre le entità previste per la tipologia riconosciuta.], [@uc-invio-richiesta, Capitolato],
+  req("F", "OB"), [Per gli ordini, il sistema deve estrarre codice o descrizione degli articoli.], [@uc-invio-richiesta, Capitolato],
+  req("F", "OB"), [Per gli ordini, il sistema deve estrarre la quantità di ciascun articolo.], [@uc-invio-richiesta],
+  req("F", "DE"), [Per gli ordini, il sistema deve estrarre la data di consegna richiesta.], [@uc-invio-richiesta],
+  req("F", "OB"), [Per i ticket, il sistema deve estrarre la descrizione del problema.], [@uc-invio-richiesta, Capitolato],
+  req("F", "DE"), [Per i ticket, il sistema deve estrarre il prodotto o la matricola interessati.], [@uc-invio-richiesta],
+  req("F", "DE"), [Per i ticket, il sistema deve estrarre la priorità.], [@uc-invio-richiesta],
+  req("F", "DE"), [Per gli appuntamenti, il sistema deve estrarre data e ora richieste.], [@uc-invio-richiesta, Capitolato],
+  //RF135-RF177
+  req("F", "DE"), [Per gli appuntamenti, il sistema deve estrarre il motivo.], [@uc-invio-richiesta],
+  req("F", "DE"), [Per le opportunità commerciali, il sistema deve estrarre il prodotto o il servizio di interesse.], [@uc-invio-richiesta, Capitolato],
+  req("F", "OP"), [Per le opportunità commerciali, il sistema deve estrarre i dati di contatto indicati nel messaggio, se diversi da quelli del mittente.], [@uc-invio-richiesta],
+  req("F", "DE"), [Per le richieste di documenti contabili, il sistema deve estrarre il tipo di documento richiesto.], [@uc-invio-richiesta, Capitolato],
+  req("F", "DE"), [Per le richieste di documenti contabili, il sistema deve estrarre il numero o il periodo di riferimento del documento.], [@uc-invio-richiesta],
+  req("F", "OB"), [Per gli ordini d'acquisto, il sistema deve associare ogni articolo al codice ufficiale del catalogo dell'azienda associata al #G("tenant") (acquisito dal relativo gestionale #G("B2B (Business-to-Business)")), partendo dal codice o dalla descrizione indicati dal mittente.], [@uc-invio-richiesta, Capitolato],
+  req("F", "OB"), [Il sistema deve marcare come non riconosciuti gli articoli privi di un codice di catalogo univoco, conservando gli eventuali codici candidati con il relativo livello di confidenza.], [@uc-dati-incompleti, @uc-invio-richiesta],
+  req("F", "OB"), [Il sistema deve organizzare i dati estratti secondo il #G("template") della tipologia riconosciuta.], [@uc-invio-richiesta, Capitolato],
+  req("F", "OB"), [Il sistema deve produrre i dati strutturati in formato #G("JSON (JavaScript Object Notation)").], [@uc-invio-richiesta, Capitolato],
+  req("F", "OB"), [Prima di eseguire qualsiasi azione, il sistema deve validare i dati strutturati rispetto allo schema della tipologia: campi obbligatori presenti, valori nel formato previsto e codice ufficiale per ogni articolo.], [@uc-invio-richiesta, Capitolato],
+  req("F", "OB"), [Se i dati sono incompleti o non validi, il sistema non deve eseguire azioni verso gli applicativi target e deve associare alla richiesta il dettaglio delle anomalie rilevate.], [@uc-dati-incompleti],
+  req("F", "OB"), [Il sistema deve porre nello stato da validare e inserire nella coda di validazione manuale le richieste con confidenza inferiore alla soglia o con dati incompleti o non validi.], [@uc-attesa-validazione, @uc-dati-incompleti, VE-10-20],
+  req("F", "OB"), [Il sistema deve selezionare le regole d'azione attive del #G("tenant") aziendale per la tipologia della richiesta.], [@uc-invio-richiesta, Capitolato],
+  req("F", "OB"), [Il sistema deve eseguire le chiamate #G("API REST") verso i sistemi gestionali di destinazione configurati nelle regole d'azione attive.], [@uc-chiamata-rest, Capitolato],
+  req("F", "OB"), [Il sistema deve inoltrare gli ordini d'acquisto al portale #G("B2B (Business-to-Business)") per la creazione dell'ordine.], [@uc-chiamata-rest, Capitolato],
+  req("F", "OB"), [Il sistema deve inoltrare i ticket di assistenza al sistema di ticketing per l'apertura del ticket.], [@uc-chiamata-rest, Capitolato],
+  req("F", "DE"), [Il sistema deve inoltrare le prenotazioni di appuntamento all'applicativo target per la loro registrazione.], [@uc-chiamata-rest, Capitolato],
+  req("F", "DE"), [Il sistema deve inoltrare le opportunità commerciali al #G("CRM (Customer Relationship Management)") per la loro registrazione.], [@uc-chiamata-rest, Capitolato],
+  req("F", "DE"), [Il sistema deve inoltrare le richieste di documenti contabili all'#G("ERP (Enterprise Resource Planning)") per ottenere il documento.], [@uc-chiamata-rest, Capitolato],
+  req("F", "OB"), [Il sistema deve costruire il payload di ogni chiamata a partire dai dati #G("JSON (JavaScript Object Notation)") validati e inviarlo con l'endpoint, il metodo HTTP e i parametri di autenticazione configurati nella regola d'azione.], [@uc-chiamata-rest, @uc-azioni-regola],
+  req("F", "OB"), [Per ogni chiamata #G("API REST"), il sistema deve salvare con la richiesta il payload inviato, il codice di risposta, la data e l'ora.], [@uc-chiamata-rest, @uc-chiamata-rest-ko, Capitolato],
+  req("F", "OB"), [Se una chiamata #G("API REST") non riesce, il sistema deve marcare l'azione come fallita, interrompere le azioni rimanenti, impostare la richiesta in errore e registrare il motivo nei log.], [@uc-chiamata-rest-ko],
+  req("F", "DE"), [In caso di esito parziale, il sistema non deve annullare né ripetere le azioni già riuscite.], [@uc-chiamata-rest],
+  req("F", "OB"), [Il sistema deve impostare la richiesta come completata solo quando tutte le azioni previste sono riuscite.], [@uc-chiamata-rest, @uc-invio-richiesta],
+  req("F", "OB"), [Se per la tipologia della richiesta non esiste alcuna regola attiva, il sistema deve impostare la richiesta come completata con l'indicazione nessuna azione applicabile.], [@uc-invio-richiesta],
+  req("F", "OP"), [Il sistema deve inviare al mittente un messaggio di conferma quando la sua richiesta è stata elaborata con successo.], [@uc-conferma-ricezione, @uc-invio-richiesta, Capitolato],
+  req("F", "OP"), [Il sistema deve inviare al mittente una risposta di errore quando l'elaborazione termina in errore e la richiesta non è in attesa di validazione manuale.], [@uc-risposta-errore, Capitolato],
+  req("F", "OP"), [Il sistema deve inviare al mittente un messaggio di attesa quando la richiesta viene posta in validazione manuale.], [@uc-attesa-validazione],
+  req("F", "OB"), [Il sistema deve inviare la risposta automatica sullo stesso canale e dallo stesso recapito aziendale (casella e-mail o numero WhatsApp) che ha ricevuto la richiesta.], [@uc-risposta-automatica, @uc-conferma-ricezione, @uc-risposta-errore],
+  req("F", "DE"), [Per il canale e-mail, il sistema deve inviare la risposta automatica nello stesso thread del messaggio originale.], [@uc-risposta-automatica, @uc-invio-email],
+  req("F", "OB"), [Il sistema non deve inviare risposte automatiche in caso di richieste provenienti da mittenti non censiti o classificate come spam.], [@uc-mittente-non-censito, @uc-spam],
+  req("F", "OP"), [Se l'invio di una risposta automatica non riesce, il sistema deve registrare l'errore nei log senza ripetere l'invio e senza modificare lo stato della richiesta.], [@uc-risposta-automatica],
+  req("F", "OB"), [Il sistema deve salvare ogni richiesta di un mittente censito che non sia un duplicato, insieme ai dati estratti, ai dati strutturati e ai payload inviati.], [@uc-invio-richiesta, @uc-chiamata-rest, @uc-richiesta-duplicata, Capitolato],
+  req("F", "OB"), [Il sistema deve salvare lo stato di ogni richiesta: in elaborazione, da validare, approvata, completata, in errore o scartata.], [@uc-invio-richiesta, @uc-filtro-richieste-stato, @uc-attesa-validazione],
+  req("F", "OB"), [Il sistema deve conservare il contenuto originale e gli allegati originali di ogni richiesta salvata.], [@uc-invio-richiesta, @uc-dettaglio-contenuto, @uc-dettaglio-allegati],
+  req("F", "OB"), [Il sistema deve registrare nei log ogni fase dell'elaborazione delle richieste con il relativo esito (ricezione, estrazione, classificazione, validazione, azioni, errori).], [@uc-invio-richiesta, Capitolato, VE-10-20],
+  req("F", "OB"), [Il sistema deve associare a ogni voce di log timestamp, livello, fase della pipeline, canale, eventuale riferimento alla richiesta e descrizione dell'evento.], [@uc-lista-log, @uc-dettaglio-log],
+  req("F", "OB"), [Il sistema deve registrare nei log gli accessi all'interfaccia, riusciti e non riusciti, e le operazioni amministrative su regole d'azione, parametri di elaborazione, anagrafica mittenti e dati persistiti.], [@uc-autenticazione, @uc-autenticazione-ko, @uc-creazione-regola, @uc-modifica-regola, @uc-stato-regola, @uc-eliminazione-regola, @uc-modifica-parametri, @uc-importazione-anagrafica, @uc-eliminazione-dati, @uc-esportazione-dati],
+  req("F", "OB"), [L'operatore deve poter visualizzare la lista delle richieste del #G("tenant") aziendale.], [@uc-lista-richieste, Capitolato],
+  req("F", "OB"), [Nella lista delle richieste, l'operatore deve vedere per ciascuna, in ordine cronologico, identificativo, data di ricezione, canale, mittente, tipologia e stato.], [@uc-lista-richieste],
+  req("F", "DE"), [L'operatore deve poter filtrare le richieste per canale.], [@uc-filtraggio-richieste, @uc-filtro-richieste-canale],
+  req("F", "DE"), [L'operatore deve poter filtrare le richieste per tipologia.], [@uc-filtraggio-richieste, @uc-filtro-richieste-tipologia],
+  req("F", "DE"), [L'operatore deve poter filtrare le richieste per stato.], [@uc-filtraggio-richieste, @uc-filtro-richieste-stato],
+
+  //RF178-RF208
+  req("F", "DE"), [L'operatore deve poter filtrare le richieste per mittente.], [@uc-filtraggio-richieste, @uc-filtro-richieste-mittente],
+  req("F", "DE"), [L'operatore deve poter filtrare le richieste per intervallo temporale di ricezione.], [@uc-filtraggio-richieste, @uc-filtro-richieste-intervallo],
+  req("F", "DE"), [Il sistema deve mostrare un messaggio di errore, senza applicare il filtro, se la data di inizio dell'intervallo temporale è successiva alla data di fine.], [@uc-filtraggio-richieste, @uc-filtro-richieste-intervallo, @uc-filtro-log-intervallo],
+  req("F", "OB"), [L'operatore deve poter visualizzare il dettaglio di una richiesta del #G("tenant") aziendale, con data di ricezione, canale, mittente, tipologia e stato.], [@uc-dettaglio-richiesta],
+  req("F", "DE"), [L'operatore, nel dettaglio di una richiesta, deve vedere il contenuto originale del messaggio.], [@uc-dettaglio-contenuto],
+  req("F", "DE"), [L'operatore, nel dettaglio di una richiesta, deve vedere il testo estratto, comprese le trascrizioni delle note vocali e il testo ricavato dagli allegati.], [@uc-dettaglio-testo],
+  req("F", "OB"), [L'operatore, nel dettaglio di una richiesta, deve vedere i dati strutturati estratti in forma leggibile, come elenco di campi con i relativi valori.], [@uc-dettaglio-json, Capitolato],
+  req("F", "OB"), [L'operatore, nel dettaglio di una richiesta, deve vedere le azioni eseguite con regola applicata, data e ora di esecuzione, esito ed eventuale codice di risposta o messaggio di errore.], [@uc-dettaglio-azioni, Capitolato],
+  req("F", "DE"), [L'operatore, nel dettaglio di una richiesta, deve poter consultare e scaricare gli allegati originali.], [@uc-dettaglio-allegati],
+  req("F", "OB"), [L'amministratore aziendale deve poter visualizzare in ordine cronologico lo storico dei log del tenant aziendale.], [@uc-lista-log, Capitolato],
+  req("F", "OB"), [L'amministratore aziendale deve poter visualizzare nei log gli errori di sistema.], [@uc-lista-log, @uc-dettaglio-log, VE-10-20],
+  req("F", "OB"), [L'amministratore aziendale deve poter consultare nei log le intenzioni secondarie rilevate nelle richieste, con la relativa tipologia e il livello di confidenza.], [@uc-lista-log, @uc-dettaglio-log, @uc-piu-intenzioni, VE-10-20],
+  req("F", "DE"), [L'amministratore aziendale deve poter filtrare i log per livello di criticità.], [@uc-filtraggio-log, @uc-filtro-log-livello],
+  req("F", "DE"), [L'amministratore aziendale deve poter filtrare i log per canale.], [@uc-filtraggio-log, @uc-filtro-log-canale],
+  req("F", "DE"), [L'amministratore aziendale deve poter filtrare i log per richiesta.], [@uc-filtraggio-log, @uc-filtro-log-richiesta],
+  req("F", "DE"), [L'amministratore aziendale deve poter filtrare i log per intervallo temporale.], [@uc-filtraggio-log, @uc-filtro-log-intervallo],
+  req("F", "DE"), [L'amministratore aziendale deve poter visualizzare il dettaglio di una voce di log, con la descrizione estesa dell'evento.], [@uc-dettaglio-log],
+  req("F", "OP"), [L'amministratore aziendale deve poter esportare in un file #G("JSON (JavaScript Object Notation)") le voci di log visualizzate, eventualmente filtrate.], [@uc-esportazione-log],
+  req("F", "OB"), [L'amministratore aziendale deve poter eliminare manualmente i dati persistiti delle richieste del tenant aziendale.], [@uc-eliminazione-dati, Capitolato],
+  req("F", "OB"), [Il sistema, eliminando una richiesta, deve eliminare definitivamente anche i relativi allegati, payload e voci di log.], [@uc-eliminazione-dati],
+  req("F", "DE"), [Il sistema deve chiedere conferma, mostrando il riepilogo dei dati selezionati, prima di eliminare dati persistiti.], [@uc-eliminazione-dati, @uc-conferma-eliminazione-dati],
+  req("F", "DE"), [L'amministratore aziendale deve poter esportare i dati persistiti delle richieste del tenant aziendale in un file #G("JSON (JavaScript Object Notation)") o in un archivio.], [@uc-esportazione-dati, Capitolato],
+  req("F", "OP"), [L'operatore deve poter visualizzare la coda delle richieste da validare del tenant aziendale.], [@uc-coda-validazione, VE-10-20],
+  req("F", "OP"), [L'operatore, nella coda di validazione, deve vedere per ciascuna richiesta identificativo, canale, mittente, data e ora di ricezione, tipologia suggerita e livello di confidenza.], [@uc-coda-validazione],
+  req("F", "OP"), [L'operatore deve poter visualizzare una richiesta da validare con contenuto, allegati originali, tipologia suggerita, entità estratte, livello di confidenza e azione di destinazione proposta.], [@uc-richiesta-da-validare],
+  req("F", "OP"), [L'operatore deve poter modificare i dati estratti di una richiesta da validare.], [@uc-modifica-dati-estratti],
+  req("F", "OP"), [L'operatore deve poter approvare una richiesta da validare, avviando le azioni previste dalle regole d'azione attive del tenant.], [@uc-approvazione, @uc-chiamata-rest],
+  req("F", "OP"), [L'operatore deve poter scartare una richiesta da validare.], [@uc-scarto],
+  req("F", "OP"), [L'operatore, scartando una richiesta, deve inserirne la motivazione.], [@uc-scarto, @uc-motivazione-scarto],
+  req("F", "OP"), [Il sistema deve registrare nei log l'identificativo dell'operatore che approva o scarta una richiesta.], [@uc-approvazione, @uc-scarto],
+  req("F", "OP"), [Il sistema deve impedire a un operatore di approvare o scartare una richiesta già gestita da un altro operatore, informandolo dell'accaduto.], [@uc-richiesta-da-validare, @uc-approvazione, @uc-scarto],
+
+  // DA DECIDERE: RF209-RF214 (dashboard analitica, OP) - riguardano UC78-UC79
+  // req("F", "OP"), [L'amministratore aziendale deve poter visualizzare una #G("dashboard") analitica dei flussi di lavoro del tenant aziendale.], [Capitolato],
+  // req("F", "OP"), [L'amministratore aziendale, nella dashboard, deve vedere il numero di richieste ricevute per canale.], [Capitolato],
+  // req("F", "OP"), [L'amministratore aziendale, nella dashboard, deve vedere il numero di richieste ricevute per tipologia.], [Capitolato],
+  // req("F", "OP"), [L'amministratore aziendale, nella dashboard, deve vedere il numero di azioni eseguite con successo e di quelle eventualmente fallite.], [Capitolato],
+  // req("F", "OP"), [L'amministratore aziendale, nella dashboard, deve vedere il numero di risposte automatiche inviate al mittente con successo e di quelle eventualmente fallite.], [Capitolato],
+  // req("F", "OP"), [L'amministratore aziendale deve poter filtrare i dati della dashboard per intervallo temporale.], [Capitolato],
+)
+
+== Requisiti non funzionali
+
+#table(
+  columns: (auto, 1fr, auto),
+  stroke: deco-line + 0.5pt,
+  align: (horizon, left, horizon),
+  table.header([*Codice*], [*Descrizione*], [*Fonti*]),
+
+  //RNF1-RNF7
+  req("NF", "OB"), [Il sistema deve disporre di test di unità e di integrazione che coprano tutte le fasi della pipeline di elaborazione delle richieste, per verificarne l'affidabilità ed evitare regressioni.], [Capitolato],
+  req("NF", "OB"), [I test automatici devono raggiungere una #G("code coverage") di almeno l'80% del codice sorgente.], [Capitolato],
+  req("NF", "OB"), [L'architettura del sistema deve essere scalabile, così da sostenere l'elaborazione di elevati volumi di richieste e di dati sensibili.], [Capitolato],
+  req("NF", "OB"), [La struttura del sistema deve essere modulare, così da consentire l'integrazione di nuovi canali di ingresso o di nuove funzionalità senza modificare i moduli esistenti.], [Capitolato, VE-10-20],
+  req("NF", "OB"), [L'interfaccia verso i servizi di intelligenza artificiale (Servizio LLM, Servizio OCR e Servizio STT) deve essere modulare, così da consentire la sostituzione del modello utilizzato senza modificare la pipeline di elaborazione.], [VE-10-20],
+  req("NF", "OB"), [I parametri di elaborazione, i canali e le regole d'azione devono essere configurabili senza modificare il codice sorgente del sistema.], [@uc-modifica-parametri, @uc-modifica-canale, @uc-modifica-regola, Capitolato],
+  req("NF", "OB"), [I dati in transito tra il sistema, l'interfaccia amministrativa e i servizi esterni devono essere cifrati secondo i principi di _Privacy & Security by Design e by Default_.], [@uc-chiamata-rest, VE-11-27],
+  req("NF", "OB"), [I dati applicativi persistiti, inclusi i file allegati, devono essere cifrati secondo i principi di _Privacy & Security by Design e by Default_. )], [VE-10-20],
+  req("NF", "OB"), [Tutte le credenziali di accesso a canali e applicativi target (password, API key, token) devono essere cifrate secondo i principi di _Privacy & Security by Design e by Default_ e devono essere mascherate nei file di log e negli output di errore.], [Capitolato],
+  req("NF", "OB"), [Le password degli utenti devono essere memorizzate nel database esclusivamente in forma non reversibile tramite algoritmi di hashing crittografico robusti.], [Capitolato, VE-10-20],
+  req("NF", "OB"), [L'accesso alle funzionalità protette dell'interfaccia utente deve essere autenticato tramite token di sessione dotati di tempo di scadenza configurabile e invalidazione al logout.], [Capitolato],
+  req("NF", "OB"), [Il sistema deve garantire l'isolamento logico multi-tenant dei dati: nessun utente o processo appartenente a un tenant deve poter visualizzare, interrogare, modificare o elaborare dati o allegati appartenenti a un altro tenant.], [Capitolato],
+  req("NF", "OB"), [Il trattamento dei dati sensibili deve rispettare i principi di _Privacy & Security by Design e by Default_: minimizzazione dei dati raccolti, permessi impostati al livello minimo necessario e cifratura attiva per impostazione predefinita.], [VE-10-20],
+  req("NF", "DE"), [L'accuratezza dell'estrazione dei dati deve essere quantificata mediante test empirici su un campione di documenti concordato con l'azienda proponente, producendo un report comparativo tra output atteso ed estratto.], [VE-10-20],
+  req("NF", "OB"), [Il sistema deve supportare l'elaborazione concorrente di un elevato numero di richieste parallele.], [Capitolato],
+  req("NF", "OB"), [Il sistema deve garantire la persistenza delle richieste ricevute, assicurando che nessuna richiesta vada persa in caso di errore applicativo.], [],
+  req("NF", "DE"), [Ogni chiamata verso servizi o API esterne deve prevedere un timeout e una gestione isolata degli errori, impedendo che l'indisponibilità di un servizio esterno blocchi l'elaborazione delle altre richieste.], [],
+  req("NF", "DE"), [L'interfaccia web deve garantire la piena funzionalità e corretta resa grafica.], [],
+  req("NF", "OB"), [Tutti gli elementi dell'interfaccia utente devono essere scritti in lingua italiana.], [],
+  req("NF", "OP"), [L'interfaccia web dovrebbe essere conforme alle linee guida per l'accessibilità WCAG 2.2 livello AA.], [],
+  req("NF", "OP"), [L'intero sistema e i suoi componenti applicativi devono essere distribuibili tramite container Docker.], [],
+  req("NF", "OB"), [Devono essere forniti i diagrammi UML dei casi d'uso.], [Capitolato],
+  req("NF", "OB"), [Deve essere fornito lo schema #G("ER (Entity Relationship)", def: "Schema grafico usato per progettare la struttura concettuale di un database prima di creare tabelle e codice.") del #G("database") e la documentazione tecnica delle API richiamate.], [Capitolato],
+  req("NF", "OB"), [Deve essere fornito il piano dei casi di test e i relativi risultati ottenuti in fase di verifica.], [Capitolato],
+  req("NF", "OB"), [Deve essere fornito il registro dei difetti (bug) rilevati e risolti durante il ciclo di sviluppo e collaudo.], [Capitolato],
+  req("NF", "OB"), [Deve essere fornito l'intero codice sorgente del sistema, inclusi gli script di build e deploy, sul repository ospitato su GitHub, completo della cronologia dei commit e dei tag di rilascio.], [Capitolato],
+  req("NF", "DE"), [Devono essere forniti un manuale utente per l'utilizzo delle funzionalità dell'interfaccia e la documentazione tecnica del codice.], [],
+
+
+)
+
+== Requisiti di vincolo
+
+#table(
+  columns: (auto, 1fr, auto),
+  stroke: deco-line + 0.5pt,
+  align: (horizon, left, horizon),
+  table.header([*Codice*], [*Descrizione*], [*Fonti*]),
+  req("V", "OB"), [L'interfaccia amministrativa deve essere web-based.], [Capitolato],
+  req("V", "OB"), [La persistenza deve usare un database relazionale interno.], [Capitolato],
+  req("V", "OB"), [Il database deve essere programmato in linguaggio #G("SQL (Structured Query Language)", def: "Linguaggio standard per leggere, inserire, aggiornare e gestire dati all'interno di database relazionali organizzati in tabelle.") tramite #G("PostgreSQL", def: "Sistema di gestione di database relazionale a oggetti, gratuito e open source, che usa il linguaggio SQL per archiviare, organizzare e interrogare i dati.").], [Capitolato],
+  req("V", "OB"), [Il motore di elaborazione deve essere in #G("Java", def: "Linguaggio di programmazione ad alto livello, orientato agli oggetti e multi-piattaforma.") con #G("Spring Boot", def: "Framework open-source basato su Java (compatibile anche con Kotlin e Groovy) che semplifica e velocizza la creazione di applicazioni autonome e pronte per la produzione basate su Spring Framework."), con pipeline modulare event-driven.], [Capitolato],
+  req("V", "OB"), [L'interfaccia amministrativa deve essere sviluppata con #G("Angular", def: "Framework open-source sviluppato da Google in TypeScript per creare web app moderne, scalabili e Single-Page Application (SPA).") e #G("TypeScript", def: "Linguaggio di programmazione open source sviluppato da Microsoft. Si tratta di un'estensione di JavaScript a cui aggiunge un controllo dei tipi statico.").], [Capitolato],
+  req("V", "OB"), [L'orchestrazione dei modelli linguistici deve usare #G("LangChain4j", def: "Libreria Java open source progettata per semplificare l'integrazione dei modelli linguistici di grandi dimensioni (LLM) all'interno delle applicazioni basate sulla JVM.").], [Capitolato],
+  req("V", "OB"), [La trascrizione audio deve usare #G("Whisper", def: "Sistema di riconoscimento vocale automatico (ASR) open source sviluppato da OpenAI, usato per trascrivere audio/video, rilevare la lingua e tradurre il parlato in inglese.") o #G("Google Speech", def: "Tecnologie vocali di Google per convertire la voce in testo (Speech-to-Text) e il testo in voce (Text-to-Speech), disponibili sia su Android che tramite API e strumenti AI per sviluppatori e creatori.").], [Capitolato],
+  req("V", "OB"), [L'#G("OCR (Optical Character Recognition)") deve usare #G("Tesseract", def: "Motore OCR open-source gratuito (licenza Apache 2.0) che estrae testo modificabile da immagini e scansioni in oltre 100 lingue.").], [Capitolato],
+  req("V", "OB"), [Le configurazioni devono essere esternalizzate verso gli applicativi esterni in file #G("JSON (JavaScript Object Notation)").], [Capitolato],
+  req("V", "OB"), [Il monitoraggio dei canali deve usare #G("IMAP (Internet Message Access Protocol)") per l'e-mail e webhook per WhatsApp.], [Capitolato],
+  req("V", "OB"), [Il progetto deve seguire la metodologia #G("Agile").], [Capitolato],
+  req("V", "OB"), [I modelli linguistici devono essere open-weight e accessibili tramite #G("API (Application Programming Interface)") aperte o compatibili standard.], [VE-11-27],
+  req("V", "OB"), [I modelli linguistici devono essere eseguiti su server in regioni europee.], [VE-10-20],
+)
+
+== Requisiti di dominio
+
+#table(
+  columns: (auto, 1fr, auto),
+  stroke: deco-line + 0.5pt,
+  align: (horizon, left, horizon),
+  table.header([*Codice*], [*Descrizione*], [*Fonti*]),
+
+  req("D", "OB"), [Il sistema opera in un contesto #G("B2B (Business-to-Business)") in cui le informazioni arrivano tramite più canali di comunicazione (e-mail e WhatsApp).], [Capitolato, VE-10-20],
+  req("D", "OB"), [Le richieste comprendono ordini d'acquisto, ticket di assistenza, prenotazioni di appuntamenti, opportunità commerciali e richieste di documenti contabili o di fatturazione.], [Capitolato],
+  req("D", "OB"), [Le informazioni in ingresso non sono strutturate: testo informale, abbreviazioni, codici incompleti, audio, immagini e PDF.], [Capitolato],
+  req("D", "OB"), [L'esito dell'elaborazione è un dato strutturato (JSON o record di database).], [Capitolato],
+  req("D", "OB"), [L'inoltro ai sistemi gestionali di destinazione (portali #G("B2B (Business-to-Business)"), #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"), sistemi di ticketing) avviene tramite #G("API REST").], [Capitolato],
+  req("D", "OB"), [Il cliente è identificato tramite i recapiti del mittente (indirizzo e-mail o numero WhatsApp) verificati sull'anagrafica di riferimento del tenant.], [Capitolato, VE-11-27],
+  req("D", "OB"), [Gli ordini d'acquisto, le descrizioni o i riferimenti dei prodotti vanno ricondotti ai codici articolo ufficiali del catalogo aziendale.], [Capitolato],
+  req("D", "OB"), [I dati sono separati logicamente per tenant.], [Capitolato],
+  req("D", "OB"), [Il trattamento dei dati personali e sensibili deve rispettare il GDPR e i principi di _Privacy and Security by Design e by Default_, includendo l'esecuzione dell'elaborazione LLM su server in regioni europee.], [VE-10-20],
+  req("D", "DE"), [Le richieste in ingresso sono redatte in lingua italiana.], [Capitolato],
+)
+== Tracciamento requisito/caso d'uso
 
 /* ===================== CASI D'USO RIMOSSI =====================
 Testo e numerazione del file di progetto attuale (analisi-dei-requisiti.typ), conservati per riferimento.
