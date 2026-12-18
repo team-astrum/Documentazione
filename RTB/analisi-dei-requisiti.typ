@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.32", data: "2026-12-18", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"", desc: "Modifica introduzione dei Casi d'Uso"),
     (ver: "0.31.5", data: "2026-12-16", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Correzione requisiti funzionali 90-134."),
     (ver: "0.31.4", data: "2026-12-16", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Samuele Gobbi", desc: "Correzione requisiti funzionali 135-177."),
     (ver: "0.31.3", data: "2026-12-15", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Gianluca Bacco", desc: "Correzione dei requisiti come da verifica."),
@@ -135,9 +136,10 @@ Il sistema AIRA offre le seguenti macro-funzionalità primarie:
 == Caratteristiche dell'Utente
 Gli utenti che interagiscono con il sistema AIRA si dividono nelle seguenti categorie:
 
-- Amministratore di Sistema: Gestisce la configurazione dei canali, le regole di notifica e il monitoraggio dei log tramite l'interfaccia web.
-- Operatore Aziendale / Back-Office: Consulta e valida le richieste decodificate dall'IA prima o dopo l'inoltro ai gestionali #G("ERP (Enterprise Resource Planning)") e #G("CRM (Customer Relationship Management)").
-- Cliente / Mittente #G("B2B (Business-to-Business)"): Invia richieste via e-mail, messaggi vocali o immagini senza interagire direttamente con la piattaforma.
+- *Amministratore di piattaforma:* referente dell'azienda fornitrice che opera a livello cross-#G("tenant") per gestire il ciclo di vita dei tenant e dei relativi amministratori aziendali.
+- *Amministratore aziendale:* referente interno all'azienda cliente che gestisce, nel proprio tenant, la configurazione dei canali, l'anagrafica dei mittenti, le regole d'azione, i parametri di elaborazione, gli operatori, lo storico dei log e la persistenza dei dati. Eredita tutte le funzionalità dell'Operatore.
+- *Operatore:* utente aziendale di back-office che consulta le richieste elaborate dal sistema e ne gestisce l'eventuale validazione manuale prima dell'inoltro ai gestionali esterni (#G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"), portali #G("B2B (Business-to-Business)") e sistemi di ticketing).
+- *Mittente #G("B2B (Business-to-Business)"):* cliente esterno che invia richieste via e-mail o WhatsApp senza interagire direttamente con l'interfaccia web della piattaforma.
 
 == Glossario
 Al fine di evitare incomprensioni o ambiguità relative al significato dei termini usati nella documentazione, i vocaboli di carattere tecnico, le sigle e i domini applicativi di particolare rilevanza sono raccolti e definiti all'interno del presente #link("https://team-astrum.github.io/Documentazione/glossario.pdf")[Glossario].
@@ -182,22 +184,23 @@ Ciascun Caso d'Uso è corredato da una scheda strutturata che riporta:
 Gli attori rappresentano le entità esterne al sistema che interagiscono direttamente con esso.
 Quelli individuati sono:
 
-- *Mittente (#G("attore") generalizzato):* soggetto esterno che invia richieste al sistema tramite i canali previsti.
-  - *Mittente censito:* mittente presente nell'anagrafica. Invia richieste (e-mail con allegati, messaggi WhatsApp testuali e vocali) che il sistema deve elaborare. Può ricevere risposte automatiche in caso di ricezione o errore nella ricezione.
-  - *Mittente non censito:* mittente non presente nell'anagrafica. Le sue richieste devono essere bloccate dal Filtro Sicurezza.
+- *Mittente (#G("attore") generalizzato):* soggetto esterno che invia richieste al sistema tramite i canali configurati (e-mail e WhatsApp). Si specializza in:
+  - *Mittente censito:* mittente presente nell'anagrafica interna di AIRA associata al #G("tenant"). Le sue richieste vengono elaborate e può ricevere risposte automatiche sull'esito dell'elaborazione.
+  - *Mittente non censito:* mittente non presente nell'anagrafica interna di AIRA associata al tenant. Le sue richieste non vengono elaborate né inoltrate ai gestionali esterni.
 
 - *Utente non autenticato:* soggetto che tenta di accedere all'interfaccia amministrativa prima di aver effettuato l'autenticazione.
-- *Utente autenticato:* soggetto che si è autenticato al sistema. Per garantire un accesso differenziato si specializza nei seguenti profili:
-  - *Amministratore di piattaforma:* utente con privilegi globali a livello di sistema (cross-#G("tenant")). Gestisce il ciclo di vita dei tenant (creazione, modifica ed eliminazione) e dei relativi amministratori aziendali, e la configurazione globale dell'infrastruttura.
-  - *Amministratore aziendale:* utente associato a uno specifico tenant. Configura i canali attivi, importa e consulta l'anagrafica dei mittenti, definisce le regole operative, consulta le richieste e lo storico dei log e gestisce la persistenza locale dei dati relativi al proprio tenant (possiede gli stessi permessi e privilegi dell'Operatore).
-  - *Operatore:* utente associato a uno specifico tenant che si occupa della consultazione delle richieste e dell'eventuale validazione manuale delle stesse.
-  
-- *Canale e-mail:* casella di posta elettronica esterna monitorata dal sistema per l'acquisizione delle richieste (testo e allegati). Può essere utilizzata anche per l'invio delle risposte automatiche al mittente.
-- *Canale WhatsApp:* servizio di messaggistica esterno, monitorato dal sistema per l'acquisizione delle richieste (testuali e vocali). Può essere utilizzato anche per l'invio delle risposte automatiche al mittente.
-- *Servizio #G("LLM (Large Language Model)"):* esegue l'interpretazione semantica. Riceve il testo da interpretare e restituisce le informazioni strutturate corrispondenti (tipologia della richiesta, entità rilevate, intenzione principale).
-- *Servizio #G("OCR (Optical Character Recognition)"):* esegue l'interpretazione delle immagini. Riceve le immagini/scansioni da interpretare e restituisce le informazioni, in formato comprensibile al modello di elaborazione, presenti all'interno dei documenti.
-- *Servizio #G("STT (Speech-to-Text)"):* esegue l'interpretazione dei file audio. Riceve la risorsa audio da interpretare e restituisce il contenuto, in formato comprensibile al modello di elaborazione.
-- *Sistema gestionale di destinazione* (#G("B2B (Business-to-Business)"), #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"), ticketing): riceve i dati validati tramite #G("API REST", def: "Interfaccia di programmazione che permette a due applicazioni di comunicare tra loro tramite internet usando lo stesso protocollo del web: HTTP.").
+- *Utente autenticato (#G("attore") generalizzato):* soggetto che si è autenticato al sistema. Per garantire un accesso differenziato si specializza nei seguenti profili:
+  - *Amministratore di piattaforma:* utente con privilegi globali a livello di sistema (cross-tenant). Gestisce il ciclo di vita dei tenant (creazione, modifica ed eliminazione) e dei relativi amministratori aziendali, e la configurazione globale dell'infrastruttura.
+  - *Operatore:* utente associato a uno specifico tenant che consulta le richieste del proprio tenant ed effettua l'eventuale validazione manuale delle stesse. Si specializza in:
+    - *Amministratore aziendale:* eredita tutti i permessi e le funzionalità dell'Operatore e, in aggiunta, configura i canali di ingresso, gestisce e consulta l'anagrafica interna dei mittenti, definisce le regole d'azione e i parametri di elaborazione, gestisce gli operatori, consulta lo storico dei log e gestisce la persistenza locale dei dati del proprio tenant.
+
+- *Canale esterno:* servizio di comunicazione esterno con cui AIRA interagisce per acquisire le richieste in ingresso e inviare eventuali risposte automatiche. Si specializza in:
+  - *Canale e-mail:* casella di posta elettronica esterna monitorata periodicamente dal sistema per l'acquisizione delle richieste (testo e allegati) e l'eventuale invio di risposte automatiche.
+  - *Canale WhatsApp:* servizio di messaggistica esterno monitorato dal sistema per l'acquisizione delle richieste (messaggi testuali, note vocali ed eventuali allegati opzionali) e l'eventuale invio di risposte automatiche.
+- *Servizio #G("LLM (Large Language Model)"):* esegue l'interpretazione semantica. Riceve il testo da interpretare e restituisce le informazioni strutturate corrispondenti (tipologia della richiesta, entità rilevate, intenzione principale e livello di confidenza).
+- *Servizio #G("OCR (Optical Character Recognition)"):* esegue il riconoscimento ottico su immagini e scansioni, restituendo il testo estratto in formato elaborabile dal sistema.
+- *Servizio #G("STT (Speech-to-Text)"):* esegue la trascrizione dei file audio e delle note vocali, restituendo il contenuto testuale in formato elaborabile dal sistema.
+- *Sistema gestionale esterno* (#G("B2B (Business-to-Business)"), #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"), ticketing): applicativo aziendale esterno con cui AIRA scambia dati tramite #G("API REST", def: "Interfaccia di programmazione che permette a due applicazioni di comunicare tra loro tramite internet usando lo stesso protocollo del web: HTTP."), sia in ingresso (es. sincronizzazione dell'anagrafica mittenti dal CRM e catalogo articoli dal gestionale B2B) sia in uscita (inoltro delle richieste validate).
 
 
 
