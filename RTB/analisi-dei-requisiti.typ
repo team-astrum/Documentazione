@@ -8,6 +8,8 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.33", data: "2026-12-18", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Aggiunti scenari d'errore e UML dei Casi d'uso UC1 - UC10 "),
+    (ver: "0.32", data: "2026-12-18", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Modifica introduzione dei Casi d'Uso"),
     (ver: "0.31.5", data: "2026-12-16", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Correzione requisiti funzionali 90-134."),
     (ver: "0.31.4", data: "2026-12-16", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Samuele Gobbi", desc: "Correzione requisiti funzionali 135-177."),
     (ver: "0.31.3", data: "2026-12-15", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Gianluca Bacco", desc: "Correzione dei requisiti come da verifica."),
@@ -135,9 +137,10 @@ Il sistema AIRA offre le seguenti macro-funzionalità primarie:
 == Caratteristiche dell'Utente
 Gli utenti che interagiscono con il sistema AIRA si dividono nelle seguenti categorie:
 
-- Amministratore di Sistema: Gestisce la configurazione dei canali, le regole di notifica e il monitoraggio dei log tramite l'interfaccia web.
-- Operatore Aziendale / Back-Office: Consulta e valida le richieste decodificate dall'IA prima o dopo l'inoltro ai gestionali #G("ERP (Enterprise Resource Planning)") e #G("CRM (Customer Relationship Management)").
-- Cliente / Mittente #G("B2B (Business-to-Business)"): Invia richieste via e-mail, messaggi vocali o immagini senza interagire direttamente con la piattaforma.
+- *Amministratore di piattaforma:* referente dell'azienda fornitrice che opera a livello cross-#G("tenant") per gestire il ciclo di vita dei tenant e dei relativi amministratori aziendali.
+- *Amministratore aziendale:* referente interno all'azienda cliente che gestisce, nel proprio tenant, la configurazione dei canali, l'anagrafica dei mittenti, le regole d'azione, i parametri di elaborazione, gli operatori, lo storico dei log e la persistenza dei dati. Eredita tutte le funzionalità dell'Operatore.
+- *Operatore:* utente aziendale di back-office che consulta le richieste elaborate dal sistema e ne gestisce l'eventuale validazione manuale prima dell'inoltro ai gestionali esterni (#G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"), portali #G("B2B (Business-to-Business)") e sistemi di ticketing).
+- *Mittente #G("B2B (Business-to-Business)"):* cliente esterno che invia richieste via e-mail o WhatsApp senza interagire direttamente con l'interfaccia web della piattaforma.
 
 == Glossario
 Al fine di evitare incomprensioni o ambiguità relative al significato dei termini usati nella documentazione, i vocaboli di carattere tecnico, le sigle e i domini applicativi di particolare rilevanza sono raccolti e definiti all'interno del presente #link("https://team-astrum.github.io/Documentazione/glossario.pdf")[Glossario].
@@ -161,7 +164,7 @@ Per facilitare la lettura e la tracciabilità, la prima occorrenza di un termine
 == Introduzione
 La presente sezione descrive le funzionalità offerte dal sistema _AIRA_ dal punto di vista degli utenti e dei sistemi esterni che interagiscono con esso, attraverso diagrammi dei #G("Casi d'Uso", def: "Un Caso d'Uso è un insieme di scenari (sequenze di azioni) che hanno in comune uno scopo finale (obiettivo) per un utente (attore).") e delle relative descrizioni testuali.
 
-Per garantire uniformità e tracciabilità rispetto ai requisiti, ogni Caso d'Uso è identificato da un codice univoco con formato _UCn_, dove _n_ è un numero intero progressivo. Questa notazione si applica ai Casi d'Uso autonomi e a quelli che estendono un altro Caso d'Uso tramite relazione di estensione («extend»).
+Per garantire uniformità e tracciabilità rispetto ai requisiti, ogni Caso d'Uso è identificato da un codice univoco con formato _UCn_, dove _n_ è un numero intero progressivo. Questa notazione si applica ai Casi d'Uso autonomi, a quelli che estendono un altro Caso d'Uso tramite relazione di estensione («extend») e ai Casi d'Uso che descrivono gli scenari di errore.
 
 I Casi d'Uso che dipendono strutturalmente da un Caso d'Uso di riferimento, ovvero quelli ottenuti tramite relazione di inclusione («include») o di generalizzazione, adottano invece la notazione _UCn.m_, dove _n_ indica il Caso d'Uso di riferimento (rispettivamente, quello che include e quello generalizzato) e _m_ un numero progressivo interno ad esso.
 
@@ -172,31 +175,33 @@ Ciascun Caso d'Uso è corredato da una scheda strutturata che riporta:
 + *Postcondizioni:* condizioni che risultano vere al termine dello scenario principale, a seguito del suo completamento con successo;
 + *Trigger:* l'evento che dà inizio all'esecuzione del Caso d'Uso;
 + *Scenario principale:* sequenza di passi che descrive il caso in cui l'obiettivo dell'#G("attore") principale viene raggiunto senza deviazioni;
-+ *Scenari alternativi:* deviazioni dallo scenario principale, ciascuna associata alla condizione che la determina;
++ *Scenari alternativi:* varianti dallo scenario principale, ciascuna associata alla condizione che la determina e che conducono comunque al raggiungimento delle postcondizioni principali;
++ *Scenari di errore:* deviazioni, anomalie, violazioni di vincoli o annullamenti che interrompono il flusso e impediscono il raggiungimento delle postcondizioni dello scenario principale;
 + *Inclusioni:* Casi d'Uso inclusi dal Caso d'Uso corrente (relazione «include»). Il loro comportamento viene eseguito sempre e incondizionatamente durante lo scenario del Caso d'Uso base, che non può completarsi senza di essi;
-+ *Estensioni:* Casi d'Uso che estendono il Caso d'Uso corrente (relazione «extend»). Vengono eseguiti solo al verificarsi di una condizione specifica;
-+ *Specializzazioni:* varianti del Caso d'Uso generale e sono tra loro mutualmente esclusive, senza imporre un percorso di esecuzione obbligatorio;
++ *Estensioni:* Casi d'Uso che estendono il Caso d'Uso corrente (relazione «extend»). Vengono eseguiti solo al verificarsi di una condizione specifica e riportano sempre alle postcondizioni del Caso d'Uso esteso;
++ *Specializzazioni:* varianti del Caso d'Uso generale, tra loro mutualmente esclusive, senza imporre un percorso di esecuzione obbligatorio.
 
 == Attori 
 Gli attori rappresentano le entità esterne al sistema che interagiscono direttamente con esso.
 Quelli individuati sono:
 
-- *Mittente (#G("attore") generalizzato):* soggetto esterno che invia richieste al sistema tramite i canali previsti.
-  - *Mittente censito:* mittente presente nell'anagrafica. Invia richieste (e-mail con allegati, messaggi WhatsApp testuali e vocali) che il sistema deve elaborare. Può ricevere risposte automatiche in caso di ricezione o errore nella ricezione.
-  - *Mittente non censito:* mittente non presente nell'anagrafica. Le sue richieste devono essere bloccate dal Filtro Sicurezza.
+- *Mittente (#G("attore") generalizzato):* soggetto esterno che invia richieste al sistema tramite i canali configurati (e-mail e WhatsApp). Si specializza in:
+  - *Mittente censito:* mittente presente nell'anagrafica interna di AIRA associata al #G("tenant"). Le sue richieste vengono elaborate e può ricevere risposte automatiche sull'esito dell'elaborazione.
+  - *Mittente non censito:* mittente non presente nell'anagrafica interna di AIRA associata al tenant. Le sue richieste non vengono elaborate né inoltrate ai gestionali esterni.
 
 - *Utente non autenticato:* soggetto che tenta di accedere all'interfaccia amministrativa prima di aver effettuato l'autenticazione.
-- *Utente autenticato:* soggetto che si è autenticato al sistema. Per garantire un accesso differenziato si specializza nei seguenti profili:
-  - *Amministratore di piattaforma:* utente con privilegi globali a livello di sistema (cross-#G("tenant")). Gestisce il ciclo di vita dei tenant (creazione, modifica ed eliminazione) e dei relativi amministratori aziendali, e la configurazione globale dell'infrastruttura.
-  - *Amministratore aziendale:* utente associato a uno specifico tenant. Configura i canali attivi, importa e consulta l'anagrafica dei mittenti, definisce le regole operative, consulta le richieste e lo storico dei log e gestisce la persistenza locale dei dati relativi al proprio tenant (possiede gli stessi permessi e privilegi dell'Operatore).
-  - *Operatore:* utente associato a uno specifico tenant che si occupa della consultazione delle richieste e dell'eventuale validazione manuale delle stesse.
-  
-- *Canale e-mail:* casella di posta elettronica esterna monitorata dal sistema per l'acquisizione delle richieste (testo e allegati). Può essere utilizzata anche per l'invio delle risposte automatiche al mittente.
-- *Canale WhatsApp:* servizio di messaggistica esterno, monitorato dal sistema per l'acquisizione delle richieste (testuali e vocali). Può essere utilizzato anche per l'invio delle risposte automatiche al mittente.
-- *Servizio #G("LLM (Large Language Model)"):* esegue l'interpretazione semantica. Riceve il testo da interpretare e restituisce le informazioni strutturate corrispondenti (tipologia della richiesta, entità rilevate, intenzione principale).
-- *Servizio #G("OCR (Optical Character Recognition)"):* esegue l'interpretazione delle immagini. Riceve le immagini/scansioni da interpretare e restituisce le informazioni, in formato comprensibile al modello di elaborazione, presenti all'interno dei documenti.
-- *Servizio #G("STT (Speech-to-Text)"):* esegue l'interpretazione dei file audio. Riceve la risorsa audio da interpretare e restituisce il contenuto, in formato comprensibile al modello di elaborazione.
-- *Sistema gestionale di destinazione* (#G("B2B (Business-to-Business)"), #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"), ticketing): riceve i dati validati tramite #G("API REST", def: "Interfaccia di programmazione che permette a due applicazioni di comunicare tra loro tramite internet usando lo stesso protocollo del web: HTTP.").
+- *Utente autenticato (#G("attore") generalizzato):* soggetto che si è autenticato al sistema. Per garantire un accesso differenziato si specializza nei seguenti profili:
+  - *Amministratore di piattaforma:* utente con privilegi globali a livello di sistema (cross-tenant). Gestisce il ciclo di vita dei tenant (creazione, modifica ed eliminazione) e dei relativi amministratori aziendali, e la configurazione globale dell'infrastruttura.
+  - *Operatore:* utente associato a uno specifico tenant che consulta le richieste del proprio tenant ed effettua l'eventuale validazione manuale delle stesse. Si specializza in:
+    - *Amministratore aziendale:* eredita tutti i permessi e le funzionalità dell'Operatore e, in aggiunta, configura i canali di ingresso, gestisce e consulta l'anagrafica interna dei mittenti, definisce le regole d'azione e i parametri di elaborazione, gestisce gli operatori, consulta lo storico dei log e gestisce la persistenza locale dei dati del proprio tenant.
+
+- *Canale esterno:* servizio di comunicazione esterno con cui AIRA interagisce per acquisire le richieste in ingresso e inviare eventuali risposte automatiche. Si specializza in:
+  - *Canale e-mail:* casella di posta elettronica esterna monitorata periodicamente dal sistema per l'acquisizione delle richieste (testo e allegati) e l'eventuale invio di risposte automatiche.
+  - *Canale WhatsApp:* servizio di messaggistica esterno monitorato dal sistema per l'acquisizione delle richieste (messaggi testuali, note vocali ed eventuali allegati opzionali) e l'eventuale invio di risposte automatiche.
+- *Servizio #G("LLM (Large Language Model)"):* esegue l'interpretazione semantica. Riceve il testo da interpretare e restituisce le informazioni strutturate corrispondenti (tipologia della richiesta, entità rilevate, intenzione principale e livello di confidenza).
+- *Servizio #G("OCR (Optical Character Recognition)"):* esegue il riconoscimento ottico su immagini e scansioni, restituendo il testo estratto in formato elaborabile dal sistema.
+- *Servizio #G("STT (Speech-to-Text)"):* esegue la trascrizione dei file audio e delle note vocali, restituendo il contenuto testuale in formato elaborabile dal sistema.
+- *Sistema gestionale esterno* (#G("B2B (Business-to-Business)"), #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"), ticketing): applicativo aziendale esterno con cui AIRA scambia dati tramite #G("API REST", def: "Interfaccia di programmazione che permette a due applicazioni di comunicare tra loro tramite internet usando lo stesso protocollo del web: HTTP."), sia in ingresso (es. sincronizzazione dell'anagrafica mittenti dal CRM e catalogo articoli dal gestionale B2B) sia in uscita (inoltro delle richieste validate).
 
 
 
@@ -211,13 +216,13 @@ Quelli individuati sono:
   counter(heading).update((..n) => (..n.pos(), k))
 }
 == Autenticazione e profilo
-// ex UC1
+
 === Autenticazione utente <uc-autenticazione>
 
 #figure(
-  image("AdR-assets/uc1-uc2.svg"),
+  image("AdR-assets/uc1.svg"),
   caption: [
-    Diagramma per @uc-autenticazione, @uc-inserimento-email, @uc-inserimento-password e @uc-autenticazione-ko.
+    Diagramma per @uc-autenticazione - @uc-inserimento-email, @uc-inserimento-password e @uc-cambio-password-primo-accesso.
   ],
 )
 - *#G("Attore") principale:* Utente non autenticato
@@ -228,26 +233,26 @@ Quelli individuati sono:
   - L'utente non ha attualmente una #G("sessione", def: "Intervallo di tempo in cui un utente interagisce con un sito web o un'applicazione, dall'accesso fino all'uscita o alla scadenza.") autenticata attiva.
 - *Postcondizioni:*
   - L'utente è autenticato nel sistema (sessione attiva associata a un #G("token", def: "Una stringa di dati crittografata che viene rilasciata da un server dopo il login dell'utente; permette all'utente di navigare tra diverse pagine o servizi senza dover reinserire ogni volta le proprie credenziali.") valido).
-  - Il sistema ha caricato i permessi necessari associati alla figura di che ha effettuato il login (amministratore aziendale, di piattaforma o operatore); l'utente viene quindi reindirizzato all'interfaccia amministrativa con le proprie funzionalità attive (salvo in caso di primo accesso, gestito tramite @uc-cambio-password-primo-accesso).
+  - Il sistema ha caricato i permessi necessari associati al ruolo dell'utente autenticato (amministratore aziendale, amministratore di piattaforma o operatore); l'utente viene quindi reindirizzato all'interfaccia amministrativa con le proprie funzionalità attive.
 - *Trigger:* L'utente non autenticato effettua l'accesso all'interfaccia web-based AIRA inserendo e-mail e password.
 - *Scenario principale:*
   + Il sistema mostra all'utente la pagina di autenticazione dove è possibile inserire e-mail e password.
   + L'utente non autenticato inserisce la propria e-mail (include @uc-inserimento-email).
   + L'utente non autenticato inserisce la propria password (include @uc-inserimento-password) e invia il modulo di accesso.
   + Il sistema verifica che l'e-mail esista, l'account associato sia attivo e che la password corrisponda alle credenziali memorizzate.
-  + Il sistema associa alla sessione il ruolo dell'utente (amministratore aziendale, di piattaforma o operatore) e, per i ruoli aziendali, il contesto del relativo tenant di appartenenza, abilitando le sole funzionalità e i soli dati consentiti (isolamento multi-tenant).
+  + Il sistema associa alla sessione il ruolo dell'utente (amministratore aziendale, amministratore di piattaforma o operatore) e, per i ruoli aziendali, il contesto del relativo tenant di appartenenza, abilitando le sole funzionalità e i soli dati consentiti (isolamento multi-tenant).
   + L'operazione appena eseguita dall'utente genera una riga inerente all'operazione di accesso andato a buon fine all'interno del file di log dedicato (non esiste salvataggio in chiaro dei campi e-mail e password).
 - *Scenari alternativi:*
-  - Campi obbligatori mancanti: prima dell'invio dei dati e-mail e password, se mancanti, il sistema segnala i campi mancanti all'utente non autenticato e lo invita a completarli, tornando al passo 2.
-  - Credenziali errate o account non riconosciuto: il sistema non autentica l'utente ed estende @uc-autenticazione-ko (mostrando un messaggio di errore generico rispettando il principio di "secure by default & by design"); il sistema riprende dal passo 1.
-  - Utente già autenticato (accesso diretto): se l'utente possiede già una sessione aperta per il proprio ruolo, il sistema aggira il form di accesso e mostra direttamente l'interfaccia dedicata.
-  - Account o origine temporaneamente bloccati: Se al momento del tentativo di accesso risulta attivo un blocco temporaneo dovuto a precedenti tentativi falliti (@uc-autenticazione-ko), il sistema rifiuta l'autenticazione anche in presenza di credenziali corrette, mantiene l'utente non autenticato e segnala che l'accesso è temporaneamente sospeso fino allo scadere dell'intervallo previsto.
+  - Primo accesso con password temporanea: se al passo 4 il sistema rileva che l'account sta effettuando il primo accesso con credenziali temporanee, attiva l'estensione @uc-cambio-password-primo-accesso.
+- *Scenari di errore:*
+  - Campi obbligatori mancanti: prima dell'invio dei dati e-mail e password, se uno o entrambi risultano mancanti, il sistema impedisce l'invio, segnala i campi obbligatori e invita l'utente a completarli.
+  - Credenziali errate o account non riconosciuto: se al passo 4 la verifica fallisce, il sistema non autentica l'utente e gestisce l'errore tramite @uc-autenticazione-ko.
+  - Account o origine temporaneamente bloccati: se al momento del tentativo di accesso risulta attivo un blocco temporaneo dovuto a precedenti tentativi falliti (@uc-autenticazione-ko), il sistema rifiuta l'autenticazione anche in presenza di credenziali corrette, mantiene l'utente non autenticato e segnala che l'accesso è temporaneamente sospeso fino allo scadere dell'intervallo previsto.
 - *Inclusioni:*
   - @uc-inserimento-email - Inserimento e-mail.
   - @uc-inserimento-password - Inserimento password.
 - *Estensioni:*
-  - @uc-autenticazione-ko - Autenticazione non riuscita.
-  - @uc-cambio-password-primo-accesso - Cambio password al primo accesso
+  - @uc-cambio-password-primo-accesso - Cambio password al primo accesso.
 - *Specializzazioni:* -
 
 // ex UC1.1
@@ -264,8 +269,9 @@ Quelli individuati sono:
 - *Scenario principale:*
   + L'utente non autenticato seleziona il campo di testo per l'identificativo e digita la propria e-mail.
   + Il sistema acquisisce la stringa inserita all'interno del campo di autenticazione.
-- *Scenari alternativi:*
-  - Campo mancante: se l'utente non inserisce alcun carattere (o solo spazi) il dato non risulta compilato; l'anomalia viene segnalata in fase di invio di @uc-autenticazione (come scenario alternativo), invitando l'utente a compilare il campo.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Campo mancante: se l'utente non inserisce alcun carattere (o solo spazi) il dato non risulta compilato; l'anomalia viene segnalata in fase di invio di @uc-autenticazione (negli scenari di errore), invitando l'utente a compilare il campo.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -285,13 +291,14 @@ Quelli individuati sono:
   + L'utente non autenticato seleziona il campo di testo per la password e digita la propria chiave.
   + Il sistema acquisisce il valore inserito all'interno del campo password (mascherando i caratteri, rispettando il principio di "secure by default & by design").
 - *Scenari alternativi:*
-  - Campo mancante: se l'utente non inserisce alcun carattere (o solo spazi) il dato non risulta compilato; l'anomalia viene segnalata in fase di invio di @uc-autenticazione (come scenario alternativo), invitando l'utente a compilare il campo.
   - Visualizzazione temporanea della password: durante o dopo la digitazione, l'utente attiva il comando di visualizzazione in corrispondenza del campo password; il sistema rende temporaneamente leggibili in chiaro i caratteri del campo selezionato fino a quando l'utente non disattiva l'opzione o non invia/abbandona il modulo.
+- *Scenari di errore:*
+  - Campo mancante: se l'utente non inserisce alcun carattere (o solo spazi) il dato non risulta compilato; l'anomalia viene segnalata in fase di invio di @uc-autenticazione (negli scenari di errore), invitando l'utente a compilare il campo.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC2
+// UC2
 === Autenticazione non riuscita <uc-autenticazione-ko>
 
 - *#G("Attore") principale:* Utente non autenticato
@@ -301,8 +308,7 @@ Quelli individuati sono:
   - L'utente non autenticato ha compilato e inviato i dati di accesso (@uc-inserimento-email e @uc-inserimento-password).
   - Le credenziali fornite non superano la verifica del sistema (identificativo inesistente, password errata o account non abilitato).
 - *Postcondizioni:*
-  - L'accesso all'interfaccia amministrativa, associata al #G("tenant") aziendale, è negato e nessuna #G("sessione") o #G("token") di autenticazione viene generato.
-  - L'utente non autenticato visualizza un messaggio di errore informativo e resta nella schermata di autenticazione, pronto per un nuovo tentativo tramite @uc-autenticazione.
+  - L'accesso all'interfaccia amministrativa è negato e nessuna #G("sessione") o #G("token") di autenticazione viene generato.
 - *Trigger:* Il flusso di @uc-autenticazione raggiunge il passo 4 e la validazione ha esito negativo.
 - *Scenario principale:*
   + Il sistema interrompe la procedura di accesso avviata in @uc-autenticazione, impedendo la creazione della sessione e l'emissione del token di autenticazione.
@@ -310,14 +316,21 @@ Quelli individuati sono:
   + Il sistema mostra il messaggio di errore nell'interfaccia di autenticazione.
   + L'operazione appena eseguita dall'utente genera una riga inerente all'operazione di accesso negato del file di log dedicato (non esiste salvataggio in chiaro dei campi e-mail e password).
   + Il sistema, dopo l'accettazione dell'errore da parte dell'utente non autenticato, resetta i campi e mantiene l'attore principale nella schermata di accesso per consentire ulteriori tentativi.
-  + Qualora sia stata raggiunta la soglia massima di tentativi consecutivi errati, ulteriori tentativi di accesso risultano temporaneamente bloccati per l'intervallo di tempo configurato.
-- *Scenari alternativi:* 
-  - Superamento della soglia massima di tentativi falliti: Se il tentativo corrente comporta il raggiungimento del numero massimo configurato di tentativi consecutivi non riusciti (es. 3-4 tentativi nell'intervallo monitorato), il sistema attiva un blocco temporaneo dell'accesso per la durata prestabilita (minuti/ore configurati) e mostra un messaggio che informa l'utente della sospensione temporanea, impedendo nuovi tentativi di accesso fino al termine del blocco.
+- *Scenari alternativi:*
+  - Superamento della soglia massima di tentativi falliti: se il tentativo corrente comporta il raggiungimento del numero massimo configurato di tentativi consecutivi non riusciti (e.g. 3-4 tentativi nell'intervallo monitorato), il sistema attiva un blocco temporaneo dell'accesso per la durata prestabilita e mostra un messaggio che informa l'utente della sospensione temporanea, impedendo nuovi tentativi di accesso fino al termine del blocco.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 === Cambio password al primo accesso <uc-cambio-password-primo-accesso>
+
+#figure(
+  image("AdR-assets/uc3.svg"),
+  caption: [
+    Diagramma per @uc-cambio-password-primo-accesso - @uc-inserimento-nuova-password.
+  ],
+)
 - *#G("Attore") principale:* Utente autenticato
 - *Attori secondari:* -
 - *Precondizioni:*
@@ -333,8 +346,9 @@ Quelli individuati sono:
   + Il sistema verifica che la nuova password rispetti i criteri di sicurezza previsti e sia diversa dalla password temporanea corrente.
   + Il sistema salva la nuova password associandola all'account e rimuove il vincolo di primo accesso.
   + Il sistema abilita la sessione completa per l'utente e lo reindirizza all'interfaccia amministrativa.
-- *Scenari alternativi:*
-  - Nuova password non valida: se la nuova password non soddisfa i requisiti minimi di sicurezza previsti oppure coincide con la password temporanea assegnata, il sistema non applica la modifica, mostra un messaggio informativo che elenca i requisiti richiesti e invita l'utente a inserirne una diversa, tornando al passo 2.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Nuova password non valida: se la nuova password non soddisfa i requisiti minimi di sicurezza previsti oppure coincide con la password temporanea assegnata, il sistema non applica la modifica, mostra un messaggio informativo che elenca i requisiti richiesti e invita l'utente a inserirne una diversa.
   - Annullamento della procedura: se l'utente interrompe l'operazione prima della conferma o tenta di accedere ad altre funzionalità del sistema, il sistema mantiene attiva la password temporanea e blocca la navigazione mantenendo l'utente nella schermata di cambio password (o consentendo il solo @uc-logout).
   - Sessione scaduta durante la procedura: se al momento della conferma la sessione risulta scaduta, il sistema rifiuta l'operazione senza modificare la password e reindirizza l'utente a @uc-autenticazione.
   - Errore interno di persistenza: se si verifica un errore durante l'aggiornamento delle credenziali nel #G("database"), il sistema mantiene attiva la password temporanea precedente e mostra un messaggio di errore informativo.
@@ -343,7 +357,6 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC3
 === Logout <uc-logout>
 
 - *#G("Attore") principale:* Utente autenticato
@@ -360,18 +373,19 @@ Quelli individuati sono:
   + Il sistema riceve la richiesta di disconnessione, termina la sessione corrente e invalida il token di autenticazione associato (lato server rispettando il principio "secure by default & by design").
   + Il sistema elimina i riferimenti alla sessione sul client e reindirizza l'utente alla pagina di autenticazione per @uc-autenticazione.
 - *Scenari alternativi:*
-  - Token o sessione già scaduti: se al momento della richiesta il token di accesso risulta già scaduto o non più valido, il sistema rimuove comunque eventuali riferimenti residui della sessione lato client e reindirizza l'utente alla pagina di autenticazione per @uc-autenticazione, segnalando con un errore che la sessione è già terminata.
+  - Token o sessione già scaduti: se al momento della richiesta il token di accesso risulta già scaduto o non più valido, il sistema rimuove comunque eventuali riferimenti residui della sessione lato client e reindirizza l'utente alla pagina di autenticazione per @uc-autenticazione, informando che la sessione era già terminata.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC4
+
 === Modifica password <uc-modifica-password>
 
 #figure(
-  image("AdR-assets/uc4-uc5.svg"),
+  image("AdR-assets/uc5.svg"),
   caption: [
-    Diagramma per @uc-modifica-password, @uc-inserimento-vecchia-password, @uc-inserimento-nuova-password e @uc-vecchia-password-errata.
+    Diagramma per @uc-modifica-password, @uc-inserimento-vecchia-password e @uc-inserimento-nuova-password.
   ],
 )
 - *#G("Attore") principale:* Utente autenticato
@@ -389,20 +403,20 @@ Quelli individuati sono:
   + L'utente autenticato inserisce la nuova password (include @uc-inserimento-nuova-password) e invia la richiesta di modifica.
   + Il sistema verifica la validità della sessione, controlla che la vecchia password corrisponda a quella attualmente memorizzata per l'utente e verifica che la nuova password rispetti i criteri di validità previsti.
   + Il sistema memorizza la nuova password criptata sostituendo la precedente e visualizza un messaggio di conferma dell'avvenuto aggiornamento.
-- *Scenari alternativi:*
-  - Campi obbligatori mancanti: se uno o più campi richiesti risultano vuoti al momento dell'invio, il sistema evidenzia i campi mancanti, impedisce l'invio e invita l'utente a completarli, tornando al passo 3.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Campi obbligatori mancanti: se uno o più campi richiesti risultano vuoti al momento dell'invio, il sistema evidenzia i campi mancanti, impedisce l'invio e invita l'utente a completarli.
   - Annullamento dell'operazione: se l'utente annulla l'operazione o chiude il modulo prima di confermare, il sistema interrompe la procedura mantenendo invariata la password attuale.
-  - Vecchia password non corretta: se la vecchia password inserita non corrisponde a quella registrata per l'account, il sistema annulla la modifica e attiva l'estensione @uc-vecchia-password-errata, riprendendo dal passo 2.
-  - Nuova password non valida o uguale alla precedente: se la nuova password non soddisfa i requisiti minimi di sicurezza previsti oppure coincide con la vecchia password, il sistema non applica la modifica, mostra un messaggio esplicativo sui requisiti richiesti e invita l'utente a inserirne una diversa, tornando al passo 4.
+  - Vecchia password non corretta: se al passo 5 la vecchia password inserita non corrisponde a quella registrata per l'account, il sistema annulla la modifica e gestisce l'errore tramite @uc-vecchia-password-errata.
+  - Nuova password non valida o uguale alla precedente: se la nuova password non soddisfa i requisiti minimi di sicurezza previsti oppure coincide con la vecchia password, il sistema non applica la modifica, mostra un messaggio esplicativo sui requisiti richiesti e invita l'utente a inserirne una diversa.
   - Sessione scaduta durante la procedura: se al momento della verifica il token di sessione risulta scaduto, il sistema rifiuta l'operazione senza modificare la password e reindirizza l'utente alla pagina di autenticazione per @uc-autenticazione.
 - *Inclusioni:*
   - @uc-inserimento-vecchia-password - Inserimento vecchia password.
   - @uc-inserimento-nuova-password - Inserimento nuova password.
-- *Estensioni:*
-  - @uc-vecchia-password-errata - Vecchia password non corretta.
+- *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC4.1
+
 ==== Inserimento vecchia password <uc-inserimento-vecchia-password>
 
 - *#G("Attore") principale:* Utente autenticato
@@ -416,13 +430,14 @@ Quelli individuati sono:
 - *Scenario principale:*
   + L'utente autenticato seleziona il campo dedicato alla password attuale e digita la propria vecchia password.
   + Il sistema acquisisce la vecchia password inserita (mascherando i caratteri, rispettando il principio di "secure by default & by design").
-- *Scenari alternativi:*
-  - Campo mancante: se l'utente non inserisce alcun carattere (o solo spazi) il dato non risulta compilato; l'anomalia viene segnalata in fase di invio di @uc-modifica-password (come scenario alternativo), invitando l'utente a compilare il campo.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Campo mancante: se l'utente non inserisce alcun carattere (o solo spazi) il dato non risulta compilato; l'anomalia viene segnalata in fase di invio di @uc-modifica-password (negli scenari di errore), invitando l'utente a compilare il campo.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC4.2
+
 ==== Inserimento nuova password <uc-inserimento-nuova-password>
 
 - *#G("Attore") principale:* Utente autenticato
@@ -431,21 +446,22 @@ Quelli individuati sono:
   - @uc-modifica-password o @uc-cambio-password-primo-accesso è stato avviato.
   - Il sistema sta visualizzando il modulo di modifica password con il campo dedicato alla nuova password.
 - *Postcondizioni:*
-  - La nuova password e la relativa conferma di cambio password sono state acquisite dal modulo ed è possibile procedere con l'invio e la validazione finale per @uc-modifica-password.
-- *Trigger:* il flusso di @uc-modifica-password raggiunge il passo 4 e richiede all'utente autenticato l'inserimento della nuova password.
+  - La nuova password e la relativa conferma sono state acquisite dal modulo ed è possibile procedere con l'invio e la validazione finale in @uc-modifica-password o @uc-cambio-password-primo-accesso.
+- *Trigger:* il flusso di @uc-modifica-password raggiunge il passo 4 oppure il flusso di @uc-cambio-password-primo-accesso raggiunge il passo 3, richiedendo all'utente autenticato l'inserimento della nuova password.
 - *Scenario principale:*
   + L'utente autenticato seleziona il campo dedicato alla nuova password e digita la nuova chiave desiderata.
   + L'utente autenticato seleziona il campo di "conferma nuova password" e digita nuovamente la stessa parola chiave.
   + Il sistema acquisisce entrambi i valori (mascherando i caratteri, rispettando il principio di "secure by default & by design") e verifica che coincidano.
 - *Scenari alternativi:*
-  - Campi mancanti: se l'utente non inserisce alcun carattere (o solo spazi) i dati risultano incompleti; l'anomalia viene segnalata in fase di invio di @uc-modifica-password (come scenario alternativo), invitando l'utente a compilare i campi mancanti.
-  - Password inserite non coincidenti: se il valore inserito nel campo di conferma è diverso da quello inserito nel campo della nuova password, il sistema segnala la mancata corrispondenza, impedisce il completamento della modifica e invita l'utente a correggere i campi tornando al passo 1.
   - Visualizzazione temporanea dei campi password: durante o dopo la digitazione, l'utente attiva il comando di visualizzazione in corrispondenza dei campi; il sistema rende temporaneamente leggibili in chiaro i caratteri del campo selezionato fino a quando l'utente non disattiva l'opzione o non invia/abbandona il modulo.
+- *Scenari di errore:*
+  - Campi mancanti: se l'utente non inserisce alcun carattere (o solo spazi) i dati risultano incompleti; l'anomalia viene segnalata in fase di invio nel Caso d'Uso(@uc-modifica-password o @uc-cambio-password-primo-accesso), invitando l'utente a compilare i campi mancanti.
+  - Password inserite non coincidenti: se il valore inserito nel campo di conferma è diverso da quello inserito nel campo della nuova password, il sistema segnala la mancata corrispondenza, impedisce il completamento della modifica e invita l'utente a correggere i campi.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC5
+
 === Vecchia password non corretta <uc-vecchia-password-errata>
 
 - *#G("Attore") principale:* Utente autenticato
@@ -453,7 +469,7 @@ Quelli individuati sono:
 - *Precondizioni:*
   - @uc-modifica-password è stato avviato dall'utente autenticato.
   - L'utente ha inserito la vecchia password (@uc-inserimento-vecchia-password) e la nuova password con conferma (@uc-inserimento-nuova-password), inviando la richiesta di aggiornamento.
-  - Il sistema ha verificato che la vecchia password inserita corrisponda a quella attualmente memorizzata per l'account.
+  - Il sistema ha verificato che la vecchia password inserita non corrisponda a quella attualmente memorizzata per l'account.
 - *Postcondizioni:*
   - La richiesta di modifica viene rifiutata e la password attuale dell'utente rimane invariata nel sistema.
   - L'utente autenticato visualizza il messaggio di errore relativo alla vecchia password non corretta e può effettuare un nuovo tentativo di modifica (@uc-modifica-password), restando nella propria #G("sessione") attiva.
@@ -464,12 +480,13 @@ Quelli individuati sono:
   + Il sistema mostra il messaggio di errore all'interno della schermata di modifica password.
   + Il sistema svuota il campo della vecchia password (mantenendo i campi della nuova password secondo la politica di interfaccia) per consentire all'utente autenticato di correggere il dato e riprovare l'operazione (@uc-modifica-password).
 - *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 == Canali di ingresso
-// ex UC6
+
 === Visualizzazione lista canali <uc-lista-canali>
 
 - *#G("Attore") principale:* Amministratore aziendale
@@ -486,13 +503,14 @@ Quelli individuati sono:
   + Il sistema visualizza la lista dei canali (relativi al tenant di appartenenza aziendale) mostrando, per ciascuno di essi, la tipologia (e-mail, WhatsApp), il nome identificativo, lo stato corrente (attivo/disattivo) e il tenant associato, rendendo disponibili le azioni di consultazione e gestione previste.
 - *Scenari alternativi:*
   - Nessun canale configurato (lista vuota): se nel sistema non risulta ancora configurato alcun canale in ingresso, il sistema visualizza una vista vuota con un messaggio informativo che segnala l'assenza dei canali configurati.
+- *Scenari di errore:*
   - Errore nel caricamento della lista: se si verifica un errore interno durante il recupero dei canali configurati, il sistema mostra un messaggio di errore informativo all'amministratore aziendale e registra l'evento nei log di sistema.
   - Sessione scaduta o permessi insufficienti: se al momento della richiesta la sessione è scaduta o l'utente non dispone dei permessi di amministratore aziendale, il sistema nega l'accesso ai dati (reindirizzando l'utente a @uc-autenticazione in caso di sessione scaduta).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC7
+
 === Visualizzazione dettaglio canale <uc-dettaglio-canale>
 
 - *#G("Attore") principale:* Amministratore aziendale
@@ -507,9 +525,10 @@ Quelli individuati sono:
 - *Scenario principale:*
   + L'amministratore aziendale seleziona un canale dalla lista dei canali (interna al tenant aziendale) per aprirne la scheda di dettaglio.
   + Il sistema verifica la validità della sessione, i permessi del ruolo amministratore aziendale e recupera dal repository delle configurazioni tutti i dati del canale selezionato.
-  + Il sistema visualizza le informazioni generali del canale (nome identificativo, tipologia, stato attivo/disattivo, frequenza di controllo, tenant associato, data/ora dell'ultimo controllo eseguito dallo scheduler ed esito) e i parametri specifici della relativa tipologia (e.g. per e-mail #G("host", def: "Dispositivo o un sistema connesso a una rete che invia, riceve o ospita dati e servizi, identificato in genere da un indirizzo IP."), porta e cartella monitorata; per WhatsApp il numero aziendale), mantenendo mascherate eventuali credenziali o token di accesso.
-  - Il sistema rende disponibili nella schermata i comandi per le eventuali operazioni di gestione sul canale (modifica, attivazione/disattivazione, test di connessione ed eliminazione).
-- *Scenari alternativi:*
+  + Il sistema visualizza le informazioni generali del canale (nome identificativo, tipologia, stato attivo/disattivo) e i parametri specifici della relativa tipologia (e.g. per e-mail #G("host", def: "Dispositivo o un sistema connesso a una rete che invia, riceve o ospita dati e servizi, identificato in genere da un indirizzo IP."), porta, cartella monitorata, frequenza di controllo e data/ora ed esito dell'ultimo controllo periodico; per WhatsApp il numero aziendale), mantenendo mascherate eventuali credenziali o token di accesso.
+  + Il sistema rende disponibili nella schermata i comandi per le eventuali operazioni di gestione sul canale (modifica, attivazione/disattivazione, test di connessione ed eliminazione).
+- *Scenari alternativi:* -
+- *Scenari di errore:*
   - Canale non trovato: se il canale selezionato non risulta presente nel sistema (e.g. perché eliminato in precedenza o richiamato tramite riferimento non valido), il sistema mostra un messaggio di errore informativo e consente di tornare alla lista dei canali.
   - Errore nel recupero del dettaglio: se si verifica un errore interno durante la lettura della configurazione del canale, il sistema mostra un messaggio di errore informativo all'amministratore aziendale e registra l'anomalia nei log di sistema.
   - Sessione scaduta o permessi insufficienti: se al momento della richiesta il token di sessione è scaduto o l'utente non possiede i permessi di amministratore aziendale, il sistema blocca la visualizzazione dei dati (reindirizzando a @uc-autenticazione in caso di sessione scaduta).
@@ -517,14 +536,13 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC8
-// DA MODIFICARE (ex UC8 "Aggiunta canale e-mail"): aggiungere l'inclusione del sotto-caso "Frequenza di controllo" (assorbe l'ex UC10, ora commentato in fondo al file).
+
 === Aggiunta canale e-mail <uc-aggiunta-canale-email>
 
 #figure(
-  image("AdR-assets/uc8+uc17.svg"),
+  image("AdR-assets/uc9.svg"),
   caption: [
-    Diagramma per @uc-aggiunta-canale-email, @uc-host-porta, @uc-credenziali-casella, @uc-cartella-monitorata e @uc-config-canale-ko.
+    Diagramma per @uc-aggiunta-canale-email - @uc-host-porta, @uc-credenziali-casella, @uc-cartella-monitorata e @uc-frequenza-controllo.
   ],
 )
 - *#G("Attore") principale:* Amministratore aziendale
@@ -538,7 +556,7 @@ Quelli individuati sono:
 - *Trigger:* l'amministratore aziendale seleziona il comando per aggiungere una nuova configurazione di canale e-mail dall'interfaccia amministrativa.
 - *Scenario principale:*
   + L'amministratore aziendale avvia la procedura di aggiunta di un nuovo canale e seleziona la tipologia e-mail.
-  + Il sistema presenta il modulo di configurazione del canale e-mail richiedendo il nome identificativo, i parametri di connessione al server di posta, le credenziali della casella e la cartella da monitorare.
+  + Il sistema presenta il modulo di configurazione del canale e-mail richiedendo il nome identificativo, i parametri di connessione al server di posta, le credenziali della casella, la cartella da monitorare e la frequenza di controllo.
   + L'amministratore aziendale inserisce il nome identificativo del canale.
   + L'amministratore aziendale inserisce #G("host") e porta del server di posta (include @uc-host-porta).
   + L'amministratore aziendale inserisce le credenziali di accesso alla casella (include @uc-credenziali-casella).
@@ -546,21 +564,21 @@ Quelli individuati sono:
   + L'amministratore aziendale inserisce la frequenza di controllo del canale (include @uc-frequenza-controllo) e invia il modulo per il salvataggio.
   + Il sistema verifica la validità della sessione e i permessi del ruolo, controlla la completezza e la validità formale dei parametri inseriti, memorizza le credenziali in forma protetta e salva la nuova configurazione, in stato disattivo, del canale e-mail.
   + Il sistema mostra un messaggio di conferma dell'avvenuta aggiunta e aggiorna la lista dei canali.
-- *Scenari alternativi:*
+- *Scenari alternativi:* -
+- *Scenari di errore:*
   - Annullamento dell'operazione: se l'amministratore aziendale annulla l'operazione prima dell'invio, il sistema interrompe la procedura senza salvare alcuna configurazione e torna alla vista precedente.
-  - Configurazione incompleta o non valida: se mancano campi obbligatori oppure uno o più parametri risultano formalmente non validi (e.g. porta fuori intervallo o #G("host") malformato), il sistema impedisce il salvataggio e attiva @uc-config-canale-ko, permettendo all'amministratore aziendale di correggere i dati dal passo 3.
-  - Canale già configurato: se il nome identificativo o la stessa casella/cartella risulta già registrata nel sistema, quest'ultimo segnala il conflitto e invita l'amministratore aziendale a modificare i parametri inseriti.
+  - Configurazione incompleta o non valida: se mancano campi obbligatori oppure uno o più parametri risultano formalmente non validi (e.g. porta fuori intervallo o #G("host") malformato), il sistema impedisce il salvataggio e gestisce l'errore tramite @uc-config-canale-ko.
+  - Canale già configurato: se il nome identificativo o la stessa casella/cartella risulta già registrata nel sistema, quest'ultimo segnala il conflitto senza salvare la configurazione e invita l'amministratore aziendale a modificare i parametri inseriti.
   - Sessione scaduta o permessi insufficienti: se al momento del salvataggio la sessione è scaduta o l'utente non dispone dei permessi di amministratore aziendale, il sistema nega l'operazione senza salvare dati (reindirizzando a @uc-autenticazione se la sessione è scaduta).
 - *Inclusioni:*
   - @uc-host-porta - Host e porta.
   - @uc-credenziali-casella - Credenziali casella.
   - @uc-cartella-monitorata - Cartella da monitorare.
   - @uc-frequenza-controllo - Frequenza di controllo.
-- *Estensioni:*
-  - @uc-config-canale-ko - Configurazione canale non valida.
+- *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC8.1
+
 ==== #G("Host") e porta <uc-host-porta>
 
 - *#G("Attore") principale:* Amministratore aziendale
@@ -575,14 +593,15 @@ Quelli individuati sono:
   + L'amministratore aziendale inserisce l'indirizzo host del server di posta (e.g. nome di dominio o indirizzo IP del server #G("IMAP (Internet Message Access Protocol)", def: "Standard di comunicazione utilizzato per ricevere e gestire la posta elettronica; esso lascia i messaggi memorizzati sul server del provider e li sincronizza in tempo reale con tutti i dispositivi collegati (computer, smartphone, tablet e webmail).")).
   + L'amministratore aziendale inserisce il numero di porta del server di posta (confermando eventualmente la porta predefinita per connessioni cifrate, e.g. 993).
   + Il sistema acquisisce entrambi i valori nel modulo di configurazione.
-- *Scenari alternativi:*
-  - Host mancante o sintatticamente non valido: se il campo host viene lasciato vuoto o contiene caratteri non validi, l'anomalia viene segnalata in fase di validazione in @uc-aggiunta-canale-email (attivando @uc-config-canale-ko).
-  - Porta mancante o fuori intervallo: se il numero di porta è vuoto, non numerico o esterno all'intervallo valido (1 - 65.535), l'anomalia viene segnalata in fase di validazione in @uc-aggiunta-canale-email (attivando @uc-config-canale-ko).
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Host mancante o sintatticamente non valido: se il campo host viene lasciato vuoto o contiene caratteri non validi, l'anomalia viene segnalata in fase di validazione in @uc-aggiunta-canale-email (tramite @uc-config-canale-ko).
+  - Porta mancante o fuori intervallo: se il numero di porta è vuoto, non numerico o esterno all'intervallo valido (1 - 65.535), l'anomalia viene segnalata in fase di validazione in @uc-aggiunta-canale-email (tramite @uc-config-canale-ko).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC8.2
+
 ==== Credenziali casella <uc-credenziali-casella>
 
 - *#G("Attore") principale:* Amministratore aziendale
@@ -598,13 +617,14 @@ Quelli individuati sono:
   + L'amministratore aziendale inserisce la password associata alla casella.
   + Il sistema acquisisce le credenziali inserite (mascherando i caratteri, rispettando il principio di "secure by default & by design").
 - *Scenari alternativi:*
-  - Campi obbligatori mancanti: se l'identificativo o la password della casella vengono lasciati vuoti, i dati risultano incompleti e l'anomalia viene segnalata in fase di validazione in @uc-aggiunta-canale-email (attivando @uc-config-canale-ko).
   - Visualizzazione temporanea della password: durante o dopo la digitazione, l'amministratore aziendale attiva l'apposito comando per mostrare la password della casella; il sistema rende temporaneamente leggibili in chiaro i caratteri fino alla disattivazione del comando o all'invio/abbandono del modulo, momento in cui ripristina il mascheramento.
+- *Scenari di errore:*
+  - Campi obbligatori mancanti: se l'identificativo o la password della casella vengono lasciati vuoti, i dati risultano incompleti e l'anomalia viene segnalata in fase di validazione in @uc-aggiunta-canale-email (tramite @uc-config-canale-ko).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC8.3
+
 ==== Cartella da monitorare <uc-cartella-monitorata>
 
 - *#G("Attore") principale:* Amministratore aziendale
@@ -621,12 +641,12 @@ Quelli individuati sono:
   + Il sistema acquisisce il valore indicato dall'amministratore aziendale.
 - *Scenari alternativi:*
   - Conferma del valore predefinito: se l'amministratore aziendale lascia invariato il valore proposto, il sistema utilizza la cartella predefinita _inbox_.
-  - Nome o percorso cartella non valido: se il valore inserito contiene caratteri o sintassi non ammessi, l'anomalia viene segnalata in fase di validazione in @uc-aggiunta-canale-email (attivando @uc-config-canale-ko).
+- *Scenari di errore:*
+  - Nome o percorso cartella non valido: se il valore inserito contiene caratteri o sintassi non ammessi, l'anomalia viene segnalata in fase di validazione in @uc-aggiunta-canale-email (tramite @uc-config-canale-ko).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-//ex UC10 "Impostazione frequenza di controllo", commentato in fondo al file
 ==== Frequenza di controllo <uc-frequenza-controllo>
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -642,18 +662,18 @@ Quelli individuati sono:
   + Il sistema acquisisce il valore indicato dall'amministratore aziendale.
 - *Scenari alternativi:*
   - Conferma del valore predefinito: se l'amministratore aziendale lascia invariato il valore proposto, il sistema utilizza la frequenza predefinita.
-  - Valore non valido: se il campo è vuoto, non numerico o fuori dai limiti minimo e massimo consentiti, l'anomalia viene segnalata in fase di validazione in @uc-aggiunta-canale-email (attivando @uc-config-canale-ko).
+- *Scenari di errore:*
+  - Valore non valido: se il campo è vuoto, non numerico o fuori dai limiti minimo e massimo consentiti, l'anomalia viene segnalata in fase di validazione in @uc-aggiunta-canale-email (tramite @uc-config-canale-ko).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC9
 === Aggiunta canale WhatsApp <uc-aggiunta-canale-whatsapp>
 
 #figure(
-  image("AdR-assets/uc9+uc17.svg"),
+  image("AdR-assets/uc10.svg"),
   caption: [
-    Diagramma per @uc-aggiunta-canale-whatsapp, @uc-token-whatsapp, @uc-numero-aziendale e @uc-config-canale-ko.
+    Diagramma per @uc-aggiunta-canale-whatsapp -  @uc-token-whatsapp e @uc-numero-aziendale.
   ],
 )
 - *#G("Attore") principale:* Amministratore aziendale
@@ -673,19 +693,19 @@ Quelli individuati sono:
   + L'amministratore aziendale inserisce il numero aziendale da monitorare (include @uc-numero-aziendale) e invia il modulo per il salvataggio.
   + Il sistema verifica la validità della sessione e i permessi del ruolo, controlla la completezza e la validità formale dei parametri inseriti, memorizza le credenziali o token in forma protetta e salva la nuova configurazione, in stato disattivo, del canale WhatsApp.
   + Il sistema mostra un messaggio di conferma dell'avvenuta aggiunta e aggiorna la lista dei canali.
-- *Scenari alternativi:*
+- *Scenari alternativi:* -
+- *Scenari di errore:*
   - Annullamento dell'operazione: se l'amministratore aziendale annulla l'operazione prima dell'invio, il sistema interrompe la procedura senza salvare alcuna configurazione e torna alla vista precedente.
-  - Configurazione incompleta o non valida: se mancano campi obbligatori oppure uno o più parametri risultano formalmente non validi (e.g. formato del numero telefonico non valido o token mancante/malformato), il sistema impedisce il salvataggio e attiva @uc-config-canale-ko, permettendo all'amministratore aziendale di correggere i dati dal passo 3.
-  - Canale o numero aziendale già configurato: se il nome identificativo o lo stesso numero aziendale risulta già registrato nel sistema, quest'ultimo segnala il conflitto e invita l'amministratore aziendale a modificare i parametri inseriti.
+  - Configurazione incompleta o non valida: se mancano campi obbligatori oppure uno o più parametri risultano formalmente non validi (e.g. formato del numero telefonico non valido o token mancante/malformato), il sistema impedisce il salvataggio e gestisce l'errore tramite @uc-config-canale-ko.
+  - Canale o numero aziendale già configurato: se il nome identificativo o lo stesso numero aziendale risulta già registrato nel sistema, quest'ultimo segnala il conflitto senza salvare la configurazione e invita l'amministratore aziendale a modificare i parametri inseriti.
   - Sessione scaduta o permessi insufficienti: se al momento del salvataggio la sessione è scaduta o l'utente non dispone dei permessi di amministratore aziendale, il sistema nega l'operazione senza salvare dati (reindirizzando a @uc-autenticazione se la sessione è scaduta).
 - *Inclusioni:*
   - @uc-token-whatsapp - Credenziali o token API.
   - @uc-numero-aziendale - Numero aziendale.
-- *Estensioni:*
-  - @uc-config-canale-ko - Configurazione canale non valida.
+- *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC9.1
+
 ==== Credenziali o #G("token") API <uc-token-whatsapp>
 
 - *#G("Attore") principale:* Amministratore aziendale
@@ -700,13 +720,14 @@ Quelli individuati sono:
   + L'amministratore aziendale inserisce il token di accesso API (o l'identificativo applicativo e relativa chiave d'accesso) previsto per il servizio di messaggistica WhatsApp.
   + Il sistema acquisisce i valori inseriti e, per impostazione predefinita, maschera a schermo (rispettando il principio di "secure by default & by design") i caratteri del token o della chiave per impedirne la lettura visiva.
 - *Scenari alternativi:*
-  - Campi obbligatori mancanti o formalmente non validi: se il token API o le credenziali richieste vengono lasciati vuoti oppure presentano caratteri/formato non ammessi, l'anomalia viene segnalata in fase di validazione in @uc-aggiunta-canale-whatsapp (attivando @uc-config-canale-ko).
   - Visualizzazione temporanea del token o chiave: durante o dopo la digitazione, l'amministratore aziendale attiva l'apposito comando per mostrare il valore inserito; il sistema rende temporaneamente leggibili in chiaro i caratteri fino alla disattivazione del comando o all'invio/abbandono del modulo, ripristinando poi il mascheramento.
+- *Scenari di errore:*
+  - Campi obbligatori mancanti o formalmente non validi: se il token API o le credenziali richieste vengono lasciati vuoti oppure presentano caratteri/formato non ammessi, l'anomalia viene segnalata in fase di validazione in @uc-aggiunta-canale-whatsapp (tramite @uc-config-canale-ko).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC9.2
+
 ==== Numero aziendale <uc-numero-aziendale>
 
 - *#G("Attore") principale:* Amministratore aziendale
@@ -720,8 +741,9 @@ Quelli individuati sono:
 - *Scenario principale:*
   + L'amministratore aziendale inserisce il numero di telefono aziendale associato al canale WhatsApp da monitorare, comprensivo di prefisso internazionale (e.g. +39 ...).
   + Il sistema acquisisce il numero inserito nel modulo di configurazione, normalizzandone eventualmente gli spazi o i caratteri separatori superflui.
-- *Scenari alternativi:*
-  - Numero mancante o formato non valido: se il campo è vuoto, contiene caratteri alfabetici o non rispetta il formato telefonico internazionale valido, l'anomalia viene segnalata in fase di validazione in @uc-aggiunta-canale-whatsapp (attivando @uc-config-canale-ko).
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Numero mancante o formato non valido: se il campo è vuoto, contiene caratteri alfabetici o non rispetta il formato telefonico internazionale valido, l'anomalia viene segnalata in fase di validazione in @uc-aggiunta-canale-whatsapp (tramite @uc-config-canale-ko).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
