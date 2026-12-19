@@ -4,10 +4,13 @@
   titolo: "Piano di Qualifica",
   status: "In bozza",
   utilizzo: "Esterno",
-  redazione: ("Corrado Bacco",),
-  verifica: ("Matteo De Col",),
+  redazione: ("Corrado Bacco", "Thomas Morettin", "Samuele Gobbi", "Gianluca Bacco"),
+  verifica: ("Matteo De Col", "Corrado Bacco", "Thomas Morettin", "Samuele Gobbi", "Gianluca Bacco"),
   approvazione: "",
   changelog: (
+    (ver: "0.3.0", data: "2026-12-19", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Creazione tabella test di sistema e stesura TS-101 - TS-134."),
+    (ver: "0.2.0", data: "2026-12-18", autore: "Thomas Morettin", ruolo: "Redattore", verificatore: "", desc: "Stesura delle descrizioni delle metriche sulla qualità di processo (motivazioni, formula e chiarimenti)."),
+    (ver: "0.1.0", data: "2026-12-17", autore: "Thomas Morettin", ruolo: "Redattore", verificatore: "", desc: "Stesura delle metriche di qualità del processo, inclusi valori di soglia."),
     (ver: "0.0.2", data: "2026-12-15", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Matteo De Col", desc: "Correzioni suggerite dal verificatore."),
     (ver: "0.0.1", data: "2026-12-14", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Matteo De Col", desc: "Stesura iniziale del documento."),
   )
@@ -82,19 +85,392 @@ Per segnalare che una determinata parola o un concetto possiede una definizione 
 - *Glossario:*
   - #underline[https://team-astrum.github.io/Documentazione/glossario.pdf]
 \
-= Qualità di Processo
-Le metriche di qualità del processo quantificano l'efficacia, l'efficienza e il controllo delle attività di sviluppo del prodotto finale. Il loro obiettivo è il monitoraggio costante del rispetto della pianificazione, della stabilità dei costi e del miglioramento continuo dei risultati del progetto. Queste metriche non valutano direttamente il prodotto finale, ma piuttosto il processo di sviluppo e la gestione del progetto.\
+
+#set table.cell(breakable: false)
+#show table.cell.where(x: 1): set par(justify: false)
+#show table.cell.where(x: 2): set par(justify: false)
+#show table.cell.where(x: 3): set par(justify: false)
+
+= Qualità di processo
+Le metriche di qualità del processo quantificano l'efficacia, l'efficienza e il controllo delle attività di sviluppo del prodotto finale. Il loro obiettivo è il monitoraggio costante del rispetto della pianificazione, della stabilità dei costi e del miglioramento continuo dei risultati del progetto, evitando così che eventuali anomalie o criticità provochino danni irreversibili. Queste metriche non valutano direttamente il prodotto finale, ma piuttosto il processo di sviluppo e la gestione del progetto.\
 In base allo standard ISO/IEC 12207:1995, i processi del ciclo di vita del software sono suddivisi in tre categorie principali:
 - Processi primari;
 - Processi di supporto;
 - Processi organizzativi.
+Per ciascuna di queste metriche vengono riportate due soglie:
+- *soglia accettabile*, ovvero il limite di tolleranza; non rispettare questa soglia fa scattare obbligatoriamente una misura correttiva, in quanto viene segnalata una criticità;
+- *soglia ottimale*, ovvero l'obiettivo di eccellenza a cui il team tende tramite il miglioramento continuo e il raffinamento incrementale delle proprie pratiche.
+Il posizionamento di una misurazione nell'intervallo compreso tra la soglia accettabile e quella ottimale attesta la conformità del processo, evidenziando al contempo possibili margini di ottimizzazione per gli sprint successivi.\
+Le metriche seguenti adottano la struttura di codice identificativo: MPC-[Acronimo].
+ 
+== Parametri di progetto
+Nel seguente paragrafo si riportano i valori che costituiscono la base per il calcolo delle metriche presentate successivamente, recuperati dai documenti #link("https://team-astrum.github.io/Documentazione/piano-di-progetto.pdf")[_Piano di Progetto_] e #link("https://team-astrum.github.io/Documentazione/Candidatura/Generale/dichiarazione-impegni.pdf")[_Dichiarazione Impegni_].
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Parametro*], [*Descrizione*], [*Valore*]),
+ 
+      [Componenti], [Numero di membri nel gruppo], [7],
+      [Ore componente], [Ore preventivate per membro], [95],
+      [Ore totali], [Monte ore complessivo], [665 ore],
+      [BAC (Budget At Completion)], [Costo totale preventivato], [12.775€],
+      [DP (Durata pianificata)], [Giorni di calendario totali], [164 giorni],
+      [Scadenza progetto], [Data per la consegna finale], [2027-04-16],
+    ),
+    caption: [Parametri di base del progetto]
+  ) <parametri-progetto>
+]
+Inoltre, si presentano di seguito i parametri stabiliti dal regolamento di progetto, ovvero i ruoli e i costi ad essi associati:
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Ruolo*], [*Costo orario*]),
+ 
+      [Responsabile], [30€],
+      [Amministratore], [20€],
+      [Analista], [25€],
+      [Progettista], [25€],
+      [Programmatore], [15€],
+      [Verificatore], [15€],
+    ),
+    caption: [Parametri da regolamento del progetto]
+  ) <costi-ruoli>
+]
+ 
 == Processi primari
-I processi primari sono direttamente coinvolti nello sviluppo del prodotto finale e generano valore diretto per il cliente. Essi comprendono attività come l'analisi dei requisiti, la progettazione, l'implementazione, il testing e la manutenzione del software. Le metriche associate quantificano l'efficacia dell'intero ciclo vita del prodotto, al fine di garantire il soddisfacimento delle aspettative aziendali e rispetti gli standard qualitativi stabiliti.
+I processi primari sono direttamente coinvolti nello sviluppo del prodotto finale e generano valore diretto per il cliente. Essi comprendono attività come l'analisi dei requisiti, la progettazione, l'implementazione, il testing e la manutenzione del software. Le metriche associate quantificano l'efficacia dell'intero ciclo vita del prodotto, al fine di garantire il soddisfacimento delle aspettative aziendali e il rispetto degli standard qualitativi stabiliti.
+ 
+=== Fornitura
+Per il compito di fornitura il gruppo _Astrum_ fa riferimento alle seguenti metriche, corredate di valore soglia accettabile e ottimale:
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto, auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Codice*], [*Metrica*], [*Soglia accettabile*], [*Soglia ottimale*]),
+ 
+      [MPC-PV], [Planned Value], [> 0€ in ogni sprint], [\= BAC (a fine progetto)],
+      [MPC-EV], [Earned Value], [#sym.gt.eq 0,85 #sym.dot.op MPC-PV], [#sym.gt.eq MPC-PV],
+      [MPC-AC], [Actual Cost], [#sym.lt.eq 1,10 #sym.dot.op MPC-PV\ & #sym.lt.eq BAC], [#sym.lt.eq MPC-EV],
+      [MPC-SV], [Schedule Variance], [#sym.gt.eq -0,15 #sym.dot.op MPC-PV], [#sym.gt.eq 0€],
+      [MPC-CV], [Cost Variance], [#sym.gt.eq -0,10 #sym.dot.op MPC-AC], [#sym.gt.eq 0€],
+      [MPC-SPI], [Schedule Performance Index], [#sym.gt.eq 0,85], [#sym.gt.eq 1,00],
+      [MPC-CPI], [Cost Performance Index], [#sym.gt.eq 0,90], [#sym.gt.eq 1,00],
+      [MPC-ETC], [Estimate To Complete], [#sym.gt.eq 12.000€ - MPC-AC\ & #sym.lt.eq BAC - MPC-AC], [#sym.gt.eq 0,95 #sym.dot.op BAC - MPC-AC\ & #sym.lt.eq BAC - MPC-AC],
+      [MPC-EAC], [Estimate At Completion], [#sym.gt.eq 12.000€ & #sym.lt.eq BAC], [#sym.gt.eq 0,95 #sym.dot.op BAC\ & #sym.lt.eq BAC],
+      [MPC-TEAC], [Time Estimate At Completion], [#sym.lt.eq 1,20 #sym.dot.op DP], [#sym.lt.eq DP],
+      [MPC-VO], [Varianza impegno orario], [#sym.plus.minus 10% (#sym.plus.minus 15% sessione invernale)], [#sym.plus.minus 5%],
+    ),
+    caption: [Metriche dei processi primari per la qualità della fornitura]
+  ) <mpc-fornitura>
+]
+ 
+==== MPC-PV (Planned Value)
+MPC-PV rappresenta il valore economico cumulativo del lavoro che il gruppo _Astrum_ ha pianificato di completare dall'inizio del progetto fino allo sprint corrente $k$. Questa metrica costituisce la base di riferimento temporale (curva attesa) rispetto alla quale confrontare l'avanzamento reale delle attività.\
+La metrica viene calcolata come somma dei budget preventivati ($"BP"_s$) per ciascuno sprint trascorso fino a $k$:
+$ "MPC-PV"(k) = sum_(s=1)^k "BP"_s quad "con" quad "BP"_s = sum_(r in R) ("Ore Pianificate"_(s,r) dot.op "Costo Orario"_r) $
+dove $R$ rappresenta l'insieme dei sei ruoli di progetto definiti da regolamento (riportati in @costi-ruoli).\
+Poiché il valore è cumulativo, il controllo per sprint si effettua sul budget preventivato del singolo sprint $"BP"_s$.\
+ 
+Motivazione delle soglie:
+- *soglia accettabile* ($"BP"_s$ > 0€ in ogni sprint): impone che in ogni sprint pianificato sia prevista una quota minima di lavoro produttivo, escludendo periodi di totale inattività;
+- *soglia ottimale* (= BAC a fine progetto): garantisce che il costo pianificato, al termine dell'ultimo sprint, coincida esattamente con il preventivo complessivo di 12.775€ (parametro BAC), senza lavoro non pianificato né budget non allocato.
+ 
+==== MPC-EV (Earned Value)
+MPC-EV quantifica il valore economico del lavoro effettivamente completato e verificato fino allo sprint corrente $k$. A differenza dei costi sostenuti, questa metrica misura il progresso reale del progetto in termini di valore prodotto per il committente.\
+Per garantire oggettività nella misurazione, il gruppo adotta la regola 0/100: ogni task  contribuisce al 100% del proprio valore preventivato nel MPC-EV solo al soddisfacimento della #G("DoD (Definition of Done)"):
+$ "MPC-EV"(k) = sum_(j in "Task completati"(k)) "Valore Pianificato"(j) $
+Affinché MPC-SV e MPC-SPI non risultino distorti, la somma dei valori pianificati di tutti i task è mantenuta pari al parametro BAC e coerente con i budget preventivati $"BP"_s$ dei singoli sprint.\
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.gt.eq 0,85 #sym.dot.op MPC-PV): una tolleranza fino al 15% rispetto al MPC-PV assorbe rallentamenti fisiologici di breve periodo dovuti alla sessione d'esami invernale o a difficoltà esplorative sulle tecnologie del capitolato;
+- *soglia ottimale* (#sym.gt.eq MPC-PV): attesta che il gruppo sta generando valore in pieno allineamento o in anticipo rispetto alla pianificazione stabilita.
+ 
+==== MPC-AC (Actual Cost)
+MPC-AC misura la spesa reale cumulativa sostenuta dal gruppo dall'avvio del progetto fino allo sprint $k$, calcolata a partire dalle ore effettivamente rendicontate.\
+La formula somma i costi consuntivati ($"BC"_s$) per ogni sprint completato:
+$ "MPC-AC"(k) = sum_(s=1)^k "BC"_s quad "con" quad "BC"_s = sum_(r in R) ("Ore Effettive"_(s,r) dot.op "Costo Orario"_r) $
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.lt.eq 1,10 #sym.dot.op MPC-PV & #sym.lt.eq BAC): ammette un sovraconsumo temporaneo fino al 10% rispetto al pianificato per fronteggiare imprevisti tecnici di sprint, fermo restando che il totale finale non può mai superare 12.775€ (parametro BAC);
+- *soglia ottimale* (#sym.lt.eq MPC-EV): indica che il costo sostenuto è inferiore o uguale al valore effettivamente prodotto, evidenziando un'elevata efficienza economica.
+ 
+Questa soglia è un tetto di spesa e va letta insieme al MPC-CPI: ad esempio, una spesa pari a 1,10 #sym.dot.op MPC-PV con un valore prodotto pari a 0,85 #sym.dot.op MPC-PV rispetta la soglia di MPC-AC, ma produce un MPC-CPI di circa 0,77, inferiore alla soglia accettabile di 0,90 e quindi critico. Il vincolo più stringente sull'efficienza economica è dunque quello del MPC-CPI.
+ 
+==== MPC-SV (Schedule Variance)
+MPC-SV misura lo scostamento temporale, espresso in termini economici, tra il valore del lavoro effettivamente conseguito (MPC-EV) e quello pianificato (MPC-PV) allo sprint corrente.\
+La metrica si calcola come differenza tra valore prodotto e valore pianificato:
+$ "MPC-SV" = "MPC-EV" - "MPC-PV" $
+Valori positivi indicano un avanzamento in anticipo sul calendario, mentre valori negativi segnalano un ritardo rispetto alle previsioni.\
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.gt.eq -0,15 #sym.dot.op MPC-PV): definire la tolleranza in percentuale sul MPC-PV (massimo 15% di ritardo) anziché in euro fissi permette di valutare in modo equo sia gli sprint ridotti della sessione d'esami sia gli sprint di sviluppo intensivo;
+- *soglia ottimale* (#sym.gt.eq 0€): certifica la completa assenza di ritardi rispetto alla tabella di marcia.
+ 
+==== MPC-CV (Cost Variance)
+MPC-CV esprime lo scostamento finanziario tra il valore del lavoro effettivamente prodotto (MPC-EV) e il costo reale sostenuto per realizzarlo (MPC-AC).\
+La formula è data dalla differenza:
+$ "MPC-CV" = "MPC-EV" - "MPC-AC" $
+Un risultato positivo segnala un risparmio di risorse rispetto alle stime; un risultato negativo indica invece uno sforamento dei costi rispetto al valore generato.\
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.gt.eq -0,10 #sym.dot.op MPC-AC): un disavanzo contenuto entro il 10% della spesa sostenuta risulta gestibile mediante riallocazione delle risorse negli sprint successivi; equivale a una soglia di MPC-CPI #sym.gt.eq 0,90;
+- *soglia ottimale* (#sym.gt.eq 0€): garantisce che il gruppo non stia consumando più budget di quanto valore riesca a consegnare.
+ 
+==== MPC-SPI (Schedule Performance Index)
+MPC-SPI è l'indice normalizzato che valuta l'efficienza temporale del team nel rispettare la pianificazione, rendendo confrontabili periodi di lavoro con durate e carichi differenti.\
+Si ottiene dal rapporto tra valore conseguito e valore pianificato:
+$ "MPC-SPI" = "MPC-EV" / "MPC-PV" $
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.gt.eq 0,85): rispecchia direttamente il limite di tolleranza del 15% fissato per MPC-SV, consentendo di assorbire piccoli slittamenti temporali; la corrispondente soglia di MPC-TEAC (#sym.lt.eq 1,20 #sym.dot.op DP) è definita in modo da risultare coerente con questo valore;
+- *soglia ottimale* (#sym.gt.eq 1,00): un indice unitario o superiore conferma che la velocità di produzione è pienamente in linea con gli obiettivi di calendario.
+ 
+==== MPC-CPI (Cost Performance Index)
+MPC-CPI misura in modo adimensionale l'efficienza economica del processo di fornitura, quantificando il valore reale prodotto per ogni euro speso.\
+Si calcola come segue:
+$ "MPC-CPI" = "MPC-EV" / "MPC-AC" $
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.gt.eq 0,90): mantiene il margine di inefficienza economica entro il 10%, valore indispensabile per evitare l'esaurimento precoce del monte ore prima della #G("PB (Product Baseline)")\;
+- *soglia ottimale* (#sym.gt.eq 1,00): indica che ogni ora rendicontata sta generando un valore almeno pari al proprio costo preventivato.
+
+Proiettando l'efficienza corrente si ottiene $"MPC-EAC" = "BAC" / "MPC-CPI"$, quindi un MPC-CPI compreso tra 0,90 e 1,00 comporterebbe una proiezione di costo finale superiore al parametro BAC (con MPC-CPI = 0,90, circa 14.194€). La soglia accettabile di 0,90 va pertanto intesa come livello di allerta: in tale intervallo il responsabile è tenuto ad avviare interventi correttivi (riduzione dello scope, riallocazione delle risorse) in modo che la stima ripianificata di MPC-EAC rimanga entro il parametro BAC.
+ 
+==== MPC-ETC (Estimate To Complete)
+MPC-ETC stima il costo residuo necessario per completare le attività mancanti fino alla conclusione del progetto. Permette al responsabile di aggiornare periodicamente il preventivo a finire all'interno del #link("https://team-astrum.github.io/Documentazione/piano-di-progetto.pdf")[_Piano di Progetto_].\
+La formula è quindi la seguente:
+$ "MPC-ETC" = ("BAC" - "MPC-EV") / "MPC-CPI" $
+In alternativa, a valle di interventi correttivi, coincide con la somma analitica delle ore residue ripianificate.\
+Per costruzione la metrica non assume valori negativi e si annulla esattamente al completamento del progetto.\
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.gt.eq 12.000€ - MPC-AC & #sym.lt.eq BAC - MPC-AC): la stima residua, sommata ai costi già sostenuti, deve ricadere nell'intervallo ammesso per MPC-EAC, ovvero non scendere sotto il minimo di 12.000€ previsto dal regolamento né superare il parametro BAC;
+- *soglia ottimale* (#sym.gt.eq 0,95 #sym.dot.op BAC - MPC-AC & #sym.lt.eq BAC - MPC-AC): assicura che i costi futuri previsti sommati a quelli già sostenuti si collochino tra il 95% e il 100% del budget iniziale, in coerenza con la soglia ottimale di MPC-EAC.
+ 
+==== MPC-EAC (Estimate At Completion)
+MPC-EAC rappresenta la proiezione aggiornata del costo finale complessivo del progetto al termine dello stesso, combinando la spesa già sostenuta (MPC-AC) con la stima residua (MPC-ETC).\
+La formula di calcolo è:
+$ "MPC-EAC" = "MPC-AC" + "MPC-ETC" $
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.gt.eq 12.000€ & #sym.lt.eq BAC): il regolamento didattico impone 12.000€ come importo minimo ammesso per un gruppo di sette componenti e rende 12.775€ (parametro BAC) un limite superiore invalicabile;
+- *soglia ottimale* (#sym.gt.eq 0,95 #sym.dot.op BAC & #sym.lt.eq BAC): mantenersi tra il 95% e il 100% del parametro BAC (ovvero tra 12.136€ e 12.775€) attesta un'elevata accuratezza della pianificazione iniziale, evitando sia sforamenti contrattuali sia un sottoutilizzo significativo delle risorse preventivate.
+
+Un MPC-EAC inferiore al 95% del parametro BAC non indica un problema di efficienza: un MPC-CPI superiore a 1 è sempre positivo. Segnala però che il lavoro pianificato è stato completato con un costo inferiore al preventivo, e richiede quindi di ripianificare il budget residuo (ad esempio con attività aggiuntive di verifica o miglioramento) per non scendere sotto il minimo di 12.000€ imposto dal regolamento.
+ 
+==== MPC-TEAC (Time Estimate At Completion)
+MPC-TEAC proietta la durata temporale complessiva del progetto in giorni di calendario sulla base dell'efficienza temporale corrente (MPC-SPI), permettendo di stimare con anticipo eventuali slittamenti della data di consegna.\
+La formula mette in relazione la durata pianificata (DP, pari a 164 giorni di calendario) con l'indice MPC-SPI:
+$ "MPC-TEAC" = "DP" / "MPC-SPI" $
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.lt.eq 1,20 #sym.dot.op DP): tollera un ritardo massimo del 20% (circa 33 giorni sulla durata totale), valore coerente con la soglia accettabile di MPC-SPI: con MPC-SPI = 0,85 si ottiene infatti un MPC-TEAC di circa 193 giorni, ovvero 1,18 #sym.dot.op DP. Un ritardo di questa entità sposterebbe la consegna stimata dal 2027-04-16 a non oltre il 2027-05-19;
+- *soglia ottimale* (#sym.lt.eq DP): garantisce il pieno rispetto della data finale pianificata del 2027-04-16.
+ 
+==== MPC-VO (Varianza impegno orario)
+MPC-VO misura lo scostamento percentuale tra le ore di lavoro effettivamente consuntivate ($"OC"_s$) e le ore preventivate ($"OP"_s$) nel singolo sprint $s$. Affianca gli indicatori economici per controllare direttamente il consumo del monte ore individuale e di gruppo (665 ore totali), indipendentemente dalle differenti tariffe orarie dei ruoli.\
+La formula di calcolo è:
+$ "MPC-VO"(%) = ("OC"_s - "OP"_s) / "OP"_s dot.op 100 $
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.plus.minus 10%, estesa a #sym.plus.minus 15% negli sprint in sessione d'esami): assorbe naturali imprecisioni di stima dei task e offre la flessibilità necessaria a bilanciare l'impegno del team durante la sessione invernale, evitando sia sovraccarichi sia forti sottostime;
+- *soglia ottimale* (#sym.plus.minus 5%): indica una stima del carico orario molto accurata; il valore esatto di 0% è irraggiungibile nella pratica e quindi poco utile come obiettivo di miglioramento.
+
+=== Sviluppo
+Per il compito di sviluppo il gruppo _Astrum_ fa riferimento alle seguenti metriche:
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto, auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Codice*], [*Metrica*], [*Soglia accettabile*], [*Soglia ottimale*]),
+
+      [MPC-TCR], [Task Completion Rate], [#sym.gt.eq 80%], [100%],
+      [MPC-RSI], [Requirements Stability Index], [*RTB*: #sym.gt.eq 75%\ *PB*: #sym.gt.eq 90%], [100%],
+    ),
+    caption: [Metriche dei processi primari per la qualità dello sviluppo]
+  ) <mpc-sviluppo>
+]
+
+==== MPC-TCR (Task Completion Rate)
+MPC-TCR misura la capacità del gruppo di portare a termine i compiti assegnati entro la fine dello sprint pianificato. Monitora la regolarità operativa dell'avanzamento agile e l'affidabilità delle stime di breve periodo effettuate durante lo #G("sprint planning", def: "Evento Scrum all'inizio di uno sprint in cui tutto il team definisce l'obiettivo dello sprint, sceglie cosa realizzare e pianifica come farlo.").\
+La metrica calcola il rapporto percentuale tra il numero di issue chiuse nello stato _Done_ (secondo la DoD) tra quelle pianificate e il totale delle issue pianificate per lo sprint $s$. Per issue pianificate si intendono quelle fissate durante lo sprint planning; le issue aggiunte in corso di sprint non rientrano né al numeratore né al denominatore:
+$ "MPC-TCR"(%) = ("Issue pianificate chiuse nello sprint"_s) / ("Issue pianificate nello sprint"_s) dot.op 100 $
+Se nello sprint non è stata pianificata alcuna issue (denominatore nullo), la metrica non è definita per quello sprint.\
+Il complemento a 100 di questa metrica rappresenta il *task slippage* (percentuale di task slittati allo sprint successivo).\
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.gt.eq 80%): in un contesto accademico con sprint bisettimanali e impegni d'esame paralleli, è fisiologico che fino a un quinto dei task pianificati possa slittare allo sprint successivo per blocchi tecnici o revisioni prolungate;
+- *soglia ottimale* (100%): attesta la chiusura integrale di tutto lo sprint backlog previsto senza alcun residuo.
+ 
+==== MPC-RSI (Requirements Stability Index)
+MPC-RSI quantifica la stabilità dell'insieme dei requisiti nel tempo, misurando quante variazioni (aggiunte, modifiche o rimozioni) subisce il documento #link("https://team-astrum.github.io/Documentazione/RTB/analisi-dei-requisiti.pdf")[_Analisi dei Requisiti_] da uno sprint all'altro.\
+La metrica si calcola a partire dal numero totale di requisiti presenti allo sprint precedente ($N_"totali"$) e dal numero di requisiti aggiunti, modificati o rimossi nello sprint corrente (limitato inferiormente a 0%):
+$ "MPC-RSI"(%) = max(0, 1 - (N_"aggiunti" + N_"modificati" + N_"rimossi") / N_"totali") dot.op 100 $
+Negli sprint iniziali, dedicati alla prima stesura dell'#link("https://team-astrum.github.io/Documentazione/RTB/analisi-dei-requisiti.pdf")[_Analisi dei Requisiti_], la metrica non è considerata vincolante; il monitoraggio diventa operativo a partire dal consolidamento dei requisiti verso la #G("RTB (Requirements and Technology Baseline)").\
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (*RTB*: #sym.gt.eq 75%; *PB*: #sym.gt.eq 90%): durante la fase RTB, lo sviluppo del #G("PoC (Proof of Concept)") e i confronti con l'azienda proponente possono far emergere nuovi dettagli o affinamenti sui requisiti (tolleranza fino al 25%); dopo il superamento della RTB i requisiti rappresentano un accordo consolidato e sono ammesse solo variazioni marginali entro il 10%;
+- *soglia ottimale* (100%): indica il pieno congelamento e la totale stabilità del documento.
+
 == Processi di supporto
 I processi di supporto forniscono le risorse e le condizioni necessarie per il corretto svolgimento dei processi primari. Rientrano in questa categoria attività come la gestione della configurazione, il rispetto della qualità, la verifica e l'approvazione. Le metriche associate a questi processi valutano l'efficienza e l'efficacia delle attività di supporto, contribuendo a garantire che i processi primari possano essere eseguiti in modo ottimale.
+
+=== Documentazione
+Per il compito di redazione della documentazione il gruppo _Astrum_ fa riferimento alle seguenti metriche:
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto, auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Codice*], [*Metrica*], [*Soglia accettabile*], [*Soglia ottimale*]),
+
+      [MPC-IG], [Indice di Gulpease], [#sym.gt.eq 40], [#sym.gt.eq 55],
+      [MPC-EO], [Errori ortografici], [0], [0],
+    ),
+    caption: [Metriche dei processi di supporto per la qualità della documentazione]
+  ) <mpc-documentazione>
+]
+
+==== MPC-IG (Indice di Gulpease)
+MPC-IG è una metrica calibrata sulla lingua italiana che valuta il grado di leggibilità dei documenti prodotti dal gruppo, basandosi sulla lunghezza media delle parole e delle frasi.\
+La metrica è calcolata automaticamente tramite script sui sorgenti testuali (escludendo comandi di formattazione, formule matematiche, tabelle e URL) secondo la formula standard (normalizzata nell'intervallo 0-100):
+$ "MPC-IG" = 89 + (300 dot.op "Numero di frasi" - 10 dot.op "Numero di lettere") / ("Numero di parole") $
+Valori più alti indicano un testo più semplice e scorrevole.\
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.gt.eq 40): nella scala ufficiale dell'indice, valori inferiori a 40 risultano di difficile comprensione anche per lettori con istruzione superiore; questa soglia garantisce una leggibilità adeguata pur in presenza di lessico tecnico specialistico;
+- *soglia ottimale* (#sym.gt.eq 55): documenti tecnici ricchi di acronimi, nomi di API e identificativi di requisiti difficilmente raggiungono i livelli della narrativa comune (70-80); attestarsi sopra 55 rappresenta pertanto un traguardo realistico di chiarezza espositiva.
+ 
+==== MPC-EO (Errori ortografici)
+MPC-EO contabilizza il numero di errori ortografici e refusi di battitura presenti nei documenti ufficiali al momento in cui vengono sottoposti ad approvazione. Gli errori grammaticali non rientrano nel conteggio e restano affidati alla revisione manuale dei verificatori.\
+Il valore viene rilevato sulla versione del documento candidata al rilascio, alla prima verifica successiva all'apertura della #G("PR (Pull Request)"), combinando i controlli automatici di verifica ortografica integrati nella pipeline CI con il controllo manuale effettuato dai verificatori (escludendo i termini tecnici e i nomi propri censiti nel dizionario di progetto):
+$ "MPC-EO" = "Numero di errori ortografici rilevati in approvazione" $
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (0): la qualità formale dei documenti esterni e interni rappresenta un requisito imprescindibile del corso; poiché i controlli automatici in CI consentono all'autore di individuare gli errori prima di richiedere la revisione, nessun errore ortografico è tollerato nella versione sottoposta ad approvazione;
+- *soglia ottimale* (0): coincide con la soglia accettabile per garantire la totale assenza di difetti linguistici.
+
+=== Verifica
+Per il compito di verifica, in coordinamento con gli indicatori di qualità di prodotto, il gruppo _Astrum_ fa riferimento alle seguenti metriche:
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto, auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Codice*], [*Metrica*], [*Soglia accettabile*], [*Soglia ottimale*]),
+
+      [MPC-CI], [Successo build CI], [#sym.gt.eq 90% (100% a merge)], [100%],
+      [MPC-TSR], [Test Success Rate], [*obbligatori*: 100%\ *in sviluppo*: #sym.gt.eq 90%], [100%],
+    ),
+    caption: [Metriche dei processi di supporto per la qualità della verifica]
+  ) <mpc-verifica>
+]
+
+==== MPC-CI (Successo build CI)
+MPC-CI misura l'affidabilità delle integrazioni effettuate dal team monitorando la percentuale di esecuzioni della pipeline di #G("CI (Continuous Integration)") concluse senza errori.\
+Viene calcolata nello sprint considerando i workflow di compilazione automatica dei documenti e di verifica statica/esecuzione test sul codice:
+$ "MPC-CI"(%) = ("Build CI superate con successo") / ("Build CI totali eseguite") dot.op 100 $
+La percentuale è calcolata sulle esecuzioni della pipeline dello sprint, e il valore confrontato con la soglia di #sym.gt.eq 90% è quello relativo ai branch temporanei di lavoro. Il requisito del 100% al merge non è invece una misura statistica ma un controllo di tipo bloccante (gate): una pull request con pipeline fallita non può essere integrata su `develop` o `main`, quindi la condizione è verificata come esito binario (pipeline superata o meno) sull'ultima esecuzione precedente al merge.\
+Se nello sprint non è stata eseguita alcuna build (denominatore nullo), la metrica non è definita per quello sprint.\
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.gt.eq 90%, 100% al merge): sui branch temporanei di lavoro è fisiologico che fino al 10% dei push intermedi possa fallire durante il debug o la correzione sintattica; prima dell'integrazione su `develop` e `main`, tuttavia, i controlli automatici impongono il 100% di successo;
+- *soglia ottimale* (100%): indica che nello sprint nessuna esecuzione della pipeline è fallita, risultato coerente con una verifica locale accurata del proprio lavoro da parte dei membri prima del push sul repository remoto.
+ 
+==== MPC-TSR (Test Success Rate)
+MPC-TSR misura la percentuale di casi di test automatizzati (di unità, integrazione e sistema) che restituiscono esito positivo rispetto al totale dei test eseguiti nella suite di verifica.\
+Viene calcolato ad ogni esecuzione della suite di test:
+$ "MPC-TSR"(%) = ("Test superati con esito positivo") / ("Totale test eseguiti") dot.op 100 $
+Ai fini del confronto con le soglie si considera, per i test in sviluppo, il valore dell'ultima esecuzione completa della suite nello sprint; per i test relativi a requisiti obbligatori, il valore dell'esecuzione precedente a ogni merge verso i rami principali o a ogni rilascio ufficiale.\
+Durante la fase RTB, in assenza del prodotto #G("MVP (Minimum Viable Product)"), questa metrica non è valutata sul codice applicativo definitivo, ma entra a regime nella fase di sviluppo PB.\
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (*obbligatori*: 100%; *in sviluppo*: #sym.gt.eq 90%): sui test relativi a requisiti obbligatori e prima di qualsiasi rilascio ufficiale (o merge verso i rami principali), nessun fallimento è ammesso (100%); durante gli sprint di sviluppo intermedio su componenti in lavorazione è tollerato fino al 10% di test temporaneamente non superati;
+- *soglia ottimale* (100%): certifica il superamento integrale dell'intera suite di test senza alcuna regressione.
+
 == Processi organizzativi
-I processi organizzativi determinano le strategie e si concentrano sulla gestione complessiva del progetto e sull'ottimizzazione delle risorse. Essi includono attività come la pianificazione, il monitoraggio, il miglioramento dei processi, la formazione, la gestione dei rischi e la comunicazione tra i membri del team. Le metriche associate a questi processi valutano quanto l'organizzazione sia in grado di gestire il progetto e adattarsi ai cambiamenti, contribuendo a garantire che il tutto sia completato nei tempi previsti e con le risorse pianificate.
-= Qualità di Prodotto
+I processi organizzativi determinano le strategie e si concentrano sulla gestione complessiva del progetto e sull'ottimizzazione delle risorse. Essi includono attività come la pianificazione, il monitoraggio, il miglioramento dei processi, la formazione, la gestione dei rischi e la comunicazione tra i membri del team. Le metriche associate a questi processi valutano quanto l'organizzazione sia in grado di gestire il progetto e adattarsi ai cambiamenti, contribuendo a garantire che il progetto sia completato nei tempi previsti e con le risorse pianificate.\
+Si riportano di seguito le metriche alle quali il gruppo _Astrum_ fa riferimento:
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto, auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Codice*], [*Metrica*], [*Soglia accettabile*], [*Soglia ottimale*]),
+
+      [MPC-WD], [Work Distribution (cumulata)], [#sym.lt.eq 10%], [#sym.lt.eq 5%],
+      [MPC-RISK], [Rischi inattesi], [#sym.lt.eq 1 per sprint], [0],
+      [MPC-MIT], [Mitigazioni insufficienti], [#sym.lt.eq 1 per sprint], [0],
+      [MPC-ACT], [Risoluzione azioni correttive], [#sym.gt.eq 80%], [100%],
+      [MPC-QMS], [Quality Metrics Satisfied], [#sym.gt.eq 75%], [100%],
+    ),
+    caption: [Metriche dei processi organizzativi]
+  ) <mpc-organizzativi>
+]
+
+==== MPC-WD (Work Distribution)
+MPC-WD misura l'equità nella distribuzione del carico orario tra i sette componenti del gruppo, valutando quanto le ore effettivamente svolte da ciascun membro si discostino dalla media di gruppo.\
+Per evitare di penalizzare i singoli sprint in cui alcuni componenti riducono temporaneamente il proprio impegno per sostenere esami universitari (compensando poi negli sprint successivi), la metrica viene calcolata sul monte ore *cumulato* dall'inizio del progetto tramite il coefficiente di variazione percentuale:
+$ "MPC-WD"(%) = sigma / mu dot.op 100 quad "con" quad mu = 1/N sum_(i=1)^N H_i , quad sigma = sqrt(1/N sum_(i=1)^N (H_i - mu)^2) $
+dove $N = 7$ è il numero di componenti e $H_i$ rappresenta le ore produttive cumulative erogate dal componente $i$-esimo fino allo sprint corrente.\
+Nei primi sprint, quando le ore cumulate sono ancora poche, anche piccole differenze tra i componenti producono valori elevati del coefficiente di variazione senza una reale criticità; per questo la metrica viene monitorata fin dall'inizio, ma diventa vincolante (con obbligo di misura correttiva in caso di superamento della soglia accettabile) solo a partire dal terzo sprint.\
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.lt.eq 10%): consente una flessibilità temporanea di bilanciamento tra i componenti durante i picchi della sessione invernale, prevenendo tuttavia squilibri strutturali che violerebbero il principio di partecipazione paritaria;
+- *soglia ottimale* (#sym.lt.eq 5%): assicura che le ore cumulate dei membri siano distribuite in modo quasi uniforme; la metrica misura la dispersione tra i componenti e non il raggiungimento delle 95 ore preventivate per ciascuno, che resta oggetto di monitoraggio separato rispetto al #link("https://team-astrum.github.io/Documentazione/piano-di-progetto.pdf")[_Piano di Progetto_].
+ 
+==== MPC-RISK (Rischi inattesi)
+MPC-RISK quantifica l'efficacia dell'attività preventiva di analisi dei rischi, contando il numero di eventi problematici non previsti nel #link("https://team-astrum.github.io/Documentazione/piano-di-progetto.pdf")[_Piano di Progetto_] che si manifestano durante lo sprint.\
+Il calcolo consiste nel conteggio diretto per periodo:
+$ "MPC-RISK" = "Numero di rischi non preventivati manifestatisi nello sprint" $
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.lt.eq 1 per sprint): considerando la natura esplorativa di alcune tecnologie del capitolato, è tollerabile la comparsa occasionale di un singolo imprevisto per sprint, da censire subito nel registro dei rischi;
+- *soglia ottimale* (0): indica che nello sprint non si è manifestato alcun rischio non previsto, coerentemente con un'analisi dei rischi sufficiente per quel periodo.
+ 
+==== MPC-MIT (Mitigazioni insufficienti)
+MPC-MIT valuta l'efficacia reale delle contromisure pianificate nel #link("https://team-astrum.github.io/Documentazione/piano-di-progetto.pdf")[_Piano di Progetto_], contando quante volte un rischio già identificato si è concretizzato producendo comunque un impatto negativo nonostante l'attivazione della strategia di mitigazione prevista.\
+La rilevazione avviene a consuntivo di ciascuno sprint:
+$ "MPC-MIT" = "Numero di rischi previsti la cui mitigazione non ha evitato l'impatto" $
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.lt.eq 1 per sprint): ammette che al più una strategia preventiva per periodo possa rivelarsi parzialmente inefficace, imponendo il rafforzamento immediato della contromisura in sede di retrospettiva;
+- *soglia ottimale* (0): conferma che tutte le azioni di mitigazione definite si sono dimostrate adeguate a neutralizzare le minacce occorse.
+ 
+==== MPC-ACT (Risoluzione azioni correttive)
+MPC-ACT verifica la concreta capacità di automiglioramento del gruppo lungo il ciclo #G("PDCA (Plan-Do-Check-Act)", def: "Ciclo iterativo in quattro fasi per il controllo e il miglioramento continuo di processi, prodotti e servizi."), misurando la percentuale di attività correttive emerse dalle retrospettive di sprint che vengono chiuse entro la scadenza stabilita.\
+Viene calcolata periodicamente:
+$ "MPC-ACT"(%) = ("Azioni correttive chiuse entro la scadenza") / ("Totale azioni correttive pianificate") dot.op 100 $
+Se nel periodo considerato non sono state pianificate azioni correttive (denominatore nullo), la metrica non è definita per quel periodo.\
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.gt.eq 80%): garantisce che almeno quattro azioni correttive su cinque vengano risolte puntualmente, lasciando un margine del 20% solo per interventi organizzativi non bloccanti eventualmente rinviati durante la sessione d'esami;
+- *soglia ottimale* (100%): attesta che ogni criticità individuata viene risolta senza accumuli entro la scadenza fissata.
+ 
+==== MPC-QMS (Quality Metrics Satisfied)
+MPC-QMS funge da indicatore sintetico globale dello stato di salute del progetto, esprimendo la percentuale di metriche attive che soddisfano almeno la propria soglia accettabile nello sprint corrente.\
+La formula mette in rapporto le metriche conformi con il totale delle metriche applicabili nello sprint $s$, escludendo MPC-QMS stessa per evitare una definizione circolare:
+$ "MPC-QMS"(%) = ("Metriche attive con valore conforme alla soglia accettabile") / ("Totale metriche attive nello sprint (esclusa MPC-QMS)") dot.op 100 $
+Vengono conteggiate esclusivamente le metriche applicabili alla fase corrente (escludendo, durante la fase RTB, le metriche di test del codice definitivo non ancora avviato, MPC-RSI e MPC-WD nei primi sprint e le metriche non definite per denominatore nullo nello sprint).\
+ 
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.gt.eq 75%): garantisce che almeno tre quarti del cruscotto di controllo rimangano stabilmente conformi anche nei momenti di maggiore criticità (esami o picchi di sviluppo);
+- *soglia ottimale* (100%): indica il pieno rispetto di tutti gli obiettivi qualitativi di processo definiti dal gruppo.
+
+= Qualità di prodotto
 Le metriche di qualità del prodotto quantificano le proprietà e le caratteristiche del prodotto finale: affidabilità, comportamenti funzionali, usabilità, efficienza, manutenibilità e sicurezza. Il loro obiettivo è verificare che il prodotto soddisfi i requisiti che l'utente finale si aspetta, la robustezza del software e quanto questo può essere compreso, modificato e mantenuto nel tempo. Queste metriche valutano direttamente la qualità del prodotto finale applicato in scenari e circostanze reali.
 == Funzionabilità
 La funzionabilità del prodotto finale, fa riferimento alla capacità del software di eseguire le funzioni richieste in modo corretto e di rispondere adeguatamente alle esigenze dell'utente finale. 
@@ -104,6 +480,67 @@ L'affidabilità rappresenta la capacità del prodotto finale di operare in modo 
 La manutenibilità esprime la facilità con cui il prodotto finale può essere modificato, aggiornato, corretto o migliorato nel tempo.
 = Metodi di testing
 
+#let tabella-test(start: 101, ..righe) = {
+  let celle = ()
 
-#pagebreak()
+  for (i, riga) in righe.pos().enumerate() {
+    let num = start + i
 
+    // Permette di passare sia solo la descrizione, sia un dizionario per personalizzare stato o suffisso RF
+    let desc = if type(riga) == dictionary { riga.desc } else { riga }
+    let suffisso = if type(riga) == dictionary and "suffisso" in riga { riga.suffisso } else { "DE" }
+    let stato = if type(riga) == dictionary and "stato" in riga { riga.stato } else { "NI" }
+
+    celle.push(strong("TS-" + str(num)))
+    celle.push(desc)
+    celle.push(strong("F-" + str(num) + "-" + suffisso))
+    celle.push(stato)
+  }
+
+  table(
+    columns: (1.2fr, 4fr, 1.6fr, 0.7fr),
+    align: center + horizon,
+    inset: 8pt,
+    stroke: 0.8pt + black,
+    ..celle,
+  )
+}
+
+// --- Esempio di utilizzo ---
+#tabella-test(
+  // RF-101 -> RF-134
+  (desc: [Verificare che il sistema trascriva correttamente in testo una nota vocale tramite il servizio Speech-to-Text], suffisso: "OB"),
+  (desc: [Verificare che il sistema imposti la richiesta in errore qualora la trascrizione fallisca, conservando il file audio originale], suffisso: "OB"),
+  (desc: [Verificare che il sistema estragga il testo da immagini e documenti scansionati tramite OCR], suffisso: "OB"),
+  (desc: [Verificare che il sistema interpreti etichette e foto di cataloghi tramite OCR e servizi LLM], suffisso: "OB"),
+  (desc: [Verificare che il sistema estragga il testo digitale nativo dagli allegati in formato PDF], suffisso: "OB"),
+  (desc: [Verificare che il sistema estragga tramite OCR il contenuto testuale delle pagine scansionate prive di testo nativo in un PDF], suffisso: "OB"),
+  (desc: [Verificare che il sistema escluda gli allegati non supportati o oltre la dimensione massima senza interrompere l'elaborazione della richiesta], suffisso: "DE"),
+  (desc: [Verificare che il sistema unisca, nell'ordine corretto, il testo del messaggio e i testi estratti dagli allegati], suffisso: "DE"),
+  (desc: [Verificare che il sistema elabori semanticamente le richieste tramite il servizio LLM], suffisso: "OB"),
+  (desc: [Verificare che il sistema classifichi correttamente la tipologia di ogni richiesta ricevuta], suffisso: "OB"),
+  (desc: [Verificare che il sistema riconosca le richieste di tipologia ordine d'acquisto], suffisso: "OB"),
+  (desc: [Verificare che il sistema riconosca le richieste di tipologia ticket di assistenza], suffisso: "OB"),
+  (desc: [Verificare che il sistema tratti come ticket di assistenza ogni e-mail semplice priva di altre intenzioni], suffisso: "OB"),
+  (desc: [Verificare che il sistema riconosca le richieste di tipologia prenotazione di appuntamento], suffisso: "DE"),
+  (desc: [Verificare che il sistema riconosca le richieste di tipologia segnalazione di opportunità commerciale], suffisso: "DE"),
+  (desc: [Verificare che il sistema riconosca le richieste di documenti contabili o di fatturazione], suffisso: "DE"),
+  (desc: [Verificare che il sistema associ un livello di confidenza alla classificazione e ai dati estratti], suffisso: "OB"),
+  (desc: [Verificare che il sistema imposti in errore e registri nei log le richieste la cui tipologia non è determinabile], suffisso: "OB"),
+  (desc: [Verificare che, in presenza di una richiesta con più intenzioni, il sistema elabori esclusivamente quella principale], suffisso: "OB"),
+  (desc: [Verificare che il sistema registri nei log le intenzioni secondarie rilevate con la relativa tipologia], suffisso: "OB"),
+  (desc: [Verificare che il sistema imposti in errore la richiesta qualora il servizio LLM non sia disponibile o vada in timeout], suffisso: "OB"),
+  (desc: [Verificare che il sistema estragga le entità previste per la tipologia di richiesta riconosciuta], suffisso: "OB"),
+  (desc: [Verificare che, per gli ordini d'acquisto, il sistema estragga codice o descrizione degli articoli], suffisso: "OB"),
+  (desc: [Verificare che, per gli ordini d'acquisto, il sistema estragga la quantità di ciascun articolo], suffisso: "OB"),
+  (desc: [Verificare che, per gli ordini d'acquisto, il sistema estragga la data di consegna richiesta], suffisso: "DE"),
+  (desc: [Verificare che, per i ticket di assistenza, il sistema estragga la descrizione del problema], suffisso: "OB"),
+  (desc: [Verificare che, per i ticket di assistenza, il sistema estragga il prodotto o la matricola interessati], suffisso: "DE"),
+  (desc: [Verificare che, per i ticket di assistenza, il sistema estragga la priorità], suffisso: "DE"),
+  (desc: [Verificare che, per le prenotazioni di appuntamento, il sistema estragga data e ora richieste], suffisso: "DE"),
+  (desc: [Verificare che, per le prenotazioni di appuntamento, il sistema estragga il motivo], suffisso: "DE"),
+  (desc: [Verificare che, per le opportunità commerciali, il sistema estragga il prodotto o il servizio di interesse], suffisso: "DE"),
+  (desc: [Verificare che, per le opportunità commerciali, il sistema estragga i dati di contatto indicati nel messaggio se diversi da quelli del mittente], suffisso: "OP"),
+  (desc: [Verificare che, per le richieste di documenti contabili, il sistema estragga il tipo di documento richiesto], suffisso: "DE"),
+  (desc: [Verificare che, per le richieste di documenti contabili, il sistema estragga il numero o il periodo di riferimento del documento], suffisso: "DE"),
+)
