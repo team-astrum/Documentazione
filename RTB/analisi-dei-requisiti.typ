@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.34", data: "2026-12-19", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Aggiunti scenari d'errore e UML dei Casi d'uso UC11 - UC26 "),
     (ver: "0.33", data: "2026-12-18", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Aggiunti scenari d'errore e UML dei Casi d'uso UC1 - UC10 "),
     (ver: "0.32", data: "2026-12-18", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Modifica introduzione dei Casi d'Uso"),
     (ver: "0.31.5", data: "2026-12-16", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Correzione requisiti funzionali 90-134."),
@@ -255,7 +256,6 @@ Quelli individuati sono:
   - @uc-cambio-password-primo-accesso - Cambio password al primo accesso.
 - *Specializzazioni:* -
 
-// ex UC1.1
 ==== Inserimento e-mail <uc-inserimento-email>
 
 - *#G("Attore") principale:* Utente non autenticato
@@ -489,6 +489,12 @@ Quelli individuati sono:
 
 === Visualizzazione lista canali <uc-lista-canali>
 
+#figure(
+  image("AdR-assets/uc7.svg"),
+  caption: [
+    Diagramma per @uc-lista-canali
+  ],
+)
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
@@ -512,6 +518,13 @@ Quelli individuati sono:
 
 
 === Visualizzazione dettaglio canale <uc-dettaglio-canale>
+
+#figure(
+  image("AdR-assets/uc8.svg"),
+  caption: [
+    Diagramma per @uc-dettaglio-canale
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -748,73 +761,101 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC11
 === Modifica configurazione canale di comunicazione <uc-modifica-canale>
+
+#figure(
+  image("AdR-assets/uc11.svg"),
+  caption: [
+    Diagramma per @uc-modifica-canale
+  ],
+)
+
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:* 
   - l'amministratore aziendale è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione. 
 - *Postcondizioni:* 
-  - i parametri aggiornati del canale (es. credenziali, #G("host"), percorso o cartella monitorata) sono presenti nel database.
+  - i parametri aggiornati del canale (e.g. credenziali, #G("host"), cartella monitorata, frequenza o numero aziendale) sono presenti nel database.
 - *Trigger:* l'amministratore aziendale seleziona un canale esistente e avvia la procedura di modifica dei suoi parametri.
 - *Scenario principale:* 
    + L'amministratore aziendale visualizza il dettaglio del canale e attiva la modalità di modifica.
-   + L'amministratore aziendale aggiorna uno o più campi di configurazione (credenziali, cartella da monitorare, frequenza).
+   + L'amministratore aziendale aggiorna uno o più campi di configurazione (credenziali, cartella da monitorare, frequenza, numero aziendale).
    + L'amministratore aziendale salva le modifiche.
    + L'applicativo valida la completezza e correttezza formale dei dati inseriti e registra la nuova configurazione.
-- *Scenari alternativi:* 
-   - Configurazione inserita non valida: se mancano campi obbligatori o i dati non sono validi, l'applicativo blocca il salvataggio della configurazione e notifica l'errore.
+- *Scenari alternativi:* -
+- *Scenari di errore:* 
+   - Configurazione inserita non valida: se mancano campi obbligatori o i dati non sono validi, l'applicativo blocca il salvataggio della configurazione e gestisce l'errore tramite @uc-config-canale-ko.
    - Annullamento: l'amministratore aziendale annulla l'operazione prima di salvare, l'applicativo ripristina i valori precedenti senza apportare modifiche. 
 - *Inclusioni:* -
-- *Estensioni:* @uc-config-canale-ko
+- *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC12
-// DA MODIFICARE (ex UC12 "Attivazione del canale di comunicazione"): includere @uc-test-connessione: se il test fallisce il canale resta disattivo.
 === Attivazione del canale di comunicazione <uc-attivazione-canale>
 
+#figure(
+  image("AdR-assets/uc12.svg"),
+  caption: [
+    Diagramma per @uc-attivazione-canale 
+  ],
+)
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
-- *Precondizioni:* 
- - l'amministratore aziendale è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione che si trova nello stato "disattivato". 
-- *Postcondizioni:* 
- - lo stato del canale passa ad "attivo" e lo Scheduler avvia il monitoraggio periodico.
+- *Precondizioni:*
+  - L'amministratore aziendale è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione che si trova nello stato "disattivato".
+- *Postcondizioni:*
+  - Lo stato del canale passa ad "attivo" e il sistema avvia la ricezione delle richieste da quel canale (monitoraggio periodico per e-mail, ricezione su webhook per WhatsApp).
 - *Trigger:* l'amministratore aziendale seleziona il comando di attivazione su un canale disattivo.
-- *Scenario principale:* 
-   + L'amministratore aziendale individua un canale disattivo nella lista dei canali configurati nell'applicativo.
-   + L'amministratore aziendale seleziona l'opzione di attivazione del canale.
-   + L'applicativo verifica la validità della configurazione con esito positivo.
-   + L'applicativo esegue il test di connessione al canale con esito positivo.
-   + L'applicativo imposta lo stato su "attivo" e avvia la ricezione di nuove richieste da quel canale.
-- *Scenari alternativi:* 
-   - Configurazione incompleta: se il canale non possiede tutti i parametri validi, il canale rimane disattivo e mostra un errore.
-   - Connessione non riuscita: se il test di connessione fallisce, il canale rimane disattivo e mostra un errore.
-- *Inclusioni:* @uc-test-connessione
+- *Scenario principale:*
+  + L'amministratore aziendale individua un canale disattivo nella lista dei canali configurati nell'applicativo.
+  + L'amministratore aziendale seleziona l'opzione di attivazione del canale.
+  + L'applicativo verifica la validità della configurazione con esito positivo.
+  + L'applicativo esegue il test di connessione al canale con esito positivo (include @uc-test-connessione).
+  + L'applicativo imposta lo stato su "attivo" e avvia la ricezione di nuove richieste da quel canale.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Configurazione incompleta o non valida: se al passo 3 il canale non possiede tutti i parametri validi, il canale rimane disattivo e l'errore viene gestito tramite @uc-config-canale-ko.
+  - Connessione non riuscita: se al passo 4 il test di connessione fallisce, il canale rimane disattivo e l'errore viene gestito tramite @uc-connessione-ko.
+- *Inclusioni:*
+  - @uc-test-connessione - Test connessione canale.
+- *Estensioni:* -
 - *Specializzazioni:* -
-- *Estensioni:* @uc-config-canale-ko
 
-// ex UC13
-=== Disattivazione del canale di comunicazione  <uc-disattivazione-canale>
+=== Disattivazione del canale di comunicazione <uc-disattivazione-canale>
+
+#figure(
+  image("AdR-assets/uc13.svg"),
+  caption: [
+    Diagramma per @uc-disattivazione-canale 
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:* 
  - l'amministratore aziendale è autenticato nell'interfaccia web-based ed è presente almeno un canale di comunicazione configurato nell'applicazione che attualmente è in stato "attivo". 
 - *Postcondizioni:* 
- - lo stato del canale passa a "disattivo" e lo Scheduler sospende il monitoraggio periodico.
+ - lo stato del canale passa a "disattivo" e il sistema interrompe la ricezione delle richieste da quel canale (sospendendo il monitoraggio periodico per e-mail o la ricezione su webhook per WhatsApp).
 - *Trigger:* l'amministratore aziendale seleziona il comando di disattivazione su un canale attivo.
 - *Scenario principale:* 
    + L'amministratore aziendale individua un canale attivo nella lista dei canali configurati nell'applicativo.
    + L'amministratore aziendale seleziona l'opzione di disattivazione del canale.
    + L'applicativo imposta lo stato su "disattivo" e interrompe la ricezione di nuove richieste da quel canale.
-- *Scenari alternativi:* - 
+- *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 
-=== Eliminazione del canale di comunicazione  <uc-eliminazione-canale>
+=== Eliminazione del canale di comunicazione <uc-eliminazione-canale>
+
+#figure(
+  image("AdR-assets/uc14.svg"),
+  caption: [
+    Diagramma per @uc-attivazione-canale 
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -828,75 +869,87 @@ Quelli individuati sono:
    + L'applicativo chiede, attraverso un banner, la conferma dell'eliminazione del canale scelto.
    + L'amministratore aziendale conferma l'eliminazione del canale selezionato.
    + L'applicativo rimuove definitivamente la configurazione del canale eliminato.
-- *Scenari alternativi:* 
-   - Annullamento: l'amministratore aziendale rifiuta o chiude il banner di conferma; l'operazione viene interrotta.
+- *Scenari alternativi:* -
+- *Scenari di errore:* 
+   - Annullamento: l'amministratore aziendale rifiuta o chiude il banner di conferma; l'operazione viene interrotta e il canale non viene eliminato.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC15
-// DA MODIFICARE (ex UC15 "Connessione al canale di comunicazione "): riscrivere come test avviato dall'Amministratore aziendale dal dettaglio del canale o durante @uc-attivazione-canale (vedi scheda nella bozza).
 === Test connessione canale <uc-test-connessione>
 
+#figure(
+  image("AdR-assets/uc15.svg"),
+  caption: [
+    Diagramma per @uc-test-connessione 
+  ],
+)
 - *#G("Attore") principale:* Amministratore aziendale
-- *Attori secondari:* Mail, WhatsApp
+- *Attori secondari:* Canale esterno
 - *Precondizioni:* 
-  - l'amministratore aziendale è autenticato nell'interfaccia web-based ed ha inserito i parametri di configurazione del canale.
+  - l'amministratore aziendale è autenticato nell'interfaccia web-based ed è presente almeno un canale configurato nell'applicativo.
 - *Postcondizioni:* 
-  - l'amministratore aziendale riceve riscontro immediato sull'esito della connettività verso il servizio esterno.
-- *Trigger:* l'amministratore aziendale imposta come "attivo" il canale o avvia il test di connessione.
+  - la connettività verso il canale esterno è verificata con esito positivo e l'amministratore aziendale riceve riscontro immediato del successo del test.
+- *Trigger:* l'amministratore aziendale avvia il test di connessione dal dettaglio del canale (@uc-dettaglio-canale) oppure avvia l'attivazione del canale (@uc-attivazione-canale).
 - *Scenario principale:* 
-   + L'amministratore aziendale attiva un canale di comunicazione configurato nell'applicativo o avvia il test di connessione.
-   + L'applicativo tenta la connessione al canale selezionato attraverso i parametri configurati.
+   + L'amministratore aziendale avvia il test di connessione su un canale configurato (direttamente o durante @uc-attivazione-canale).
+   + L'applicativo tenta la connessione al canale esterno selezionato attraverso i parametri configurati.
    + La connessione ha esito positivo e l'applicativo mostra un messaggio di successo.
-- *Scenari alternativi:* 
-   - Parametri non validi: se i parametri inseriti nella configurazione del canale non sono corretti, la connessione viene rifiutata.
-   - Connessione non riuscita: se il servizio esterno non è raggiungibile, la connessione non viene stabilita.
+- *Scenari alternativi:* -
+- *Scenari di errore:* 
+   - Parametri non validi: se i parametri inseriti nella configurazione del canale non sono validi, il test viene interrotto e l'errore viene gestito tramite @uc-config-canale-ko.
+   - Connessione non riuscita: se al passo 2 il canale esterno non è raggiungibile o rifiuta l'autenticazione, la connessione non viene stabilita e l'errore viene gestito tramite @uc-connessione-ko.
 - *Inclusioni:* -
+- *Estensioni:* -
 - *Specializzazioni:* -
-- *Estensioni:* @uc-connessione-ko, @uc-config-canale-ko
 
-// ex UC16
 === Connessione al canale di comunicazione non riuscita <uc-connessione-ko>
 
 - *#G("Attore") principale:* Amministratore aziendale
-- *Attori secondari:* Mail, WhatsApp
+- *Attori secondari:* Canale esterno
 - *Precondizioni:* 
-  - è stato avviato un tentativo di connessione e il servizio esterno ha restituito un errore.
+  - è stato avviato un tentativo di connessione tramite @uc-test-connessione e il canale esterno ha restituito un errore.
 - *Postcondizioni:* 
   - l'amministratore aziendale viene informato del fallimento della connessione attraverso un banner di errore.
-- *Trigger:* rilevamento di un errore di rete o di autenticazione durante il tentativo di connessione.
+- *Trigger:* rilevamento di un errore di rete o di autenticazione durante il tentativo di connessione in @uc-test-connessione.
 - *Scenario principale:* 
    + L'applicativo intercetta l'errore restituito dal canale esterno.
-   + L'applicativo registra l'esito negativo e mostra un messaggio di errore all'amministratore.
-- *Scenari alternativi:* - 
+   + L'applicativo registra l'esito negativo nei log e mostra un messaggio di errore all'amministratore.
+- *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC17
-// DA MODIFICARE (ex UC17 "Configurazione del canale di comunicazione non valida"): l'attore principale diventa "Amministratore aziendale".
 === Configurazione del canale di comunicazione non valida <uc-config-canale-ko>
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:* 
-  - tentativo di salvataggio di una configurazione di canale con dati mancanti o errati.
+  - è stato avviato il salvataggio (@uc-aggiunta-canale-email, @uc-aggiunta-canale-whatsapp, @uc-modifica-canale), l'attivazione (@uc-attivazione-canale) o il test di connessione (@uc-test-connessione) di un canale con dati mancanti o formalmente errati.
 - *Postcondizioni:* 
-  - la configurazione non viene salvata e vengono evidenziati gli errori riscontrati.
+  - l'operazione in corso viene bloccata (senza salvare la configurazione né attivare il canale) e vengono evidenziati gli errori riscontrati.
 - *Trigger:* rilevamento di anomalie di validazione sui campi della configurazione del canale.
 - *Scenario principale:* 
    + L'applicativo esegue i controlli di validazione sui parametri inseriti.
    + L'applicativo rileva i campi obbligatori vuoti o non corretti.
    + L'applicativo blocca l'operazione in corso e mostra i dettagli dell'errore all'amministratore.
 - *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 == Tenant e amministratori aziendali
-// ex UC19
+
 === Creazione del tenant <uc-creazione-tenant>
+
+#figure(
+  image("AdR-assets/uc18.svg"),
+  caption: [
+    Diagramma per @uc-creazione-tenant
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore di piattaforma
 - *Attori secondari:* -
@@ -907,17 +960,26 @@ Quelli individuati sono:
 - *Trigger:* l'amministratore di piattaforma avvia la procedura di creazione di un nuovo tenant.
 - *Scenario principale:* 
    + L'amministratore di piattaforma accede alla sezione dei tenant e seleziona la creazione di un nuovo elemento.
-   + L'amministratore di piattaforma inserisce il nome identificativo del tenant per il specifico cliente.
+   + L'amministratore di piattaforma inserisce il nome identificativo del tenant per lo specifico cliente.
    + L'amministratore di piattaforma conferma la creazione del tenant per il cliente in questione.
    + L'applicativo verifica l'unicità del nome, memorizza il nuovo tenant e mostra un messaggio di successo.
-- *Scenari alternativi:* 
-   - Nome tenant già esistente: se il nome del tenant è già presente all'interno dell'applicativo, l'operazione viene bloccata e viene mostrato un messaggio di errore.
+- *Scenari alternativi:* -
+- *Scenari di errore:* 
+   - Annullamento dell'operazione: se l'amministratore di piattaforma annulla prima di confermare, il sistema interrompe la procedura senza creare alcun tenant.
+   - Nome mancante: se il campo del nome identificativo è vuoto, il sistema impedisce il salvataggio, segnala il campo e invita l'amministratore a compilarlo.
+   - Nome tenant già esistente: se al passo 4 il nome del tenant è già presente all'interno dell'applicativo, l'operazione viene bloccata e l'errore viene gestito tramite @uc-nome-tenant-ko.
 - *Inclusioni:* -
+- *Estensioni:* -
 - *Specializzazioni:* -
-- *Estensioni:* @uc-nome-tenant-ko
 
-// ex UC22
 === Visualizzazione lista #G("tenant") <uc-lista-tenant>
+
+#figure(
+  image("AdR-assets/uc19.svg"),
+  caption: [
+    Diagramma per @uc-lista-tenant
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore di piattaforma
 - *Attori secondari:* -
@@ -930,12 +992,19 @@ Quelli individuati sono:
   + Il sistema visualizza la lista mostrando, per ciascun tenant, il nome identificativo e il numero di canali associati.
 - *Scenari alternativi:*
   - Nessun tenant registrato (lista vuota): il sistema visualizza una vista vuota con un messaggio informativo.
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC20
 === Modifica #G("tenant") <uc-modifica-tenant>
+
+#figure(
+  image("AdR-assets/uc20.svg"),
+  caption: [
+    Diagramma per @uc-modifica-tenant
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore di piattaforma
 - *Attori secondari:* -
@@ -950,16 +1019,15 @@ Quelli individuati sono:
   + Il sistema presenta il modulo di modifica con il nome identificativo attuale.
   + L'amministratore modifica il nome identificativo e conferma le modifiche.
   + Il sistema controlla che il nome non sia vuoto e non sia già utilizzato da un altro tenant, quindi salva la modifica.
-- *Scenari alternativi:*
+- *Scenari alternativi:* -
+- *Scenari di errore:*
   - Annullamento dell'operazione: se l'amministratore annulla prima di confermare, il sistema mantiene invariato il nome attuale.
   - Nome mancante: se il campo è vuoto, il sistema impedisce il salvataggio, segnala il campo e invita l'amministratore a correggerlo.
-  - Nome già utilizzato: se il nome coincide con quello di un altro tenant, il sistema non applica la modifica (estende @uc-nome-tenant-ko).
+  - Nome già utilizzato: se al passo 4 il nome coincide con quello di un altro tenant, il sistema non applica la modifica e gestisce l'errore tramite @uc-nome-tenant-ko.
 - *Inclusioni:* -
-- *Estensioni:*
-  - @uc-nome-tenant-ko - Nome tenant già utilizzato.
+- *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC21
 === Nome #G("tenant") già utilizzato <uc-nome-tenant-ko>
 
 - *#G("Attore") principale:* Amministratore di piattaforma
@@ -976,12 +1044,19 @@ Quelli individuati sono:
   + Il sistema mostra un messaggio che segnala che il nome inserito è già utilizzato e invita l'amministratore a inserirne uno diverso.
   + Il sistema mantiene il valore inserito, consentendo all'amministratore di correggerlo.
 - *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC23
 === Eliminazione #G("tenant") <uc-eliminazione-tenant>
+
+#figure(
+  image("AdR-assets/uc22.svg"),
+  caption: [
+    Diagramma per @uc-eliminazione-tenant
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore di piattaforma
 - *Attori secondari:* -
@@ -997,15 +1072,14 @@ Quelli individuati sono:
   + Il sistema chiede la conferma dell'eliminazione del tenant scelto.
   + L'amministratore conferma l'eliminazione.
   + Il sistema rimuove il tenant e aggiorna la lista dei tenant.
-- *Scenari alternativi:*
+- *Scenari alternativi:* -
+- *Scenari di errore:*
   - Annullamento: se l'amministratore non conferma l'eliminazione, l'operazione viene interrotta e il tenant non viene eliminato.
-  - Tenant con canali associati: se al tenant è associato almeno un canale, il sistema non procede con l'eliminazione e attiva @uc-eliminazione-tenant-ko.
+  - Tenant con canali associati: se al passo 2 al tenant è associato almeno un canale, il sistema non procede con l'eliminazione e gestisce l'errore tramite @uc-eliminazione-tenant-ko.
 - *Inclusioni:* -
-- *Estensioni:*
-  - @uc-eliminazione-tenant-ko - Eliminazione tenant non consentita.
+- *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC24
 === Eliminazione #G("tenant") non consentita <uc-eliminazione-tenant-ko>
 
 - *#G("Attore") principale:* Amministratore di piattaforma
@@ -1020,12 +1094,19 @@ Quelli individuati sono:
   + Il sistema interrompe l'operazione di eliminazione avviata in @uc-eliminazione-tenant.
   + Il sistema mostra un messaggio che segnala che il tenant non può essere eliminato.
 - *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC102
 === Visualizzazione elenco amministratori aziendali <uc-lista-admin-aziendali>
+
+#figure(
+  image("AdR-assets/uc24.svg"),
+  caption: [
+    Diagramma per @uc-lista-admin-aziendali
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore di piattaforma
 - *Attori secondari:* -
@@ -1040,15 +1121,21 @@ Quelli individuati sono:
   + Il sistema visualizza l'elenco mostrando per ciascun amministratore aziendale le sue informazioni principali (e.g. nominativo e indirizzo e-mail).
 - *Scenari alternativi:*
   - Nessun amministratore aziendale presente: se per il tenant selezionato non risultano amministratori aziendali registrati (e.g. tenant appena creato tramite @uc-creazione-tenant), il sistema mostra un messaggio informativo che segnala l'assenza di amministratori aziendali.
+- *Scenari di errore:*
   - Errore nel recupero dell'elenco: se si verifica un errore interno durante il caricamento dei dati, il sistema mostra un messaggio informativo e registra l'evento nei log.
 - *Inclusioni:* -
-- *Estensioni:*
-  - @uc-creazione-admin-aziendale - Creazione amministratore aziendale
-  - @uc-eliminazione-admin-aziendale - Eliminazione amministratore aziendale
+- *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC103
 === Creazione amministratore aziendale <uc-creazione-admin-aziendale>
+
+#figure(
+  image("AdR-assets/uc25.svg"),
+  caption: [
+    Diagramma per @uc-creazione-admin-aziendale
+  ],
+)
+
 
 - *#G("Attore") principale:* Amministratore di piattaforma
 - *Attori secondari:* -
@@ -1064,7 +1151,8 @@ Quelli individuati sono:
   + L'amministratore di piattaforma inserisce i dati necessari e conferma la creazione.
   + Il sistema verifica che i dati rispettino i vincoli del sistema e che l'indirizzo e-mail non sia associato ad un account già esistente nel sistema.
   + Il sistema registra il nuovo amministratore aziendale associandolo al tenant selezionato e aggiorna l'elenco degli amministratori aziendali.
-- *Scenari alternativi:*
+- *Scenari alternativi:* -
+- *Scenari di errore:*
   - Dati non validi o mancanti: se l'amministratore di piattaforma inserisce valori non conformi ai vincoli del sistema (e.g. formato e-mail non valido o password temporanea non conforme ai criteri di sicurezza) o omette campi obbligatori, il sistema mostra un messaggio di errore e richiede la correzione prima del salvataggio.
   - Account già esistente: se l'indirizzo e-mail inserito risulta già registrato nel sistema (anche in un altro tenant), il sistema annulla la creazione e segnala l'esistenza dell'account all'amministratore di piattaforma.
   - Annullamento della creazione: se l'amministratore di piattaforma annulla l'operazione prima della conferma, il sistema interrompe la procedura senza registrare alcun nuovo amministratore aziendale.
@@ -1073,8 +1161,14 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC104
 === Eliminazione amministratore aziendale <uc-eliminazione-admin-aziendale>
+
+#figure(
+  image("AdR-assets/uc26.svg"),
+  caption: [
+    Diagramma per @uc-eliminazione-admin-aziendale
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore di piattaforma
 - *Attori secondari:* -
@@ -1090,7 +1184,8 @@ Quelli individuati sono:
   + Il sistema richiede conferma dell'operazione di eliminazione.
   + L'amministratore di piattaforma conferma la procedura di eliminazione.
   + Il sistema rimuove l'account dell'amministratore aziendale selezionato dal tenant.
-- *Scenari alternativi:*
+- *Scenari alternativi:* -
+- *Scenari di errore:*
   - Unico amministratore aziendale del tenant: se l'amministratore aziendale selezionato è l'unico associato al tenant, il sistema blocca l'eliminazione prima della richiesta di conferma e segnala all'amministratore di piattaforma la necessità di crearne prima uno nuovo (@uc-creazione-admin-aziendale).
   - Annullamento dell'eliminazione: se l'amministratore di piattaforma rifiuta la conferma o annulla l'operazione, il sistema interrompe la procedura mantenendo attivo l'account dell'amministratore aziendale.
   - Amministratore aziendale non più presente: se l'amministratore aziendale selezionato è già stato rimosso in precedenza, il sistema notifica l'amministratore di piattaforma con un messaggio informativo e aggiorna l'elenco degli amministratori aziendali.
