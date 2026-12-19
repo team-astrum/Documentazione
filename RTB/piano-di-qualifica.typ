@@ -8,6 +8,7 @@
   verifica: ("Matteo De Col", "Corrado Bacco", "Thomas Morettin", "Samuele Gobbi", "Gianluca Bacco"),
   approvazione: "",
   changelog: (
+    (ver: "0.3.0", data: "2026-12-19", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Creazione tabella test di sistema e stesura TS-101 - TS-134."),
     (ver: "0.2.0", data: "2026-12-18", autore: "Thomas Morettin", ruolo: "Redattore", verificatore: "", desc: "Stesura delle descrizioni delle metriche sulla qualità di processo (motivazioni, formula e chiarimenti)."),
     (ver: "0.1.0", data: "2026-12-17", autore: "Thomas Morettin", ruolo: "Redattore", verificatore: "", desc: "Stesura delle metriche di qualità del processo, inclusi valori di soglia."),
     (ver: "0.0.2", data: "2026-12-15", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Matteo De Col", desc: "Correzioni suggerite dal verificatore."),
@@ -478,3 +479,68 @@ L'affidabilità rappresenta la capacità del prodotto finale di operare in modo 
 == Manutenibilità
 La manutenibilità esprime la facilità con cui il prodotto finale può essere modificato, aggiornato, corretto o migliorato nel tempo.
 = Metodi di testing
+
+#let tabella-test(start: 101, ..righe) = {
+  let celle = ()
+
+  for (i, riga) in righe.pos().enumerate() {
+    let num = start + i
+
+    // Permette di passare sia solo la descrizione, sia un dizionario per personalizzare stato o suffisso RF
+    let desc = if type(riga) == dictionary { riga.desc } else { riga }
+    let suffisso = if type(riga) == dictionary and "suffisso" in riga { riga.suffisso } else { "DE" }
+    let stato = if type(riga) == dictionary and "stato" in riga { riga.stato } else { "NI" }
+
+    celle.push(strong("TS-" + str(num)))
+    celle.push(desc)
+    celle.push(strong("F-" + str(num) + "-" + suffisso))
+    celle.push(stato)
+  }
+
+  table(
+    columns: (1.2fr, 4fr, 1.6fr, 0.7fr),
+    align: center + horizon,
+    inset: 8pt,
+    stroke: 0.8pt + black,
+    ..celle,
+  )
+}
+
+// --- Esempio di utilizzo ---
+#tabella-test(
+  // RF-101 -> RF-134
+  (desc: [Verificare che il sistema trascriva correttamente in testo una nota vocale tramite il servizio Speech-to-Text], suffisso: "OB"),
+  (desc: [Verificare che il sistema imposti la richiesta in errore qualora la trascrizione fallisca, conservando il file audio originale], suffisso: "OB"),
+  (desc: [Verificare che il sistema estragga il testo da immagini e documenti scansionati tramite OCR], suffisso: "OB"),
+  (desc: [Verificare che il sistema interpreti etichette e foto di cataloghi tramite OCR e servizi LLM], suffisso: "OB"),
+  (desc: [Verificare che il sistema estragga il testo digitale nativo dagli allegati in formato PDF], suffisso: "OB"),
+  (desc: [Verificare che il sistema estragga tramite OCR il contenuto testuale delle pagine scansionate prive di testo nativo in un PDF], suffisso: "OB"),
+  (desc: [Verificare che il sistema escluda gli allegati non supportati o oltre la dimensione massima senza interrompere l'elaborazione della richiesta], suffisso: "DE"),
+  (desc: [Verificare che il sistema unisca, nell'ordine corretto, il testo del messaggio e i testi estratti dagli allegati], suffisso: "DE"),
+  (desc: [Verificare che il sistema elabori semanticamente le richieste tramite il servizio LLM], suffisso: "OB"),
+  (desc: [Verificare che il sistema classifichi correttamente la tipologia di ogni richiesta ricevuta], suffisso: "OB"),
+  (desc: [Verificare che il sistema riconosca le richieste di tipologia ordine d'acquisto], suffisso: "OB"),
+  (desc: [Verificare che il sistema riconosca le richieste di tipologia ticket di assistenza], suffisso: "OB"),
+  (desc: [Verificare che il sistema tratti come ticket di assistenza ogni e-mail semplice priva di altre intenzioni], suffisso: "OB"),
+  (desc: [Verificare che il sistema riconosca le richieste di tipologia prenotazione di appuntamento], suffisso: "DE"),
+  (desc: [Verificare che il sistema riconosca le richieste di tipologia segnalazione di opportunità commerciale], suffisso: "DE"),
+  (desc: [Verificare che il sistema riconosca le richieste di documenti contabili o di fatturazione], suffisso: "DE"),
+  (desc: [Verificare che il sistema associ un livello di confidenza alla classificazione e ai dati estratti], suffisso: "OB"),
+  (desc: [Verificare che il sistema imposti in errore e registri nei log le richieste la cui tipologia non è determinabile], suffisso: "OB"),
+  (desc: [Verificare che, in presenza di una richiesta con più intenzioni, il sistema elabori esclusivamente quella principale], suffisso: "OB"),
+  (desc: [Verificare che il sistema registri nei log le intenzioni secondarie rilevate con la relativa tipologia], suffisso: "OB"),
+  (desc: [Verificare che il sistema imposti in errore la richiesta qualora il servizio LLM non sia disponibile o vada in timeout], suffisso: "OB"),
+  (desc: [Verificare che il sistema estragga le entità previste per la tipologia di richiesta riconosciuta], suffisso: "OB"),
+  (desc: [Verificare che, per gli ordini d'acquisto, il sistema estragga codice o descrizione degli articoli], suffisso: "OB"),
+  (desc: [Verificare che, per gli ordini d'acquisto, il sistema estragga la quantità di ciascun articolo], suffisso: "OB"),
+  (desc: [Verificare che, per gli ordini d'acquisto, il sistema estragga la data di consegna richiesta], suffisso: "DE"),
+  (desc: [Verificare che, per i ticket di assistenza, il sistema estragga la descrizione del problema], suffisso: "OB"),
+  (desc: [Verificare che, per i ticket di assistenza, il sistema estragga il prodotto o la matricola interessati], suffisso: "DE"),
+  (desc: [Verificare che, per i ticket di assistenza, il sistema estragga la priorità], suffisso: "DE"),
+  (desc: [Verificare che, per le prenotazioni di appuntamento, il sistema estragga data e ora richieste], suffisso: "DE"),
+  (desc: [Verificare che, per le prenotazioni di appuntamento, il sistema estragga il motivo], suffisso: "DE"),
+  (desc: [Verificare che, per le opportunità commerciali, il sistema estragga il prodotto o il servizio di interesse], suffisso: "DE"),
+  (desc: [Verificare che, per le opportunità commerciali, il sistema estragga i dati di contatto indicati nel messaggio se diversi da quelli del mittente], suffisso: "OP"),
+  (desc: [Verificare che, per le richieste di documenti contabili, il sistema estragga il tipo di documento richiesto], suffisso: "DE"),
+  (desc: [Verificare che, per le richieste di documenti contabili, il sistema estragga il numero o il periodo di riferimento del documento], suffisso: "DE"),
+)
