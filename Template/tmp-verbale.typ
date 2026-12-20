@@ -75,7 +75,7 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
 ) = {
   set text(font: (font), size: 12pt, txt-color)
   set par(justify: true)
-  set heading(numbering: "1. ")
+  set heading(numbering: "1.")
 
   show heading: it => {
     set text(fill: dark-accent, weight: "bold")

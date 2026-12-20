@@ -65,7 +65,7 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
 #let uc-numbering(..n) = uc-num(n.pos()) + " -"
 
 // Numerazione automatica dei requisiti (RF-n-Obb, RNF-n-Des, ...): un contatore per tipo
-#let req-tipi = ("RF", "RNF", "RD", "RV")
+#let req-tipi = ("F", "NF", "D", "V")
 #let req(tipo, rilevanza) = figure(kind: tipo, supplement: none, numbering: "1", caption: rilevanza, [])
 #let req-codice(el) = [#el.kind\-#str(el.counter.at(el.location()).first())\-#el.caption.body]
 
@@ -256,15 +256,37 @@ Le variabili vengono istanziate all'inizio di ciascuna presentazione.
   // Indice
   heading(numbering: none, outlined: false)[Indice]
   set outline.entry(fill: repeat(text(fill: deco-line)[ . ]))
-  // Casi d'uso nell'indice: numero e titolo affiancati, senza colonna allineata
   show outline.entry: it => {
     let el = it.element
     if el.func() == heading and el.supplement == [UC] {
-      it.indented(none, [#it.prefix() #it.inner()])
+      link(el.location(), it.indented(none, [#it.prefix() #it.inner()]))
+    } else if el.func() == figure and (el.kind == table or el.kind == image) {
+      let num = if el.numbering != none {
+        [#numbering(el.numbering, ..el.counter.at(el.location())).]
+      }
+      link(el.location(), it.indented(num, it.inner()))
     } else { it }
   }
-  outline(title: none, indent: auto)    // Rimozione di titolo preimpostato
+  outline(title: none, indent: auto)
   pagebreak()
+
+  // Indice delle tabelle
+  context {
+    if query(figure.where(kind: table)).filter(f => f.caption != none).len() > 0 {
+      heading(numbering: none, outlined: false)[Indice delle tabelle]
+      outline(title: none, indent: auto, target: figure.where(kind: table))
+      pagebreak()
+    }
+  }
+
+  // Indice delle figure
+  context {
+    if query(figure.where(kind: image)).filter(f => f.caption != none).len() > 0 {
+      heading(numbering: none, outlined: false)[Indice delle figure]
+      outline(title: none, indent: auto, target: figure.where(kind: image))
+      pagebreak()
+    }
+  }
 
   set page(numbering: "1 / 1")
   counter(page).update(1)   // Reset del conteggio
