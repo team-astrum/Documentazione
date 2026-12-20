@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.36", data: "2026-12-20", autore: "Filippo De Guio", ruolo: "Analista", verificatore:"", desc: "Ristrutturazione e aggiunta di scenari d'errore e UML dei Casi d'uso UC47-UC62 e UC72-UC76.1, aggiunta di UC61.3 e allineamento dei requisiti funzionali collegati."),
     (ver: "0.35", data: "2026-12-20", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"", desc: "Aggiunti scenari d'errore e UML dei Casi d'uso UC27-UC46 "),
     (ver: "0.34", data: "2026-12-19", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Aggiunti scenari d'errore e UML dei Casi d'uso UC11 - UC26 "),
     (ver: "0.33", data: "2026-12-18", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Aggiunti scenari d'errore e UML dei Casi d'uso UC1 - UC10 "),
@@ -1874,45 +1875,55 @@ Quelli individuati sono:
 // ex UC49, UC52-UC39, UC64, UC66, UC67, UC69, UC70, UC78, UC79 (commentati in fondo al file).
 === Invio richiesta <uc-invio-richiesta>
 
-- *#G("Attore") principale:* Mittente censito
-- *Attori secondari:* Canale esterno (e-mail o WhatsApp), Servizio #G("LLM (Large Language Model)")
+#figure(
+  image("AdR-assets/uc47.svg"),
+  caption: [
+    Diagramma per @uc-invio-richiesta - @uc-invio-email, @uc-invio-whatsapp, @uc-chiamata-rest, @uc-piu-intenzioni e @uc-risposta-automatica.
+  ],
+)
+
+- *#G("Attore") principale:* Mittente
+- *Attori secondari:* Canale esterno (e-mail o WhatsApp), Servizio #G("LLM (Large Language Model)"), Sistema gestionale esterno (#G("B2B (Business-to-Business)"))
 - *Precondizioni:*
   - Esiste almeno un canale di ingresso attivo associato al #G("tenant") aziendale.
-  - Il mittente è presente nell'anagrafica dell'applicativo #G("CRM (Customer Relationship Management)") con l'indirizzo e-mail o il numero WhatsApp da cui scrive.
 - *Postcondizioni:*
   - La richiesta è salvata con il contenuto originale, il testo ricavato, la tipologia con il relativo livello di confidenza, i dati strutturati in formato #G("JSON (JavaScript Object Notation)") validati e lo stato "completata".
   - Le azioni previste dalle regole d'azione attive del tenant per la tipologia della richiesta sono state eseguite.
   - Le fasi dell'elaborazione e il loro esito sono registrati nei log.
 - *Trigger:* il canale di ingresso rende disponibile un nuovo messaggio (controllo periodico della casella per l'e-mail, notifica tramite webhook per WhatsApp).
 - *Scenario principale:*
-  + Il mittente censito invia una richiesta al recapito aziendale di un canale attivo (@uc-invio-email, @uc-invio-whatsapp).
+  + Il mittente invia una richiesta al recapito aziendale di un canale attivo (@uc-invio-email, @uc-invio-whatsapp).
   + Il sistema rileva il nuovo messaggio e ne legge solo i metadati: identificativo del mittente, identificativo del messaggio, intestazioni.
-  + Il sistema identifica il mittente nell'anagrafica dell'applicativo #G("CRM (Customer Relationship Management)") (se non presente attiva @uc-mittente-non-censito) a cui appartiene il canale, tramite indirizzo e-mail o numero WhatsApp, e associa la richiesta al tenant.
-  + Il sistema verifica che il messaggio non sia spam (altrimenti attiva @uc-spam) né un duplicato di una richiesta già acquisita e salva la richiesta nello stato "in elaborazione".
+  + Il sistema identifica il mittente nell'anagrafica interna del tenant a cui appartiene il canale, tramite indirizzo e-mail o numero WhatsApp, e associa la richiesta al tenant.
+  + Il sistema verifica che il messaggio non sia spam né un duplicato di una richiesta già acquisita e salva la richiesta nello stato "in elaborazione".
   + Il sistema acquisisce e compone il testo completo della richiesta, unendo nell'ordine il testo del messaggio e i testi estratti da allegati o audio.
-  + Il servizio LLM classifica la tipologia della richiesta (e.g. ordine d'acquisto, ticket di assistenza) e ne restituisce il livello di confidenza (altrimenti attiva @uc-tipologia-ko).
+  + Il servizio LLM classifica la tipologia della richiesta (e.g. ordine d'acquisto, ticket di assistenza) e ne restituisce il livello di confidenza.
   + Il servizio LLM estrae le entità previste per la tipologia riconosciuta; per gli ordini d'acquisto il sistema associa ogni articolo al codice ufficiale del catalogo letto dal gestionale #G("B2B (Business-to-Business)") del tenant.
-  + Il servizio LLM organizza i dati secondo il template JSON della tipologia e li valida rispetto allo schema: campi obbligatori presenti, valori nel formato previsto, codice ufficiale per ogni articolo e livello di confidenza non inferiore alla soglia configurata (@uc-modifica-parametri), se il valore è al di sotto della soglia attiva @uc-attesa-validazione.
+  + Il servizio LLM organizza i dati secondo il template JSON della tipologia. Il sistema li valida rispetto allo schema (campi obbligatori presenti, valori nel formato previsto e codice ufficiale per ogni articolo) e verifica che il livello di confidenza non sia inferiore alla soglia configurata (@uc-modifica-parametri).
   + Il sistema seleziona le regole d'azione attive del tenant per la tipologia della richiesta ed esegue le azioni di inoltro previste (@uc-chiamata-rest).
-  + Il sistema imposta la richiesta come completata e registra l'esito nei log. Se abilitato dall'amministratore aziendale, il sistema invia un messaggio di conferma al mittente sullo stesso canale (@uc-risposta-automatica).
+  + Il sistema registra l'esito nei log e, se abilitato dall'amministratore aziendale, invia un messaggio di conferma al mittente sullo stesso canale (@uc-risposta-automatica).
 - *Scenari alternativi:*
-  - Richiesta con più intenzioni: se al passo 6 il servizio LLM rileva più intenzioni nella richiesta, il sistema attiva @uc-piu-intenzioni e resta in attesa per procedere con l'elaborazione.
-  - Nessun contenuto utile: se al passo 5 la richiesta non contiene testo né allegati elaborabili, il sistema imposta la richiesta in errore con il motivo e registra l'evento nei log.
-  - Servizio LLM non disponibile, in timeout o con risposta non interpretabile: ai passi 6, 7 o 8 il sistema imposta la richiesta in errore, registra l'evento nei log e non esegue alcuna azione.
-  - Catalogo articoli non disponibile: al passo 7 il sistema marca tutti gli articoli come non riconosciuti e prosegue; al passo 8 attiva @uc-dati-incompleti.
-  - Template o schema della tipologia non disponibile: al passo 8 il sistema imposta la richiesta in errore e registra l'evento nei log.
-  - Nessuna regola attiva per la tipologia: al passo 9 il sistema non esegue azioni, imposta la richiesta come completata con l'indicazione "nessuna azione applicabile" e registra un avviso nei log.
-  - Errore tecnico nel salvataggio della richiesta o dei log: il sistema imposta la richiesta in errore, segnala un errore critico nell'interfaccia amministrativa e non esegue azioni verso gli applicativi target.
-- *Inclusioni:* -
+  - E-mail semplice: se l'e-mail non esprime altre intenzioni, il sistema la tratta come ticket di assistenza e prosegue.
+  - Più intenzioni: se il servizio LLM rileva più intenzioni, il sistema attiva @uc-piu-intenzioni e prosegue con la sola intenzione principale.
+- *Scenari di errore:*
+  - Mittente non censito: il sistema interrompe l'elaborazione e gestisce l'errore tramite @uc-mittente-non-censito.
+  - Messaggio di spam: il sistema interrompe l'elaborazione e gestisce l'errore tramite @uc-spam.
+  - Richiesta duplicata: il sistema interrompe l'elaborazione e gestisce l'errore tramite @uc-richiesta-duplicata.
+  - Allegato non elaborabile: se un allegato ha un formato non supportato o supera la dimensione massima configurata, il sistema interrompe l'elaborazione e gestisce l'errore tramite @uc-allegato-ko.
+  - Trascrizione non riuscita: se una nota vocale non può essere trascritta, il sistema interrompe l'elaborazione e gestisce l'errore tramite @uc-trascrizione-ko.
+  - Estrazione del testo non riuscita: se un'immagine o un documento PDF non è leggibile, il servizio #G("OCR (Optical Character Recognition)") non è disponibile o l'estrazione non si completa, il sistema interrompe l'elaborazione anche se il resto del contenuto è leggibile, imposta la richiesta in errore senza eseguire alcuna azione, conserva l'allegato originale, registra nei log il nome del file e il motivo e, se abilitato, avvisa il mittente (@uc-risposta-errore).
+  - Nessun contenuto utile: se né dal messaggio né dagli allegati si ricava del testo, il sistema imposta la richiesta in errore, registra il motivo nei log e, se abilitato, avvisa il mittente (@uc-risposta-errore).
+  - Tipologia non determinabile: il sistema interrompe l'elaborazione e gestisce l'errore tramite @uc-tipologia-ko.
+  - Servizio LLM o template non disponibile: se il servizio LLM non risponde o restituisce una risposta non interpretabile, oppure manca il template della tipologia, il sistema imposta la richiesta in errore, registra il motivo nei log e, se abilitato, avvisa il mittente (@uc-risposta-errore).
+  - Dati incompleti o non validi: se la validazione fallisce o il catalogo articoli non è disponibile, il sistema gestisce l'errore tramite @uc-dati-incompleti.
+  - Confidenza sotto soglia: il sistema interrompe l'elaborazione, registra nei log il livello rilevato e inserisce la richiesta nella coda di validazione manuale tramite @uc-attesa-validazione.
+  - Inoltro non riuscito: se @uc-chiamata-rest termina in errore, la richiesta resta in errore.
+  - Errore di salvataggio: se il salvataggio della richiesta o dei log fallisce, il sistema imposta la richiesta in errore, segnala un errore critico nell'interfaccia amministrativa e non esegue ulteriori azioni.
+- *Inclusioni:*
+  - @uc-chiamata-rest - Esecuzione chiamata API REST verso sistema gestionale esterno.
 - *Estensioni:*
-  - @uc-spam - Richiesta classificata come spam.
-  - @uc-richiesta-duplicata - Richiesta duplicata.
-  - @uc-tipologia-ko - Tipologia non determinabile.
   - @uc-piu-intenzioni - Richiesta con più intenzioni.
-  - @uc-dati-incompleti - Dati incompleti o non validi.
-  - @uc-attesa-validazione - Richiesta in attesa di validazione manuale.
-  - @uc-chiamata-rest - Esecuzione chiamata API REST verso applicativo target.
-  - @uc-risposta-automatica - Invio notifica e-mail.
+  - @uc-risposta-automatica - Risposta automatica al mittente.
 - *Specializzazioni:*
   - @uc-invio-email - Invio richiesta via e-mail.
   - @uc-invio-whatsapp - Invio richiesta via WhatsApp.
@@ -1920,140 +1931,173 @@ Quelli individuati sono:
 // ex UC48
 ==== Invio richiesta via e-mail <uc-invio-email>
 
-- *#G("Attore") principale:* Mittente censito
+#figure(
+  image("AdR-assets/uc47.1.svg"),
+  caption: [
+    Diagramma per @uc-invio-email - @uc-estrazione-immagine e @uc-estrazione-pdf.
+  ],
+)
+
+- *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale e-mail
 - *Precondizioni:*
   - Esiste almeno un canale e-mail attivo associato al #G("tenant") aziendale.
-  - L'indirizzo e-mail del mittente è presente nell'anagrafica dell'applicativo #G("CRM (Customer Relationship Management)").
 - *Postcondizioni:*
-  - Mittente, oggetto, corpo e allegati della mail sono acquisiti e collegati alla richiesta, che prosegue con l'elaborazione secondo @uc-invio-richiesta.
+  - Valgono le postcondizioni di @uc-invio-richiesta.
+  - Mittente, oggetto, corpo e allegati validi dell'e-mail sono acquisiti e collegati alla richiesta.
 - *Trigger:* il controllo periodico della casella, eseguito con la frequenza configurata (@uc-frequenza-controllo), rileva un nuovo messaggio.
 - *Scenario principale:*
   + Il mittente invia una e-mail alla casella aziendale monitorata, con la richiesta nel corpo del messaggio e/o in uno o più allegati.
   + Il sistema rileva il nuovo messaggio durante il controllo periodico.
   + Il sistema legge le intestazioni del messaggio: indirizzo del mittente, oggetto e identificativo del messaggio.
-  + Il sistema prosegue con l'identificazione del mittente e i controlli (@uc-invio-richiesta, passi 3 e 4).
-  + Superati i controlli, il sistema verifica formato e dimensione di ciascun allegato (se non conformi attiva @uc-allegato-ko) e acquisisce gli allegati validi collegandoli alla richiesta.
-  + Il sistema attiverà @uc-estrazione-immagine e/o @uc-estrazione-pdf per ricavare il testo dagli allegati validi, se presenti, e proseguirà con l'elaborazione della richiesta (@uc-invio-richiesta, passo 5).
+  + Il sistema identifica il mittente ed esegue i controlli su spam e duplicati (@uc-invio-richiesta).
+  + Il sistema verifica che ogni allegato abbia formato e dimensione ammessi e lo collega alla richiesta.
+  + Il sistema ricava il testo dagli allegati, se presenti (@uc-estrazione-immagine, @uc-estrazione-pdf), e prosegue con l'elaborazione della richiesta (@uc-invio-richiesta).
 - *Scenari alternativi:*
-  - E-mail con soli allegati: se il corpo del messaggio è vuoto, il testo della richiesta viene ricavato esclusivamente dagli allegati.
-  - E-mail senza allegati: se non ci sono allegati, il testo della richiesta viene ricavato esclusivamente dal corpo del messaggio.
-  - Casella non raggiungibile: se al momento del controllo periodico il server di posta non risponde o rifiuta le credenziali, il sistema registra l'errore nei log e riprova al successivo controllo periodico.
-- *Inclusioni:*
+  - Solo allegati: se il corpo del messaggio è vuoto, il testo della richiesta viene ricavato esclusivamente dagli allegati.
+  - Nessun allegato: il testo della richiesta viene ricavato esclusivamente dal corpo del messaggio.
+- *Scenari di errore:*
+  - Casella non raggiungibile: se il server di posta non risponde o rifiuta le credenziali, il sistema registra l'errore nei log e riprova al controllo periodico successivo.
+  - Allegato non elaborabile: il sistema interrompe l'elaborazione e gestisce l'errore tramite @uc-allegato-ko.
+  - Estrazione del testo non riuscita: si applica lo scenario omonimo di @uc-invio-richiesta.
+- *Inclusioni:* -
 - *Estensioni:*
-  - @uc-estrazione-immagine - Estrazione testo da immagine.
+  - @uc-estrazione-immagine - Estrazione testo da immagine con OCR.
   - @uc-estrazione-pdf - Estrazione testo da documento PDF.
-  - @uc-allegato-ko - Allegato non elaborabile.
 - *Specializzazioni:* -
 
 // ex UC49.1
 ==== Invio richiesta via WhatsApp <uc-invio-whatsapp>
 
-- *#G("Attore") principale:* Mittente censito
+#figure(
+  image("AdR-assets/uc47.2.svg"),
+  caption: [
+    Diagramma per @uc-invio-whatsapp - @uc-trascrizione, @uc-estrazione-immagine e @uc-estrazione-pdf.
+  ],
+)
+
+- *#G("Attore") principale:* Mittente
 - *Attori secondari:* Canale WhatsApp
 - *Precondizioni:*
   - Esiste almeno un canale WhatsApp attivo associato al #G("tenant") aziendale.
-  - Il numero WhatsApp del mittente è presente nell'anagrafica dell'applicativo #G("CRM (Customer Relationship Management)").
 - *Postcondizioni:*
-  - Il numero del mittente, il testo del messaggio, la nota vocale e gli eventuali allegati sono acquisiti e collegati alla richiesta, che prosegue con l'elaborazione secondo @uc-invio-richiesta.
+  - Valgono le postcondizioni di @uc-invio-richiesta.
+  - Numero del mittente, testo del messaggio, nota vocale e allegati validi sono acquisiti e collegati alla richiesta.
 - *Trigger:* il canale WhatsApp notifica al sistema, tramite webhook, la ricezione di un nuovo messaggio sul numero aziendale.
 - *Scenario principale:*
-  + Il mittente invia un messaggio al numero WhatsApp aziendale, con la richiesta nel corpo del messaggio e/o in uno o più allegati.
+  + Il mittente invia un messaggio al numero WhatsApp aziendale, con la richiesta nel testo, in una nota vocale e/o in uno o più allegati.
   + Il canale WhatsApp notifica al sistema la ricezione del messaggio.
-  + Il sistema legge il numero del mittente.
-  + Il sistema prosegue con l'identificazione del mittente e i controlli (@uc-invio-richiesta, passi 3 e 4).
-  + Il sistema verifica formato e dimensione di ciascun allegato (se non conformi attiva @uc-allegato-ko) e acquisisce gli allegati validi collegandoli alla richiesta.
-  + Il sistema attiverà @uc-estrazione-immagine, @uc-estrazione-pdf e/o @uc-trascrizione per ricavare il testo dagli allegati validi, se presenti, e proseguirà con l'elaborazione della richiesta (@uc-invio-richiesta, passo 5).
+  + Il sistema legge il numero del mittente e l'identificativo del messaggio.
+  + Il sistema identifica il mittente ed esegue i controlli su spam e duplicati (@uc-invio-richiesta).
+  + Il sistema verifica che la nota vocale e ogni allegato abbiano formato e dimensione ammessi e li collega alla richiesta.
+  + Il sistema ricava il testo dalla nota vocale e dagli allegati, se presenti (@uc-trascrizione, @uc-estrazione-immagine, @uc-estrazione-pdf), e prosegue con l'elaborazione della richiesta (@uc-invio-richiesta).
 - *Scenari alternativi:*
-  - Messaggio con soli allegati: se il testo del messaggio è vuoto, il testo della richiesta viene ricavato esclusivamente dagli allegati.
-  - Messaggio senza allegati: se non ci sono allegati, il testo della richiesta viene ricavato esclusivamente dal testo del messaggio.
+  - Solo nota vocale o allegati: se il testo del messaggio è vuoto, il testo della richiesta viene ricavato esclusivamente dalla nota vocale o dagli allegati.
+  - Solo testo: il testo della richiesta viene ricavato esclusivamente dal testo del messaggio.
   - Messaggi consecutivi dello stesso mittente (opzionale): se il mittente invia altri messaggi entro la durata fissa del buffer di aggregazione, il sistema li unisce nell'ordine di arrivo in un'unica richiesta e prosegue con l'elaborazione alla scadenza del buffer.
+- *Scenari di errore:*
+  - Nota vocale o allegato non elaborabile: il sistema interrompe l'elaborazione e gestisce l'errore tramite @uc-allegato-ko.
+  - Trascrizione o estrazione del testo non riuscita: si applicano gli scenari omonimi di @uc-invio-richiesta.
 - *Inclusioni:* -
-- *Estensioni:* -
-  - @uc-estrazione-immagine - Estrazione testo da immagine.
+- *Estensioni:*
+  - @uc-trascrizione - Trascrizione di nota vocale.
+  - @uc-estrazione-immagine - Estrazione testo da immagine con OCR.
   - @uc-estrazione-pdf - Estrazione testo da documento PDF.
-  - @uc-allegato-ko - Allegato non elaborabile.
-  - @uc-trascrizione - Trascrizione nota vocale.
 - *Specializzazioni:* -
 
 // ex UC57
 === Trascrizione di nota vocale <uc-trascrizione>
 
-- *#G("Attore") principale:* Canale esterno (WhatsApp)
-- *Attori secondari:* Servizio #G("STT (Speech-to-Text)")
+#figure(
+  image("AdR-assets/uc48.svg"),
+  caption: [
+    Diagramma per @uc-trascrizione
+  ],
+)
+
+- *#G("Attore") principale:* Mittente censito
+- *Attori secondari:* Canale WhatsApp, Servizio #G("STT (Speech-to-Text)")
 - *Precondizioni:*
-  - Un messaggio contenente una nota vocale derivante dall'app WhatsApp è stato acquisito (@uc-invio-richiesta) e ha superato il filtro sicurezza e duplicazione.
-  - La richiesta si trova in stato di elaborazione.
-  - Il motore STT configurato è abilitato nel sistema.
+  - La richiesta è nello stato "in elaborazione" e contiene una nota vocale di formato e dimensione ammessi, ricevuta via WhatsApp (@uc-invio-whatsapp).
 - *Postcondizioni:*
-  - Il contenuto audio è stato trascritto in formato testuale.
-  - Il testo trascritto è associato alla richiesta corrente e salvato in forma protetta, pronto per essere elaborato dal servizio di LLM, nonché consultato nel dettaglio della richiesta (@uc-dettaglio-richiesta).
-  - La richiesta rimane nello stato di elaborazione e l'avvenuta trascrizione è registrata nei log di sistema.
-- *Trigger:* durante la fase di estrazione dei contenuti multimodali della pipeline, il sistema rileva che la richiesta acquisita contiene una nota vocale da convertire in testo.
+  - Il testo trascritto è salvato in forma protetta con la richiesta e consultabile nel suo dettaglio (@uc-dettaglio-richiesta).
+  - L'avvenuta trascrizione è registrata nei log.
+- *Trigger:* durante la composizione del testo della richiesta (@uc-invio-richiesta) il sistema rileva una nota vocale.
 - *Scenario principale:*
-  + Il sistema individua la nota vocale associata alla richiesta in stato di elaborazione.
-  + Il sistema verifica che la dimensione dell'audio rispetti i vincoli supportati.
-  + Il sistema invia il flusso audio al motore STT configurato, specificando gli eventuali parametri di elaborazione previsti (e.g. lingua italiana).
-  + Il sistema ottiene il testo trascritto e lo unisce in modo strutturato all'eventuale testo già estratto dal corpo del messaggio (@uc-invio-richiesta).
-  + Il sistema salva la trascrizione associandola alla richiesta (in forma protetta) e registra il completamento della fase di trascrizione nei log applicativi.
-- *Scenari alternativi:*
-  - Motore STT non disponibile, errore tecnico o timeout: se il servizio STT esterno non è raggiungibile, va in timeout o restituisce un errore tecnico, il sistema attiva @uc-trascrizione-ko.
-  - Nota vocale muta, corrotta o incomprensibile: se l'audio è danneggiato, privo di parlato riconoscibile o produce una trascrizione vuota/non utilizzabile, il sistema attiva @uc-trascrizione-ko.
+  + Il sistema individua la nota vocale associata alla richiesta.
+  + Il sistema invia l'audio al servizio STT con i parametri previsti (e.g. lingua italiana).
+  + Il servizio STT restituisce il testo trascritto.
+  + Il sistema salva la trascrizione con la richiesta e registra l'esito nei log.
+  + Il sistema restituisce il testo a @uc-invio-richiesta, che lo usa per comporre il testo completo della richiesta.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Servizio STT non disponibile: se il servizio non risponde, va in timeout o restituisce un errore, il sistema gestisce l'errore tramite @uc-trascrizione-ko.
+  - Audio non comprensibile: se la nota vocale è muta, corrotta o produce una trascrizione vuota, il sistema gestisce l'errore tramite @uc-trascrizione-ko.
+  - Errore di salvataggio: se il salvataggio della trascrizione o la scrittura nei log fallisce, si applica lo scenario "Errore di salvataggio" di @uc-invio-richiesta.
 - *Inclusioni:* -
-- *Estensioni:*
-  - @uc-trascrizione-ko - Trascrizione non riuscita.
+- *Estensioni:* -
 - *Specializzazioni:* -
 
 // ex UC58
 === Trascrizione non riuscita <uc-trascrizione-ko>
 
-- *#G("Attore") principale:* Canale esterno (WhatsApp)
-- *Attori secondari:* Servizio #G("STT (Speech-to-Text)")
+- *#G("Attore") principale:* Mittente censito
+- *Attori secondari:* Canale WhatsApp, Servizio #G("STT (Speech-to-Text)")
 - *Precondizioni:*
-  - @uc-trascrizione è stato avviato per una richiesta in stato di elaborazione proveniente da un mittente già riconosciuto e autorizzato (@uc-invio-richiesta).
-  - L'elaborazione STT non ha avuto successo a causa di un'indisponibilità/timeout/errore tecnico del motore STT oppure di un audio corrotto, muto o incomprensibile.
+  - @uc-trascrizione è stato avviato per una richiesta nello stato "in elaborazione".
+  - Il servizio STT non è disponibile oppure la nota vocale è muta, corrotta o incomprensibile.
 - *Postcondizioni:*
-  - La trascrizione dell'audio non è disponibile e la richiesta non viene inoltrata ai sistemi target con i dati completi.
-  - Lo stato della richiesta è registrato in errore, conservando il riferimento al messaggio e all'audio originale per eventuale consultazione (@uc-dettaglio-richiesta).
-  - L'evento di errore e la causa specifica sono registrati nei log di sistema e resi visibili nella dashboard amministrativa.
-- *Trigger:* durante @uc-trascrizione, il motore STT restituisce un errore o va in timeout, oppure l'elaborazione produce un testo vuoto/non valido per audio corrotto o incomprensibile.
+  - La richiesta è in errore e nessuna delle azioni previste dalle regole d'azione è stata eseguita.
+  - L'audio originale è conservato e consultabile nel dettaglio della richiesta (@uc-dettaglio-richiesta).
+  - L'errore e il motivo sono registrati nei log (@uc-lista-log).
+- *Trigger:* il servizio STT restituisce un errore, va in timeout o produce una trascrizione vuota.
 - *Scenario principale:*
-  + Il sistema interrompe la procedura di trascrizione avviata in @uc-trascrizione, evitando di inviare un contenuto audio mancante all'elaborazione semantica (@uc-invio-richiesta).
-  + Il sistema aggiorna lo stato della richiesta impostandolo su errore e mantiene i riferimenti al contenuto originale acquisito.
-  + Il sistema registra nei log applicativi l'evento di errore di trascrizione con i metadati necessari, rendendolo consultabile dall'interfaccia amministrativa.
-- *Scenari alternativi:*
-  - Invio notifica e-mail di errore al mittente: qualora la funzionalità opzionale di notifica e-mail sia abilitata e il fallimento sia dovuto a nota vocale corrotta o incomprensibile, il sistema attiva @uc-risposta-errore sullo stesso canale di ricezione.
-  - Errore tecnico durante il salvataggio dello stato o la registrazione del log: se fallisce la persistenza su database dello stato o la scrittura del log, il sistema registra un errore critico sul log, garantendo che la richiesta non venga inoltrata in modo parziale ai sistemi target.
+  + Il sistema interrompe l'elaborazione della richiesta, anche se il resto del contenuto è leggibile.
+  + Il sistema imposta la richiesta in errore, conservando l'audio originale e il resto del contenuto.
+  + Il sistema registra nei log l'errore e il motivo.
+  + Se abilitato dall'amministratore aziendale, il sistema avvisa il mittente dell'errore (@uc-risposta-errore).
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Errore di salvataggio: se il salvataggio dello stato o la scrittura nei log fallisce, si applica lo scenario "Errore di salvataggio" di @uc-invio-richiesta.
 - *Inclusioni:* -
 - *Estensioni:*
-  - @uc-risposta-automatica - Invio notifica e-mail.
+  - @uc-risposta-errore - Risposta di errore.
 - *Specializzazioni:* -
 
 // ex UC59
 === Estrazione testo da immagine con OCR <uc-estrazione-immagine>
 
-- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+#figure(
+  image("AdR-assets/uc50.svg"),
+  caption: [
+    Diagramma per @uc-estrazione-immagine
+  ],
+)
+
+- *#G("Attore") principale:* Mittente censito
 - *Attori secondari:* Servizio #G("OCR (Optical Character Recognition)"), Servizio #G("LLM (Large Language Model)")
 - *Precondizioni:*
-  - La richiesta è stata ricevuta e si trova nello stato "in elaborazione" (@uc-invio-richiesta).
-  - La richiesta contiene almeno un allegato immagine (e.g. JPG, PNG) con formato e dimensione validi, oppure una pagina scansionata ricavata da un documento PDF (@uc-estrazione-pdf).
+  - La richiesta è nello stato "in elaborazione" e contiene un'immagine di formato e dimensione ammessi (e.g. JPG, PNG) o una pagina scansionata ricavata da un documento PDF (@uc-estrazione-pdf).
 - *Postcondizioni:*
-  - Il testo e le informazioni visive ricavati dall'immagine (e.g. codici e descrizioni di etichette o cataloghi) sono associati alla richiesta e consultabili nel suo dettaglio (@uc-dettaglio-richiesta).
+  - Il testo presente nell'immagine, con le eventuali informazioni catalogate (e.g. codici e descrizioni di etichette o cataloghi), è associato alla richiesta e consultabile nel suo dettaglio (@uc-dettaglio-richiesta).
   - L'esito dell'estrazione è registrato nei log.
-- *Trigger:* durante la composizione del testo della richiesta (@uc-invio-richiesta) il sistema rileva un allegato immagine, o una pagina scansionata di un PDF, da cui ricavare il testo.
+- *Trigger:* durante la composizione del testo della richiesta (@uc-invio-richiesta) il sistema rileva un'immagine o una pagina scansionata da cui ricavare il testo.
 - *Scenario principale:*
-  + Il sistema individua l'immagine da elaborare tra gli allegati della richiesta o tra le pagine scansionate di un PDF.
-  + Il sistema normalizza l'immagine (e.g. orientamento, contrasto) e la invia al servizio OCR.
-  + Il servizio OCR restituisce il testo riconosciuto nell'immagine.
-  + Il servizio LLM analizza il testo riconosciuto dall'OCR e ricava gli elementi da catalogare (e.g. codici e descrizioni su etichette, righe di un catalogo o di una tabella).
-  + Il sistema unisce il testo riconosciuto e le informazioni catalogate, li associa alla richiesta e registra l'esito nei log.
-  + Il sistema restituisce il testo a @uc-invio-richiesta, che lo usa per comporre il testo completo della richiesta.
+  + Il sistema individua l'immagine tra gli allegati della richiesta o tra le pagine scansionate di un PDF.
+  + Il sistema invia l'immagine al servizio OCR.
+  + Il servizio OCR restituisce il testo riconosciuto.
+  + Il servizio LLM ricava dal testo gli elementi da catalogare (e.g. codici e descrizioni su etichette, righe di un catalogo o di una tabella).
+  + Il sistema associa alla richiesta il testo e le informazioni catalogate e registra l'esito nei log.
+  + Il sistema restituisce il testo al caso d'uso che lo ha richiesto (@uc-invio-richiesta o @uc-estrazione-pdf).
 - *Scenari alternativi:*
-  - Immagine di solo testo: se l'immagine contiene solo testo continuo (e.g. una lettera fotografata), il sistema salta il passo 4.
-  - Servizio OCR non disponibile o in timeout: ai passi 2 o 3 il sistema registra l'errore nei log e interrompe il processo della pipeline.
-  - Servizio LLM non disponibile o in timeout: al passo 4 il sistema registra un avviso nei log e prosegue al passo 5 con il solo testo riconosciuto dall'OCR.
-  - Immagine corrotta o senza testo riconoscibile: se l'immagine è danneggiata, se il servizio OCR non ricava testo o se entrambi non sono disponibili, il sistema registra un avviso nei log e prosegue senza il contenuto dell'immagine. Se la richiesta non ha altro contenuto utile, si applica lo scenario "Nessun contenuto utile" di @uc-invio-richiesta.
-  - Più immagini: se la richiesta contiene più immagini o più pagine scansionate, il sistema ripete i passi 1-5 per ciascuna, rispettando l'ordine degli allegati e delle pagine.
+  - Immagine di solo testo: se l'immagine contiene solo testo continuo (e.g. una lettera fotografata), il sistema usa il testo riconosciuto senza catalogarne gli elementi.
+  - Immagine senza testo: se l'immagine non contiene testo (e.g. il logo nella firma di una e-mail), il sistema lo registra nei log e prosegue con il resto del contenuto.
+  - Più immagini: il sistema ripete l'estrazione per ciascuna immagine o pagina, rispettandone l'ordine.
+- *Scenari di errore:*
+  - Servizio OCR non disponibile: se il servizio non risponde, va in timeout o restituisce un errore, si applica lo scenario "Estrazione del testo non riuscita" di @uc-invio-richiesta.
+  - Immagine non leggibile: se l'immagine è danneggiata o contiene testo che il servizio OCR non riesce a riconoscere (e.g. una foto sfocata), si applica lo scenario "Estrazione del testo non riuscita" di @uc-invio-richiesta.
+  - Servizio LLM non disponibile: si applica lo scenario "Servizio LLM o template non disponibile" di @uc-invio-richiesta.
+  - Errore di salvataggio: se il salvataggio del testo o la scrittura nei log fallisce, si applica lo scenario "Errore di salvataggio" di @uc-invio-richiesta.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -2061,34 +2105,38 @@ Quelli individuati sono:
 // ex UC60
 === Estrazione testo da documento PDF <uc-estrazione-pdf>
 
-- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+#figure(
+  image("AdR-assets/uc51.svg"),
+  caption: [
+    Diagramma per @uc-estrazione-pdf - @uc-estrazione-immagine.
+  ],
+)
+
+- *#G("Attore") principale:* Mittente censito
 - *Attori secondari:* -
 - *Precondizioni:*
-  - Una richiesta contenente almeno un allegato in formato PDF è stata acquisita (@uc-invio-richiesta) e ha superato il filtro di sicurezza e duplicazione (@uc-invio-richiesta, @uc-mittente-non-censito e @uc-richiesta-duplicata).
-  - La richiesta si trova nello stato di elaborazione.
+  - La richiesta è nello stato "in elaborazione" e contiene almeno un documento PDF di dimensione ammessa (@uc-invio-email, @uc-invio-whatsapp).
 - *Postcondizioni:*
-  - Il contenuto testuale del documento PDF è stato estratto, avvalendosi eventualmente di @uc-estrazione-immagine in caso di documento scansionato.
-  - Il testo estratto e il documento PDF originale sono associati alla richiesta e salvati in forma protetta, pronti per l'elaborazione semantica tramite servizio #G("LLM (Large Language Model)") e per la consultazione nel dettaglio richiesta (@uc-dettaglio-richiesta).
-  - La richiesta rimane nello stato di elaborazione e l'avvenuta estrazione è registrata nei log di sistema.
-- *Trigger:* durante la fase di estrazione dei contenuti multimodali della pipeline, il sistema rileva un allegato PDF da cui estrarre il testo.
+  - Il testo del documento PDF, comprese le eventuali pagine scansionate, è salvato in forma protetta con la richiesta e consultabile nel suo dettaglio insieme al documento originale (@uc-dettaglio-richiesta).
+  - L'esito dell'estrazione è registrato nei log.
+- *Trigger:* durante la composizione del testo della richiesta (@uc-invio-richiesta) il sistema rileva un documento PDF.
 - *Scenario principale:*
-  + Il sistema individua l'allegato in formato PDF associato alla richiesta in stato di elaborazione.
-  + Il sistema verifica che il file sia un documento PDF integro/valido e che la sua dimensione rispetti il limite massimo configurato.
-  + Il sistema analizza il contenuto del PDF ed estrae il testo digitale nativo presente nelle pagine del documento, rispettandone l'ordine.
-  + Il sistema verifica che il testo estratto sia significativo e lo integra in modo ordinato con l'eventuale testo già estratto dal corpo del messaggio (@uc-invio-richiesta) o da altri allegati.
-  + Il sistema salva il testo estratto e conserva l'allegato PDF originale in forma protetta, registrando il completamento dell'estrazione nei log applicativi.
+  + Il sistema individua il documento PDF tra gli allegati della richiesta.
+  + Il sistema estrae il testo digitale nativo del documento, rispettando l'ordine delle pagine.
+  + Il sistema salva il testo con la richiesta e registra l'esito nei log.
+  + Il sistema restituisce il testo a @uc-invio-richiesta, che lo usa per comporre il testo completo della richiesta.
 - *Scenari alternativi:*
-  - File non valido o dimensione eccessiva: se l'allegato non è un file PDF valido (e.g. estensione incoerente o formato non supportato) oppure supera la dimensione massima consentita, il sistema non avvia l'estrazione e attiva rispettivamente @uc-allegato-ko e @uc-allegato-ko.
-  - PDF scansionato o ibrido (privo di testo digitale nativo su una o più pagine): se il parser rileva che il PDF (in tutto o in parte) è composto da immagini scansionate prive di strato testuale estraibile, il sistema estrae le immagini delle pagine interessate e attiva @uc-estrazione-immagine per ricavarne il testo, proseguendo poi al passo 4.
-  - PDF corrotto, protetto da password o privo di testo estraibile: se il PDF risulta danneggiato, protetto da password o illeggibile anche tramite #G("OCR (Optical Character Recognition)"):
-    - se la richiesta contiene già un corpo testuale valido (@uc-invio-richiesta) o altri allegati estratti con successo, il sistema registra nei log l'avviso relativo al PDF non elaborabile e prosegue l'elaborazione sul contenuto rimanente;
-    - se il PDF era l'unica fonte informativa utile della richiesta, il sistema aggiorna lo stato in errore, registra l'errore nei log ed eventualmente attiva @uc-risposta-errore.
-  - Presenza di più documenti PDF: se la richiesta contiene più allegati PDF, il sistema ripete i passi 2-4 per ciascun documento valido e concatena ordinatamente i testi estratti nella stessa richiesta.
+  - Documento scansionato o ibrido: se il documento è composto, in tutto o in parte, da immagini prive di testo digitale, il sistema ne ricava il testo tramite @uc-estrazione-immagine e lo inserisce nell'ordine delle pagine.
+  - Documento senza testo: se il documento non contiene testo né digitale né nelle immagini (e.g. pagine vuote o sole fotografie), il sistema lo registra nei log e prosegue con il resto del contenuto.
+  - Più documenti PDF: il sistema ripete l'estrazione per ciascun documento, rispettandone l'ordine.
+- *Scenari di errore:*
+  - Documento non leggibile: se il documento è danneggiato, protetto da password o restituisce un testo non significativo (e.g. caratteri illeggibili), si applica lo scenario "Estrazione del testo non riuscita" di @uc-invio-richiesta.
+  - Estrazione interrotta: se l'estrazione non si completa per un errore interno del sistema, si applica lo scenario "Estrazione del testo non riuscita" di @uc-invio-richiesta.
+  - Pagina scansionata non elaborata: se @uc-estrazione-immagine termina in errore anche per una sola pagina, il sistema non usa il testo parziale del documento e la richiesta resta in errore.
+  - Errore di salvataggio: se il salvataggio del testo o la scrittura nei log fallisce, si applica lo scenario "Errore di salvataggio" di @uc-invio-richiesta.
 - *Inclusioni:* -
 - *Estensioni:*
-  - @uc-estrazione-immagine - Estrazione testo da immagine OCR.
-  - @uc-allegato-ko - Formato allegato non supportato o dimensione eccessiva.
-  - @uc-risposta-automatica - Invio notifica e-mail.
+  - @uc-estrazione-immagine - Estrazione testo da immagine con OCR.
 - *Specializzazioni:* -
 
 // ex UC62
@@ -2097,98 +2145,110 @@ Quelli individuati sono:
 - *#G("Attore") principale:* Mittente censito
 - *Attori secondari:* Canale esterno (e-mail o WhatsApp)
 - *Precondizioni:*
-  - Il sistema sta verificando gli allegati di una richiesta ricevuta (@uc-invio-email e @uc-invio-whatsapp).
+  - Il sistema sta verificando gli allegati di una richiesta nello stato "in elaborazione" (@uc-invio-email, @uc-invio-whatsapp).
 - *Postcondizioni:*
-  - L'allegato non elaborabile è escluso dall'estrazione del testo.
-  - Nome, formato, dimensione e motivo dell'esclusione sono registrati nei log e consultabili nel dettaglio della richiesta (@uc-dettaglio-richiesta).
-- *Trigger:* durante la verifica degli allegati (@uc-invio-email e @uc-invio-whatsapp) il sistema rileva un allegato con formato non supportato o con dimensione superiore al limite configurato (@uc-modifica-parametri). 
-- *Scenario principale:*  
-  + Il sistema rileva che un allegato ha un formato diverso da quelli supportati (documenti PDF, immagini, file audio) oppure supera la dimensione massima configurata.
-  + Il sistema esclude l'allegato dall'estrazione del testo.
-  + Il sistema registra l'esclusione nei log, indicando nome, formato, dimensione e motivo.
-  + Il sistema associa alla richiesta l'indicazione dell'allegato escluso e del motivo, consultabile nel dettaglio della richiesta.
-  + Il sistema prosegue con la verifica degli altri allegati (@uc-invio-email e @uc-invio-whatsapp).
-- *Scenari alternativi:* -
+  - La richiesta è in errore e nessuna delle azioni previste dalle regole d'azione è stata eseguita.
+  - Il nome del file e il motivo dell'errore sono registrati nei log (@uc-lista-log) e consultabili nel dettaglio della richiesta (@uc-dettaglio-richiesta).
+- *Trigger:* il sistema rileva un allegato con formato non supportato o con dimensione superiore al limite configurato (@uc-modifica-parametri).
+- *Scenario principale:*
+  + Il sistema rileva che un allegato ha un formato diverso da quelli supportati (documenti PDF, immagini e, solo per WhatsApp, note vocali) oppure supera la dimensione massima configurata.
+  + Il sistema interrompe l'elaborazione della richiesta, anche se il resto del contenuto è elaborabile.
+  + Il sistema imposta la richiesta in errore e registra nei log il nome del file e il motivo.
+  + Se abilitato dall'amministratore aziendale, il sistema avvisa il mittente dell'errore (@uc-risposta-errore).
+- *Scenari alternativi:*
   - Formato dichiarato non coerente con il contenuto: se l'estensione indica un formato supportato ma il contenuto del file non corrisponde (e.g. un file eseguibile rinominato in .pdf), il sistema lo tratta come formato non supportato.
-  - Nessun contenuto utile rimasto: se il testo del messaggio è vuoto e tutti gli allegati sono stati esclusi, la richiesta prosegue e viene impostata in errore secondo lo scenario "Nessun contenuto utile" di @uc-invio-richiesta.
+  - Più allegati non elaborabili: il sistema registra nome e motivo per ciascun file.
+- *Scenari di errore:*
+  - Errore di salvataggio: se il salvataggio dello stato o la scrittura nei log fallisce, si applica lo scenario "Errore di salvataggio" di @uc-invio-richiesta.
 - *Inclusioni:* -
-- *Estensioni:* -
+- *Estensioni:*
+  - @uc-risposta-errore - Risposta di errore.
 - *Specializzazioni:* -
 
 // ex UC73
-// DA MODIFICARE (ex UC73 "Esecuzione chiamata API REST verso applicativo target"): trigger: richiesta validata (@uc-invio-richiesta) o approvata (@uc-approvazione).
-// DA MODIFICARE: togliere i riferimenti agli ex UC76/UC77 (notifiche e-mail), commentati nel file di progetto.
-=== Esecuzione chiamata API REST verso applicativo target <uc-chiamata-rest>
+=== Esecuzione chiamata API REST verso sistema gestionale esterno <uc-chiamata-rest>
+
+#figure(
+  image("AdR-assets/uc53.svg"),
+  caption: [
+    Diagramma per @uc-chiamata-rest
+  ],
+)
 
 - *#G("Attore") principale:* Mittente censito
-- *Attori secondari:* Sistema gestionale di destinazione (#G("B2B (Business-to-Business)"), #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)") o ticketing)
+- *Attori secondari:* Sistema gestionale esterno (#G("B2B (Business-to-Business)"), #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"), ticketing)
 - *Precondizioni:*
-  - La richiesta è stata validata dal sistema (@uc-invio-richiesta) oppure approvata manualmente (@uc-approvazione).
-  - L'oggetto #G("JSON (JavaScript Object Notation)") della richiesta è disponibile nel sistema (@uc-invio-richiesta).
+  - I dati strutturati della richiesta, in formato #G("JSON (JavaScript Object Notation)"), sono stati validati (@uc-invio-richiesta).
 - *Postcondizioni:*
-  - Gli applicativi target previsti dalle regole d'azione hanno ricevuto i dati della richiesta e confermato l'operazione.
+  - I sistemi gestionali esterni previsti dalle regole d'azione attive hanno ricevuto i dati della richiesta e confermato l'operazione.
   - Il payload inviato, il codice di risposta, la data e l'ora di ogni chiamata sono salvati con la richiesta e registrati nei log.
-  - Se tutte le azioni previste sono riuscite, la richiesta è in stato completata.
-- *Trigger:* La richiesta viene validata (@uc-invio-richiesta) o approvata (@uc-approvazione) e la pipeline avvia automaticamente le azioni previste per l'invio dei dati agli applicativi target.
+  - La richiesta è nello stato "completata".
+- *Trigger:* la richiesta ha superato la validazione e il sistema avvia le azioni previste dalle regole d'azione attive.
 - *Scenario principale:*
-  + Per ciascuna azione, il sistema prepara il payload a partire dall'oggetto JSON validato e gli associa un identificativo univoco dell'operazione.
-  + Il sistema invia la chiamata all'applicativo target su connessione cifrata HTTPS, usando l'endpoint, il metodo HTTP e gli eventuali parametri di autenticazione configurati nella regola (@uc-azioni-regola).
-  + L'applicativo target esegue l'operazione richiesta e risponde con esito positivo (e.g. ordine creato nel gestionale B2B, ticket di assistenza aperto, appuntamento registrato, opportunità commerciale inserita nel CRM, documento contabile fornito dall'ERP).
-  + Il sistema salva con la richiesta il payload inviato, il codice di risposta, la data e l'ora e registra l'esito nei log applicativi.
-  + Ripetuti i passi 1-4 per tutte le regole selezionate, il sistema imposta la richiesta come completata.
+  + Per ogni azione prevista, il sistema prepara il payload a partire dai dati JSON validati e gli associa un identificativo univoco dell'operazione.
+  + Il sistema invia la chiamata al sistema gestionale esterno su connessione cifrata HTTPS, usando l'endpoint, il metodo HTTP e gli eventuali parametri di autenticazione configurati nella regola (@uc-azioni-regola).
+  + Il sistema gestionale esterno esegue l'operazione e risponde con esito positivo (e.g. ordine creato nel gestionale B2B, ticket di assistenza aperto).
+  + Il sistema salva con la richiesta il payload inviato, il codice di risposta, la data e l'ora e registra l'esito nei log.
+  + Concluse tutte le azioni previste, il sistema imposta la richiesta come completata.
 - *Scenari alternativi:*
-  - Esito parziale: se al passo 6 almeno un'azione risulta fallita, la richiesta è in stato di errore; questo viene segnalato all'interno della richiesta con trascrizione nei file di log e le azioni già riuscite non vengono né annullate né ripetute.
-  - Errore tecnico durante il salvataggio dell'esito o del log: al passo 5 il sistema non ripete la chiamata già riuscita, imposta la richiesta in errore, registrandola nei file di log, ed emette un errore critico nel sistema di diagnostica.
+  - Nessuna regola attiva per la tipologia: il sistema non esegue azioni, imposta la richiesta come completata con l'indicazione "nessuna azione applicabile" e registra un avviso nei log.
+- *Scenari di errore:*
+  - Chiamata non riuscita: il sistema interrompe le azioni rimanenti e gestisce l'errore tramite @uc-chiamata-rest-ko.
+  - Esito parziale: se una chiamata non riesce dopo altre già riuscite, il sistema non annulla né ripete le azioni già riuscite e gestisce l'errore tramite @uc-chiamata-rest-ko.
+  - Errore di salvataggio: se il salvataggio dell'esito o la scrittura nei log fallisce, il sistema non ripete la chiamata già riuscita e si applica lo scenario "Errore di salvataggio" di @uc-invio-richiesta.
 - *Inclusioni:* -
-- *Estensioni:*
-  - @uc-chiamata-rest-ko - Chiamata API REST non riuscita.
+- *Estensioni:* -
 - *Specializzazioni:* -
 
 // ex UC74
 === Chiamata API REST non riuscita <uc-chiamata-rest-ko>
 
 - *#G("Attore") principale:* Mittente censito
-- *Attori secondari:* Sistema gestionale di destinazione (#G("B2B (Business-to-Business)"), #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)") o ticketing)
+- *Attori secondari:* Sistema gestionale esterno (#G("B2B (Business-to-Business)"), #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"), ticketing)
 - *Precondizioni:*
-  - @uc-chiamata-rest è stato avviato per una richiesta validata (@uc-invio-richiesta) o approvata (@uc-approvazione).
-  - Una chiamata #G("API REST") non è andata a buon fine: applicativo target non raggiungibile, timeout, autenticazione rifiutata o risposta di errore.
+  - @uc-chiamata-rest è stato avviato per una richiesta validata.
+  - Una chiamata #G("API REST") non è andata a buon fine: sistema gestionale esterno non raggiungibile, timeout, autenticazione rifiutata o risposta di errore.
 - *Postcondizioni:*
-  - L'azione è marcata come fallita e la richiesta è in stato di errore.
-  - Il payload inviato, l'eventuale codice di risposta, il motivo dell'errore, la data e l'ora sono salvati con la richiesta.
-  - L'errore è registrato nei log ed è visibile nella dashboard amministrativa.
-- *Trigger:* Il passo 4 di @uc-chiamata-rest ha esito negativo.
+  - L'azione è marcata come fallita, le azioni rimanenti non sono state eseguite e la richiesta è in errore.
+  - Il payload inviato, l'eventuale codice di risposta, il motivo dell'errore, la data e l'ora sono salvati con la richiesta e consultabili nel suo dettaglio (@uc-dettaglio-richiesta).
+  - L'errore e il motivo sono registrati nei log (@uc-lista-log), senza credenziali in chiaro.
+- *Trigger:* il sistema gestionale esterno non risponde a una chiamata di @uc-chiamata-rest o restituisce un errore.
 - *Scenario principale:*
-  + Il sistema individua il motivo del fallimento e lo registra nei log applicativi, senza riportare credenziali in chiaro.
+  + Il sistema interrompe @uc-chiamata-rest, senza ripetere la chiamata né eseguire le azioni rimanenti.
   + Il sistema marca l'azione come fallita e salva con la richiesta il payload inviato e i dettagli dell'errore.
-  + Il sistema imposta la richiesta in errore, conservandone i dati per l'eventuale consultazione (@uc-dettaglio-richiesta) e blocca l'esecuzione di @uc-chiamata-rest.
-- *Scenari alternativi:*
-  - Errore tecnico durante il salvataggio dell'errore o del log: il sistema emette un errore critico nel sistema di diagnostica, registra il fallimento nei file di log e non considera riuscita l'azione.
+  + Il sistema imposta la richiesta in errore e registra il motivo nei log.
+  + Se abilitato dall'amministratore aziendale, il sistema avvisa il mittente dell'errore (@uc-risposta-errore).
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Errore di salvataggio: se il salvataggio dello stato o la scrittura nei log fallisce, si applica lo scenario "Errore di salvataggio" di @uc-invio-richiesta.
 - *Inclusioni:* -
 - *Estensioni:*
+  - @uc-risposta-errore - Risposta di errore.
 - *Specializzazioni:* -
 
 // ex UC55
 === Richiesta da mittente non censito <uc-mittente-non-censito>
 
-- *#G("Attore") principale:* Mittente non censito 
+- *#G("Attore") principale:* Mittente non censito
 - *Attori secondari:* -
 - *Precondizioni:*
-  - Il canale di ingresso è attivo e ha consegnato un nuovo messaggio (rilevato tramite polling periodico per e-mail o notificato via webhook per WhatsApp).
-  - @uc-invio-richiesta è stato avviato ed è stato estratto l'identificativo del mittente (indirizzo e-mail o numero WhatsApp) da una nuova richiesta rilevata.
-  - Il confronto con l'anagrafica dei mittenti registrati (interna al #G("tenant") aziendale proprietario del canale di ingresso) ha dato esito negativo.
+  - Il sistema ha letto i metadati di un nuovo messaggio (@uc-invio-richiesta).
+  - L'indirizzo e-mail o il numero WhatsApp del mittente non è presente nell'anagrafica interna del #G("tenant") a cui appartiene il canale.
 - *Postcondizioni:*
-  - La richiesta viene bloccata e non prosegue le fasi successive della pipeline (estrazione multimodale, elaborazione #G("LLM (Large Language Model)"), esecuzione di azioni verso applicativi target o invio di notifiche), prevenendo accessi non autorizzati.
-  - Il contenuto e gli eventuali allegati della richiesta non vengono salvati nel sistema.
-  - L'evento di blocco e la relativa motivazione sono registrati nei log di sistema con i soli metadati essenziali (mittente, canale, data/ora e motivo del blocco).
-- *Trigger:* il flusso di @uc-invio-richiesta completa la verifica del mittente sull'anagrafica con esito negativo.
+  - La richiesta è in errore, non è stata elaborata e nessuna azione è stata eseguita.
+  - Il contenuto e gli allegati del messaggio non sono salvati nel sistema.
+  - Al mittente non viene inviata alcuna risposta automatica.
+  - Mittente, canale, data e ora e motivo dell'errore sono registrati nei log (@uc-lista-log).
+- *Trigger:* la verifica del mittente nell'anagrafica interna ha esito negativo.
 - *Scenario principale:*
-  + Il sistema interrompe l'elaborazione della richiesta corrente, impedendo l'accesso alle fasi successive della pipeline.
-  + Il sistema marca la richiesta come bloccata, senza persistere il contenuto del messaggio o gli allegati.
-  + Il sistema registra l'evento di blocco nei log applicativi riportandone i soli metadati.
-- *Scenari alternativi:*
-  - Errore tecnico durante la registrazione del log: se il sistema incontra un errore nella scrittura del log, il sistema segnala l'errore interno di logging sulla dashboard amministrativa senza bloccare né elaborare la richiesta.
+  + Il sistema interrompe l'elaborazione senza acquisire il contenuto e gli allegati del messaggio.
+  + Il sistema imposta la richiesta in errore, salvandone i soli metadati.
+  + Il sistema registra nei log mittente, canale, data e ora e motivo dell'errore.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Errore di salvataggio: se il salvataggio dello stato o la scrittura nei log fallisce, si applica lo scenario "Errore di salvataggio" di @uc-invio-richiesta.
 - *Inclusioni:* -
-- *Estensioni:*
+- *Estensioni:* -
 - *Specializzazioni:* -
 
 === Richiesta classificata come spam <uc-spam>
@@ -2196,18 +2256,20 @@ Quelli individuati sono:
 - *#G("Attore") principale:* Mittente censito
 - *Attori secondari:* -
 - *Precondizioni:*
-  - Il mittente è stato identificato nell'anagrafica dell'applicativo #G("CRM (Customer Relationship Management)") e la richiesta è associata al tenant (@uc-invio-richiesta, passo 3).
+  - Il mittente è stato identificato nell'anagrafica interna del #G("tenant") e la richiesta è associata al tenant (@uc-invio-richiesta).
 - *Postcondizioni:*
-  - La richiesta è salvata nello stato di errore con motivo spam, senza essere elaborata dal servizio #G("LLM (Large Language Model)") e senza eseguire alcuna azione.
-  - Al mittente non viene inviata la risposta automatica di errore (@uc-risposta-errore).
-  - Mittente, canale, data e ora e criterio che ha classificato il messaggio come spam sono registrati nei log.
-- *Trigger:* al passo 4 di @uc-invio-richiesta il messaggio soddisfa uno dei criteri antispam del sistema.
+  - La richiesta è salvata in errore con motivo "spam", non è stata elaborata e nessuna azione è stata eseguita.
+  - Al mittente non viene inviata alcuna risposta automatica.
+  - Mittente, canale, data e ora e criterio che ha classificato il messaggio come spam sono registrati nei log (@uc-lista-log).
+- *Trigger:* il messaggio soddisfa uno dei criteri antispam del sistema.
 - *Scenario principale:*
   + Il sistema rileva che il messaggio soddisfa un criterio antispam (e.g. messaggio segnalato come spam dal server di posta, invio massivo come una newsletter).
-  + Il sistema interrompe @uc-invio-richiesta prima della composizione del testo (passo 5).
-  + Il sistema salva la richiesta con il contenuto originale nello stato di errore, con motivo spam.
-  + Il sistema registra l'evento nei log con mittente, canale, data e ora e criterio soddisfatto.
+  + Il sistema interrompe l'elaborazione prima di comporre il testo della richiesta.
+  + Il sistema salva la richiesta con il contenuto originale e la imposta in errore con motivo "spam".
+  + Il sistema registra nei log mittente, canale, data e ora e criterio soddisfatto.
 - *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Errore di salvataggio: se il salvataggio dello stato o la scrittura nei log fallisce, si applica lo scenario "Errore di salvataggio" di @uc-invio-richiesta.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -2215,147 +2277,180 @@ Quelli individuati sono:
 // ex UC56
 === Richiesta duplicata <uc-richiesta-duplicata>
 
-- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+- *#G("Attore") principale:* Mittente censito
 - *Attori secondari:* -
 - *Precondizioni:*
-  - Il canale di ingresso ha reso disponibile un messaggio (rilevato dal polling periodico per e-mail o notificato via webhook per WhatsApp).
-  - Il sistema ha rilevato che il messaggio corrisponde a una richiesta già acquisita in precedenza, in base allo stesso identificativo univoco oppure allo stesso contenuto inviato dal medesimo mittente a breve distanza temporale.
+  - Il mittente è stato identificato nell'anagrafica interna del #G("tenant") (@uc-invio-richiesta).
+  - Il messaggio ha lo stesso identificativo di uno già acquisito, oppure ripete a breve distanza di tempo il contenuto di una richiesta dello stesso mittente.
+  - Il messaggio non è il reinvio, con un nuovo identificativo, di una richiesta terminata in errore senza che alcuna azione sia stata eseguita o abbia avuto esito incerto (e.g. chiamata in timeout): in quel caso viene elaborato come nuova richiesta (@uc-invio-richiesta).
 - *Postcondizioni:*
-  - La richiesta duplicata viene scartata e non viene salvata come nuova richiesta né elaborata nuovamente dalla pipeline.
-  - I dati e lo stato della richiesta originale già acquisita rimangono inalterati.
-  - L'evento di scarto per duplicazione è registrato nei log di sistema.
-- *Trigger:* durante l'acquisizione di un nuovo messaggio, la verifica di duplicazione rileva una corrispondenza con una richiesta già presente nel sistema.
+  - Il messaggio duplicato è scartato: non è salvato come nuova richiesta e non è elaborato.
+  - I dati e lo stato della richiesta originale restano invariati.
+  - Lo scarto è registrato nei log (@uc-lista-log) con mittente, canale, data e ora e riferimento alla richiesta originale.
+- *Trigger:* la verifica dei duplicati rileva una corrispondenza con una richiesta già acquisita.
 - *Scenario principale:*
-  + Il sistema confronta l'identificativo univoco del messaggio (e l'impronta del contenuto associata al mittente in una finestra temporale ravvicinata) con le richieste già acquisite, rilevando un duplicato.
-  + Il sistema interrompe immediatamente l'acquisizione del messaggio, evitando di generare una nuova richiesta nel database e di avviare le fasi successive della pipeline.
-  + Il sistema registra nei log applicativi l'evento di una richiesta duplicata scartata, includendo i metadati inerenti.
+  + Il sistema confronta l'identificativo e il contenuto del messaggio con quelli delle richieste già acquisite dallo stesso mittente e rileva un duplicato.
+  + Il sistema scarta il messaggio senza creare una nuova richiesta.
+  + Il sistema registra lo scarto nei log.
 - *Scenari alternativi:*
-  - Richiesta originale ancora in stato di elaborazione: se la richiesta corrispondente risulta attualmente in elaborazione, il sistema scarta comunque il messaggio duplicato al passo 2 per prevenire elaborazioni concorrenti.
-  - Errore tecnico durante la registrazione del log: se il sistema incontra un errore nella scrittura del log, il sistema segnala l'errore interno di logging sulla dashboard amministrativa senza avviare l'elaborazione del messaggio duplicato.
+  - Richiesta originale ancora in elaborazione: il sistema scarta comunque il messaggio, per evitare elaborazioni concorrenti.
+- *Scenari di errore:*
+  - Errore di registrazione: se la scrittura nei log fallisce, il sistema scarta comunque il messaggio e segnala un errore critico nell'interfaccia amministrativa.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 // ex UC65
-// DA MODIFICARE (ex UC65 "Tipologia non determinabile"): la tipologia di ripiego viene da @uc-tipologia-ripiego; l'invio in validazione manuale passa da @uc-attesa-validazione.
 === Tipologia non determinabile <uc-tipologia-ko>
 
+#figure(
+  image("AdR-assets/uc58.svg"),
+  caption: [
+    Diagramma per @uc-tipologia-ko - @uc-attesa-validazione.
+  ],
+)
+
 - *#G("Attore") principale:* Mittente censito
-- *Attori secondari:* -
+- *Attori secondari:* Servizio #G("LLM (Large Language Model)")
 - *Precondizioni:*
-  - @uc-invio-richiesta è stato avviato per una richiesta in stato di elaborazione proveniente da un mittente riconosciuto (@uc-invio-richiesta).
-  - Il servizio #G("LLM (Large Language Model)") ha completato l'analisi senza errori tecnici di comunicazione, ma non è riuscito a ricondurre il contenuto ad alcuna delle tipologie previste (o ha prodotto una classificazione ambigua/non valida) oppure restituisce una classificazione con livello di confidenza inferiore alla soglia minima accettabile (qualora configurata).
+  - La richiesta è nello stato "in elaborazione" e il suo testo è stato composto (@uc-invio-richiesta).
+  - Il servizio LLM non riconosce nella richiesta alcuna delle tipologie previste, oppure vi riconosce più intenzioni senza indicare quella principale (@uc-piu-intenzioni).
+  - La richiesta non è una e-mail semplice, che vale sempre come ticket di assistenza (@uc-invio-richiesta).
 - *Postcondizioni:*
-  - La richiesta non viene inoltrata automaticamente verso alcun applicativo target con una tipologia incerta o errata.
-  - Lo stato della richiesta è registrato in stato di errore (marcata come tipologia non elaborata per tipologia non determinabile), conservando il contenuto originale protetto per eventuale consultazione (@uc-dettaglio-richiesta).
-  - L'evento e la motivazione sono registrati nei log di sistema e resi visibili nella dashboard amministrativa.
-- *Trigger:* Durante @uc-invio-richiesta il sistema rileva che la classificazione restituita dal servizio LLM non individua alcuna tipologia valida tra quelle configurate oppure restituisce una classificazione con livello di confidenza inferiore alla soglia minima accettabile (qualora configurata).
+  - La richiesta è nello stato "da validare" (@uc-attesa-validazione) e nessuna delle azioni previste dalle regole d'azione è stata eseguita.
+  - Il contenuto originale e il testo ricavato sono conservati e consultabili nel dettaglio della richiesta (@uc-dettaglio-richiesta).
+  - L'errore e il motivo sono registrati nei log (@uc-lista-log).
+- *Trigger:* la classificazione restituita dal servizio LLM non individua una tipologia valida.
 - *Scenario principale:*
-  + Il sistema interrompe la procedura di elaborazione semantica avviata in @uc-invio-richiesta, impedendo il proseguimento verso l'estrazione delle entità (@uc-invio-richiesta) e l'esecuzione delle azioni automatiche.
-  + Il sistema conserva il riferimento e il contenuto originale della richiesta in forma protetta e ne aggiorna lo stato in errore (non elaborata per tipologia non determinabile).
-  + Il sistema registra l'evento nei log applicativi specificando i metadati necessari con motivazione (tipologia non determinabile), rendendolo consultabile dall'amministratore aziendale.
-- *Scenari alternativi:*
-  - Invio alla coda di validazione manuale: qualora la funzionalità opzionale di validazione umana sia implementata, anziché impostare lo stato in errore, il sistema registra lo stato da validare e accoda la richiesta affinché l'operatore possa assegnare manualmente la tipologia o scartarla.
-  - Invio risposta automatica di errore al mittente: qualora la funzionalità opzionale di notifica automatica al mittente sia abilitata e la richiesta non venga recuperata all'interno degli scenari alternativi precedenti, il sistema attiva @uc-risposta-errore sullo stesso canale di arrivo.
-  - Errore tecnico durante il salvataggio dello stato o del log: se fallisce la persistenza su database dello stato o la scrittura del log, il sistema emette un errore critico sul canale diagnostico di sistema, garantendo che la richiesta non venga inoltrata a sistemi target.
-- *Inclusioni:* -
-- *Estensioni:*
-  - @uc-risposta-automatica - Invio notifica e-mail.
+  + Il sistema interrompe l'elaborazione prima dell'estrazione delle entità.
+  + Il sistema registra nei log l'errore e il motivo, conservando il contenuto originale e il testo ricavato.
+  + Il sistema inserisce la richiesta nella coda di validazione manuale (@uc-attesa-validazione).
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Errore di salvataggio: se il salvataggio dello stato o la scrittura nei log fallisce, si applica lo scenario "Errore di salvataggio" di @uc-invio-richiesta.
+- *Inclusioni:*
+  - @uc-attesa-validazione - Richiesta in attesa di validazione manuale.
+- *Estensioni:* -
 - *Specializzazioni:* -
 
 // ex UC72
 === Richiesta con più intenzioni <uc-piu-intenzioni>
 
-- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+#figure(
+  image("AdR-assets/uc59.svg"),
+  caption: [
+    Diagramma per @uc-piu-intenzioni
+  ],
+)
+
+- *#G("Attore") principale:* Mittente censito
 - *Attori secondari:* Servizio #G("LLM (Large Language Model)")
 - *Precondizioni:*
-  - @uc-invio-richiesta è stato avviato per una richiesta in stato di elaborazione.
-  - Il servizio LLM ha individuato nella stessa richiesta due o più intenzioni distinte (e.g. un ordine d'acquisto e un reclamo).
+  - La richiesta è nello stato "in elaborazione" e il suo testo è stato composto (@uc-invio-richiesta).
+  - Il servizio LLM ha individuato nella richiesta due o più intenzioni distinte (e.g. un ordine d'acquisto e un reclamo).
 - *Postcondizioni:*
-  - Solo l'intenzione principale è associata alla richiesta e prosegue nella pipeline.
+  - Solo l'intenzione principale è associata alla richiesta e prosegue nell'elaborazione.
   - Le intenzioni secondarie sono registrate nei log e consultabili dall'amministratore aziendale (@uc-lista-log, @uc-dettaglio-log).
-- *Trigger:* Durante @uc-invio-richiesta il servizio LLM restituisce più di un'intenzione per la stessa richiesta.
+- *Trigger:* durante la classificazione della richiesta (@uc-invio-richiesta) il servizio LLM restituisce più di un'intenzione.
 - *Scenario principale:*
-  + Il servizio LLM fornisce al sistema l'elenco delle intenzioni individuate, con tipologia e livello di confidenza di ciascuna, e indica quella principale.
-  + Il sistema seleziona l'intenzione principale con relativa tipologia individuata in @uc-invio-richiesta.
+  + Il servizio LLM restituisce l'elenco delle intenzioni individuate, con tipologia e livello di confidenza di ciascuna, e indica quella principale.
+  + Il sistema associa alla richiesta la tipologia e il livello di confidenza dell'intenzione principale.
   + Il sistema registra nei log le intenzioni secondarie, con tipologia, livello di confidenza e riferimento alla richiesta, senza avviare azioni per esse.
-  + Il sistema restituisce il controllo a @uc-invio-richiesta, che riprende dal passo 4 con la tipologia dell'intenzione principale; la pipeline prosegue quindi, per la sola richiesta principale, con l'estrazione delle entità (@uc-invio-richiesta), la strutturazione dei dati all'interno dello schema (@uc-invio-richiesta) e la conseguente validazione (@uc-invio-richiesta).
-- *Scenari alternativi:*
-  - Intenzione principale non determinabile: se al passo 1 il servizio LLM non indica quale intenzione sia la principale, il sistema registra nei log tutte le intenzioni individuate e restituisce il controllo a @uc-invio-richiesta, che attiva @uc-tipologia-ko; se la validazione manuale è attiva, la richiesta è messa in coda "da validare" (@uc-coda-validazione) e l'operatore sceglie l'intenzione da far valere (@uc-modifica-dati-estratti), altrimenti è impostata in errore o ricondotta alla tipologia di ripiego.
-  - Errore tecnico durante la registrazione del log: il sistema imposta la richiesta in errore ed emette un errore critico nel sistema di diagnostica, impedendo di perdere traccia delle intenzioni secondarie, e lo registra all'interno dei file di log.
+  + Il sistema riprende @uc-invio-richiesta dall'estrazione delle entità, per la sola intenzione principale.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Intenzione principale non determinabile: se il servizio LLM non indica quale intenzione sia la principale, il sistema registra nei log tutte le intenzioni individuate e gestisce l'errore tramite @uc-tipologia-ko.
+  - Errore di salvataggio: se il salvataggio della tipologia o la scrittura nei log fallisce, si applica lo scenario "Errore di salvataggio" di @uc-invio-richiesta.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 === Dati incompleti o non validi <uc-dati-incompleti>
 
-- *#G("Attore") principale:* Canale esterno (e-mail o WhatsApp)
+#figure(
+  image("AdR-assets/uc60.svg"),
+  caption: [
+    Diagramma per @uc-dati-incompleti - @uc-attesa-validazione.
+  ],
+)
+
+- *#G("Attore") principale:* Mittente censito
 - *Attori secondari:* -
 - *Precondizioni:*
-  - @uc-invio-richiesta è stato avviato per una richiesta in stato di elaborazione.
-  - Almeno un campo obbligatorio risulta mancante, un valore non rispetta i vincoli del sistema oppure, per gli ordini d'acquisto, almeno un articolo non è associabile in modo univoco a un codice ufficiale del catalogo (nessun codice trovato, più codici candidati con confidenza simile o confidenza inferiore alla soglia configurata in @uc-modifica-parametri).
+  - La richiesta è nello stato "in elaborazione" e le sue entità sono state estratte (@uc-invio-richiesta).
+  - Almeno un campo obbligatorio manca, un valore non è nel formato previsto oppure, per gli ordini d'acquisto, un articolo non è associabile in modo univoco a un codice ufficiale del catalogo (nessun codice trovato, più codici candidati o confidenza inferiore alla soglia configurata in @uc-modifica-parametri) o il catalogo non è disponibile.
 - *Postcondizioni:*
-  - Nessuna azione verso gli applicativi target (@uc-chiamata-rest) viene eseguata fino all'eventuale approvazione da parte di un operatore (@uc-approvazione).
-  - La richiesta conserva il dettaglio delle anomalie rilevate (campi mancanti o non validi ed eventuali articoli non riconosciuti o ambigui).
-  - La richiesta viene posta in attesa di revisione manuale (@uc-attesa-validazione) e inserita nella coda di validazione (@uc-coda-validazione).
-  - L'evento e le relative motivazioni sono registrati nei log applicativi.
-- *Trigger:* durante la fase di elaborazione di @uc-invio-richiesta, almeno una verifica su campi obbligatori, vincoli di formato o corrispondenza dei codici articolo ha esito negativo.
+  - La richiesta è nello stato "da validare" (@uc-attesa-validazione) e nessuna delle azioni previste dalle regole d'azione è stata eseguita.
+  - Il dettaglio delle anomalie rilevate è salvato con la richiesta e consultabile nel suo dettaglio (@uc-dettaglio-richiesta).
+  - L'errore e il motivo sono registrati nei log (@uc-lista-log).
+- *Trigger:* la validazione dei dati della richiesta ha esito negativo.
 - *Scenario principale:*
-  + Il sistema interrompe l'inoltro automatico verso i sistemi gestionali di destinazione (@uc-chiamata-rest).
-  + Il sistema associa alla richiesta il dettaglio delle anomalie rilevate: campi obbligatori mancanti, valori non conformi ai vincoli del sistema ed eventuali articoli non riconosciuti o ambigui (corredati dall'elenco dei codici candidati e dei rispettivi livelli di confidenza, senza assegnare alcun codice ufficiale incerto).
-  + Il sistema attiva @uc-attesa-validazione, impostando lo stato della richiesta su "Da validare" e inserendola nella coda di validazione manuale (@uc-coda-validazione).
-  + Il sistema registra l'evento e le relative motivazioni nei log applicativi.
+  + Il sistema interrompe l'elaborazione senza eseguire le azioni previste dalle regole d'azione.
+  + Il sistema associa alla richiesta il dettaglio delle anomalie: campi obbligatori mancanti, valori non validi e articoli non riconosciuti, con gli eventuali codici candidati e il relativo livello di confidenza.
+  + Il sistema registra nei log l'errore e il motivo.
+  + Il sistema inserisce la richiesta nella coda di validazione manuale (@uc-attesa-validazione).
 - *Scenari alternativi:*
-  - *Errore tecnico durante il salvataggio dello stato o del log:* se si verifica un errore interno durante il salvataggio su #G("database") o la scrittura del log, il sistema emette un errore critico sul canale diagnostico interno e impedisce qualsiasi inoltro parziale verso il sistema target esterno.
-- *Inclusioni:* -
-- *Estensioni:*
-  - @uc-risposta-automatica - Invio notifica e-mail al mittente.
+  - Catalogo non disponibile: il sistema indica come motivo l'indisponibilità del catalogo, senza marcare gli articoli come non riconosciuti.
+- *Scenari di errore:*
+  - Errore di salvataggio: se il salvataggio dello stato o la scrittura nei log fallisce, si applica lo scenario "Errore di salvataggio" di @uc-invio-richiesta.
+- *Inclusioni:*
   - @uc-attesa-validazione - Richiesta in attesa di validazione manuale.
+- *Estensioni:* -
 - *Specializzazioni:* -
 
 // requisito opzionale
-=== Invio notifica e-mail <uc-risposta-automatica>
+=== Risposta automatica al mittente <uc-risposta-automatica>
+
+#figure(
+  image("AdR-assets/uc61.svg"),
+  caption: [
+    Diagramma per @uc-risposta-automatica - @uc-conferma-ricezione, @uc-risposta-errore e @uc-risposta-attesa.
+  ],
+)
+
 - *#G("Attore") principale:* Mittente censito
-- *Attori secondari:* Canale e-mail, Canale WhatsApp
+- *Attori secondari:* Canale esterno (e-mail o WhatsApp)
 - *Precondizioni:*
-  - Una richiesta proveniente da un mittente censito è stata acquisita dal sistema (@uc-invio-richiesta).
-  - Le risposte automatiche risultano abilitate nel #G("tenant") aziendale per la tipologia del canale di provenienza della richiesta (@uc-abilitazione-risposte).
+  - L'elaborazione di una richiesta di un mittente censito, non classificata come spam, ha raggiunto un esito (@uc-invio-richiesta).
+  - Le risposte automatiche sono abilitate nel #G("tenant") aziendale per il canale di provenienza della richiesta (@uc-abilitazione-risposte).
 - *Postcondizioni:*
-  - Il mittente riceve il messaggio automatico generato dal #G("template") configurato (@uc-template-risposta).
-  - L'esito dell'invio della risposta automatica viene registrato nei log applicativi.
-- *Trigger:* il flusso di @uc-invio-richiesta richiede l'invio di un riscontro automatico al mittente.
+  - Il mittente riceve, sullo stesso canale e dallo stesso recapito aziendale che ha ricevuto la richiesta, il messaggio generato dal #G("template") configurato per l'esito (@uc-template-risposta).
+  - L'esito dell'invio è registrato nei log.
+- *Trigger:* l'elaborazione della richiesta raggiunge un esito da comunicare al mittente.
 - *Scenario principale:*
-  + Il sistema verifica che per il #G("tenant") aziendale e per la tipologia del canale di provenienza (canale e-mail o canale WhatsApp) l'invio delle risposte automatiche sia attivo.
-  + Il sistema seleziona il template configurato corrispondente all'esito dell'elaborazione della richiesta.
-  + Il sistema compone il messaggio di risposta e lo inoltra al mittente.
+  + Il sistema seleziona il template configurato per il canale di provenienza e per l'esito della richiesta (@uc-template-risposta).
+  + Il sistema compone il messaggio e lo invia al mittente; per le e-mail risponde nello stesso thread del messaggio originale.
   + Il canale esterno conferma la presa in carico del messaggio.
-  + Il sistema registra nei log applicativi l'avvenuto invio della risposta automatica.
-- *Scenari alternativi:*
-  - Invio non riuscito: se il canale esterno non è raggiungibile o restituisce un errore durante l'inoltro del messaggio di risposta, il sistema registra l'errore nei log applicativi senza effettuare nuovi tentativi e senza compromettere lo stato della richiesta principale.
-  - Risposte automatiche disabilitate: se per la tipologia di canale del tenant aziendale il servizio di risposta automatica risulta disattivato, il sistema non invia alcun messaggio e prosegue il flusso principale.
+  + Il sistema registra l'invio nei log.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Invio non riuscito: se il canale esterno non è raggiungibile o restituisce un errore, il sistema registra l'errore nei log senza ripetere l'invio e senza modificare lo stato della richiesta.
+  - Errore di registrazione: se la scrittura nei log fallisce, il sistema segnala un errore critico nell'interfaccia amministrativa, senza modificare lo stato della richiesta.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:*
   - @uc-conferma-ricezione - Conferma di ricezione.
   - @uc-risposta-errore - Risposta di errore.
+  - @uc-risposta-attesa - Avviso di attesa di validazione.
 
 ==== Conferma di ricezione <uc-conferma-ricezione>
 
 - *#G("Attore") principale:* Mittente censito
-- *Attori secondari:* Canale e-mail, Canale WhatsApp
+- *Attori secondari:* Canale esterno (e-mail o WhatsApp)
 - *Precondizioni:*
-  - La richiesta inviata dal mittente censito ha completato con successo l'elaborazione e la validazione automatica in @uc-invio-richiesta (con livello di confidenza adeguato).
-  - Le risposte automatiche sono abilitate nel #G("tenant") aziendale per la tipologia del canale di provenienza della richiesta (@uc-abilitazione-risposte).
+  - La richiesta è nello stato "completata" (@uc-invio-richiesta).
+  - Le risposte automatiche sono abilitate nel #G("tenant") aziendale per il canale di provenienza della richiesta (@uc-abilitazione-risposte).
 - *Postcondizioni:*
-  - Il mittente censito riceve sullo stesso canale di provenienza della richiesta il messaggio di conferma di avvenuta elaborazione con successo.
-  - L'invio della conferma di ricezione è registrato nei log applicativi.
-- *Trigger:* la richiesta completa con successo la fase di elaborazione in @uc-invio-richiesta.
+  - Valgono le postcondizioni di @uc-risposta-automatica.
+  - Il messaggio ricevuto conferma che la richiesta è stata elaborata con successo.
+- *Trigger:* l'elaborazione della richiesta termina con successo.
 - *Scenario principale:*
-  + Il sistema recupera il #G("template") di successo configurato per il canale di provenienza (@uc-template-risposta).
-  + Il sistema invia il messaggio di conferma al mittente censito tramite il canale di comunicazione iniziale della richiesta (Canale e-mail o Canale WhatsApp).
-  + Il sistema registra l'esito positivo dell'invio nei log applicativi.
-- *Scenari alternativi:*
-  - Invio non riuscito: se l'inoltro verso il canale esterno fallisce, il sistema registra l'anomalia nei log applicativi senza effettuare ulteriori tentativi di reinoltro.
+  + Il sistema seleziona il #G("template") di successo configurato per il canale di provenienza (@uc-template-risposta).
+  + Il sistema invia il messaggio di conferma al mittente.
+  + Il sistema registra l'invio nei log.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Invio non riuscito ed errore di registrazione: si applicano gli scenari omonimi di @uc-risposta-automatica.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -2363,46 +2458,76 @@ Quelli individuati sono:
 ==== Risposta di errore <uc-risposta-errore>
 
 - *#G("Attore") principale:* Mittente censito
-- *Attori secondari:* Canale e-mail, Canale WhatsApp
+- *Attori secondari:* Canale esterno (e-mail o WhatsApp)
 - *Precondizioni:*
-  - L'elaborazione della richiesta inviata dal mittente censito è terminata in errore (e.g. @uc-trascrizione-ko, @uc-tipologia-ko o @uc-dati-incompleti) e la richiesta non è stata posta in attesa di validazione manuale (@uc-attesa-validazione).
-  - Le risposte automatiche sono abilitate nel #G("tenant") aziendale per la tipologia del canale di provenienza della richiesta (@uc-abilitazione-risposte).
+  - La richiesta è in errore per un motivo diverso dallo spam (e.g. @uc-trascrizione-ko, @uc-allegato-ko, @uc-chiamata-rest-ko).
+  - Le risposte automatiche sono abilitate nel #G("tenant") aziendale per il canale di provenienza della richiesta (@uc-abilitazione-risposte).
 - *Postcondizioni:*
-  - Il mittente censito riceve sullo stesso canale di provenienza il messaggio automatico di segnalazione errore generato dal #G("template") configurato (@uc-template-risposta).
-  - L'invio della risposta di errore è registrato nei log applicativi.
-- *Trigger:* una fase dell'elaborazione della richiesta termina con uno stato di errore e richiede la notifica automatica al mittente.
+  - Valgono le postcondizioni di @uc-risposta-automatica.
+  - Il messaggio ricevuto segnala che la richiesta non è stata elaborata correttamente.
+- *Trigger:* l'elaborazione della richiesta termina in errore.
 - *Scenario principale:*
-  + Il sistema recupera il #G("template") di fallimento configurato per il canale di provenienza (@uc-template-risposta).
-  + Il sistema invia il messaggio automatico di errore al mittente censito tramite il canale di comunicazione iniziale della richiesta (canale e-mail o WhatsApp).
-  + Il sistema registra l'avvenuto invio della risposta di errore nei log applicativi.
-- *Scenari alternativi:*
-  - Invio non riuscito: se l'inoltro verso il canale esterno fallisce, il sistema registra l'errore nei log applicativi senza effettuare ulteriori tentativi di reinoltro.
+  + Il sistema seleziona il #G("template") di fallimento configurato per il canale di provenienza (@uc-template-risposta).
+  + Il sistema invia il messaggio di errore al mittente.
+  + Il sistema registra l'invio nei log.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Invio non riuscito ed errore di registrazione: si applicano gli scenari omonimi di @uc-risposta-automatica.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+==== Avviso di attesa di validazione <uc-risposta-attesa>
+
+- *#G("Attore") principale:* Mittente censito
+- *Attori secondari:* Canale esterno (e-mail o WhatsApp)
+- *Precondizioni:*
+  - La richiesta è nello stato "da validare" (@uc-attesa-validazione).
+  - Le risposte automatiche sono abilitate nel #G("tenant") aziendale per il canale di provenienza della richiesta (@uc-abilitazione-risposte).
+- *Postcondizioni:*
+  - Valgono le postcondizioni di @uc-risposta-automatica.
+  - Il messaggio ricevuto informa che la richiesta è in attesa di validazione da parte di un operatore.
+- *Trigger:* la richiesta viene inserita nella coda di validazione manuale.
+- *Scenario principale:*
+  + Il sistema seleziona il #G("template") di attesa di validazione configurato per il canale di provenienza (@uc-template-risposta).
+  + Il sistema invia il messaggio di attesa al mittente.
+  + Il sistema registra l'invio nei log.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Invio non riuscito ed errore di registrazione: si applicano gli scenari omonimi di @uc-risposta-automatica.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 === Richiesta in attesa di validazione manuale <uc-attesa-validazione>
 
+#figure(
+  image("AdR-assets/uc62.svg"),
+  caption: [
+    Diagramma per @uc-attesa-validazione - @uc-risposta-attesa.
+  ],
+)
+
 - *#G("Attore") principale:* Mittente censito
 - *Attori secondari:* -
 - *Precondizioni:*
-  - Una richiesta proveniente da un mittente censito è stata acquisita ed elaborata dalla pipeline (@uc-invio-richiesta).
-  - L'elaborazione automatica ha restituito un grado di confidenza inferiore alla soglia configurata (@uc-modifica-parametri) oppure ha rilevato dati incompleti o non determinabili (@uc-dati-incompleti, @uc-tipologia-ko).
+  - L'elaborazione della richiesta (@uc-invio-richiesta) ha rilevato un livello di confidenza inferiore alla soglia configurata (@uc-modifica-parametri), dati incompleti o non validi (@uc-dati-incompleti) oppure una tipologia non determinabile (@uc-tipologia-ko).
 - *Postcondizioni:*
-  - Lo stato della richiesta viene impostato su "Da validare" e la richiesta è inserita nella coda di revisione manuale (@uc-coda-validazione).
-  - Nessuna azione automatica verso i sistemi gestionali di destinazione viene eseguita fino all'eventuale approvazione da parte di un operatore (@uc-approvazione).
-  - L'inserimento della richiesta nella lista delle richieste in validazione manuale viene registrato nei log applicativi.
-- *Trigger:* il flusso di @uc-invio-richiesta rileva la necessità di intervento manuale per bassa confidenza dell'elaborazione eseguita.
+  - La richiesta è nello stato "da validare" ed è inserita nella coda di validazione manuale (@uc-coda-validazione).
+  - Nessuna delle azioni previste dalle regole d'azione è eseguita prima dell'approvazione di un operatore (@uc-approvazione).
+  - L'inserimento in coda è registrato nei log (@uc-lista-log).
+- *Trigger:* il sistema rileva che la richiesta richiede l'intervento di un operatore.
 - *Scenario principale:*
-  + Il sistema sospende l'inoltro automatico della richiesta verso i sistemi target esterni.
-  + Il sistema imposta lo stato della richiesta su "Da validare" e la inserisce nella coda di validazione manuale del tenant aziendale (@uc-coda-validazione).
-  + Il sistema registra l'aggiunta della richiesta alla coda di validazione manuale nei log applicativi.
-- *Scenari alternativi:*
-  - *Invio notifica e-mail di attesa validazione:* se l'invio di notifiche e-mail è abilitato per la tipologia del canale di provenienza (@uc-abilitazione-risposte), il sistema attiva @uc-risposta-automatica utilizzando il #G("template") configurato per l'attesa di validazione (@uc-template-risposta).
-  - *Errore interno di persistenza:* se si verifica un errore durante l'aggiornamento dello stato della richiesta o la scrittura del log nel #G("database"), il sistema emette un errore critico sul canale diagnostico interno e impedisce qualsiasi inoltro parziale ai sistemi target esterni.
+  + Il sistema sospende l'elaborazione senza eseguire le azioni previste dalle regole d'azione.
+  + Il sistema associa alla richiesta il dettaglio delle anomalie rilevate, la imposta nello stato "da validare" e la inserisce nella coda di validazione manuale (@uc-coda-validazione).
+  + Il sistema registra l'inserimento in coda nei log.
+  + Se abilitato dall'amministratore aziendale, il sistema avvisa il mittente che la richiesta è in attesa di validazione (@uc-risposta-attesa).
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Errore di salvataggio: se il salvataggio dello stato o la scrittura nei log fallisce, si applica lo scenario "Errore di salvataggio" di @uc-invio-richiesta.
 - *Inclusioni:* -
 - *Estensioni:*
-  - @uc-risposta-automatica - Invio notifica e-mail.
+  - @uc-risposta-attesa - Avviso di attesa di validazione.
 - *Specializzazioni:* -
 
 == Visualizzazione e gestione dei dati
@@ -2943,22 +3068,29 @@ Quelli individuati sono:
 // ex UC91
 === Visualizzazione coda richieste da validare <uc-coda-validazione>
 
+#figure(
+  image("AdR-assets/uc72.svg"),
+  caption: [
+    Diagramma per @uc-coda-validazione
+  ],
+)
+
 - *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
-  - L'Operatore si trova nella schermata principale dell'interfaccia web di AIRA.
-  - Esistono richieste la cui elaborazione automatica ha prodotto un grado di confidenza inferiore alla soglia configurata, risultando pertanto nello stato "Da validare".
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("tenant") aziendale.
 - *Postcondizioni:*
-  - Il sistema mostra all'Operatore la coda delle richieste da validare appartenenti al Tenant aziendale.
+  - Il sistema mostra all'Operatore la coda delle richieste del tenant nello stato "da validare" per bassa confidenza, dati incompleti o non validi oppure tipologia non determinabile (@uc-attesa-validazione).
 - *Trigger:* l'Operatore accede alla sezione dedicata alle richieste da validare.
 - *Scenario principale:*
-  + L'Operatore accede alla sezione delle richieste in attesa di validazione.
-  + Il sistema recupera le richieste nello stato "Da validare" associate al Tenant aziendale dell'Operatore.
-  + Il sistema visualizza la coda delle richieste da validare mostrandone le informazioni principali (identificativo, canale di provenienza, mittente, data e ora di ricezione, categoria suggerita e grado di confidenza).
+  + L'Operatore accede alla sezione delle richieste da validare.
+  + Il sistema recupera le richieste del tenant aziendale nello stato "da validare".
+  + Il sistema visualizza per ciascuna richiesta identificativo, canale di provenienza, mittente, data e ora di ricezione, tipologia suggerita e livello di confidenza.
 - *Scenari alternativi:*
-  - Coda vuota: se non sono presenti richieste "Da validare", il sistema visualizza un messaggio informativo che indica l'assenza di richieste.
-  - Errore nel recupero delle richieste: se si verifica un errore interno durante il caricamento della coda, il sistema mostra un messaggio di errore informativo e registra l'evento nei log.
+  - Coda vuota: se non ci sono richieste da validare, il sistema mostra un messaggio informativo.
+- *Scenari di errore:*
+  - Errore nel recupero delle richieste: se si verifica un errore interno durante il caricamento della coda, il sistema mostra un messaggio di errore e registra l'evento nei log.
+  - Sessione scaduta o permessi insufficienti: il sistema nega l'accesso ai dati (reindirizzando l'Operatore a @uc-autenticazione in caso di sessione scaduta).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -2966,55 +3098,70 @@ Quelli individuati sono:
 // ex UC92
 === Visualizzazione richiesta da validare <uc-richiesta-da-validare>
 
+#figure(
+  image("AdR-assets/uc73.svg"),
+  caption: [
+    Diagramma per @uc-richiesta-da-validare
+  ],
+)
+
 - *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
-  - L'Operatore sta visualizzando la coda delle richieste in attesa di revisione manuale per bassa confidenza (@uc-coda-validazione).
-  - Esiste almeno una richiesta da validare.
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("tenant") aziendale.
+  - L'Operatore sta visualizzando la coda delle richieste da validare, che contiene almeno una richiesta (@uc-coda-validazione).
 - *Postcondizioni:*
-  - La richiesta selezionata viene visualizzata nell'interfaccia utente assieme a tutti i suoi dettagli (metadati estratti, contenuto originale, proposta di categorizzazione elaborato dal motore AI).
-- *Trigger:* l'Operatore seleziona una specifica richiesta dalla coda delle richieste da validare.
+  - Il sistema mostra all'Operatore il contenuto originale della richiesta, l'esito dell'elaborazione e il dettaglio delle anomalie rilevate.
+- *Trigger:* l'Operatore seleziona una richiesta dalla coda.
 - *Scenario principale:*
-  + L'Operatore seleziona una richiesta dall'elenco delle richieste da validare (@uc-coda-validazione).
-  + Il sistema recupera i dati associati alla richiesta selezionata.
-  + Il sistema visualizza le informazioni generali della richiesta (e.g. identificativo, canale di provenienza, mittente, data e ora di ricezione).
-  + Il sistema visualizza il contenuto elaborato della richiesta (testo della e-mail, trascrizione #G("Speech-to-Text") o testo estratto tramite #G("OCR (Optical Character Recognition)")) e l'eventuale allegato multimediale originale (file audio o immagine).
-  + Il sistema visualizza l'esito dell'elaborazione semantica (categoria suggerita, entità estratte, livello di confidenza e azione di destinazione proposta)
+  + L'Operatore seleziona una richiesta dalla coda delle richieste da validare.
+  + Il sistema recupera i dati della richiesta selezionata.
+  + Il sistema visualizza le informazioni generali della richiesta: identificativo, canale di provenienza, mittente, data e ora di ricezione.
+  + Il sistema visualizza il contenuto originale, il testo ricavato e gli eventuali allegati.
+  + Il sistema visualizza l'esito dell'elaborazione: tipologia suggerita, entità estratte, livello di confidenza, anomalie rilevate e azioni previste dalle regole d'azione attive.
 - *Scenari alternativi:*
-  - Richiesta non più disponibile: se la richiesta selezionata è già stata validata o presa in carico da un altro operatore o rimossa prima del caricamento, il sistema notifica l'Operatore e aggiorna la coda.
-  - Errore nel recupero dei dati: se si verifica un errore durante il recupero dei dettagli della richiesta, il sistema mostra un messaggio di errore informativo e registra l'evento nei log.
-  - Assenza di allegati multimediali: se la richiesta è di carattere puramente testuale, il sistema omette l'anteprima dell'immagine o del file audio.
+  - Nessun allegato: se la richiesta contiene solo testo, il sistema omette la sezione degli allegati.
+- *Scenari di errore:*
+  - Richiesta non più disponibile: se la richiesta è già stata approvata, scartata o eliminata, il sistema informa l'Operatore e aggiorna la coda.
+  - Errore nel recupero dei dati: se si verifica un errore interno durante il caricamento della richiesta, il sistema mostra un messaggio di errore e registra l'evento nei log.
+  - Sessione scaduta o permessi insufficienti: il sistema nega l'accesso ai dati (reindirizzando l'Operatore a @uc-autenticazione in caso di sessione scaduta).
 - *Inclusioni:* -
-- *Estensioni:* 
-  - @uc-modifica-dati-estratti - Modifica dati estratti
-  - @uc-approvazione - Approvazione richiesta
-  - @uc-scarto - Scarto richiesta
+- *Estensioni:* -
 - *Specializzazioni:* -
 
 // ex UC93
 === Modifica dei dati estratti <uc-modifica-dati-estratti>
 
+#figure(
+  image("AdR-assets/uc74.svg"),
+  caption: [
+    Diagramma per @uc-modifica-dati-estratti
+  ],
+)
+
 - *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
-  - L'Operatore sta visualizzando il dettaglio di una richiesta in attesa di validazione (@uc-richiesta-da-validare).
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("tenant") aziendale.
+  - L'Operatore sta visualizzando il dettaglio di una richiesta nello stato "da validare" (@uc-richiesta-da-validare).
 - *Postcondizioni:*
-  - I dati modificati dall'Operatore vengono salvati nel sistema e associati alla richiesta, che rimane disponibile per la validazione finale.
-  - Il sistema registra l'evento di modifica nei log applicativi.
+  - I dati modificati sono salvati con la richiesta, che resta nello stato "da validare".
+  - La modifica è registrata nei log con l'identificativo dell'Operatore.
 - *Trigger:* l'Operatore avvia la modifica dei dati estratti della richiesta visualizzata.
 - *Scenario principale:*
-  + L'Operatore ha intenzione di modificare i dati estratti della richiesta visualizzata.
-  + Il sistema rende modificabili i campi relativi all'elaborazione (e.g. testo estratto/trascritto, categoria assegnata, entità identificate e azione di destinazione).
-  + L'Operatore modifica uno o più campi e conferma il salvataggio delle modifiche.
-  + Il sistema verifica la validità dei dati inseriti dall'Operatore.
-  + Il sistema salva le modifiche apportate alla richiesta.
-  + Il sistema mostra la vista di dettaglio con i valori aggiornati.
+  + L'Operatore avvia la modifica dei dati estratti.
+  + Il sistema rende modificabili la tipologia assegnata e le entità estratte.
+  + L'Operatore modifica uno o più campi e conferma il salvataggio.
+  + Il sistema verifica che i valori inseriti siano nel formato previsto.
+  + Il sistema salva le modifiche, le registra nei log e mostra il dettaglio della richiesta aggiornato.
 - *Scenari alternativi:*
-  - Dati non validi: se l'Operatore inserisce valori non conformi ai vincoli del sistema, viene mostrato un messaggio di errore e viene richiesta la correzione prima del salvataggio.
-  - Annullamento della modifica: se l'Operatore annulla la modifica prima del salvataggio, il sistema ripristina i valori precedenti dei dati.
-  - Errore durante il salvataggio: se si verifica un errore interno durante il salvataggio dei dati modificati, il sistema notifica l'Operatore, ripristina i valori precedenti e registra l'errore nei log.
+  - Cambio di tipologia: se l'Operatore assegna una tipologia diversa, il sistema mostra i campi previsti dal #G("template") della nuova tipologia.
+- *Scenari di errore:*
+  - Dati non validi: se uno o più valori non sono nel formato previsto, il sistema non salva le modifiche, segnala i campi errati e invita l'Operatore a correggerli.
+  - Annullamento della modifica: se l'Operatore annulla prima del salvataggio, il sistema ripristina i valori precedenti.
+  - Richiesta già gestita: se la richiesta è stata approvata o scartata da un altro Operatore, il sistema non salva le modifiche, informa l'Operatore e aggiorna lo stato visualizzato.
+  - Errore di salvataggio: se il salvataggio delle modifiche o la scrittura nei log fallisce, il sistema ripristina i valori precedenti e mostra un messaggio di errore all'Operatore.
+  - Sessione scaduta o permessi insufficienti: il sistema nega l'operazione lasciando invariata la richiesta (reindirizzando l'Operatore a @uc-autenticazione in caso di sessione scaduta).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -3022,52 +3169,73 @@ Quelli individuati sono:
 // ex UC94
 === Approvazione richiesta <uc-approvazione>
 
+#figure(
+  image("AdR-assets/uc75.svg"),
+  caption: [
+    Diagramma per @uc-approvazione - @uc-chiamata-rest e @uc-conferma-ricezione.
+  ],
+)
+
 - *#G("Attore") principale:* Operatore
-- *Attori secondari:* Sistema target esterno (e.g. #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"))
+- *Attori secondari:* Sistema gestionale esterno (#G("B2B (Business-to-Business)"), #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"), ticketing)
 - *Precondizioni:*
-  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
-  - L'Operatore sta visualizzando il dettaglio di una richiesta in attesa di validazione (@uc-richiesta-da-validare).
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("tenant") aziendale.
+  - L'Operatore sta visualizzando il dettaglio di una richiesta nello stato "da validare" (@uc-richiesta-da-validare).
 - *Postcondizioni:*
-  - Lo stato della richiesta viene aggiornato in "Approvata" nel sistema di persistenza.
-  - Il sistema inoltra la richiesta ed esegue le azioni configurate verso il sistema target esterno.
-  - L'operazione viene registrata nei log applicativi con l'identificativo dell'Operatore che ha effettuato la validazione.
+  - Le azioni previste dalle regole d'azione attive sono state eseguite e la richiesta è nello stato "completata" (@uc-chiamata-rest).
+  - La richiesta non è più nella coda di validazione manuale.
+  - L'approvazione è registrata nei log con l'identificativo dell'Operatore.
 - *Trigger:* l'Operatore approva la richiesta visualizzata.
 - *Scenario principale:*
   + L'Operatore approva la richiesta visualizzata.
-  + Il sistema aggiorna lo stato della richiesta in "Approvata" e registra l'Operatore che ha effettuato la validazione.
-  + Il sistema avvia l'esecuzione dell'azione di destinazione configurata ed inoltra il payload strutturato al sistema target esterno.
-  + Il sistema target esterno conferma la ricezione ed elaborazione della richiesta.
-  + Il sistema notifica all'Operatore l'avvenuta approvazione e rimuove la richiesta dalla coda delle richieste in attesa di validazione.
-- *Scenari alternativi:*
-  - Errore di comunicazione con il sistema target: se l'inoltro della richiesta al sistema target fallisce, il sistema registra l'errore nei log, imposta la richiesta in uno stato di errore di consegna e notifica l'anomalia all'Operatore.
-  - Richiesta già gestita: se la richiesta è stata approvata o scartata da un altro operatore, il sistema annulla l'operazione, informa l'Operatore e aggiorna lo stato visualizzato.
-  - Errore interno di persistenza: se si verifica un errore durante l'aggiornamento dello stato nel #G("Database"), il sistema annulla l'inoltro verso il target esterno e mostra un messaggio di errore all'Operatore.
-- *Inclusioni:* -
-- *Estensioni:* -
+  + Il sistema verifica che i dati rispettino lo schema della tipologia: campi obbligatori presenti, valori nel formato previsto e codice ufficiale per ogni articolo.
+  + Il sistema imposta la richiesta nello stato "approvata", la rimuove dalla coda e registra nei log l'identificativo dell'Operatore.
+  + Il sistema esegue le azioni previste dalle regole d'azione attive (@uc-chiamata-rest), che portano la richiesta nello stato "completata".
+  + Il sistema informa l'Operatore dell'esito e, se abilitato dall'amministratore aziendale, invia la conferma al mittente (@uc-conferma-ricezione).
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Dati incompleti o non validi: se i dati non rispettano lo schema della tipologia, il sistema non approva la richiesta, che resta nello stato "da validare", e mostra all'Operatore le anomalie da correggere (@uc-modifica-dati-estratti).
+  - Richiesta già gestita: se la richiesta è stata approvata o scartata da un altro Operatore, il sistema annulla l'operazione, informa l'Operatore e aggiorna lo stato visualizzato.
+  - Errore di salvataggio: se il salvataggio dell'approvazione o la scrittura nei log fallisce, il sistema non esegue alcuna azione, lascia la richiesta nello stato "da validare" e mostra un messaggio di errore all'Operatore.
+  - Inoltro non riuscito: se @uc-chiamata-rest termina in errore, la richiesta resta in errore e il sistema informa l'Operatore.
+  - Sessione scaduta o permessi insufficienti: il sistema nega l'operazione lasciando invariata la richiesta (reindirizzando l'Operatore a @uc-autenticazione in caso di sessione scaduta).
+- *Inclusioni:*
+  - @uc-chiamata-rest - Esecuzione chiamata API REST verso sistema gestionale esterno.
+- *Estensioni:*
+  - @uc-conferma-ricezione - Conferma di ricezione.
 - *Specializzazioni:* -
 
 // ex UC95
 === Scarto richiesta <uc-scarto>
 
+#figure(
+  image("AdR-assets/uc76.svg"),
+  caption: [
+    Diagramma per @uc-scarto - @uc-motivazione-scarto.
+  ],
+)
+
 - *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
-  - L'Operatore sta visualizzando il dettaglio di una richiesta in attesa di validazione (@uc-richiesta-da-validare).
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("tenant") aziendale.
+  - L'Operatore sta visualizzando il dettaglio di una richiesta nello stato "da validare" (@uc-richiesta-da-validare).
 - *Postcondizioni:*
-  - Lo stato della richiesta viene aggiornato in "Scartata" nel sistema di persistenza, senza effettuare alcun inoltro verso i sistemi target esterni.
-  - La motivazione dello scarto e l'identificativo dell'Operatore vengono registrati nei log applicativi.
-  - La richiesta viene rimossa dalla coda delle richieste in attesa di validazione.
-- *Trigger:* l'Operatore avvia la procedura di scarto della richiesta.
+  - La richiesta è nello stato "scartata" e nessuna delle azioni previste dalle regole d'azione è stata eseguita.
+  - La richiesta non è più nella coda di validazione manuale.
+  - Lo scarto è registrato nei log con la motivazione e l'identificativo dell'Operatore.
+- *Trigger:* l'Operatore avvia lo scarto della richiesta visualizzata.
 - *Scenario principale:*
-  + L'Operatore avvia la procedura di scarto della richiesta.
-  + L'Operatore fornisce una motivazione per lo scarto della richiesta (@uc-motivazione-scarto).
-  + Il sistema aggiorna lo stato della richiesta in "Scartata", associandovi la motivazione fornita e l'identificativo dell'Operatore.
-  + Il sistema notifica all'Operatore l'avvenuto scarto e rimuove la richiesta dalla coda delle richieste in attesa di validazione.
-- *Scenari alternativi:*
-  - Annullamento dello scarto: se l'Operatore annulla l'operazione prima della conferma, il sistema interrompe la procedura ripristinando la richiesta nello stato "Da validare".
-  - Richiesta già gestita: se la richiesta è stata approvata o scartata da un altro operatore, il sistema annulla l'operazione, informa l'Operatore e aggiorna lo stato visualizzato.
-  - Errore interno di persistenza: se si verifica un errore durante l'aggiornamento dello stato nel #G("Database"), il sistema annulla l'inoltro verso il target esterno e mostra un messaggio di errore all'Operatore.
+  + L'Operatore avvia lo scarto della richiesta.
+  + L'Operatore inserisce la motivazione dello scarto e conferma (@uc-motivazione-scarto).
+  + Il sistema imposta la richiesta nello stato "scartata", la rimuove dalla coda e registra nei log la motivazione e l'identificativo dell'Operatore.
+  + Il sistema informa l'Operatore dell'avvenuto scarto.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Annullamento dello scarto: se l'Operatore annulla prima della conferma, la richiesta resta nello stato "da validare".
+  - Richiesta già gestita: se la richiesta è stata approvata o scartata da un altro Operatore, il sistema annulla l'operazione, informa l'Operatore e aggiorna lo stato visualizzato.
+  - Errore di salvataggio: se il salvataggio dello scarto o la scrittura nei log fallisce, il sistema lascia la richiesta nello stato "da validare" e mostra un messaggio di errore all'Operatore.
+  - Sessione scaduta o permessi insufficienti: il sistema nega l'operazione lasciando invariata la richiesta (reindirizzando l'Operatore a @uc-autenticazione in caso di sessione scaduta).
 - *Inclusioni:*
   - @uc-motivazione-scarto - Inserimento motivazione scarto
 - *Estensioni:* -
@@ -3079,17 +3247,18 @@ Quelli individuati sono:
 - *#G("Attore") principale:* Operatore
 - *Attori secondari:* -
 - *Precondizioni:*
-  - L'Operatore è autenticato nel sistema e opera all'interno del #G("Tenant") aziendale.
-  - L'Operatore ha avviato la procedura di scarto di una richiesta (@uc-scarto).
+  - L'Operatore è autenticato nel sistema e opera all'interno del #G("tenant") aziendale.
+  - L'Operatore ha avviato lo scarto di una richiesta (@uc-scarto).
 - *Postcondizioni:*
-  - Il sistema acquisisce e valida una motivazione non vuota per lo scarto della richiesta.
-- *Trigger:* Il sistema richiede all'Operatore di specificare la causa dello scarto.
+  - Una motivazione non vuota è stata acquisita ed è pronta per il salvataggio in @uc-scarto.
+- *Trigger:* il sistema richiede all'Operatore la motivazione dello scarto.
 - *Scenario principale:*
-  + Il sistema richiede all'Operatore la possibilità di specificare la motivazione dello scarto.
+  + Il sistema mostra il campo dedicato alla motivazione dello scarto.
   + L'Operatore inserisce la motivazione e conferma.
-  + Il sistema verifica che la motivazione sia stata compilata correttamente e la restituisce al flusso principale dell'operazione di scarto.
-- *Scenari alternativi:*
-  - Motivazione mancante o non valida: se l'Operatore tenta di confermare lo scarto senza aver fornito una motivazione valida (e.g. campo vuoto), il sistema blocca la conferma e chiede nuovamente la compilazione del campo.
+  + Il sistema verifica che la motivazione non sia vuota e la restituisce a @uc-scarto.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Motivazione mancante: se il campo è vuoto o contiene solo spazi, il sistema blocca la conferma e invita l'Operatore a compilarlo.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -3233,18 +3402,18 @@ Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostant
   req("F", "OB"), [Il sistema deve leggere gli allegati delle e-mail.], [@uc-invio-email, Capitolato],
   req("F", "OB"), [Il sistema deve identificare il cliente nell'anagrafica tramite l'indirizzo e-mail o il numero WhatsApp del mittente.], [@uc-invio-richiesta, Capitolato],
   req("F", "OB"), [Il sistema deve associare ogni richiesta proveniente da un mittente riconosciuto al tenant del canale di ingresso], [@uc-invio-richiesta, Capitolato],
-  req("F", "OB"), [Il sistema deve bloccare le richieste dei mittenti non censiti senza salvarne contenuto e allegati.], [@uc-mittente-non-censito, Capitolato],
-  req("F", "OB"), [Il sistema deve registrare nei log mittente, canale, data e motivo di ogni richiesta bloccata.], [@uc-mittente-non-censito, VE-10-20],
+  req("F", "OB"), [Il sistema deve impostare in errore le richieste dei mittenti non censiti, senza elaborarle e senza salvarne contenuto e allegati.], [@uc-mittente-non-censito, Capitolato],
+  req("F", "OB"), [Il sistema deve registrare nei log mittente, canale, data e motivo di ogni richiesta proveniente da un mittente non censito.], [@uc-mittente-non-censito, VE-10-20],
   req("F", "OB"), [Il sistema deve porre in stato di errore le richieste classificate come spam senza elaborarle.], [@uc-spam, VE-10-20],
-  req("F", "OB"), [Il sistema deve riconoscere le richieste già acquisite ed evitare di elaborarle di nuovo.], [@uc-richiesta-duplicata, VE-10-20],
+  req("F", "OB"), [Il sistema deve riconoscere le richieste già acquisite ed evitare di elaborarle di nuovo, salvo il reinvio di una richiesta terminata in errore senza che alcuna azione sia stata eseguita o abbia avuto esito incerto (e.g. chiamata in timeout).], [@uc-richiesta-duplicata, VE-10-20],
   req("F", "DE"), [Il sistema deve registrare nei log le richieste scartate come spam o duplicate.], [@uc-spam, @uc-richiesta-duplicata],
   req("F", "OB"), [Il sistema deve trascrivere in testo le note vocali tramite il servizio #G("Speech-to-Text").], [@uc-trascrizione, Capitolato],
-  req("F", "OB"), [Il sistema deve impostare la richiesta in errore se la trascrizione non riesce, conservando l'audio originale.], [@uc-trascrizione-ko],
+  req("F", "OB"), [Se non è possibile ricavare il testo da una nota vocale, da un'immagine o da un documento PDF, il sistema deve impostare la richiesta in errore senza eseguire alcuna azione, conservare il contenuto originale e registrare il motivo nei log.], [@uc-invio-richiesta, @uc-trascrizione-ko, @uc-estrazione-immagine, @uc-estrazione-pdf],
   req("F", "OB"), [Il sistema deve estrarre il testo da immagini e documenti scansionati tramite #G("OCR (Optical Character Recognition)").], [@uc-estrazione-immagine, Capitolato],
   req("F", "OB"), [Il sistema deve interpretare etichette e foto di cataloghi tramite #G("OCR (Optical Character Recognition)") e servizi #G("LLM. (Large Language Model)")], [@uc-estrazione-immagine, Capitolato],
   req("F", "OB"), [Il sistema deve estrarre il testo digitale nativo dagli allegati in formato PDF.], [@uc-estrazione-pdf, Capitolato],
   req("F", "OB"), [Qualora un allegato PDF contenga pagine scansionate prive di testo digitale nativo, il sistema deve estrarne il contenuto testuale tramite #G("OCR (Optical Character Recognition)").], [@uc-estrazione-immagine, @uc-estrazione-pdf],
-  req("F", "DE"), [Il sistema deve escludere gli allegati non supportati o oltre la dimensione massima senza interrompere l'elaborazione.], [@uc-allegato-ko],
+  req("F", "DE"), [Se una richiesta contiene un allegato di formato non supportato o oltre la dimensione massima, il sistema deve impostarla in errore senza eseguire alcuna azione e registrare nei log il nome del file e il motivo.], [@uc-allegato-ko, @uc-invio-richiesta],
   req("F", "DE"), [Il sistema deve unire, nell'ordine, il testo del messaggio e i testi estratti dagli allegati.], [@uc-invio-richiesta],
   req("F", "OB"), [Il sistema deve elaborare semanticamente le richieste tramite il servizio #G("LLM (Large Language Model)").], [@uc-invio-richiesta, Capitolato],
   req("F", "OB"), [Il sistema deve classificare la tipologia di ogni richiesta.], [@uc-invio-richiesta, Capitolato],
@@ -3255,7 +3424,7 @@ Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostant
   req("F", "DE"), [Il sistema deve riconoscere le segnalazioni di opportunità commerciale.], [@uc-invio-richiesta, Capitolato],
   req("F", "DE"), [Il sistema deve riconoscere le richieste di documenti contabili o di fatturazione.], [@uc-invio-richiesta, Capitolato],
   req("F", "OB"), [Il sistema deve associare un livello di confidenza alla classificazione e ai dati estratti.], [@uc-invio-richiesta, VE-10-20, VE-11-27],
-  req("F", "OB"), [Il sistema deve impostare in errore e registrare nei log le richieste di tipologia non determinabile.], [@uc-tipologia-ko],
+  req("F", "OB"), [Il sistema deve interrompere l'elaborazione delle richieste di tipologia non determinabile e registrarle nei log.], [@uc-tipologia-ko],
   req("F", "OB"), [Il sistema, se una richiesta contiene più intenzioni, deve elaborare solo quella principale.], [@uc-piu-intenzioni, VE-10-20],
   req("F", "OB"), [Il sistema deve registrare nei log le intenzioni secondarie con la relativa tipologia.], [@uc-piu-intenzioni, VE-10-20],
   req("F", "OB"), [Il sistema deve impostare in errore la richiesta se il servizio #G("LLM (Large Language Model)") non è disponibile o va in timeout.], [@uc-invio-richiesta],
@@ -3277,14 +3446,14 @@ Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostant
   req("F", "OB"), [Il sistema deve marcare come non riconosciuti gli articoli privi di un codice di catalogo univoco, conservando gli eventuali codici candidati con il relativo livello di confidenza.], [@uc-dati-incompleti, @uc-invio-richiesta],
   req("F", "OB"), [Il sistema deve organizzare i dati estratti secondo il #G("template") della tipologia riconosciuta.], [@uc-invio-richiesta, Capitolato],
   req("F", "OB"), [Il sistema deve produrre i dati strutturati in formato #G("JSON (JavaScript Object Notation)").], [@uc-invio-richiesta, Capitolato],
-  req("F", "OB"), [Prima di eseguire qualsiasi azione, il sistema deve validare i dati strutturati rispetto allo schema della tipologia: campi obbligatori presenti, valori nel formato previsto e codice ufficiale per ogni articolo.], [@uc-invio-richiesta, Capitolato],
-  req("F", "OB"), [Se i dati sono incompleti o non validi, il sistema non deve eseguire azioni verso gli applicativi target e deve associare alla richiesta il dettaglio delle anomalie rilevate.], [@uc-dati-incompleti],
-  req("F", "OB"), [Il sistema deve porre nello stato da validare e inserire nella coda di validazione manuale le richieste con confidenza inferiore alla soglia o con dati incompleti o non validi.], [@uc-attesa-validazione, @uc-dati-incompleti, VE-10-20],
+  req("F", "OB"), [Prima di eseguire qualsiasi azione, il sistema deve validare i dati strutturati rispetto allo schema della tipologia: campi obbligatori presenti, valori nel formato previsto e codice ufficiale per ogni articolo.], [@uc-invio-richiesta, @uc-approvazione, Capitolato],
+  req("F", "OB"), [Se i dati sono incompleti o non validi oppure la confidenza è inferiore alla soglia, il sistema non deve eseguire alcuna azione e deve associare alla richiesta il dettaglio delle anomalie rilevate.], [@uc-dati-incompleti, @uc-invio-richiesta],
+  req("F", "DE"), [Il sistema deve porre nello stato da validare e inserire nella coda di validazione manuale le richieste con confidenza inferiore alla soglia, con dati incompleti o non validi o di tipologia non determinabile.], [@uc-attesa-validazione, @uc-invio-richiesta, @uc-tipologia-ko, @uc-dati-incompleti, VE-10-20],
   req("F", "OB"), [Il sistema deve selezionare le regole d'azione attive del #G("tenant") aziendale per la tipologia della richiesta.], [@uc-invio-richiesta, Capitolato],
   req("F", "OB"), [Il sistema deve eseguire le chiamate #G("API REST") verso i sistemi gestionali di destinazione configurati nelle regole d'azione attive.], [@uc-chiamata-rest, Capitolato],
   req("F", "OB"), [Il sistema deve inoltrare gli ordini d'acquisto al portale #G("B2B (Business-to-Business)") per la creazione dell'ordine.], [@uc-chiamata-rest, Capitolato],
   req("F", "OB"), [Il sistema deve inoltrare i ticket di assistenza al sistema di ticketing per l'apertura del ticket.], [@uc-chiamata-rest, Capitolato],
-  req("F", "DE"), [Il sistema deve inoltrare le prenotazioni di appuntamento all'applicativo target per la loro registrazione.], [@uc-chiamata-rest, Capitolato],
+  req("F", "DE"), [Il sistema deve inoltrare le prenotazioni di appuntamento al sistema gestionale esterno per la loro registrazione.], [@uc-chiamata-rest, Capitolato],
   req("F", "DE"), [Il sistema deve inoltrare le opportunità commerciali al #G("CRM (Customer Relationship Management)") per la loro registrazione.], [@uc-chiamata-rest, Capitolato],
   req("F", "DE"), [Il sistema deve inoltrare le richieste di documenti contabili all'#G("ERP (Enterprise Resource Planning)") per ottenere il documento.], [@uc-chiamata-rest, Capitolato],
   req("F", "OB"), [Il sistema deve costruire il payload di ogni chiamata a partire dai dati #G("JSON (JavaScript Object Notation)") validati e inviarlo con l'endpoint, il metodo HTTP e i parametri di autenticazione configurati nella regola d'azione.], [@uc-chiamata-rest, @uc-azioni-regola],
@@ -3292,14 +3461,14 @@ Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostant
   req("F", "OB"), [Se una chiamata #G("API REST") non riesce, il sistema deve marcare l'azione come fallita, interrompere le azioni rimanenti, impostare la richiesta in errore e registrare il motivo nei log.], [@uc-chiamata-rest-ko],
   req("F", "DE"), [In caso di esito parziale, il sistema non deve annullare né ripetere le azioni già riuscite.], [@uc-chiamata-rest],
   req("F", "OB"), [Il sistema deve impostare la richiesta come completata solo quando tutte le azioni previste sono riuscite.], [@uc-chiamata-rest, @uc-invio-richiesta],
-  req("F", "OB"), [Se per la tipologia della richiesta non esiste alcuna regola attiva, il sistema deve impostare la richiesta come completata con l'indicazione nessuna azione applicabile.], [@uc-invio-richiesta],
-  req("F", "OP"), [Il sistema deve inviare al mittente un messaggio di conferma quando la sua richiesta è stata elaborata con successo.], [@uc-conferma-ricezione, @uc-invio-richiesta, Capitolato],
-  req("F", "OP"), [Il sistema deve inviare al mittente una risposta di errore quando l'elaborazione termina in errore e la richiesta non è in attesa di validazione manuale.], [@uc-risposta-errore, Capitolato],
-  req("F", "OP"), [Il sistema deve inviare al mittente un messaggio di attesa quando la richiesta viene posta in validazione manuale.], [@uc-attesa-validazione],
-  req("F", "OB"), [Il sistema deve inviare la risposta automatica sullo stesso canale e dallo stesso recapito aziendale (casella e-mail o numero WhatsApp) che ha ricevuto la richiesta.], [@uc-risposta-automatica, @uc-conferma-ricezione, @uc-risposta-errore],
+  req("F", "OB"), [Se per la tipologia della richiesta non esiste alcuna regola attiva, il sistema deve impostare la richiesta come completata con l'indicazione nessuna azione applicabile.], [@uc-chiamata-rest],
+  req("F", "DE"), [Il sistema deve inviare al mittente un messaggio di conferma quando la sua richiesta è stata elaborata con successo.], [@uc-conferma-ricezione, @uc-invio-richiesta, Capitolato],
+  req("F", "DE"), [Il sistema deve inviare al mittente una risposta di errore quando l'elaborazione termina in errore e la richiesta non è in attesa di validazione manuale.], [@uc-risposta-errore, Capitolato],
+  req("F", "DE"), [Il sistema deve inviare al mittente un messaggio di attesa quando la richiesta viene posta in validazione manuale.], [@uc-risposta-attesa, @uc-attesa-validazione],
+  req("F", "DE"), [Il sistema deve inviare la risposta automatica sullo stesso canale e dallo stesso recapito aziendale (casella e-mail o numero WhatsApp) che ha ricevuto la richiesta.], [@uc-risposta-automatica, @uc-conferma-ricezione, @uc-risposta-errore, @uc-risposta-attesa],
   req("F", "DE"), [Per il canale e-mail, il sistema deve inviare la risposta automatica nello stesso thread del messaggio originale.], [@uc-risposta-automatica, @uc-invio-email],
   req("F", "OB"), [Il sistema non deve inviare risposte automatiche in caso di richieste provenienti da mittenti non censiti o classificate come spam.], [@uc-mittente-non-censito, @uc-spam],
-  req("F", "OP"), [Se l'invio di una risposta automatica non riesce, il sistema deve registrare l'errore nei log senza ripetere l'invio e senza modificare lo stato della richiesta.], [@uc-risposta-automatica],
+  req("F", "DE"), [Se l'invio di una risposta automatica non riesce, il sistema deve registrare l'errore nei log senza ripetere l'invio e senza modificare lo stato della richiesta.], [@uc-risposta-automatica],
   req("F", "OB"), [Il sistema deve salvare ogni richiesta di un mittente censito che non sia un duplicato, insieme ai dati estratti, ai dati strutturati e ai payload inviati.], [@uc-invio-richiesta, @uc-chiamata-rest, @uc-richiesta-duplicata, Capitolato],
   req("F", "OB"), [Il sistema deve salvare lo stato di ogni richiesta: in elaborazione, da validare, approvata, completata, in errore o scartata.], [@uc-invio-richiesta, @uc-filtro-richieste-stato, @uc-attesa-validazione],
   req("F", "OB"), [Il sistema deve conservare il contenuto originale e gli allegati originali di ogni richiesta salvata.], [@uc-invio-richiesta, @uc-dettaglio-contenuto, @uc-dettaglio-allegati],
@@ -3335,15 +3504,15 @@ Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostant
   req("F", "OB"), [Il sistema, eliminando una richiesta, deve eliminare definitivamente anche i relativi allegati, payload e voci di log.], [@uc-eliminazione-dati],
   req("F", "DE"), [Il sistema deve chiedere conferma, mostrando il riepilogo dei dati selezionati, prima di eliminare dati persistiti.], [@uc-eliminazione-dati, @uc-conferma-eliminazione-dati],
   req("F", "DE"), [L'amministratore aziendale deve poter esportare i dati persistiti delle richieste del tenant aziendale in un file #G("JSON (JavaScript Object Notation)") o in un archivio.], [@uc-esportazione-dati, Capitolato],
-  req("F", "OP"), [L'operatore deve poter visualizzare la coda delle richieste da validare del tenant aziendale.], [@uc-coda-validazione, VE-10-20],
-  req("F", "OP"), [L'operatore, nella coda di validazione, deve vedere per ciascuna richiesta identificativo, canale, mittente, data e ora di ricezione, tipologia suggerita e livello di confidenza.], [@uc-coda-validazione],
-  req("F", "OP"), [L'operatore deve poter visualizzare una richiesta da validare con contenuto, allegati originali, tipologia suggerita, entità estratte, livello di confidenza e azione di destinazione proposta.], [@uc-richiesta-da-validare],
-  req("F", "OP"), [L'operatore deve poter modificare i dati estratti di una richiesta da validare.], [@uc-modifica-dati-estratti],
-  req("F", "OP"), [L'operatore deve poter approvare una richiesta da validare, avviando le azioni previste dalle regole d'azione attive del tenant.], [@uc-approvazione, @uc-chiamata-rest],
-  req("F", "OP"), [L'operatore deve poter scartare una richiesta da validare.], [@uc-scarto],
-  req("F", "OP"), [L'operatore, scartando una richiesta, deve inserirne la motivazione.], [@uc-scarto, @uc-motivazione-scarto],
-  req("F", "OP"), [Il sistema deve registrare nei log l'identificativo dell'operatore che approva o scarta una richiesta.], [@uc-approvazione, @uc-scarto],
-  req("F", "OP"), [Il sistema deve impedire a un operatore di approvare o scartare una richiesta già gestita da un altro operatore, informandolo dell'accaduto.], [@uc-richiesta-da-validare, @uc-approvazione, @uc-scarto],
+  req("F", "DE"), [L'operatore deve poter visualizzare la coda delle richieste da validare del tenant aziendale.], [@uc-coda-validazione, VE-10-20],
+  req("F", "DE"), [L'operatore, nella coda di validazione, deve vedere per ciascuna richiesta identificativo, canale, mittente, data e ora di ricezione, tipologia suggerita e livello di confidenza.], [@uc-coda-validazione],
+  req("F", "DE"), [L'operatore deve poter visualizzare una richiesta da validare con contenuto, allegati originali, tipologia suggerita, entità estratte, livello di confidenza, anomalie rilevate e azioni previste.], [@uc-richiesta-da-validare],
+  req("F", "DE"), [L'operatore deve poter modificare i dati estratti di una richiesta da validare.], [@uc-modifica-dati-estratti],
+  req("F", "DE"), [L'operatore deve poter approvare una richiesta da validare, avviando le azioni previste dalle regole d'azione attive del tenant.], [@uc-approvazione, @uc-chiamata-rest],
+  req("F", "DE"), [L'operatore deve poter scartare una richiesta da validare.], [@uc-scarto],
+  req("F", "DE"), [L'operatore, scartando una richiesta, deve inserirne la motivazione.], [@uc-scarto, @uc-motivazione-scarto],
+  req("F", "DE"), [Il sistema deve registrare nei log l'identificativo dell'operatore che approva o scarta una richiesta.], [@uc-approvazione, @uc-scarto],
+  req("F", "DE"), [Il sistema deve impedire a un operatore di modificare, approvare o scartare una richiesta già gestita da un altro operatore, informandolo dell'accaduto.], [@uc-richiesta-da-validare, @uc-modifica-dati-estratti, @uc-approvazione, @uc-scarto],
 
   // DA DECIDERE: RF209-RF214 (dashboard analitica, OP) - riguardano UC78-UC79
   // req("F", "OP"), [L'amministratore aziendale deve poter visualizzare una #G("dashboard") analitica dei flussi di lavoro del tenant aziendale.], [Capitolato],
