@@ -8,7 +8,7 @@
   verifica: ("Matteo De Col", "Corrado Bacco", "Thomas Morettin", "Samuele Gobbi", "Gianluca Bacco"),
   approvazione: "",
   changelog: (
-    (ver: "0.4.0", data: "2026-12-20", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "", desc: "Stesura delle metriche di qualità del prodotto, inclusi valori di soglia e annesse descrizioni."),
+    (ver: "0.4.0", data: "2026-12-20", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Thomas Morettin", desc: "Stesura delle metriche di qualità del prodotto, inclusi valori di soglia e annesse descrizioni."),
     (ver: "0.3.0", data: "2026-12-19", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Creazione tabella test di sistema e stesura TS-101 - TS-134."),
     (ver: "0.2.0", data: "2026-12-18", autore: "Thomas Morettin", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Stesura delle descrizioni delle metriche sulla qualità di processo (motivazioni, formula e chiarimenti)."),
     (ver: "0.1.0", data: "2026-12-17", autore: "Thomas Morettin", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Stesura delle metriche di qualità del processo, inclusi valori di soglia."),
@@ -422,7 +422,7 @@ Si riportano di seguito le metriche alle quali il gruppo _Astrum_ fa riferimento
   ) <mpc-organizzativi>
 ]
 
-==== MPC-WD (Work Distribution)
+=== MPC-WD (Work Distribution)
 MPC-WD misura l'equità nella distribuzione del carico orario tra i sette componenti del gruppo, valutando quanto le ore effettivamente svolte da ciascun membro si discostino dalla media di gruppo.\
 Per evitare di penalizzare i singoli sprint in cui alcuni componenti riducono temporaneamente il proprio impegno per sostenere esami universitari (compensando poi negli sprint successivi), la metrica viene calcolata sul monte ore *cumulato* dall'inizio del progetto tramite il coefficiente di variazione percentuale:
 $ "MPC-WD"(%) = sigma / mu dot.op 100 quad "con" quad mu = 1/N sum_(i=1)^N H_i , quad sigma = sqrt(1/N sum_(i=1)^N (H_i - mu)^2) $
@@ -433,7 +433,7 @@ Motivazione delle soglie:
 - *soglia accettabile* (#sym.lt.eq 10%): consente una flessibilità temporanea di bilanciamento tra i componenti durante i picchi della sessione invernale, prevenendo tuttavia squilibri strutturali che violerebbero il principio di partecipazione paritaria;
 - *soglia ottimale* (#sym.lt.eq 5%): assicura che le ore cumulate dei membri siano distribuite in modo quasi uniforme; la metrica misura la dispersione tra i componenti e non il raggiungimento delle 95 ore preventivate per ciascuno, che resta oggetto di monitoraggio separato rispetto al #link("https://team-astrum.github.io/Documentazione/piano-di-progetto.pdf")[_Piano di Progetto_].
  
-==== MPC-RISK (Rischi inattesi)
+=== MPC-RISK (Rischi inattesi)
 MPC-RISK quantifica l'efficacia dell'attività preventiva di analisi dei rischi, contando il numero di eventi problematici non previsti nel #link("https://team-astrum.github.io/Documentazione/piano-di-progetto.pdf")[_Piano di Progetto_] che si manifestano durante lo sprint.\
 Il calcolo consiste nel conteggio diretto per periodo:
 $ "MPC-RISK" = "Numero di rischi non preventivati manifestatisi nello sprint" $
@@ -442,7 +442,7 @@ Motivazione delle soglie:
 - *soglia accettabile* (#sym.lt.eq 1 per sprint): considerando la natura esplorativa di alcune tecnologie del capitolato, è tollerabile la comparsa occasionale di un singolo imprevisto per sprint, da censire subito nel registro dei rischi;
 - *soglia ottimale* (0): indica che nello sprint non si è manifestato alcun rischio non previsto, coerentemente con un'analisi dei rischi sufficiente per quel periodo.
  
-==== MPC-MIT (Mitigazioni insufficienti)
+=== MPC-MIT (Mitigazioni insufficienti)
 MPC-MIT valuta l'efficacia reale delle contromisure pianificate nel #link("https://team-astrum.github.io/Documentazione/piano-di-progetto.pdf")[_Piano di Progetto_], contando quante volte un rischio già identificato si è concretizzato producendo comunque un impatto negativo nonostante l'attivazione della strategia di mitigazione prevista.\
 La rilevazione avviene a consuntivo di ciascuno sprint:
 $ "MPC-MIT" = "Numero di rischi previsti la cui mitigazione non ha evitato l'impatto" $
@@ -451,7 +451,7 @@ Motivazione delle soglie:
 - *soglia accettabile* (#sym.lt.eq 1 per sprint): ammette che al più una strategia preventiva per periodo possa rivelarsi parzialmente inefficace, imponendo il rafforzamento immediato della contromisura in sede di retrospettiva;
 - *soglia ottimale* (0): conferma che tutte le azioni di mitigazione definite si sono dimostrate adeguate a neutralizzare le minacce occorse.
  
-==== MPC-ACT (Risoluzione azioni correttive)
+=== MPC-ACT (Risoluzione azioni correttive)
 MPC-ACT verifica la concreta capacità di automiglioramento del gruppo lungo il ciclo #G("PDCA (Plan-Do-Check-Act)", def: "Ciclo iterativo in quattro fasi per il controllo e il miglioramento continuo di processi, prodotti e servizi."), misurando la percentuale di attività correttive emerse dalle retrospettive di sprint che vengono chiuse entro la scadenza stabilita.\
 Viene calcolata periodicamente:
 $ "MPC-ACT"(%) = ("Azioni correttive chiuse entro la scadenza") / ("Totale azioni correttive pianificate") dot.op 100 $
@@ -461,7 +461,7 @@ Motivazione delle soglie:
 - *soglia accettabile* (#sym.gt.eq 80%): garantisce che almeno quattro azioni correttive su cinque vengano risolte puntualmente, lasciando un margine del 20% solo per interventi organizzativi non bloccanti eventualmente rinviati durante la sessione d'esami;
 - *soglia ottimale* (100%): attesta che ogni criticità individuata viene risolta senza accumuli entro la scadenza fissata.
  
-==== MPC-QMS (Quality Metrics Satisfied)
+=== MPC-QMS (Quality Metrics Satisfied)
 MPC-QMS funge da indicatore sintetico globale dello stato di salute del progetto, esprimendo la percentuale di metriche attive che soddisfano almeno la propria soglia accettabile nello sprint corrente.\
 La formula mette in rapporto le metriche conformi con il totale delle metriche applicabili nello sprint $s$, escludendo MPC-QMS stessa per evitare una definizione circolare:
 $ "MPC-QMS"(%) = ("Metriche attive con valore conforme alla soglia accettabile") / ("Totale metriche attive nello sprint (esclusa MPC-QMS)") dot.op 100 $
@@ -652,7 +652,7 @@ Motivazione delle soglie:
     columns: (1.2fr, 4fr, 1.6fr, 0.7fr),
     align: center + horizon,
     inset: 8pt,
-    stroke: 0.8pt + black,
+    stroke: 0.8pt + deco-line,
     ..celle,
   )
 }
