@@ -8,10 +8,11 @@
   verifica: ("Samuele Gobbi", "Matteo De Col", "Filippo De Guio", "Thomas Morettin", "Corrado Bacco"),
   approvazione: " ",
   changelog: (
+    (ver: "0.35", data: "2026-12-20", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"", desc: "Aggiunti scenari d'errore e UML dei Casi d'uso UC27-UC46 "),
     (ver: "0.34", data: "2026-12-19", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Aggiunti scenari d'errore e UML dei Casi d'uso UC11 - UC26 "),
     (ver: "0.33", data: "2026-12-18", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Aggiunti scenari d'errore e UML dei Casi d'uso UC1 - UC10 "),
     (ver: "0.32", data: "2026-12-18", autore: "Gianluca Brotto", ruolo: "Analista", verificatore:"Matteo De Col", desc: "Modifica introduzione dei Casi d'Uso"),
-    (ver: "0.31.5", data: "2026-12-16", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"", desc: "Correzione requisiti funzionali 90-134."),
+    (ver: "0.31.5", data: "2026-12-16", autore: "Samuele Gobbi", ruolo: "Analista", verificatore:"Gianluca Brotto", desc: "Correzione requisiti funzionali 90-134."),
     (ver: "0.31.4", data: "2026-12-16", autore: "Matteo De Col", ruolo: "Analista", verificatore:"Samuele Gobbi", desc: "Correzione requisiti funzionali 135-177."),
     (ver: "0.31.3", data: "2026-12-15", autore: "Thomas Morettin", ruolo: "Analista", verificatore:"Gianluca Bacco", desc: "Correzione dei requisiti come da verifica."),
     (ver: "0.31.2", data: "2026-12-15", autore: "Gianluca Bacco", ruolo: "Analista", verificatore:"Thomas Morettin", desc: "Correzione dei requisiti, con aggiunte di termini importanti a glossario."),
@@ -358,6 +359,13 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 === Logout <uc-logout>
+
+#figure(
+  image("AdR-assets/uc4.svg"),
+  caption: [
+    Diagramma per @uc-logout
+  ],
+)
 
 - *#G("Attore") principale:* Utente autenticato
 - *Attori secondari:* -
@@ -853,7 +861,7 @@ Quelli individuati sono:
 #figure(
   image("AdR-assets/uc14.svg"),
   caption: [
-    Diagramma per @uc-attivazione-canale 
+    Diagramma per @uc-eliminazione-canale
   ],
 )
 
@@ -1195,8 +1203,14 @@ Quelli individuati sono:
 - *Specializzazioni:* -
 
 == Operatori, anagrafica e regole
-// ex UC99
 === Visualizzazione elenco operatori <uc-lista-operatori>
+
+#figure(
+  image("AdR-assets/uc27.svg"),
+  caption: [
+    Diagramma per @uc-lista-operatori
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -1211,15 +1225,20 @@ Quelli individuati sono:
   + Il sistema visualizza l'elenco mostrando per ciascun operatore le sue informazioni principali.
 - *Scenari alternativi:*
   - Nessun operatore presente: se per il tenant corrente non risultano operatori registrati, il sistema mostra un messaggio informativo che segnala l'assenza di operatori.
+- *Scenari di errore:*
   - Errore nel recupero dell'elenco: se si verifica un errore interno durante il caricamento dei dati, il sistema mostra un messaggio informativo e registra l'evento nei log.
 - *Inclusioni:* -
-- *Estensioni:*
-  - @uc-creazione-operatore - Creazione operatore
-  - @uc-eliminazione-operatore - Eliminazione operatore
+- *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC100
 === Creazione operatore <uc-creazione-operatore>
+
+#figure(
+  image("AdR-assets/uc28.svg"),
+  caption: [
+    Diagramma per @uc-creazione-operatore
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -1235,7 +1254,8 @@ Quelli individuati sono:
   + L'amministratore aziendale inserisce i dati necessari e conferma la creazione.
   + Il sistema verifica che i dati rispettino i vincoli del sistema e che l'indirizzo e-mail non sia associato ad un account già esistente nel tenant aziendale.
   + Il sistema registra il nuovo operatore associandolo al tenant aziendale.
-- *Scenari alternativi:*
+- *Scenari alternativi:* -
+- *Scenari di errore:*
   - Dati non validi o mancanti: se l'amministratore aziendale inserisce valori non conformi ai vincoli del sistema (e.g. formato e-mail non valido o password temporanea non conforme ai criteri di sicurezza) o omette campi obbligatori, il sistema mostra un messaggio di errore e richiede la correzione prima del salvataggio.
   - Operatore già esistente: se l'indirizzo e-mail inserito risulta già registrato nel tenant aziendale, il sistema annulla la creazione e segnala l'esistenza dell'account all'amministratore aziendale.
   - Annullamento della creazione: se l'amministratore aziendale annulla l'operazione prima della conferma, il sistema interrompe la procedura senza registrare alcun nuovo operatore.
@@ -1244,8 +1264,14 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC101
 === Eliminazione operatore <uc-eliminazione-operatore>
+
+#figure(
+  image("AdR-assets/uc29.svg"),
+  caption: [
+    Diagramma per @uc-eliminazione-operatore
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -1261,7 +1287,8 @@ Quelli individuati sono:
   + Il sistema richiede conferma dell'operazione di eliminazione.
   + L'amministratore aziendale conferma la procedura di eliminazione.
   + Il sistema rimuove l'account dell'operatore selezionato dal tenant aziendale.
-- *Scenari alternativi:*
+- *Scenari alternativi:* -
+- *Scenari di errore:*
   - Annullamento dell'eliminazione: se l'amministratore aziendale rifiuta la conferma o annulla l'operazione, il sistema interrompe la procedura mantenendo attivo l'account dell'operatore.
   - Operatore non più presente: se l'operatore selezionato è già stato rimosso in precedenza, il sistema notifica l'amministratore con un messaggio informativo e aggiorna l'elenco degli operatori.
   - Errore interno di persistenza: se si verifica un errore durante l'eliminazione dell'account dal database, il sistema annulla l'operazione, mostra un messaggio di errore informativo e registra l'evento nei log.
@@ -1269,96 +1296,132 @@ Quelli individuati sono:
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC25
-=== Importazione batch dell'anagrafica mittenti <uc-importazione-anagrafica>
+=== Configurazione e caricamento anagrafica mittenti da CRM <uc-configurazione-anagrafica>
+
+#figure(
+  image("AdR-assets/uc30.svg"),
+  caption: [
+    Diagramma per @uc-configurazione-anagrafica
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
-- *Attori secondari:* -
+- *Attori secondari:* Sistema gestionale esterno
 - *Precondizioni:*
-  - L'amministratore è autenticato nell'interfaccia amministrativa.
-  - L'amministratore dispone di un file dell'anagrafica mittenti, esportato dal gestionale esterno.
+  - L'amministratore aziendale è autenticato nell'interfaccia amministrativa e opera all'interno del proprio #G("tenant") aziendale.
+  - Il #G("CRM (Customer Relationship Management)") esterno espone un endpoint #G("API REST") per il recupero dei dati anagrafici dei clienti.
 - *Postcondizioni:*
-  - L'anagrafica del tenant contiene esclusivamente i mittenti presenti nel file importato (creandola se assente o sostituendo integralmente quella precedente).
+  - I parametri di connessione API REST verso il CRM (URL dell'endpoint e credenziali o token di autenticazione memorizzati in forma protetta) sono salvati per il tenant aziendale.
+  - L'anagrafica interna del tenant in AIRA è popolata con i mittenti validi recuperati dal CRM.
   - L'operazione viene registrata nei log.
-- *Trigger:* l'amministratore seleziona il comando di importazione dell'anagrafica mittenti.
+- *Trigger:* l'amministratore aziendale seleziona il comando di configurazione e caricamento dell'anagrafica mittenti da CRM.
 - *Scenario principale:*
-  + L'amministratore seleziona il file dell'anagrafica da importare.
-  + Il sistema verifica la validità del formato del file e la conformità dei dati di ogni mittente.
-  + Il sistema salva i mittenti presenti nel file come anagrafica del tenant.
-  + l'operazione viene registrata nei log.
+  + L'amministratore aziendale accede al modulo di configurazione dell'anagrafica mittenti.
+  + L'amministratore aziendale inserisce l'URL dell'endpoint API REST del CRM e gli eventuali parametri di autenticazione, e conferma il salvataggio.
+  + Il sistema verifica la validità formale dei parametri inseriti e memorizza le credenziali in forma protetta.
+  + Il sistema interroga il CRM tramite API REST per effettuare il caricamento iniziale dell'anagrafica mittenti.
+  + Il sistema valida la conformità dei dati ricevuti (denominazione e almeno un recapito valido tra indirizzo e-mail e numero WhatsApp) e salva i mittenti nell'anagrafica interna del tenant.
+  + Il sistema registra l'operazione nei log e mostra un messaggio di conferma.
 - *Scenari alternativi:*
-  - Anagrafica già presente: se per il tenant esiste già un'anagrafica, il sistema chiede conferma della sovrascrittura integrale; se l'amministratore conferma, il file viene sovrascritto, altrimenti l'operazione viene annullata mantenendo invariata l'anagrafica esistente.
-  - Annullamento dell'operazione: se l'amministratore annulla l'importazione, il sistema non importa alcun dato, e se presente mantiene l'anagrafica esistente .
-  - File o dati non validi: se il file non rispetta il formato previsto o contiene record non conformi, il sistema non importa il nuovo file e attiva @uc-importazione-anagrafica-ko.
-- *Inclusioni:*
-  - @uc-selezione-file-anagrafica - Selezione file anagrafica.
-- *Estensioni:*
-  - @uc-importazione-anagrafica-ko - Importazione anagrafica non riuscita.
-- *Specializzazioni:* -
-
-// ex UC25.1
-==== Selezione file anagrafica <uc-selezione-file-anagrafica>
-
-- *#G("Attore") principale:* Amministratore aziendale
-- *Attori secondari:* -
-- *Precondizioni:*
-  - @uc-importazione-anagrafica è stato avviato.
-  - Il sistema mostra il modulo di importazione con il campo dedicato alla selezione del file.
-- *Postcondizioni:*
-  - Il file dell'anagrafica è stato acquisito dal modulo ed è pronto per la validazione e l'importazione in @uc-importazione-anagrafica.
-- *Trigger:* il flusso di @uc-importazione-anagrafica richiede la selezione del file da importare.
-- *Scenario principale:*
-  + L'amministratore seleziona dal proprio dispositivo il file dell'anagrafica esportato dal gestionale esterno.
-  + Il sistema acquisisce il file selezionato.
-- *Scenari alternativi:*
-  - Formato non supportato: se il file selezionato non è in un formato valido, questo viene segnalato in fase di validazione in @uc-importazione-anagrafica.
+  - Configurazione già presente: se per il tenant esiste già un collegamento REST verso il CRM, il sistema precompila il modulo mantenendo mascherate le credenziali; al salvataggio aggiorna i parametri e riesegue il caricamento dell'anagrafica.
+  - Sincronizzazione periodica attiva: qualora sia abilitata la sincronizzazione automatica periodica, al completamento del passo 5 il sistema attiva anche l'aggiornamento automatico dell'anagrafica due volte al giorno (in fascia di pranzo e notturna).
+- *Scenari di errore:*
+  - Annullamento dell'operazione: se l'amministratore annulla prima della conferma, il sistema interrompe la procedura mantenendo invariate l'eventuale configurazione e l'anagrafica interna esistente.
+  - Parametri di connessione mancanti o non validi: se al passo 3 mancano campi obbligatori oppure l'URL dell'endpoint non è formalmente valido, il sistema impedisce il salvataggio e segnala i campi errati.
+  - Errore di comunicazione o dati non validi dal CRM: se ai passi 4 o 5 il CRM non è raggiungibile, rifiuta l'autenticazione oppure restituisce un payload o record non conformi, il sistema gestisce l'errore tramite @uc-sincronizzazione-anagrafica-ko.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC26
-=== Importazione anagrafica non riuscita <uc-importazione-anagrafica-ko>
+=== Sincronizzazione manuale dell'anagrafica mittenti <uc-sincronizzazione-anagrafica>
+
+#figure(
+  image("AdR-assets/uc31.svg"),
+  caption: [
+    Diagramma per @uc-sincronizzazione-anagrafica
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
-- *Attori secondari:* -
+- *Attori secondari:* Sistema gestionale esterno
 - *Precondizioni:*
-  - @uc-importazione-anagrafica è stato avviato e l'amministratore ha confermato l'avvio dell'importazione.
-  - Il file non supera la validazione del sistema (formato non conforme, dati obbligatori mancanti quali denominazione o assenza di almeno un recapito tra e-mail e WhatsApp, indirizzi e-mail o numeri WhatsApp in formato non valido, identificativi duplicati all'interno del file).
+  - L'amministratore aziendale è autenticato nell'interfaccia amministrativa e opera all'interno del proprio #G("tenant") aziendale.
+  - Il collegamento #G("API REST") verso il #G("CRM (Customer Relationship Management)") è già stato configurato (@uc-configurazione-anagrafica).
 - *Postcondizioni:*
-  - Il file non viene importato e l'eventuale anagrafica esistente resta invariata.  
-  - L'amministratore visualizza l'elenco dei problemi riscontrati, con indicazione del tipo di errore e della posizione nel file.
-  - L'evento è registrato nei log.
-- *Trigger:* il flusso di @uc-importazione-anagrafica raggiunge il passo 2 e la validazione del file ha esito negativo.
+  - L'anagrafica interna del tenant in AIRA è aggiornata con le modifiche rilevate sul CRM (nuovi mittenti, aggiornamenti di indirizzi e-mail o numeri WhatsApp ed eventuali rimozioni).
+  - La data e l'ora dell'ultima sincronizzazione riuscita sono aggiornate e l'operazione viene registrata nei log.
+- *Trigger:* l'amministratore aziendale seleziona il comando di sincronizzazione manuale nella sezione dell'anagrafica mittenti (@uc-lista-anagrafica).
 - *Scenario principale:*
-  + Il sistema interrompe la procedura di importazione avviata in @uc-importazione-anagrafica e scarta l'intero contenuto del file, senza modificare l'anagrafica.
-  + Il sistema predispone il riepilogo degli errori riscontrati, indicando per ciascuno il tipo e la posizione nel file.
-  + Il sistema mostra il riepilogo all'amministratore nell'interfaccia di importazione.
+  + L'amministratore aziendale avvia la sincronizzazione manuale dell'anagrafica mittenti.
+  + Il sistema interroga il CRM tramite API REST richiedendo le modifiche intervenute nell'anagrafica rispetto all'ultima sincronizzazione riuscita.
+  + Il sistema valida la conformità dei record ricevuti (denominazione e recapiti in formato valido).
+  + Il sistema aggiorna l'anagrafica interna del tenant applicando gli inserimenti, le modifiche e le eventuali rimozioni ricevute.
+  + Il sistema aggiorna data e ora dell'ultima sincronizzazione, registra l'operazione nei log e mostra un messaggio di conferma.
+- *Scenari alternativi:*
+  - Nessuna modifica rilevata: se dal CRM non risultano variazioni rispetto all'ultima sincronizzazione, il sistema lascia invariata l'anagrafica interna, aggiorna l'orario dell'ultimo controllo e informa l'amministratore che l'anagrafica è già allineata.
+- *Scenari di errore:*
+  - Errore di comunicazione o dati non validi dal CRM: se ai passi 2 o 3 il CRM non è raggiungibile, va in timeout, rifiuta l'autenticazione oppure restituisce record non conformi, il sistema mantiene invariata l'anagrafica interna precedente e gestisce l'errore tramite @uc-sincronizzazione-anagrafica-ko.
+- *Inclusioni:* -
+- *Estensioni:* -
+- *Specializzazioni:* -
+
+=== Sincronizzazione anagrafica non riuscita <uc-sincronizzazione-anagrafica-ko>
+
+- *#G("Attore") principale:* Amministratore aziendale
+- *Attori secondari:* Sistema gestionale esterno
+- *Precondizioni:*
+  - @uc-configurazione-anagrafica o @uc-sincronizzazione-anagrafica è stato avviato.
+  - La chiamata #G("API REST") verso il CRM non è andata a buon fine (servizio irraggiungibile, timeout, autenticazione rifiutata o risposta di errore) oppure i dati ricevuti non superano la validazione (formato non conforme, denominazione mancante, assenza di almeno un recapito tra e-mail e WhatsApp, recapiti in formato non valido o identificativi duplicati).
+- *Postcondizioni:*
+  - L'anagrafica interna esistente del tenant resta invariata.
+  - L'amministratore visualizza il riepilogo dell'errore di comunicazione o dei problemi riscontrati nei dati ricevuti.
+  - L'evento è registrato nei log.
+- *Trigger:* il flusso di @uc-configurazione-anagrafica o @uc-sincronizzazione-anagrafica fallisce la comunicazione con il CRM o la validazione dei dati ricevuti.
+- *Scenario principale:*
+  + Il sistema interrompe la procedura di caricamento o sincronizzazione avviata e scarta il contenuto non valido, senza modificare l'eventuale anagrafica interna esistente.
+  + Il sistema predispone il riepilogo dell'errore riscontrato (errore di connessione/autenticazione oppure elenco dei record non conformi con il relativo tipo di errore).
+  + Il sistema mostra il riepilogo all'amministratore nell'interfaccia amministrativa.
   + Il sistema registra l'evento nei log.
 - *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC27
 === Visualizzazione lista anagrafica mittenti <uc-lista-anagrafica>
+
+#figure(
+  image("AdR-assets/uc33.svg"),
+  caption: [
+    Diagramma per @uc-lista-anagrafica
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'amministratore è autenticato nell'interfaccia amministrativa.
 - *Postcondizioni:*
-  - L'amministratore visualizza l'elenco dei mittenti censiti nell'anagrafica del #G("tenant"), con denominazione cliente e i relativi recapiti registrati (indirizzi e-mail e/o numeri WhatsApp).
+  - L'amministratore visualizza l'elenco dei mittenti censiti nell'anagrafica interna del #G("tenant"), con denominazione cliente, i relativi recapiti registrati (indirizzi e-mail e/o numeri WhatsApp) e l'indicazione dell'ultima sincronizzazione riuscita.
 - *Trigger:* l'amministratore seleziona la sezione dell'anagrafica mittenti.
 - *Scenario principale:*
-  + Il sistema visualizza la lista mostrando, per ciascun mittente, la denominazione, gli indirizzi e-mail e i numeri WhatsApp registrati.
+  + Il sistema visualizza la lista mostrando, per ciascun mittente, la denominazione, gli indirizzi e-mail e i numeri WhatsApp registrati, insieme a data e ora dell'ultima sincronizzazione con il CRM.
 - *Scenari alternativi:*
-  - Mancanza di anagrafica: se non è ancora stata importata alcuna anagrafica, il sistema visualizza una vista vuota con un messaggio informativo che invita a importarla (@uc-importazione-anagrafica).
+  - Mancanza di anagrafica: se non è ancora stata caricata alcuna anagrafica, il sistema visualizza una vista vuota con un messaggio informativo che invita a configurare il collegamento con il CRM (@uc-configurazione-anagrafica).
+- *Scenari di errore:*
+  - Errore nel recupero dell'anagrafica: se si verifica un errore interno durante la lettura dal database, il sistema mostra un messaggio di errore informativo e registra l'evento nei log.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC39
 === Visualizzazione lista regole d'azione <uc-lista-regole>
+
+#figure(
+  image("AdR-assets/uc34.svg"),
+  caption: [
+    Diagramma per @uc-lista-regole
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -1371,12 +1434,19 @@ Quelli individuati sono:
   + Il sistema visualizza la lista delle regole d'azione del #G("tenant") mostrando, per ciascuna, il nome identificativo, la condizione di attivazione, le azioni di destinazione configurate e lo stato corrente (attiva/disattiva).
 - *Scenari alternativi:*
   - Nessuna regola configurata (lista vuota): se per il #G("tenant") non è ancora stata definita alcuna regola d'azione, il sistema visualizza una vista vuota con un messaggio informativo che invita a crearne una (@uc-creazione-regola).
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC40
 === Creazione regola d'azione <uc-creazione-regola>
+
+#figure(
+  image("AdR-assets/uc35.svg"),
+  caption: [
+    Diagramma per @uc-creazione-regola
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -1394,19 +1464,17 @@ Quelli individuati sono:
   + L'amministratore configura una o più azioni di destinazione da eseguire al verificarsi della condizione (include @uc-azioni-regola) e conferma il salvataggio.
   + Il sistema verifica che i campi obbligatori siano compilati, che i parametri inseriti siano formalmente validi e che il nome identificativo non sia già utilizzato da un'altra regola del tenant.
   + Il sistema salva la nuova regola d'azione in stato "disattiva" e registra l'operazione nei log.
-- *Scenari alternativi:*
+- *Scenari alternativi:* -
+- *Scenari di errore:*
   - Annullamento dell'operazione: se l'amministratore annulla prima di confermare, il sistema interrompe la procedura senza salvare alcuna regola.
-  - Configurazione non valida: se mancano campi obbligatori oppure uno o più parametri sono in formato non valido, il sistema impedisce il salvataggio e attiva @uc-config-regola-ko.
-  - Nome regola già utilizzato: se il nome identificativo coincide con quello di un'altra regola già registrata nel #G("tenant"), il sistema non salva la regola e attiva @uc-nome-regola-ko.
+  - Configurazione non valida: se al passo 6 mancano campi obbligatori oppure uno o più parametri sono in formato non valido, il sistema impedisce il salvataggio e gestisce l'errore tramite @uc-config-regola-ko.
+  - Nome regola già utilizzato: se al passo 6 il nome identificativo coincide con quello di un'altra regola già registrata nel #G("tenant"), il sistema non salva la regola e gestisce l'errore tramite @uc-nome-regola-ko.
 - *Inclusioni:*
   - @uc-condizione-regola - Definizione condizione di attivazione.
   - @uc-azioni-regola - Configurazione azioni di destinazione.
-- *Estensioni:*
-  - @uc-config-regola-ko - Configurazione regola d'azione non valida.
-  - @uc-nome-regola-ko - Nome regola d'azione già utilizzato.
+- *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC40.1
 ==== Definizione condizione di attivazione <uc-condizione-regola>
 
 - *#G("Attore") principale:* Amministratore aziendale
@@ -1418,15 +1486,15 @@ Quelli individuati sono:
   - La condizione di attivazione (tipologia di richiesta) è stata acquisita dal modulo.
 - *Trigger:* il flusso di @uc-creazione-regola raggiunge il passo 4 e richiede la definizione della condizione di attivazione della regola.
 - *Scenario principale:*
-  + L'amministratore seleziona la tipologia di richiesta che attiva la regola (es. ordine, ticket di assistenza, reclamo).
+  + L'amministratore seleziona la tipologia di richiesta che attiva la regola (e.g. ordine d'acquisto, ticket di assistenza, prenotazione di appuntamento).
   + Il sistema acquisisce la condizione di attivazione nel modulo di configurazione.
-- *Scenari alternativi:*
-  - Condizione mancante: se l'amministratore non seleziona alcuna tipologia di richiesta, questo viene segnalato in fase di verifica in @uc-creazione-regola (attivando @uc-config-regola-ko).
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Condizione mancante: se l'amministratore non seleziona alcuna tipologia di richiesta, l'errore viene segnalato in fase di verifica in @uc-creazione-regola (tramite @uc-config-regola-ko).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC40.2
 ==== Configurazione azioni di destinazione <uc-azioni-regola>
 
 - *#G("Attore") principale:* Amministratore aziendale
@@ -1435,21 +1503,28 @@ Quelli individuati sono:
   - @uc-creazione-regola è stato avviato.
   - Il sistema mostra il modulo di creazione della regola con la sezione dedicata alle azioni di destinazione.
 - *Postcondizioni:*
-  - Almeno un'azione di inoltro tramite #G("API REST") verso un sistema gestionale di destinazione con i relativi parametri è stata acquisita dal modulo.
+  - Almeno un'azione di inoltro tramite #G("API REST") verso un sistema gestionale esterno con i relativi parametri è stata acquisita dal modulo.
 - *Trigger:* il flusso di @uc-creazione-regola raggiunge il passo 5 e richiede la configurazione delle azioni di destinazione associate alla regola.
 - *Scenario principale:*
-  + L'amministratore aggiunge almeno un'azione di inoltro tramite API REST verso un sistema gestionale di destinazione.
+  + L'amministratore aggiunge almeno un'azione di inoltro tramite API REST verso un sistema gestionale esterno.
   + Per ciascuna azione aggiunta, l'amministratore compila i relativi parametri di integrazione (URL dell'endpoint, metodo HTTP ed eventuali parametri di autenticazione).
   + Il sistema acquisisce le azioni e i relativi parametri nel modulo di configurazione.
-- *Scenari alternativi:*
-  - Nessuna azione configurata: se l'amministratore non aggiunge alcuna azione di inoltro tramite API REST, questo viene segnalato in fase di verifica in @uc-creazione-regola (attivando @uc-config-regola-ko).
-  - Parametri mancanti o formato non valido: se per un'azione configurata mancano parametri obbligatori oppure i valori inseriti non rispettano il formato previsto (es. URL dell'endpoint non valido), questo viene segnalato in fase di verifica in @uc-creazione-regola (attivando @uc-config-regola-ko).
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Nessuna azione configurata: se l'amministratore non aggiunge alcuna azione di inoltro tramite API REST, l'errore viene segnalato in fase di verifica in @uc-creazione-regola (tramite @uc-config-regola-ko).
+  - Parametri mancanti o formato non valido: se per un'azione configurata mancano parametri obbligatori oppure i valori inseriti non rispettano il formato previsto (e.g. URL dell'endpoint non valido), l'errore viene segnalato in fase di verifica in @uc-creazione-regola (tramite @uc-config-regola-ko).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC41
 === Modifica regola d'azione <uc-modifica-regola>
+
+#figure(
+  image("AdR-assets/uc36.svg"),
+  caption: [
+    Diagramma per @uc-modifica-regola
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -1466,18 +1541,24 @@ Quelli individuati sono:
   + L'amministratore modifica uno o più campi e conferma le modifiche.
   + Il sistema verifica che il nome identificativo non sia già utilizzato da un'altra regola del tenant (nel caso in cui venga modificato), che non manchino dati obbligatori e che i parametri modificati siano formalmente validi.
   + Il sistema salva le modifiche e registra l'operazione nei log.
-- *Scenari alternativi:*
+- *Scenari alternativi:* -
+- *Scenari di errore:*
   - Annullamento dell'operazione: se l'amministratore annulla prima di confermare, il sistema mantiene invariata la regola.
-  - Configurazione non valida: se vengono rimossi dati obbligatori oppure uno o più parametri sono in formato non valido, il sistema impedisce il salvataggio e attiva @uc-config-regola-ko.
-  - Nome regola già utilizzato: se il nuovo nome coincide con quello di un'altra regola del tenant il sistema non applica le modifiche e attiva @uc-nome-regola-ko.
+  - Configurazione non valida: se al passo 4 vengono rimossi dati obbligatori oppure uno o più parametri sono in formato non valido, il sistema impedisce il salvataggio e gestisce l'errore tramite @uc-config-regola-ko.
+  - Nome regola già utilizzato: se al passo 4 il nuovo nome coincide con quello di un'altra regola del tenant, il sistema non applica le modifiche e gestisce l'errore tramite @uc-nome-regola-ko.
 - *Inclusioni:* -
-- *Estensioni:*
-  - @uc-config-regola-ko - Configurazione regola d'azione non valida.
-  - @uc-nome-regola-ko - Nome regola d'azione già utilizzato.
+- *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC42
 === Modifica stato regola d'azione <uc-stato-regola>
+
+#figure(
+  image("AdR-assets/uc37.svg"),
+  caption: [
+    Diagramma per @uc-stato-regola
+  ],
+)
+
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -1492,12 +1573,19 @@ Quelli individuati sono:
   + L'amministratore individua una regola d'azione nella lista e seleziona il comando di attivazione o disattivazione.
   + Il sistema aggiorna lo stato della regola al nuovo valore selezionato e registra l'operazione nei log.
 - *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC43
 === Eliminazione regola d'azione <uc-eliminazione-regola>
+
+#figure(
+  image("AdR-assets/uc38.svg"),
+  caption: [
+    Diagramma per @uc-eliminazione-regola
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -1510,16 +1598,16 @@ Quelli individuati sono:
 - *Trigger:* l'amministratore seleziona l'azione di eliminazione su una regola d'azione presente nella lista.
 - *Scenario principale:*
   + L'amministratore seleziona la regola d'azione da eliminare dalla lista e attiva il comando di eliminazione.
-  + Il sistema chiede conferma dell'eliminazione della regola selezionata.   
+  + Il sistema chiede conferma dell'eliminazione della regola selezionata.
   + L'amministratore conferma l'eliminazione.
   + Il sistema rimuove definitivamente la regola d'azione dal tenant e registra l'operazione nei log.
-- *Scenari alternativi:*
+- *Scenari alternativi:* -
+- *Scenari di errore:*
   - Annullamento: se l'amministratore non conferma l'eliminazione, l'operazione viene interrotta e la regola rimane configurata.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC44
 === Configurazione regola d'azione non valida <uc-config-regola-ko>
 
 - *#G("Attore") principale:* Amministratore aziendale
@@ -1536,11 +1624,11 @@ Quelli individuati sono:
   + Il sistema mostra un messaggio di errore che evidenzia i campi mancanti o non validi.
   + Il sistema mantiene i dati già compilati nel modulo, consentendo all'amministratore di completare o correggere i campi e riprovare.
 - *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC45
 === Nome regola d'azione già utilizzato <uc-nome-regola-ko>
 
 - *#G("Attore") principale:* Amministratore aziendale
@@ -1557,6 +1645,7 @@ Quelli individuati sono:
   + Il sistema mostra un messaggio di errore che segnala che il nome identificativo è già utilizzato da un'altra regola del tenant.
   + Il sistema mantiene i dati compilati nel modulo, consentendo all'amministratore di modificare il nome e riprovare.
 - *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -1565,13 +1654,19 @@ Quelli individuati sono:
 
 === Visualizzazione parametri di elaborazione <uc-visualizzazione-parametri>
 
+#figure(
+  image("AdR-assets/uc41.svg"),
+  caption: [
+    Diagramma per @uc-visualizzazione-parametri
+  ],
+)
+
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
 - *Precondizioni:*
   - L'amministratore è autenticato nell'interfaccia amministrativa con i permessi necessari.
 - *Postcondizioni:*
   - L'amministratore visualizza i valori correnti dei parametri di elaborazione del proprio #G("tenant"): soglia di confidenza e dimensione massima degli allegati.
-  - Lo stato dei dati e delle configurazioni nel sistema rimane invariato (operazione di sola lettura).
 - *Trigger:* l'amministratore seleziona la sezione dedicata ai parametri di elaborazione dal menu dell'interfaccia amministrativa.
 - *Scenario principale:*
   + Il sistema recupera i parametri di elaborazione configurati per il #G("tenant").
@@ -1579,12 +1674,20 @@ Quelli individuati sono:
   + Il sistema rende disponibile il comando per la modifica dei parametri (@uc-modifica-parametri).
 - *Scenari alternativi:*
   - Parametri mai modificati: se l'amministratore non ha ancora personalizzato i parametri del #G("tenant"), il sistema visualizza i valori predefiniti, segnalandoli come tali.
+- *Scenari di errore:*
   - Errore nel recupero dei parametri: se si verifica un errore interno durante la lettura della configurazione, il sistema mostra un messaggio informativo e registra l'evento nei log.
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
 === Modifica parametri di elaborazione <uc-modifica-parametri>
+
+#figure(
+  image("AdR-assets/uc42.svg"),
+  caption: [
+    Diagramma per @uc-modifica-parametri
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -1597,23 +1700,21 @@ Quelli individuati sono:
 - *Trigger:* l'amministratore seleziona il comando di modifica dalla vista dei parametri di elaborazione (@uc-visualizzazione-parametri).
 - *Scenario principale:*
   + L'amministratore attiva la modalità di modifica dei parametri di elaborazione.
-  + Il sistema presenta il modulo precompilato con i valori attualmente configurati.
-  + L'amministratore imposta la soglia di confidenza (include @uc-soglia-confidenza).
-  + L'amministratore imposta la dimensione massima degli allegati (include @uc-dimensione-allegati) e conferma il salvataggio.
+  + Il sistema presenta il modulo precompilato con i valori attualmente configurati (soglia di confidenza e dimensione massima degli allegati, espressa in MB) e i rispettivi intervalli ammessi.
+  + L'amministratore modifica uno o entrambi i parametri e conferma il salvataggio.
   + Il sistema verifica che ciascun valore sia presente e compreso nell'intervallo ammesso.
   + Il sistema salva i nuovi parametri, che vengono applicati alle richieste ricevute dopo il salvataggio, e registra l'operazione nei log.
 - *Scenari alternativi:*
-  - Annullamento dell'operazione: se l'amministratore annulla prima di confermare, il sistema mantiene invariati i parametri.
-  - Parametro non valido: se uno o più valori sono mancanti, non numerici o fuori dall'intervallo ammesso, il sistema impedisce il salvataggio e attiva @uc-parametro-ko.
   - Richieste già in elaborazione: le richieste ricevute prima del salvataggio completano l'elaborazione con i parametri in vigore al momento della loro ricezione.
+- *Scenari di errore:*
+  - Annullamento dell'operazione: se l'amministratore annulla prima di confermare, il sistema mantiene invariati i parametri.
+  - Parametro non valido: se al passo 4 uno o più valori sono mancanti, non numerici o fuori dall'intervallo ammesso, il sistema impedisce il salvataggio e gestisce l'errore tramite @uc-parametro-ko.
   - Errore durante il salvataggio: se si verifica un errore interno durante il salvataggio, il sistema mantiene i parametri precedenti, mostra un messaggio informativo e registra l'evento nei log.
-- *Inclusioni:*
-  - @uc-soglia-confidenza - Soglia di confidenza.
-  - @uc-dimensione-allegati - Dimensione massima degli allegati.
-- *Estensioni:*
-  - @uc-parametro-ko - Parametro di elaborazione non valido.
+- *Inclusioni:* -
+- *Estensioni:* -
 - *Specializzazioni:* -
 
+/*
 ==== Soglia di confidenza <uc-soglia-confidenza>
 
 - *#G("Attore") principale:* Amministratore aziendale
@@ -1630,7 +1731,8 @@ Quelli individuati sono:
   + Il sistema acquisisce il valore indicato dall'amministratore.
 - *Scenari alternativi:*
   - Conferma del valore corrente: se l'amministratore lascia invariato il valore proposto, il sistema mantiene la soglia attualmente configurata.
-  - Valore non valido: se il campo è vuoto, non numerico o fuori dall'intervallo ammesso, l'anomalia viene segnalata in fase di verifica in @uc-modifica-parametri (attivando @uc-parametro-ko).
+- *Scenari di errore:*
+  - Valore non valido: se il campo è vuoto, non numerico o fuori dall'intervallo ammesso, l'errore viene segnalato in fase di verifica in @uc-modifica-parametri (tramite @uc-parametro-ko).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
@@ -1651,10 +1753,12 @@ Quelli individuati sono:
   + Il sistema acquisisce il valore indicato dall'amministratore.
 - *Scenari alternativi:*
   - Conferma del valore corrente: se l'amministratore lascia invariato il valore proposto, il sistema mantiene la dimensione massima attualmente configurata.
-  - Valore non valido: se il campo è vuoto, non numerico, non positivo o superiore al limite massimo consentito, l'anomalia viene segnalata in fase di verifica in @uc-modifica-parametri (attivando @uc-parametro-ko).
+- *Scenari di errore:*
+  - Valore non valido: se il campo è vuoto, non numerico, non positivo o superiore al limite massimo consentito, l'errore viene segnalato in fase di verifica in @uc-modifica-parametri (tramite @uc-parametro-ko).
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
+*/
 
 === Parametro di elaborazione non valido <uc-parametro-ko>
 
@@ -1672,12 +1776,19 @@ Quelli individuati sono:
   + Il sistema mostra un messaggio di errore che evidenzia i campi non validi e l'intervallo di valori ammesso per ciascuno.
   + Il sistema mantiene i valori inseriti nel modulo, consentendo all'amministratore di correggerli e riprovare.
 - *Scenari alternativi:* -
+- *Scenari di errore:* -
 - *Inclusioni:* -
 - *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC96
 === Visualizzazione impostazioni risposte automatiche per canale <uc-impostazioni-risposte>
+
+#figure(
+  image("AdR-assets/uc44.svg"),
+  caption: [
+    Diagramma per @uc-impostazioni-risposte
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -1690,16 +1801,21 @@ Quelli individuati sono:
   + L'amministratore aziendale richiede l'accesso alla configurazione dei template di risposta automatica.
   + Il sistema recupera le informazioni di attivazione e i template associati alle diverse tipologie di canale (e.g. email, canale di messaggistica).
   + Il sistema visualizza, per ciascuna tipologia di canale, lo stato di abilitazione del servizio assieme ai relativi template configurati per gli esiti di successo, fallimento e attesa validazione.
-- *Scenari alternativi:*
+- *Scenari alternativi:* -
+- *Scenari di errore:*
   - Errore nel recupero della configurazione: se si verifica un errore interno durante il recupero dei dati di configurazione, il sistema mostra un messaggio informativo e registra l'evento nei log.
 - *Inclusioni:* -
-- *Estensioni:*
-  - @uc-abilitazione-risposte - Modifica stato abilitazione risposte automatiche
-  - @uc-template-risposta - Modifica template di risposta automatica
+- *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC97
 === Modifica stato abilitazione risposte automatiche <uc-abilitazione-risposte>
+
+#figure(
+  image("AdR-assets/uc45.svg"),
+  caption: [
+    Diagramma per @uc-abilitazione-risposte
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -1710,19 +1826,24 @@ Quelli individuati sono:
   - Lo stato di abilitazione dell'invio automatico di messaggi per la tipologia di canale selezionata viene aggiornato e salvato nel sistema.
 - *Trigger:* L'amministratore aziendale modifica lo stato di attivazione delle risposte automatiche per una tipologia di canale.
 - *Scenario principale:*
-  + L'amministratore aziendale attiva o disattiva il servizio di risposta automatica per una tipologia di canale.
-  + Il sistema aggiorna il campo e, al salvataggio delle impostazione da parte dell'Amministratore aziendale, salva le preferenze per il tenant di riferimento.
+  + L'amministratore aziendale attiva o disattiva il servizio di risposta automatica per una tipologia di canale e conferma il salvataggio.
+  + Il sistema salva il nuovo stato di abilitazione.
   + Il sistema visualizza lo stato di abilitazione aggiornato (rendendo attivi o inattivi i relativi template).
-- *Scenari alternativi:*
+- *Scenari alternativi:* -
+- *Scenari di errore:*
   - Errore durante il salvataggio: se si verifica un errore interno durante l'aggiornamento dello stato di abilitazione, il sistema ripristina lo stato precedente, mostra un messaggio informativo e registra l'evento nei log.
-  - Intenzione di modifica dei template standard: nel caso in cui l'Amministratore aziendale volesse modificare le risposte automatiche (per tipologia di canale) ha la possibilità di farlo attivando @uc-template-risposta.
 - *Inclusioni:* -
-- *Estensioni:*
-  - @uc-template-risposta - Modifica template di risposta automatica.
+- *Estensioni:* -
 - *Specializzazioni:* -
 
-// ex UC98
 === Modifica template di risposta automatica <uc-template-risposta>
+
+#figure(
+  image("AdR-assets/uc46.svg"),
+  caption: [
+    Diagramma per @uc-template-risposta
+  ],
+)
 
 - *#G("Attore") principale:* Amministratore aziendale
 - *Attori secondari:* -
@@ -1738,9 +1859,10 @@ Quelli individuati sono:
   + Il sistema rende modificabile il contenuto testuale del template.
   + L'amministratore aziendale inserisce il nuovo testo e conferma il salvataggio.
   + Il sistema verifica che il contenuto del template rispetti i vincoli del sistema.
-  + Il sistema aggiorna il campo modificato e, al salvataggio delle impostazione da parte dell'Amministratore aziendale, salva le preferenze per il tenant di riferimento.
-- *Scenari alternativi:*
-  - Testo non valido: se l'amministratore aziendale inserisce un contenuto vuoto o non conforme ai vincoli del sistema, il sistema mostra un messaggio informativo e richiede la correzione prima di effettuare il salvataggio delle modifiche.
+  + Il sistema salva il nuovo template.
+- *Scenari alternativi:* -
+- *Scenari di errore:*
+  - Testo non valido: se l'amministratore aziendale inserisce un contenuto vuoto o non conforme ai vincoli del sistema, il sistema mostra un messaggio informativo e impedisce il salvataggio delle modifiche.
   - Annullamento della modifica: se l'amministratore aziendale annulla l'operazione prima della conferma, il sistema ne scarta le modifiche e ripristina il template precedente.
   - Errore durante il salvataggio: se si verifica un errore interno durante il salvataggio del nuovo template, il sistema mostra un messaggio informativo e registra l'evento nei log.
 - *Inclusioni:* -
@@ -1770,7 +1892,7 @@ Quelli individuati sono:
   + Il sistema acquisisce e compone il testo completo della richiesta, unendo nell'ordine il testo del messaggio e i testi estratti da allegati o audio.
   + Il servizio LLM classifica la tipologia della richiesta (e.g. ordine d'acquisto, ticket di assistenza) e ne restituisce il livello di confidenza (altrimenti attiva @uc-tipologia-ko).
   + Il servizio LLM estrae le entità previste per la tipologia riconosciuta; per gli ordini d'acquisto il sistema associa ogni articolo al codice ufficiale del catalogo letto dal gestionale #G("B2B (Business-to-Business)") del tenant.
-  + Il servizio LLM organizza i dati secondo il template JSON della tipologia e li valida rispetto allo schema: campi obbligatori presenti, valori nel formato previsto, codice ufficiale per ogni articolo e livello di confidenza non inferiore alla soglia configurata (@uc-soglia-confidenza), se il valore è al di sotto della soglia attiva @uc-attesa-validazione.
+  + Il servizio LLM organizza i dati secondo il template JSON della tipologia e li valida rispetto allo schema: campi obbligatori presenti, valori nel formato previsto, codice ufficiale per ogni articolo e livello di confidenza non inferiore alla soglia configurata (@uc-modifica-parametri), se il valore è al di sotto della soglia attiva @uc-attesa-validazione.
   + Il sistema seleziona le regole d'azione attive del tenant per la tipologia della richiesta ed esegue le azioni di inoltro previste (@uc-chiamata-rest).
   + Il sistema imposta la richiesta come completata e registra l'esito nei log. Se abilitato dall'amministratore aziendale, il sistema invia un messaggio di conferma al mittente sullo stesso canale (@uc-risposta-automatica).
 - *Scenari alternativi:*
@@ -1979,7 +2101,7 @@ Quelli individuati sono:
 - *Postcondizioni:*
   - L'allegato non elaborabile è escluso dall'estrazione del testo.
   - Nome, formato, dimensione e motivo dell'esclusione sono registrati nei log e consultabili nel dettaglio della richiesta (@uc-dettaglio-richiesta).
-- *Trigger:* durante la verifica degli allegati (@uc-invio-email e @uc-invio-whatsapp) il sistema rileva un allegato con formato non supportato o con dimensione superiore al limite configurato (@uc-dimensione-allegati). 
+- *Trigger:* durante la verifica degli allegati (@uc-invio-email e @uc-invio-whatsapp) il sistema rileva un allegato con formato non supportato o con dimensione superiore al limite configurato (@uc-modifica-parametri). 
 - *Scenario principale:*  
   + Il sistema rileva che un allegato ha un formato diverso da quelli supportati (documenti PDF, immagini, file audio) oppure supera la dimensione massima configurata.
   + Il sistema esclude l'allegato dall'estrazione del testo.
@@ -2171,7 +2293,7 @@ Quelli individuati sono:
 - *Attori secondari:* -
 - *Precondizioni:*
   - @uc-invio-richiesta è stato avviato per una richiesta in stato di elaborazione.
-  - Almeno un campo obbligatorio risulta mancante, un valore non rispetta i vincoli del sistema oppure, per gli ordini d'acquisto, almeno un articolo non è associabile in modo univoco a un codice ufficiale del catalogo (nessun codice trovato, più codici candidati con confidenza simile o confidenza inferiore alla soglia configurata in @uc-soglia-confidenza).
+  - Almeno un campo obbligatorio risulta mancante, un valore non rispetta i vincoli del sistema oppure, per gli ordini d'acquisto, almeno un articolo non è associabile in modo univoco a un codice ufficiale del catalogo (nessun codice trovato, più codici candidati con confidenza simile o confidenza inferiore alla soglia configurata in @uc-modifica-parametri).
 - *Postcondizioni:*
   - Nessuna azione verso gli applicativi target (@uc-chiamata-rest) viene eseguata fino all'eventuale approvazione da parte di un operatore (@uc-approvazione).
   - La richiesta conserva il dettaglio delle anomalie rilevate (campi mancanti o non validi ed eventuali articoli non riconosciuti o ambigui).
@@ -2265,7 +2387,7 @@ Quelli individuati sono:
 - *Attori secondari:* -
 - *Precondizioni:*
   - Una richiesta proveniente da un mittente censito è stata acquisita ed elaborata dalla pipeline (@uc-invio-richiesta).
-  - L'elaborazione automatica ha restituito un grado di confidenza inferiore alla soglia configurata (@uc-soglia-confidenza) oppure ha rilevato dati incompleti o non determinabili (@uc-dati-incompleti, @uc-tipologia-ko).
+  - L'elaborazione automatica ha restituito un grado di confidenza inferiore alla soglia configurata (@uc-modifica-parametri) oppure ha rilevato dati incompleti o non determinabili (@uc-dati-incompleti, @uc-tipologia-ko).
 - *Postcondizioni:*
   - Lo stato della richiesta viene impostato su "Da validare" e la richiesta è inserita nella coda di revisione manuale (@uc-coda-validazione).
   - Nessuna azione automatica verso i sistemi gestionali di destinazione viene eseguita fino all'eventuale approvazione da parte di un operatore (@uc-approvazione).
@@ -3070,12 +3192,12 @@ Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostant
   req("F", "OB"), [L'amministratore aziendale deve poter creare un operatore indicando nominativo, indirizzo e-mail e password temporanea.], [@uc-creazione-operatore],
   req("F", "DE"), [L'amministratore aziendale deve poter eliminare un operatore.], [@uc-eliminazione-operatore],
   req("F", "DE"), [Il sistema deve chiedere conferma prima di eliminare un operatore.], [@uc-eliminazione-operatore],
-  req("F", "OB"), [L'amministratore aziendale deve poter importare l'anagrafica dei mittenti da un file esportato dal gestionale esterno.], [@uc-importazione-anagrafica, VE-10-20],
-  req("F", "OB"), [L'amministratore aziendale, importando l'anagrafica, deve selezionare il file da importare.], [@uc-selezione-file-anagrafica],
-  req("F", "OB"), [Il sistema deve sostituire integralmente l'anagrafica del tenant, chiedendo conferma se ne esiste già una.], [@uc-importazione-anagrafica],
-  req("F", "OB"), [Il sistema deve validare formato e record del file di anagrafica e non importare alcun dato se la validazione fallisce.], [@uc-importazione-anagrafica, @uc-importazione-anagrafica-ko],
-  req("F", "DE"), [Il sistema deve mostrare il riepilogo degli errori riscontrati nel file di anagrafica, indicando tipo e posizione di ciascuno.], [@uc-importazione-anagrafica-ko],
-  req("F", "OB"), [L'amministratore aziendale deve poter visualizzare l'anagrafica, con denominazione, indirizzi e-mail e numeri WhatsApp di ciascun mittente.], [@uc-lista-anagrafica],
+  req("F", "OB"), [L'amministratore aziendale deve poter configurare la connessione API REST verso il CRM ed effettuare il caricamento iniziale dell'anagrafica interna dei mittenti del tenant.], [@uc-configurazione-anagrafica, VE-10-20],
+  req("F", "DE"), [Il sistema deve sincronizzare automaticamente l'anagrafica interna di ciascun tenant con le modifiche del CRM tramite API REST due volte al giorno (in fascia di pranzo e notturna).], [@uc-configurazione-anagrafica],
+  req("F", "DE"), [L'amministratore aziendale deve poter avviare manualmente la sincronizzazione dell'anagrafica mittenti dal CRM.], [@uc-sincronizzazione-anagrafica],
+  req("F", "OB"), [Il sistema deve validare formato e record dei dati anagrafici ricevuti dal CRM e mantenere invariata l'anagrafica interna esistente in caso di errore di connessione o validazione.], [@uc-configurazione-anagrafica, @uc-sincronizzazione-anagrafica, @uc-sincronizzazione-anagrafica-ko],
+  req("F", "DE"), [Il sistema deve mostrare il riepilogo degli errori di connessione o dei record non conformi riscontrati durante il caricamento o la sincronizzazione dell'anagrafica.], [@uc-sincronizzazione-anagrafica-ko],
+  req("F", "OB"), [L'amministratore aziendale deve poter visualizzare l'anagrafica interna del tenant, con denominazione, indirizzi e-mail e numeri WhatsApp di ciascun mittente.], [@uc-lista-anagrafica],
   req("F", "OB"), [L'amministratore aziendale deve poter visualizzare la lista delle regole d'azione con nome identificativo, condizione di attivazione, azioni di destinazione e stato.], [@uc-lista-regole],
   req("F", "OB"), [L'amministratore aziendale deve poter creare una regola d'azione.], [@uc-creazione-regola],
   req("F", "OB"), [L'amministratore aziendale, creando una regola d'azione, deve inserirne il nome identificativo.], [@uc-creazione-regola],
@@ -3091,14 +3213,14 @@ Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostant
   req("F", "OB"), [Il sistema deve mostrare un messaggio di errore se il nome della regola d'azione è già utilizzato nel tenant.], [@uc-nome-regola-ko],
   req("F", "OB"), [L'amministratore aziendale deve poter visualizzare i parametri di elaborazione del tenant aziendale.], [@uc-visualizzazione-parametri, VE-11-27],
   req("F", "DE"), [L'amministratore aziendale deve poter modificare i parametri di elaborazione del tenant aziendale.], [@uc-modifica-parametri],
-  req("F", "DE"), [L'amministratore aziendale deve poter impostare la soglia di confidenza.], [@uc-soglia-confidenza],
-  req("F", "DE"), [L'amministratore aziendale deve poter impostare la dimensione massima degli allegati.], [@uc-dimensione-allegati],
+  req("F", "DE"), [L'amministratore aziendale deve poter impostare la soglia di confidenza.], [@uc-modifica-parametri],
+  req("F", "DE"), [L'amministratore aziendale deve poter impostare la dimensione massima degli allegati.], [@uc-modifica-parametri],
   req("F", "DE"), [Il sistema deve mostrare un messaggio di errore se un parametro di elaborazione è mancante, non numerico o fuori dall'intervallo ammesso.], [@uc-parametro-ko],
   req("F", "DE"), [Il sistema deve applicare i nuovi parametri di elaborazione solo alle richieste ricevute dopo il salvataggio.], [@uc-modifica-parametri],
-  req("F", "OP"), [L'amministratore aziendale deve poter visualizzare, per tipologia di canale, lo stato di abilitazione e i template delle risposte automatiche.], [@uc-impostazioni-risposte],
-  req("F", "OP"), [L'amministratore aziendale deve poter abilitare e disabilitare le risposte automatiche per tipologia di canale.], [@uc-abilitazione-risposte],
-  req("F", "OP"), [L'amministratore aziendale deve poter modificare i template di risposta automatica per gli esiti di successo, fallimento e attesa di validazione.], [@uc-template-risposta, VE-11-27],
-  req("F", "OP"), [Il sistema deve mostrare un messaggio di errore se il contenuto del template di risposta automatica è vuoto o non valido.], [@uc-template-risposta],
+  req("F", "DE"), [L'amministratore aziendale deve poter visualizzare, per tipologia di canale, lo stato di abilitazione e i template delle risposte automatiche.], [@uc-impostazioni-risposte],
+  req("F", "DE"), [L'amministratore aziendale deve poter abilitare e disabilitare le risposte automatiche per tipologia di canale.], [@uc-abilitazione-risposte],
+  req("F", "DE"), [L'amministratore aziendale deve poter modificare i template di risposta automatica per gli esiti di successo, fallimento e attesa di validazione.], [@uc-template-risposta, VE-11-27],
+  req("F", "DE"), [Il sistema deve mostrare un messaggio di errore se il contenuto del template di risposta automatica è vuoto o non valido.], [@uc-template-risposta],
   req("F", "OB"), [Il sistema deve monitorare in modo continuo i canali attivi.], [@uc-invio-richiesta, Capitolato],
   req("F", "OB"), [Il sistema deve ricevere le e-mail, con testo e allegati, dalle caselle configurate.], [@uc-invio-email, Capitolato, VE-10-20],
   req("F", "OB"), [Il sistema deve ricevere i messaggi testuali WhatsApp.], [@uc-invio-whatsapp, VE-10-20],
@@ -3183,7 +3305,7 @@ Si evidenzia che tutti i requisiti inseriti all'interno delle sezioni sottostant
   req("F", "OB"), [Il sistema deve conservare il contenuto originale e gli allegati originali di ogni richiesta salvata.], [@uc-invio-richiesta, @uc-dettaglio-contenuto, @uc-dettaglio-allegati],
   req("F", "OB"), [Il sistema deve registrare nei log ogni fase dell'elaborazione delle richieste con il relativo esito (ricezione, estrazione, classificazione, validazione, azioni, errori).], [@uc-invio-richiesta, Capitolato, VE-10-20],
   req("F", "OB"), [Il sistema deve associare a ogni voce di log timestamp, livello, fase della pipeline, canale, eventuale riferimento alla richiesta e descrizione dell'evento.], [@uc-lista-log, @uc-dettaglio-log],
-  req("F", "OB"), [Il sistema deve registrare nei log gli accessi all'interfaccia, riusciti e non riusciti, e le operazioni amministrative su regole d'azione, parametri di elaborazione, anagrafica mittenti e dati persistiti.], [@uc-autenticazione, @uc-autenticazione-ko, @uc-creazione-regola, @uc-modifica-regola, @uc-stato-regola, @uc-eliminazione-regola, @uc-modifica-parametri, @uc-importazione-anagrafica, @uc-eliminazione-dati, @uc-esportazione-dati],
+  req("F", "OB"), [Il sistema deve registrare nei log gli accessi all'interfaccia, riusciti e non riusciti, e le operazioni amministrative su regole d'azione, parametri di elaborazione, anagrafica mittenti e dati persistiti.], [@uc-autenticazione, @uc-autenticazione-ko, @uc-creazione-regola, @uc-modifica-regola, @uc-stato-regola, @uc-eliminazione-regola, @uc-modifica-parametri, @uc-configurazione-anagrafica, @uc-sincronizzazione-anagrafica, @uc-eliminazione-dati, @uc-esportazione-dati],
   req("F", "OB"), [L'operatore deve poter visualizzare la lista delle richieste del #G("tenant") aziendale.], [@uc-lista-richieste, Capitolato],
   req("F", "OB"), [Nella lista delle richieste, l'operatore deve vedere per ciascuna, in ordine cronologico, identificativo, data di ricezione, canale, mittente, tipologia e stato.], [@uc-lista-richieste],
   req("F", "DE"), [L'operatore deve poter filtrare le richieste per canale.], [@uc-filtraggio-richieste, @uc-filtro-richieste-canale],
