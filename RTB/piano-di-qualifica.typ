@@ -8,6 +8,7 @@
   verifica: ("Matteo De Col", "Corrado Bacco", "Thomas Morettin", "Samuele Gobbi", "Gianluca Bacco"),
   approvazione: "",
   changelog: (
+    (ver: "0.6.0", data: "2026-12-21", autore: "Samuele Gobbi", ruolo: "Redattore", verificatore: "", desc: "Stesura TS-1 a TS-100. Aggiunta di paragrafi introduttivi 4, 4.1, 4.2, 4.3, 4.4. Aggiunto header tabella TS e sua relativa label."),
     (ver: "0.5.0", data: "2026-12-21", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Stesura TS-135 - TS-203."),
     (ver: "0.4.1", data: "2026-12-21", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "", desc: "Correzioni suggerite dal verificatore."),
     (ver: "0.4.0", data: "2026-12-20", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Thomas Morettin", desc: "Stesura delle metriche di qualità del prodotto, inclusi valori di soglia e annesse descrizioni."),
@@ -830,8 +831,37 @@ Motivazione delle soglie:
 - *soglia ottimale* (100%): coincide con l'accettabile per assicurare conformità completa ai vincoli di sicurezza.
 
 = Metodi di testing
+La seguente sezione descrive la strategia di verifica dinamica adottata dal gruppo _Astrum_ per accertare che il prodotto software realizzato soddisfi i requisiti funzionali concordati nell'#link("https://team-astrum.github.io/Documentazione/RTB/analisi-dei-requisiti.pdf")[_Analisi dei Requisiti_]. L'attività di testing consente di individuare tempestivamente anomalie, regressioni o difformità comportamentali prima del rilascio, contribuendo al raggiungimento delle soglie fissate per le metriche di qualità di processo (in particolare MPC-TSR) e di prodotto (MPD-ROS, MPD-RDS, MPD-ROPS, MPD-CC, MPD-BC e MPD-SC).\
+Le tipologie di test previste sono:
+- Test di Unità;
+- Test di Integrazione;
+- Test di Sistema;
+- Test di Regressione;
+- Test di Accettazione. 
+Per garantire tracciabilità e uniformità di lettura, tutte le tabelle dei test riportate nelle sottosezioni seguenti adottano la medesima struttura a quattro colonne:
+- *Codice test:* identificativo univoco del caso di test nel formato `[Prefisso]-N`, dove il prefisso distingue la tipologia (`TS` per i test di sistema, `TI` per i test di integrazione, `TU` per i test di unità) e `N` è un numero progressivo;
+- *Descrizione:* verifica puntuale dell'azione, dell'interazione o del comportamento atteso;
+- *Requisito / Riferimento:* tracciamento verso il requisito funzionale (`F-N-P`, dove `P` indica la priorità: `OB` obbligatorio, `DE` desiderabile, `OP` opzionale) oppure verso il componente/modulo verificato;
+- *Stato:* esito corrente dell'esecuzione del test, espresso tramite le seguenti sigle:
+  - `NI`: non implementato (test pianificato ma non ancora realizzato o eseguito);
+  - `I`: implementato (test realizzato ma non ancora sottoposto a verifica);
+  - `S`: superato (l'esecuzione ha restituito l'esito atteso);
+  - `NS`: non superato (l'esecuzione ha rilevato un'anomalia o una difformità rispetto al comportamento atteso).
+ 
+== Test di unità
+I *test di unità* hanno lo scopo di verificare in isolamento il corretto funzionamento delle singole unità software elementari (funzioni, metodi e classi) che compongono l'architettura del progetto, a prescindere dal loro comportamento all'interno del sistema completo. A tal fine, eventuali dipendenze esterne vengono sostituite tramite #G("Stub", def:"Componente sostitutivo leggero (funzione, modulo o servizio simulato) che restituisce risposte predefinite e fisse al posto dell'implementazione reale. Nei test del software serve a isolare il codice sotto esame da dipendenze esterne, lente o non ancora pronte (come database o API), concentrandosi sui dati in ingresso necessari per eseguire il test."), così da garantire test rapidi, deterministici e facilmente ripetibili ad ogni modifica del codice.
 
-#let tabella-test(start: 101, ..righe) = {
+L'esecuzione automatizzata della suite di test di unità, integrata nella pipeline di #G("CI (Continuous Integration)"), consente di individuare tempestivamente difetti locali e prevenire regressioni nelle logiche più critiche (e.g. filtri di sicurezza, validazione dei dati, parsing degli allegati). I risultati di questi test contribuiscono direttamente al calcolo della metrica di processo MPC-TSR e degli indicatori di copertura del codice MPD-CC, MPD-BC e MPD-SC.
+
+== Test di integrazione
+I *test di integrazione* hanno lo scopo di verificare il corretto funzionamento delle interfacce e dello scambio dati tra più moduli o componenti software combinati tra loro, assicurando che la collaborazione tra le diverse parti dell'architettura di *AIRA* avvenga senza errori. I test di integrazione esercitano i flussi di comunicazione interni ed esterni individuando eventuali incoerenze di formato, timeout, errori di serializzazione o problemi di persistenza.
+
+L'esecuzione regolare di questi test, supportata dalla pipeline di CI ove applicabile, permette di garantire la solidità della comunicazione tra i moduli e la stabilità del sistema al crescere delle funzionalità integrate.
+
+== Test di sistema
+I *test di sistema* verificano il comportamento dell'applicativo *AIRA* nel suo complesso, simulando gli scenari d'uso reali da parte degli attori previsti (utenti, amministratori, operatori e canali esterni) e valutando la conformità end-to-end dell'output rispetto a quanto specificato.
+
+#let tabella-test-sistema(start: 1, ..righe) = {
   let celle = ()
 
   for (i, riga) in righe.pos().enumerate() {
@@ -847,8 +877,8 @@ Motivazione delle soglie:
     celle.push(strong("F-" + str(num) + "-" + suffisso))
     celle.push(stato)
   }
-
   table(
+    table.header([*Codice*], [*Descrizione*], [*Requisito*], [*Stato*]),
     columns: (1.2fr, 4fr, 1.6fr, 0.7fr),
     align: center + horizon,
     inset: 8pt,
@@ -857,113 +887,234 @@ Motivazione delle soglie:
   )
 }
 
-// --- Esempio di utilizzo ---
-#tabella-test(
-  // RF-101 -> RF-134
-  (desc: [Verificare che il sistema trascriva correttamente in testo una nota vocale tramite il servizio Speech-to-Text], suffisso: "OB"),
-  (desc: [Verificare che il sistema imposti la richiesta in errore qualora la trascrizione fallisca, conservando il file audio originale], suffisso: "OB"),
-  (desc: [Verificare che il sistema estragga il testo da immagini e documenti scansionati tramite OCR], suffisso: "OB"),
-  (desc: [Verificare che il sistema interpreti etichette e foto di cataloghi tramite OCR e servizi LLM], suffisso: "OB"),
-  (desc: [Verificare che il sistema estragga il testo digitale nativo dagli allegati in formato PDF], suffisso: "OB"),
-  (desc: [Verificare che il sistema estragga tramite OCR il contenuto testuale delle pagine scansionate prive di testo nativo in un PDF], suffisso: "OB"),
-  (desc: [Verificare che il sistema escluda gli allegati non supportati o oltre la dimensione massima senza interrompere l'elaborazione della richiesta], suffisso: "DE"),
-  (desc: [Verificare che il sistema unisca, nell'ordine corretto, il testo del messaggio e i testi estratti dagli allegati], suffisso: "DE"),
-  (desc: [Verificare che il sistema elabori semanticamente le richieste tramite il servizio LLM], suffisso: "OB"),
-  (desc: [Verificare che il sistema classifichi correttamente la tipologia di ogni richiesta ricevuta], suffisso: "OB"),
-  (desc: [Verificare che il sistema riconosca le richieste di tipologia ordine d'acquisto], suffisso: "OB"),
-  (desc: [Verificare che il sistema riconosca le richieste di tipologia ticket di assistenza], suffisso: "OB"),
-  (desc: [Verificare che il sistema tratti come ticket di assistenza ogni e-mail semplice priva di altre intenzioni], suffisso: "OB"),
-  (desc: [Verificare che il sistema riconosca le richieste di tipologia prenotazione di appuntamento], suffisso: "DE"),
-  (desc: [Verificare che il sistema riconosca le richieste di tipologia segnalazione di opportunità commerciale], suffisso: "DE"),
-  (desc: [Verificare che il sistema riconosca le richieste di documenti contabili o di fatturazione], suffisso: "DE"),
-  (desc: [Verificare che il sistema associ un livello di confidenza alla classificazione e ai dati estratti], suffisso: "OB"),
-  (desc: [Verificare che il sistema imposti in errore e registri nei log le richieste la cui tipologia non è determinabile], suffisso: "OB"),
-  (desc: [Verificare che, in presenza di una richiesta con più intenzioni, il sistema elabori esclusivamente quella principale], suffisso: "OB"),
-  (desc: [Verificare che il sistema registri nei log le intenzioni secondarie rilevate con la relativa tipologia], suffisso: "OB"),
-  (desc: [Verificare che il sistema imposti in errore la richiesta qualora il servizio LLM non sia disponibile o vada in timeout], suffisso: "OB"),
-  (desc: [Verificare che il sistema estragga le entità previste per la tipologia di richiesta riconosciuta], suffisso: "OB"),
-  (desc: [Verificare che, per gli ordini d'acquisto, il sistema estragga codice o descrizione degli articoli], suffisso: "OB"),
-  (desc: [Verificare che, per gli ordini d'acquisto, il sistema estragga la quantità di ciascun articolo], suffisso: "OB"),
-  (desc: [Verificare che, per gli ordini d'acquisto, il sistema estragga la data di consegna richiesta], suffisso: "DE"),
-  (desc: [Verificare che, per i ticket di assistenza, il sistema estragga la descrizione del problema], suffisso: "OB"),
-  (desc: [Verificare che, per i ticket di assistenza, il sistema estragga il prodotto o la matricola interessati], suffisso: "DE"),
-  (desc: [Verificare che, per i ticket di assistenza, il sistema estragga la priorità], suffisso: "DE"),
-  (desc: [Verificare che, per le prenotazioni di appuntamento, il sistema estragga data e ora richieste], suffisso: "DE"),
-  (desc: [Verificare che, per le prenotazioni di appuntamento, il sistema estragga il motivo], suffisso: "DE"),
-  (desc: [Verificare che, per le opportunità commerciali, il sistema estragga il prodotto o il servizio di interesse], suffisso: "DE"),
-  (desc: [Verificare che, per le opportunità commerciali, il sistema estragga i dati di contatto indicati nel messaggio se diversi da quelli del mittente], suffisso: "OP"),
-  (desc: [Verificare che, per le richieste di documenti contabili, il sistema estragga il tipo di documento richiesto], suffisso: "DE"),
-  (desc: [Verificare che, per le richieste di documenti contabili, il sistema estragga il numero o il periodo di riferimento del documento], suffisso: "DE"),
-  // RF-135 -> RF-177
-  (desc: [Verificare che, per gli ordini d'acquisto, il sistema associ ogni articolo al codice ufficiale del catalogo del tenant a partire dal codice o dalla descrizione indicati], suffisso: "OB"),
-  (desc: [Verificare che il sistema marchi come non riconosciuti gli articoli privi di un codice di catalogo univoco, conservando gli eventuali codici candidati con la relativa confidenza], suffisso: "OB"),
-  (desc: [Verificare che il sistema organizzi i dati estratti secondo il template della tipologia riconosciuta], suffisso: "OB"),
-  (desc: [Verificare che il sistema produca i dati strutturati in formato JSON], suffisso: "OB"),
-  (desc: [Verificare che, prima di eseguire qualsiasi azione, il sistema validi i dati strutturati rispetto allo schema della tipologia (campi obbligatori, formati e codici articolo)], suffisso: "OB"),
-  (desc: [Verificare che, se i dati sono incompleti o non validi, il sistema non esegua azioni verso gli applicativi target e associ alla richiesta il dettaglio delle anomalie], suffisso: "OB"),
-  (desc: [Verificare che il sistema ponga nello stato da validare e inserisca nella coda di validazione manuale le richieste con confidenza inferiore alla soglia o dati incompleti/non validi], suffisso: "OB"),
-  (desc: [Verificare che il sistema selezioni le regole d'azione attive del tenant aziendale corrispondenti alla tipologia della richiesta], suffisso: "OB"),
-  (desc: [Verificare che il sistema esegua le chiamate API REST verso i sistemi gestionali configurati nelle regole d'azione attive], suffisso: "OB"),
-  (desc: [Verificare che il sistema inoltri gli ordini d'acquisto al portale B2B per la creazione dell'ordine], suffisso: "OB"),
-  (desc: [Verificare che il sistema inoltri i ticket di assistenza al sistema di ticketing per l'apertura del ticket], suffisso: "OB"),
-  (desc: [Verificare che il sistema inoltri le prenotazioni di appuntamento all'applicativo target per la loro registrazione], suffisso: "DE"),
-  (desc: [Verificare che il sistema inoltri le opportunità commerciali al CRM per la loro registrazione], suffisso: "DE"),
-  (desc: [Verificare che il sistema inoltri le richieste di documenti contabili all'ERP per ottenere il documento], suffisso: "DE"),
-  (desc: [Verificare che il sistema costruisca il payload di ogni chiamata dai dati JSON validati e lo invii usando endpoint, metodo HTTP e autenticazione configurati nella regola], suffisso: "OB"),
-  (desc: [Verificare che, per ogni chiamata API REST, il sistema salvi con la richiesta il payload inviato, il codice di risposta, la data e l'ora], suffisso: "OB"),
-  (desc: [Verificare che, se una chiamata API REST fallisce, il sistema marchi l'azione come fallita, interrompa le rimanenti, imposti la richiesta in errore e registri il motivo nei log], suffisso: "OB"),
-  (desc: [Verificare che, in caso di esito parziale su più azioni, il sistema non annulli né ripeta le azioni già riuscite], suffisso: "DE"),
-  (desc: [Verificare che il sistema imposti la richiesta come completata solo quando tutte le azioni previste sono riuscite], suffisso: "OB"),
-  (desc: [Verificare che, se non esistono regole attive per la tipologia della richiesta, il sistema la imposti come completata con l'indicazione "nessuna azione applicabile"], suffisso: "OB"),
-  (desc: [Verificare che il sistema invii al mittente un messaggio di conferma quando la richiesta è stata elaborata con successo], suffisso: "OP"),
-  (desc: [Verificare che il sistema invii al mittente una risposta di errore quando l'elaborazione fallisce e la richiesta non è in attesa di validazione manuale], suffisso: "OP"),
-  (desc: [Verificare che il sistema invii al mittente un messaggio di attesa quando la richiesta viene posta in validazione manuale], suffisso: "OP"),
-  (desc: [Verificare che il sistema invii la risposta automatica sullo stesso canale e dallo stesso recapito aziendale che ha ricevuto la richiesta], suffisso: "OB"),
-  (desc: [Verificare che, per il canale e-mail, il sistema invii la risposta automatica nello stesso thread del messaggio originale], suffisso: "DE"),
-  (desc: [Verificare che il sistema non invii risposte automatiche per richieste da mittenti non censiti o classificate come spam], suffisso: "OB"),
-  (desc: [Verificare che, se l'invio di una risposta automatica fallisce, il sistema registri l'errore nei log senza ritentare e senza modificare lo stato della richiesta], suffisso: "OP"),
-  (desc: [Verificare che il sistema salvi ogni richiesta di un mittente censito non duplicata, insieme ai dati estratti, ai dati strutturati e ai payload inviati], suffisso: "OB"),
-  (desc: [Verificare che il sistema salvi correttamente lo stato di ogni richiesta (in elaborazione, da validare, approvata, completata, in errore o scartata)], suffisso: "OB"),
-  (desc: [Verificare che il sistema conservi il contenuto originale e gli allegati originali di ogni richiesta salvata], suffisso: "OB"),
-  (desc: [Verificare che il sistema registri nei log ogni fase dell'elaborazione delle richieste con il relativo esito], suffisso: "OB"),
-  (desc: [Verificare che il sistema associ a ogni voce di log timestamp, livello, fase della pipeline, canale, eventuale riferimento alla richiesta e descrizione], suffisso: "OB"),
-  (desc: [Verificare che il sistema registri nei log gli accessi all'interfaccia (riusciti e non riusciti) e le operazioni amministrative su regole, parametri, anagrafica e dati persistiti], suffisso: "OB"),
-  (desc: [Verificare che l'*Operatore* possa visualizzare la lista delle richieste del tenant aziendale], suffisso: "OB"),
-  (desc: [Verificare che, nella lista delle richieste, l'*Operatore* veda in ordine cronologico identificativo, data di ricezione, canale, mittente, tipologia e stato], suffisso: "OB"),
-  (desc: [Verificare che l'*Operatore* possa filtrare le richieste per canale], suffisso: "DE"),
-  (desc: [Verificare che l'*Operatore* possa filtrare le richieste per tipologia], suffisso: "DE"),
-  (desc: [Verificare che l'*Operatore* possa filtrare le richieste per stato], suffisso: "DE"),
+#align(center)[
+  #show figure.where(kind: table): set block(breakable: true)
+  #figure(
+    tabella-test-sistema(
+      //TS-1 a TS-101
+      (desc: [Verificare che l'utente non autenticato possa autenticarsi correttamente nell'applicativo con credenziali valide], suffisso: "OB"),
+      (desc: [Verificare che l'utente non autenticato debba inserire il proprio indirizzo e-mail per procedere all'autenticazione], suffisso: "OB"),
+      (desc: [Verificare che l'utente non autenticato debba inserire la propria password per procedere all'autenticazione], suffisso: "OB"),
+      (desc: [Verificare che il sistema mostri un messaggio di errore generico, senza indicare il campo errato, se le credenziali inserite non sono valide], suffisso: "OB"),
+      (desc: [Verificare che il sistema blocchi temporaneamente l'accesso dopo un numero configurato di tentativi consecutivi falliti], suffisso: "DE"),
+      (desc: [Verificare che il sistema renda disponibili a ciascun utente esclusivamente le funzionalità del proprio ruolo e i dati del proprio tenant], suffisso: "OB"),
+      (desc: [Verificare che l'utente con password temporanea venga obbligato a impostare una nuova password al primo accesso prima di accedere all'interfaccia], suffisso: "OB"),
+      (desc: [Verificare che l'utente autenticato possa effettuare correttamente il logout invalidando la sessione], suffisso: "OB"),
+      (desc: [Verificare che l'utente autenticato possa modificare la propria password], suffisso: "OB"),
+      //TS-10
+      (desc: [Verificare che l'utente autenticato, durante la modifica della password, debba inserire la vecchia password], suffisso: "OB"),
+      (desc: [Verificare che l'utente autenticato, durante la modifica della password, debba inserire due volte la nuova password], suffisso: "OB"),
+      (desc: [Verificare che il sistema mostri un messaggio di errore se la vecchia password inserita non è corretta], suffisso: "OB"),
+      (desc: [Verificare che il sistema rifiuti una nuova password non conforme ai criteri di sicurezza o coincidente con la precedente], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale possa visualizzare la lista dei canali associati al tenant aziendale], suffisso: "OB"),
+      (desc: [Verificare che, nella lista dei canali, l'amministratore aziendale visualizzi tipologia, nome e stato (attivo/disattivo) di ciascun canale], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale possa visualizzare il dettaglio di un canale con credenziali e token mascherati], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale possa aggiungere un nuovo canale e-mail], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale, aggiungendo un canale, debba inserirne il nome identificativo], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale, aggiungendo un canale e-mail, debba inserire #G("host") e porta del server di posta], suffisso: "OB"),
+      //TS-20
+      (desc: [Verificare che l'amministratore aziendale, aggiungendo un canale e-mail, debba inserire le credenziali della casella], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale, aggiungendo un canale e-mail, possa indicare la cartella da monitorare], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale, aggiungendo un canale e-mail, possa impostare la frequenza di controllo], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale possa aggiungere un nuovo canale WhatsApp], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale, aggiungendo un canale WhatsApp, debba inserire le credenziali o il token di accesso #G("API (Application Programming Interface)")], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale, aggiungendo un canale WhatsApp, debba inserire il numero aziendale da monitorare], suffisso: "OB"),
+      (desc: [Verificare che il sistema salvi ogni nuovo canale nello stato iniziale disattivo], suffisso: "OB"),
+      (desc: [Verificare che il sistema segnali un conflitto se la casella e-mail o il numero aziendale risultano già configurati], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale possa modificare la configurazione di un canale esistente], suffisso: "OB"),
+      //TS-30
+      (desc: [Verificare che l'amministratore aziendale possa attivare un canale disattivo], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale possa disattivare un canale attivo], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale possa eliminare un canale configurato], suffisso: "OB"),
+      (desc: [Verificare che il sistema richieda conferma prima di procedere con l'eliminazione di un canale], suffisso: "DE"),
+      (desc: [Verificare che l'amministratore aziendale possa eseguire il test di connessione verso un canale], suffisso: "OB"),
+      (desc: [Verificare che il sistema testi la connessione prima di attivare un canale e lo mantenga disattivo qualora la verifica fallisca], suffisso: "OB"),
+      (desc: [Verificare che il sistema mostri un messaggio di errore se la connessione al canale non riesce], suffisso: "OB"),
+      (desc: [Verificare che il sistema mostri un messaggio di errore se la configurazione di un canale risulta incompleta o non valida], suffisso: "OB"),
+      (desc: [Verificare che il sistema associ ogni canale creato al tenant dell'amministratore aziendale che lo configura], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore di piattaforma possa creare un nuovo tenant], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore di piattaforma, creando un nuovo tenant, debba inserirne il nome identificativo], suffisso: "OB"),
+      //TS-40
+      (desc: [Verificare che l'amministratore di piattaforma possa visualizzare la lista dei tenant con nome e numero di canali associati], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore di piattaforma possa modificare il nome identificativo di un tenant], suffisso: "OB"),
+      (desc: [Verificare che il sistema mostri un messaggio di errore se il nome inserito per il tenant è già stato utilizzato], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore di piattaforma possa eliminare un tenant privo di canali associati], suffisso: "OB"),
+      (desc: [Verificare che il sistema impedisca l'eliminazione di un tenant a cui risultano associati uno o più canali], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore di piattaforma possa visualizzare l'elenco degli amministratori aziendali di un tenant], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore di piattaforma possa creare un amministratore aziendale indicando nominativo, e-mail e password temporanea], suffisso: "OB"),
+      (desc: [Verificare che il sistema mostri un messaggio di errore se l'indirizzo e-mail inserito per il nuovo account è già registrato], suffisso: "OB"),
+      (desc: [Verificare che il sistema mostri un messaggio di errore e impedisca il salvataggio se i dati del nuovo account sono mancanti o non validi], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore di piattaforma possa eliminare un amministratore aziendale], suffisso: "DE"),
+      //TS-50
+      (desc: [Verificare che il sistema richieda conferma prima di eliminare un amministratore aziendale], suffisso: "DE"),
+      (desc: [Verificare che il sistema impedisca l'eliminazione dell'unico amministratore aziendale associato a un tenant], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale possa visualizzare gli operatori associati al tenant aziendale], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale possa creare un operatore indicando nominativo, e-mail e password temporanea], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale possa eliminare un operatore], suffisso: "DE"),
+      (desc: [Verificare che il sistema richieda conferma prima di eliminare un operatore], suffisso: "DE"),
+      (desc: [Verificare che l'amministratore aziendale possa importare l'anagrafica dei mittenti da un file esportato dal gestionale esterno], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale, importando l'anagrafica, debba selezionare il file da caricare], suffisso: "OB"),
+      (desc: [Verificare che il sistema sostituisca integralmente l'anagrafica del tenant, chiedendo conferma qualora ne esista già una], suffisso: "OB"),
+      (desc: [Verificare che il sistema validi formato e record del file di anagrafica e non importi alcun dato se la validazione fallisce], suffisso: "OB"),
+      //TS-60
+      (desc: [Verificare che il sistema mostri il riepilogo degli errori riscontrati nel file di anagrafica con tipo e posizione di ciascuno], suffisso: "DE"),
+      (desc: [Verificare che l'amministratore aziendale possa visualizzare l'anagrafica con denominazione, indirizzi e-mail e numeri WhatsApp dei mittenti], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale possa visualizzare la lista delle regole d'azione con nome, condizione, azioni e stato], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale possa creare una nuova regola d'azione], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale, creando una regola d'azione, debba inserirne il nome identificativo], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale, creando una regola d'azione, debba indicare la tipologia di richiesta che la attiva], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale, creando una regola d'azione, debba configurare una o più azioni REST verso un sistema gestionale di destinazione], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale, per ciascuna azione REST, debba indicare URL dell'endpoint, metodo HTTP e parametri di autenticazione], suffisso: "OB"),
+      (desc: [Verificare che il sistema salvi ogni nuova regola d'azione nello stato iniziale disattivo], suffisso: "DE"),
+      (desc: [Verificare che l'amministratore aziendale possa modificare una regola d'azione esistente], suffisso: "OB"),
+      //TS-70
+      (desc: [Verificare che l'amministratore aziendale possa attivare e disattivare una regola d'azione], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale possa eliminare una regola d'azione], suffisso: "OB"),
+      (desc: [Verificare che il sistema richieda conferma prima di eliminare una regola d'azione], suffisso: "DE"),
+      (desc: [Verificare che il sistema mostri un messaggio di errore se la configurazione della regola d'azione è incompleta o non valida], suffisso: "OB"),
+      (desc: [Verificare che il sistema mostri un messaggio di errore se il nome della regola d'azione è già utilizzato nel tenant], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale possa visualizzare i parametri di elaborazione del tenant aziendale], suffisso: "OB"),
+      (desc: [Verificare che l'amministratore aziendale possa modificare i parametri di elaborazione del tenant aziendale], suffisso: "DE"),
+      (desc: [Verificare che l'amministratore aziendale possa impostare la soglia di confidenza], suffisso: "DE"),
+      (desc: [Verificare che l'amministratore aziendale possa impostare la dimensione massima degli allegati], suffisso: "DE"),
+      (desc: [Verificare che il sistema mostri un messaggio di errore se un parametro di elaborazione è mancante, non numerico o fuori dall'intervallo ammesso], suffisso: "DE"),
+      //TS-80
+      (desc: [Verificare che il sistema applichi i nuovi parametri di elaborazione esclusivamente alle richieste ricevute dopo il salvataggio], suffisso: "DE"),
+      (desc: [Verificare che l'amministratore aziendale possa visualizzare, per tipologia di canale, stato di abilitazione e template delle risposte automatiche], suffisso: "OP"),
+      (desc: [Verificare che l'amministratore aziendale possa abilitare e disabilitare le risposte automatiche per tipologia di canale], suffisso: "OP"),
+      (desc: [Verificare che l'amministratore aziendale possa modificare i template di risposta automatica per esiti di successo, fallimento e attesa validazione], suffisso: "OP"),
+      (desc: [Verificare che il sistema mostri un messaggio di errore se il contenuto del template di risposta automatica è vuoto o non valido], suffisso: "OP"),
+      (desc: [Verificare che il sistema monitori in modo continuo i canali attivi], suffisso: "OB"),
+      (desc: [Verificare che il sistema riceva le e-mail, complete di testo e allegati, dalle caselle configurate], suffisso: "OB"),
+      (desc: [Verificare che il sistema riceva i messaggi testuali tramite WhatsApp], suffisso: "OB"),
+      (desc: [Verificare che il sistema riceva le note vocali tramite WhatsApp], suffisso: "OB"),
+      (desc: [Verificare che il sistema aggreghi in un'unica richiesta i messaggi WhatsApp consecutivi inviati dallo stesso mittente entro il buffer di aggregazione], suffisso: "OP"),
+      //TS-90
+      (desc: [Verificare che il sistema riceva immagini e documenti tramite WhatsApp], suffisso: "OP"),
+      (desc: [Verificare che il sistema rilevi correttamente il mittente di ogni richiesta], suffisso: "OB"),
+      (desc: [Verificare che il sistema legga il contenuto testuale di ogni richiesta], suffisso: "OB"),
+      (desc: [Verificare che il sistema legga gli allegati delle e-mail ricevute], suffisso: "OB"),
+      (desc: [Verificare che il sistema identifichi il cliente nell'anagrafica tramite indirizzo e-mail o numero WhatsApp del mittente], suffisso: "OB"),
+      (desc: [Verificare che il sistema associ ogni richiesta proveniente da un mittente censito al tenant del canale di ingresso], suffisso: "OB"),
+      (desc: [Verificare che il sistema blocchi le richieste provenienti da mittenti non censiti senza salvarne contenuto e allegati], suffisso: "OB"),
+      (desc: [Verificare che il sistema registri nei log mittente, canale, data e motivo di ogni richiesta bloccata], suffisso: "OB"),
+      (desc: [Verificare che il sistema scarti le richieste classificate come spam senza elaborarle], suffisso: "OB"),
+      (desc: [Verificare che il sistema riconosca le richieste già acquisite ed eviti di elaborarle nuovamente], suffisso: "OB"),
+      //TS-100
+      (desc: [Verificare che il sistema registri nei log le richieste scartate come spam o duplicate], suffisso: "DE"),
+      // RF-101 -> RF-134
+      (desc: [Verificare che il sistema trascriva correttamente in testo una nota vocale tramite il servizio Speech-to-Text], suffisso: "OB"),
+      (desc: [Verificare che il sistema imposti la richiesta in errore qualora la trascrizione fallisca, conservando il file audio originale], suffisso: "OB"),
+      (desc: [Verificare che il sistema estragga il testo da immagini e documenti scansionati tramite OCR], suffisso: "OB"),
+      (desc: [Verificare che il sistema interpreti etichette e foto di cataloghi tramite OCR e servizi LLM], suffisso: "OB"),
+      (desc: [Verificare che il sistema estragga il testo digitale nativo dagli allegati in formato PDF], suffisso: "OB"),
+      (desc: [Verificare che il sistema estragga tramite OCR il contenuto testuale delle pagine scansionate prive di testo nativo in un PDF], suffisso: "OB"),
+      (desc: [Verificare che il sistema escluda gli allegati non supportati o oltre la dimensione massima senza interrompere l'elaborazione della richiesta], suffisso: "DE"),
+      (desc: [Verificare che il sistema unisca, nell'ordine corretto, il testo del messaggio e i testi estratti dagli allegati], suffisso: "DE"),
+      (desc: [Verificare che il sistema elabori semanticamente le richieste tramite il servizio LLM], suffisso: "OB"),
+      (desc: [Verificare che il sistema classifichi correttamente la tipologia di ogni richiesta ricevuta], suffisso: "OB"),
+      (desc: [Verificare che il sistema riconosca le richieste di tipologia ordine d'acquisto], suffisso: "OB"),
+      (desc: [Verificare che il sistema riconosca le richieste di tipologia ticket di assistenza], suffisso: "OB"),
+      (desc: [Verificare che il sistema tratti come ticket di assistenza ogni e-mail semplice priva di altre intenzioni], suffisso: "OB"),
+      (desc: [Verificare che il sistema riconosca le richieste di tipologia prenotazione di appuntamento], suffisso: "DE"),
+      (desc: [Verificare che il sistema riconosca le richieste di tipologia segnalazione di opportunità commerciale], suffisso: "DE"),
+      (desc: [Verificare che il sistema riconosca le richieste di documenti contabili o di fatturazione], suffisso: "DE"),
+      (desc: [Verificare che il sistema associ un livello di confidenza alla classificazione e ai dati estratti], suffisso: "OB"),
+      (desc: [Verificare che il sistema imposti in errore e registri nei log le richieste la cui tipologia non è determinabile], suffisso: "OB"),
+      (desc: [Verificare che, in presenza di una richiesta con più intenzioni, il sistema elabori esclusivamente quella principale], suffisso: "OB"),
+      (desc: [Verificare che il sistema registri nei log le intenzioni secondarie rilevate con la relativa tipologia], suffisso: "OB"),
+      (desc: [Verificare che il sistema imposti in errore la richiesta qualora il servizio LLM non sia disponibile o vada in timeout], suffisso: "OB"),
+      (desc: [Verificare che il sistema estragga le entità previste per la tipologia di richiesta riconosciuta], suffisso: "OB"),
+      (desc: [Verificare che, per gli ordini d'acquisto, il sistema estragga codice o descrizione degli articoli], suffisso: "OB"),
+      (desc: [Verificare che, per gli ordini d'acquisto, il sistema estragga la quantità di ciascun articolo], suffisso: "OB"),
+      (desc: [Verificare che, per gli ordini d'acquisto, il sistema estragga la data di consegna richiesta], suffisso: "DE"),
+      (desc: [Verificare che, per i ticket di assistenza, il sistema estragga la descrizione del problema], suffisso: "OB"),
+      (desc: [Verificare che, per i ticket di assistenza, il sistema estragga il prodotto o la matricola interessati], suffisso: "DE"),
+      (desc: [Verificare che, per i ticket di assistenza, il sistema estragga la priorità], suffisso: "DE"),
+      (desc: [Verificare che, per le prenotazioni di appuntamento, il sistema estragga data e ora richieste], suffisso: "DE"),
+      (desc: [Verificare che, per le prenotazioni di appuntamento, il sistema estragga il motivo], suffisso: "DE"),
+      (desc: [Verificare che, per le opportunità commerciali, il sistema estragga il prodotto o il servizio di interesse], suffisso: "DE"),
+      (desc: [Verificare che, per le opportunità commerciali, il sistema estragga i dati di contatto indicati nel messaggio se diversi da quelli del mittente], suffisso: "OP"),
+      (desc: [Verificare che, per le richieste di documenti contabili, il sistema estragga il tipo di documento richiesto], suffisso: "DE"),
+      (desc: [Verificare che, per le richieste di documenti contabili, il sistema estragga il numero o il periodo di riferimento del documento], suffisso: "DE"),
+      // RF-135 -> RF-177
+      (desc: [Verificare che, per gli ordini d'acquisto, il sistema associ ogni articolo al codice ufficiale del catalogo del tenant a partire dal codice o dalla descrizione indicati], suffisso: "OB"),
+      (desc: [Verificare che il sistema marchi come non riconosciuti gli articoli privi di un codice di catalogo univoco, conservando gli eventuali codici candidati con la relativa confidenza], suffisso: "OB"),
+      (desc: [Verificare che il sistema organizzi i dati estratti secondo il template della tipologia riconosciuta], suffisso: "OB"),
+      (desc: [Verificare che il sistema produca i dati strutturati in formato JSON], suffisso: "OB"),
+      (desc: [Verificare che, prima di eseguire qualsiasi azione, il sistema validi i dati strutturati rispetto allo schema della tipologia (campi obbligatori, formati e codici articolo)], suffisso: "OB"),
+      (desc: [Verificare che, se i dati sono incompleti o non validi, il sistema non esegua azioni verso gli applicativi target e associ alla richiesta il dettaglio delle anomalie], suffisso: "OB"),
+      (desc: [Verificare che il sistema ponga nello stato da validare e inserisca nella coda di validazione manuale le richieste con confidenza inferiore alla soglia o dati incompleti/non validi], suffisso: "OB"),
+      (desc: [Verificare che il sistema selezioni le regole d'azione attive del tenant aziendale corrispondenti alla tipologia della richiesta], suffisso: "OB"),
+      (desc: [Verificare che il sistema esegua le chiamate API REST verso i sistemi gestionali configurati nelle regole d'azione attive], suffisso: "OB"),
+      (desc: [Verificare che il sistema inoltri gli ordini d'acquisto al portale B2B per la creazione dell'ordine], suffisso: "OB"),
+      (desc: [Verificare che il sistema inoltri i ticket di assistenza al sistema di ticketing per l'apertura del ticket], suffisso: "OB"),
+      (desc: [Verificare che il sistema inoltri le prenotazioni di appuntamento all'applicativo target per la loro registrazione], suffisso: "DE"),
+      (desc: [Verificare che il sistema inoltri le opportunità commerciali al CRM per la loro registrazione], suffisso: "DE"),
+      (desc: [Verificare che il sistema inoltri le richieste di documenti contabili all'ERP per ottenere il documento], suffisso: "DE"),
+      (desc: [Verificare che il sistema costruisca il payload di ogni chiamata dai dati JSON validati e lo invii usando endpoint, metodo HTTP e autenticazione configurati nella regola], suffisso: "OB"),
+      (desc: [Verificare che, per ogni chiamata API REST, il sistema salvi con la richiesta il payload inviato, il codice di risposta, la data e l'ora], suffisso: "OB"),
+      (desc: [Verificare che, se una chiamata API REST fallisce, il sistema marchi l'azione come fallita, interrompa le rimanenti, imposti la richiesta in errore e registri il motivo nei log], suffisso: "OB"),
+      (desc: [Verificare che, in caso di esito parziale su più azioni, il sistema non annulli né ripeta le azioni già riuscite], suffisso: "DE"),
+      (desc: [Verificare che il sistema imposti la richiesta come completata solo quando tutte le azioni previste sono riuscite], suffisso: "OB"),
+      (desc: [Verificare che, se non esistono regole attive per la tipologia della richiesta, il sistema la imposti come completata con l'indicazione "nessuna azione applicabile"], suffisso: "OB"),
+      (desc: [Verificare che il sistema invii al mittente un messaggio di conferma quando la richiesta è stata elaborata con successo], suffisso: "OP"),
+      (desc: [Verificare che il sistema invii al mittente una risposta di errore quando l'elaborazione fallisce e la richiesta non è in attesa di validazione manuale], suffisso: "OP"),
+      (desc: [Verificare che il sistema invii al mittente un messaggio di attesa quando la richiesta viene posta in validazione manuale], suffisso: "OP"),
+      (desc: [Verificare che il sistema invii la risposta automatica sullo stesso canale e dallo stesso recapito aziendale che ha ricevuto la richiesta], suffisso: "OB"),
+      (desc: [Verificare che, per il canale e-mail, il sistema invii la risposta automatica nello stesso thread del messaggio originale], suffisso: "DE"),
+      (desc: [Verificare che il sistema non invii risposte automatiche per richieste da mittenti non censiti o classificate come spam], suffisso: "OB"),
+      (desc: [Verificare che, se l'invio di una risposta automatica fallisce, il sistema registri l'errore nei log senza ritentare e senza modificare lo stato della richiesta], suffisso: "OP"),
+      (desc: [Verificare che il sistema salvi ogni richiesta di un mittente censito non duplicata, insieme ai dati estratti, ai dati strutturati e ai payload inviati], suffisso: "OB"),
+      (desc: [Verificare che il sistema salvi correttamente lo stato di ogni richiesta (in elaborazione, da validare, approvata, completata, in errore o scartata)], suffisso: "OB"),
+      (desc: [Verificare che il sistema conservi il contenuto originale e gli allegati originali di ogni richiesta salvata], suffisso: "OB"),
+      (desc: [Verificare che il sistema registri nei log ogni fase dell'elaborazione delle richieste con il relativo esito], suffisso: "OB"),
+      (desc: [Verificare che il sistema associ a ogni voce di log timestamp, livello, fase della pipeline, canale, eventuale riferimento alla richiesta e descrizione], suffisso: "OB"),
+      (desc: [Verificare che il sistema registri nei log gli accessi all'interfaccia (riusciti e non riusciti) e le operazioni amministrative su regole, parametri, anagrafica e dati persistiti], suffisso: "OB"),
+      (desc: [Verificare che l'*Operatore* possa visualizzare la lista delle richieste del tenant aziendale], suffisso: "OB"),
+      (desc: [Verificare che, nella lista delle richieste, l'*Operatore* veda in ordine cronologico identificativo, data di ricezione, canale, mittente, tipologia e stato], suffisso: "OB"),
+      (desc: [Verificare che l'*Operatore* possa filtrare le richieste per canale], suffisso: "DE"),
+      (desc: [Verificare che l'*Operatore* possa filtrare le richieste per tipologia], suffisso: "DE"),
+      (desc: [Verificare che l'*Operatore* possa filtrare le richieste per stato], suffisso: "DE"),
 
-  // RF-178 -> RF-208
-  (desc: [Verificare che l'*Operatore* possa filtrare le richieste per mittente], suffisso: "DE"),
-  (desc: [Verificare che l'*Operatore* possa filtrare le richieste per intervallo temporale di ricezione], suffisso: "DE"),
-  (desc: [Verificare che il sistema mostri un messaggio di errore, senza applicare il filtro, se la data di inizio è successiva alla data di fine], suffisso: "DE"),
-  (desc: [Verificare che l'*Operatore* possa visualizzare il dettaglio di una richiesta del tenant con data di ricezione, canale, mittente, tipologia e stato], suffisso: "OB"),
-  (desc: [Verificare che, nel dettaglio di una richiesta, l'*Operatore* possa vedere il contenuto originale del messaggio], suffisso: "DE"),
-  (desc: [Verificare che, nel dettaglio di una richiesta, l'*Operatore* possa vedere il testo estratto, incluse trascrizioni vocali e testo degli allegati], suffisso: "DE"),
-  (desc: [Verificare che, nel dettaglio di una richiesta, l'*Operatore* possa vedere i dati strutturati estratti in forma leggibile (elenco campi/valori)], suffisso: "OB"),
-  (desc: [Verificare che, nel dettaglio di una richiesta, l'*Operatore* possa vedere le azioni eseguite con regola applicata, data/ora, esito ed eventuale codice di risposta o errore], suffisso: "OB"),
-  (desc: [Verificare che, nel dettaglio di una richiesta, l'*Operatore* possa consultare e scaricare gli allegati originali], suffisso: "DE"),
-  (desc: [Verificare che l'*Amministratore aziendale* possa visualizzare in ordine cronologico lo storico dei log del tenant aziendale], suffisso: "OB"),
-  (desc: [Verificare che l'*Amministratore aziendale* possa visualizzare nei log gli errori di sistema], suffisso: "OB"),
-  (desc: [Verificare che l'*Amministratore aziendale* possa consultare nei log le intenzioni secondarie rilevate nelle richieste con relativa tipologia e confidenza], suffisso: "OB"),
-  (desc: [Verificare che l'*Amministratore aziendale* possa filtrare i log per livello di criticità], suffisso: "DE"),
-  (desc: [Verificare che l'*Amministratore aziendale* possa filtrare i log per canale], suffisso: "DE"),
-  (desc: [Verificare che l'*Amministratore aziendale* possa filtrare i log per richiesta], suffisso: "DE"),
-  (desc: [Verificare che l'*Amministratore aziendale* possa filtrare i log per intervallo temporale], suffisso: "DE"),
-  (desc: [Verificare che l'*Amministratore aziendale* possa visualizzare il dettaglio di una voce di log con la descrizione estesa dell'evento], suffisso: "DE"),
-  (desc: [Verificare che l'*Amministratore aziendale* possa esportare in un file JSON le voci di log visualizzate, eventualmente filtrate], suffisso: "OP"),
-  (desc: [Verificare che l'*Amministratore aziendale* possa eliminare manualmente i dati persistiti delle richieste del tenant aziendale], suffisso: "OB"),
-  (desc: [Verificare che, eliminando una richiesta, il sistema elimini definitivamente anche i relativi allegati, payload e voci di log], suffisso: "OB"),
-  (desc: [Verificare che il sistema chieda conferma mostrando il riepilogo dei dati selezionati prima di eliminare dati persistiti], suffisso: "DE"),
-  (desc: [Verificare che l'*Amministratore aziendale* possa esportare i dati persistiti delle richieste del tenant in un file JSON o in un archivio], suffisso: "DE"),
-  (desc: [Verificare che l'*Operatore* possa visualizzare la coda delle richieste da validare del tenant aziendale], suffisso: "OP"),
-  (desc: [Verificare che, nella coda di validazione, l'*Operatore* veda per ciascuna richiesta identificativo, canale, mittente, data/ora, tipologia suggerita e confidenza], suffisso: "OP"),
-  (desc: [Verificare che l'*Operatore* possa visualizzare una richiesta da validare con contenuto, allegati originali, tipologia suggerita, entità, confidenza e azione proposta], suffisso: "OP"),
-  (desc: [Verificare che l'*Operatore* possa modificare i dati estratti di una richiesta da validare], suffisso: "OP"),
-  (desc: [Verificare che l'*Operatore* possa approvare una richiesta da validare, avviando le azioni previste dalle regole attive del tenant], suffisso: "OP"),
-  (desc: [Verificare che l'*Operatore* possa scartare una richiesta da validare], suffisso: "OP"),
-  (desc: [Verificare che, scartando una richiesta, l'*Operatore* debba obbligatoriamente inserirne la motivazione], suffisso: "OP"),
-  (desc: [Verificare che il sistema registri nei log l'identificativo dell'operatore che approva o scarta una richiesta], suffisso: "OP"),
-  (desc: [Verificare che il sistema impedisca a un operatore di approvare o scartare una richiesta già gestita da un altro operatore, informandolo], suffisso: "OP"),
-)
+      // RF-178 -> RF-208
+      (desc: [Verificare che l'*Operatore* possa filtrare le richieste per mittente], suffisso: "DE"),
+      (desc: [Verificare che l'*Operatore* possa filtrare le richieste per intervallo temporale di ricezione], suffisso: "DE"),
+      (desc: [Verificare che il sistema mostri un messaggio di errore, senza applicare il filtro, se la data di inizio è successiva alla data di fine], suffisso: "DE"),
+      (desc: [Verificare che l'*Operatore* possa visualizzare il dettaglio di una richiesta del tenant con data di ricezione, canale, mittente, tipologia e stato], suffisso: "OB"),
+      (desc: [Verificare che, nel dettaglio di una richiesta, l'*Operatore* possa vedere il contenuto originale del messaggio], suffisso: "DE"),
+      (desc: [Verificare che, nel dettaglio di una richiesta, l'*Operatore* possa vedere il testo estratto, incluse trascrizioni vocali e testo degli allegati], suffisso: "DE"),
+      (desc: [Verificare che, nel dettaglio di una richiesta, l'*Operatore* possa vedere i dati strutturati estratti in forma leggibile (elenco campi/valori)], suffisso: "OB"),
+      (desc: [Verificare che, nel dettaglio di una richiesta, l'*Operatore* possa vedere le azioni eseguite con regola applicata, data/ora, esito ed eventuale codice di risposta o errore], suffisso: "OB"),
+      (desc: [Verificare che, nel dettaglio di una richiesta, l'*Operatore* possa consultare e scaricare gli allegati originali], suffisso: "DE"),
+      (desc: [Verificare che l'*Amministratore aziendale* possa visualizzare in ordine cronologico lo storico dei log del tenant aziendale], suffisso: "OB"),
+      (desc: [Verificare che l'*Amministratore aziendale* possa visualizzare nei log gli errori di sistema], suffisso: "OB"),
+      (desc: [Verificare che l'*Amministratore aziendale* possa consultare nei log le intenzioni secondarie rilevate nelle richieste con relativa tipologia e confidenza], suffisso: "OB"),
+      (desc: [Verificare che l'*Amministratore aziendale* possa filtrare i log per livello di criticità], suffisso: "DE"),
+      (desc: [Verificare che l'*Amministratore aziendale* possa filtrare i log per canale], suffisso: "DE"),
+      (desc: [Verificare che l'*Amministratore aziendale* possa filtrare i log per richiesta], suffisso: "DE"),
+      (desc: [Verificare che l'*Amministratore aziendale* possa filtrare i log per intervallo temporale], suffisso: "DE"),
+      (desc: [Verificare che l'*Amministratore aziendale* possa visualizzare il dettaglio di una voce di log con la descrizione estesa dell'evento], suffisso: "DE"),
+      (desc: [Verificare che l'*Amministratore aziendale* possa esportare in un file JSON le voci di log visualizzate, eventualmente filtrate], suffisso: "OP"),
+      (desc: [Verificare che l'*Amministratore aziendale* possa eliminare manualmente i dati persistiti delle richieste del tenant aziendale], suffisso: "OB"),
+      (desc: [Verificare che, eliminando una richiesta, il sistema elimini definitivamente anche i relativi allegati, payload e voci di log], suffisso: "OB"),
+      (desc: [Verificare che il sistema chieda conferma mostrando il riepilogo dei dati selezionati prima di eliminare dati persistiti], suffisso: "DE"),
+      (desc: [Verificare che l'*Amministratore aziendale* possa esportare i dati persistiti delle richieste del tenant in un file JSON o in un archivio], suffisso: "DE"),
+      (desc: [Verificare che l'*Operatore* possa visualizzare la coda delle richieste da validare del tenant aziendale], suffisso: "OP"),
+      (desc: [Verificare che, nella coda di validazione, l'*Operatore* veda per ciascuna richiesta identificativo, canale, mittente, data/ora, tipologia suggerita e confidenza], suffisso: "OP"),
+      (desc: [Verificare che l'*Operatore* possa visualizzare una richiesta da validare con contenuto, allegati originali, tipologia suggerita, entità, confidenza e azione proposta], suffisso: "OP"),
+      (desc: [Verificare che l'*Operatore* possa modificare i dati estratti di una richiesta da validare], suffisso: "OP"),
+      (desc: [Verificare che l'*Operatore* possa approvare una richiesta da validare, avviando le azioni previste dalle regole attive del tenant], suffisso: "OP"),
+      (desc: [Verificare che l'*Operatore* possa scartare una richiesta da validare], suffisso: "OP"),
+      (desc: [Verificare che, scartando una richiesta, l'*Operatore* debba obbligatoriamente inserirne la motivazione], suffisso: "OP"),
+      (desc: [Verificare che il sistema registri nei log l'identificativo dell'operatore che approva o scarta una richiesta], suffisso: "OP"),
+      (desc: [Verificare che il sistema impedisca a un operatore di approvare o scartare una richiesta già gestita da un altro operatore, informandolo], suffisso: "OP"),
+    ), caption: [Test di sistema con requisito di riferimento],
+  ) <test-sistema>
+]
+
+== Test di regressione
+I *test di regressione* hanno lo scopo di verificare che le modifiche apportate al codice sorgente non compromettano il corretto funzionamento delle parti del sistema precedentemente realizzate e già validate. In un progetto modulare ed evolutivo come *AIRA*, in cui ogni intervento può ripercuotersi sui diversi stadi della pipeline di elaborazione, questi test garantiscono il mantenimento della stabilità complessiva del prodotto nel tempo.
+
+A livello operativo, i test di regressione consistono con la riesecuzione periodica e automatizzata dei test di unità, di integrazione e di sistema già implementati ad ogni integrazione nella pipeline di #G("CI (Continuous Integration)") (in particolare prima di ogni merge verso i rami principali e ad ogni rilascio). Il loro esito contribuisce direttamente al monitoraggio delle metriche di processo MPC-CI e MPC-TSR.
+== Test di Accettazione
