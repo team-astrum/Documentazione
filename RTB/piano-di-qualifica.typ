@@ -8,6 +8,7 @@
   verifica: ("Matteo De Col", "Corrado Bacco", "Thomas Morettin", "Samuele Gobbi", "Gianluca Bacco"),
   approvazione: "",
   changelog: (
+    (ver: "0.4.1", data: "2026-12-21", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "", desc: "Correzioni suggerite dal verificatore."),
     (ver: "0.4.0", data: "2026-12-20", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Thomas Morettin", desc: "Stesura delle metriche di qualità del prodotto, inclusi valori di soglia e annesse descrizioni."),
     (ver: "0.3.0", data: "2026-12-19", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Creazione tabella test di sistema e stesura TS-101 - TS-134."),
     (ver: "0.2.0", data: "2026-12-18", autore: "Thomas Morettin", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Stesura delle descrizioni delle metriche sulla qualità di processo (motivazioni, formula e chiarimenti)."),
@@ -473,10 +474,10 @@ Motivazione delle soglie:
 
 = Qualità di prodotto
 Le metriche di qualità del prodotto quantificano le proprietà e le caratteristiche del prodotto finale: affidabilità, comportamenti funzionali, usabilità, efficienza, manutenibilità e sicurezza. Il loro obiettivo è verificare che il prodotto soddisfi i requisiti che l'utente finale si aspetta, la robustezza del software e quanto questo può essere compreso, modificato e mantenuto nel tempo. Queste metriche valutano direttamente la qualità del prodotto finale applicato in scenari e circostanze reali.
-== Funzionabilità
-La funzionabilità del prodotto finale, fa riferimento alla capacità del software di eseguire le funzioni richieste in modo corretto e di rispondere adeguatamente alle esigenze dell'utente finale. 
-I processi primari sono direttamente coinvolti nello sviluppo del prodotto finale e generano valore diretto per il cliente. Essi comprendono attività come l'analisi dei requisiti, la progettazione, l'implementazione, il testing e la manutenzione del software. Le metriche associate quantificano l'efficacia dell'intero ciclo vita del prodotto, al fine di garantire il soddisfacimento delle aspettative aziendali e il rispetto degli standard qualitativi stabiliti.
- 
+
+== Funzionalità
+La funzionalità del prodotto finale fa riferimento alla capacità del software di eseguire le funzioni richieste in modo corretto e di rispondere adeguatamente alle esigenze dell'utente finale.
+
 #align(center)[
   #figure(
     table(
@@ -484,64 +485,105 @@ I processi primari sono direttamente coinvolti nello sviluppo del prodotto final
       align: horizon,
       stroke: deco-line,
       table.header([*Codice*], [*Metrica*], [*Soglia accettabile*], [*Soglia ottimale*]),
- 
+
       [MPD-ROS], [Requisiti Obbligatori Soddisfatti], [100%], [100%],
-      [MPD-RDS], [Requisiti Desiderabili Soddisfatti], [#sym.gt.eq 30% ], [100%],
-      [MPD-ROPS], [Requisiti Opzionali Soddisfatti], [#sym.gt.eq 0%], [70%],
+      [MPD-RDS], [Requisiti Desiderabili Soddisfatti], [#sym.gt.eq 30%], [100%],
+      [MPD-ROPS], [Requisiti Opzionali Soddisfatti], [#sym.gt.eq 0%], [#sym.gt.eq 70%],
       [MPD-AD], [API Documentation], [#sym.gt.eq 90%], [100%],
-      [MPD-DL], [Data Loss], [ 0,1%-1%], [#sym.lt.eq 0,01%],
+      [MPD-ACC], [Accuratezza Estrazione Semantica AI], [#sym.gt.eq 80%], [#sym.gt.eq 90%],
+      [MPD-JSON], [Validità Strutturale JSON], [100%], [100%],
     ),
-    caption: [Metriche della qualità di prodotto per la funzionabilità]
-  ) <mpd-funzionabilità>
+    caption: [Metriche della qualità di prodotto per la funzionalità]
+  ) <mpd-funzionalita>
 ]
 
 === MPD-ROS (Requisiti Obbligatori Soddisfatti)
-MPD-ROS misura la percentuale di requisiti obbligatori concordati nel capitolato e nelle specifiche che risultano effettivamente implementati e verificati al termine del progetto. In una pipeline come AIRA che deve presidiare canali eterogenei, applicare un filtro di sicurezza all'ingresso, estrarre dati multimodali e inoltrarli via API REST a ERP, CRM, B2B o ticketing l'omissione di un requisito obbligatorio compromette l'operatività minima del sistema.
+MPD-ROS misura la percentuale di requisiti obbligatori concordati nel capitolato e nelle specifiche che risultano effettivamente implementati e verificati al termine del progetto. In una pipeline come AIRA che deve presidiare canali eterogenei, applicare un filtro di sicurezza all'ingresso, estrarre dati multimodali e inoltrarli via #G("API REST") a #G("ERP (Enterprise Resource Planning)"), #G("CRM (Customer Relationship Management)"), #G("B2B (Business-to-Business)") o piattaforme di ticketing, l'omissione di un requisito obbligatorio compromette l'operatività minima del sistema.
 
 $ "MPD-ROS"(%) = (R_"obb,soddisfatti") / R_"obb,tot" dot.op 100 $
 
+- $R_"obb,soddisfatti"$: numero di requisiti obbligatori implementati e verificati tramite test/collaudo (intero non negativo, da matrice di tracciabilità).
+- $R_"obb,tot"$: numero totale di requisiti obbligatori definiti nel capitolato e nelle specifiche (intero positivo).
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori più alti sono migliori perché indicano maggiore aderenza al perimetro minimo contrattuale.
+
 Motivazione delle soglie:
 - *soglia accettabile* (100%): non sono ammesse lacune sui requisiti essenziali per il rilascio;
-- *soglia ottimale* (100%): copertura completa dell'intero perimetro obbligatorio.
+- *soglia ottimale* (100%): coincide con l'accettabile perché la copertura integrale dell'obbligatorio è condizione necessaria di conformità.
 
 === MPD-RDS (Requisiti Desiderabili Soddisfatti)
-MPD-RDS quantifica la quota di requisiti desiderabili (miglioramenti qualitativi o di integrazione non bloccanti per l'MVP) completati entro la conclusione del progetto.
+MPD-RDS quantifica la quota di requisiti desiderabili (miglioramenti qualitativi o di integrazione non bloccanti per l'MVP) implementati entro la conclusione del progetto.
 
 $ "MPD-RDS"(%) = (R_"des,soddisfatti") / R_"des,tot" dot.op 100 $
 
-Motivazione delle soglie:
-- *soglia accettabile* (#sym.gt.eq 30%): garantisce un primo nucleo di valore aggiunto anche in caso di imprevisti durante lo sviluppo del prodotto finale;
+- $R_"des,soddisfatti"$: numero di requisiti desiderabili completati e verificati (intero non negativo, da backlog/tracciamento).
+- $R_"des,tot"$: numero totale di requisiti desiderabili concordati (intero positivo).
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori più alti sono migliori perché aumentano il valore aggiunto consegnato oltre il minimo indispensabile.
+
+Motivazione delle soglie (fonte: backlog di progetto e stato di avanzamento a fine sprint):
+- *soglia accettabile* (#sym.gt.eq 30%): garantisce un primo nucleo di valore aggiunto anche in caso di imprevisti durante lo sviluppo;
 - *soglia ottimale* (100%): allineamento pieno alle aspettative estese della proponente.
 
-==== MPD-ROPS (Requisiti Opzionali Soddisfatti)
-MPD-ROPS traccia il grado di realizzazione delle funzionalità opzionali o estensioni avanzate (come dashboard analitica di monitoraggio o risposte autonome al mittente in caso di ricezione/errore).
+=== MPD-ROPS (Requisiti Opzionali Soddisfatti)
+MPD-ROPS quantifica la quota di funzionalità opzionali o estensioni avanzate implementate (come dashboard analitica di monitoraggio o risposte autonome al mittente in caso di ricezione/errore).
 
 $ "MPD-ROPS"(%) = (R_"opz,soddisfatti") / R_"opz,tot" dot.op 100 $
 
-Motivazione delle soglie:
-- *soglia accettabile* (#sym.gt.eq 0%): evita di penalizzare il rilascio se il team concentra le risorse su stabilità e sicurezza della pipeline principale;
-- *soglia ottimale* (70%): dimostra capacità di estendere il prodotto oltre il perimetro minimo senza compromettere qualità e risorse.
+- $R_"opz,soddisfatti"$: numero di funzionalità opzionali implementate e verificate (intero non negativo, da backlog).
+- $R_"opz,tot"$: numero totale di funzionalità opzionali censite (intero positivo).
 
-==== MPD-AD (API Documentation)
-MPD-AD misura la completezza della documentazione tecnica relativa alle API REST esposte o richiamate dal sistema (schemi di payload, codici di errore, autenticazione e vincoli di integrazione).
-
-$ "MPD-AD"(%) = (E_"API,documentati") / E_"API,tot" dot.op 100 $
+Scala e direzione: percentuale continua in $[0, 100]$; valori più alti indicano maggiore estensione funzionale, fermo restando che il criterio resta subordinato alla stabilità del nucleo.
 
 Motivazione delle soglie:
-- *soglia accettabile* (#sym.gt.eq 90%): consente l'integrazione e la manutenzione da parte di terzi tollerando solo marginali dettagli secondari;
+- *soglia accettabile* (#sym.gt.eq 0%): soglia non vincolante ai fini del rilascio MVP, in quanto i requisiti opzionali non rappresentano un obbligo contrattuale e non devono penalizzare il rilascio se il team concentra le risorse su stabilità e sicurezza della pipeline principale;
+- *soglia ottimale* (#sym.gt.eq 70%): dimostra capacità di estendere il prodotto oltre il perimetro minimo senza compromettere qualità e risorse.
+
+=== MPD-AD (API Documentation)
+MPD-AD misura la completezza della documentazione tecnica relativa alle #G("API REST") esposte o richiamate dal sistema (schemi di payload, codici di errore, autenticazione e vincoli di integrazione).
+
+$ "MPD-AD"(%) = (A_"doc") / A_"tot" dot.op 100 $
+
+- $A_"doc"$: numero di endpoint o operazioni API con documentazione completa e aggiornata (intero non negativo, da revisione della specifica API).
+- $A_"tot"$: numero totale di endpoint o operazioni API esposte o invocate dal sistema (intero positivo).
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori più alti sono migliori perché riducono ambiguità di integrazione e tempi di manutenzione.
+
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.gt.eq 90%): consente integrazione e manutenzione da parte di terzi tollerando solo marginali dettagli secondari;
 - *soglia ottimale* (100%): specifica completa e allineata all'implementazione.
 
-==== MPD-DL (Data Loss)
-MPD-DL valuta la percentuale di richieste, allegati o record persi o non correttamente persistiti lungo il flusso di acquisizione, estrazione, validazione e inoltro. Nel contesto AIRA, dove confluiscono e-mail, note vocali e immagini, la perdita di dati ha un impatto economico e amministrativo diretto.
+=== MPD-ACC (Accuratezza Estrazione Semantica AI)
+MPD-ACC valuta la correttezza dell'interpretazione semantica (intenzione, entità e mappatura cataloghi/codici) prodotta dalla pipeline OCR/STT + LLM su un dataset di validazione rappresentativo.
 
-$ "MPD-DL"(%) = (N_"richieste,perse") / N_"richieste,tot" dot.op 100 $
+$ "MPD-ACC"(%) = (C_"corrette") / C_"valutate" dot.op 100 $
+
+- $C_"corrette"$: numero di richieste del dataset di validazione con estrazione semantica giudicata corretta (intero non negativo, da benchmark/revisione manuale).
+- $C_"valutate"$: numero totale di richieste incluse nel dataset di validazione (intero positivo).
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori più alti sono migliori perché riducono la necessità di revisione manuale e gli errori verso i gestionali.
 
 Motivazione delle soglie:
-- *soglia accettabile* (0,1%–1%): margine residuo legato a casi limite esterni o errori transitori di rete/canale gestiti con tracciamento;
-- *soglia ottimale* (#sym.lt.eq 0,01%): perdita pressoché nulla, assicurata da persistenza locale, idempotenza e gestione degli errori.
+- *soglia accettabile* (#sym.gt.eq 60%): baseline operativa minima per l'automazione assistita con validazione;
+- *soglia ottimale* (#sym.gt.eq 80%): elevata affidabilità estrattiva anche su input informali o rumorosi.
+
+=== MPD-JSON (Validità Strutturale JSON)
+MPD-JSON misura la percentuale di output generati dall'elaborazione AI che rispettano integralmente lo schema JSON/template atteso prima dell'inoltro alle API REST.
+
+$ "MPD-JSON"(%) = (J_"validi") / J_"prodotti" dot.op 100 $
+
+- $J_"validi"$: numero di payload JSON conformi allo schema di validazione (intero non negativo, da validatore di schema).
+- $J_"prodotti"$: numero totale di payload JSON generati nel periodo o nel set di test (intero positivo).
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori più alti sono migliori perché prevengono errori di deserializzazione e fallimenti a valle.
+
+Motivazione delle soglie:
+- *soglia accettabile* (100%): non sono ammessi payload strutturalmente non validi verso i connettori target;
+- *soglia ottimale* (100%): coincide con l'accettabile per garantire contratti deterministico-strutturali.
 
 == Affidabilità
-L'affidabilità rappresenta la capacità del prodotto finale di operare in modo corretto e continuativo nel tempo, riducendo al minimo la probabilità di guasti, malfunzionamenti o comportamenti imprevisti. 
+L'affidabilità rappresenta la capacità del prodotto finale di operare in modo corretto e continuativo nel tempo, riducendo al minimo la probabilità di guasti, malfunzionamenti o comportamenti imprevisti.
+
 #align(center)[
   #figure(
     table(
@@ -549,18 +591,25 @@ L'affidabilità rappresenta la capacità del prodotto finale di operare in modo 
       align: horizon,
       stroke: deco-line,
       table.header([*Codice*], [*Metrica*], [*Soglia accettabile*], [*Soglia ottimale*]),
- 
+
       [MPD-CC], [Code Coverage], [#sym.gt.eq 60%], [#sym.gt.eq 80%],
-      [MPD-BC], [Branch Coverage], [#sym.gt.eq 60% ], [#sym.gt.eq 80%],
+      [MPD-BC], [Branch Coverage], [#sym.gt.eq 50%], [#sym.gt.eq 70%],
       [MPD-SC], [Statement Coverage], [#sym.gt.eq 60%], [#sym.gt.eq 80%],
+      [MPD-DL], [Data Loss], [#sym.lt.eq 1%], [0%],
     ),
     caption: [Metriche della qualità di prodotto per l'affidabilità]
-  ) <mpd-affidabilità>
+  ) <mpd-affidabilita>
 ]
+
 === MPD-CC (Code Coverage)
 MPD-CC indica la percentuale complessiva del codice sorgente esercitata dalla suite di test automatizzati (unità e integrazione), così come raccomandato per verificare l'affidabilità della pipeline ed evitare regressioni.
 
-$ "MPD-CC"(%) = (E_"coperte") / E_"strumentabili" dot.op 100 $
+$ "MPD-CC"(%) = (U_"cop") / U_"tot" dot.op 100 $
+
+- $U_"cop"$: numero di unità/elementi strumentabili del codice coperti dai test (intero non negativo, da report del tool di coverage).
+- $U_"tot"$: numero totale di unità/elementi strumentabili nel perimetro analizzato (intero positivo).
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori più alti sono migliori perché aumentano la probabilità di intercettare regressioni prima del rilascio.
 
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.gt.eq 60%): presidio minimo sui moduli critici (filtri, mapping verso API REST);
@@ -571,21 +620,108 @@ MPD-BC misura la quota di rami decisionali (`if`, `else`, `switch`, espressioni 
 
 $ "MPD-BC"(%) = (B_"eseguiti") / B_"tot" dot.op 100 $
 
+- $B_"eseguiti"$: numero di rami decisionali valutati almeno una volta nei test (intero non negativo, da report di coverage).
+- $B_"tot"$: numero totale di rami decisionali presenti nel codice strumentato (intero positivo).
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori più alti sono migliori perché verificano sia il ramo vero sia quello falso delle condizioni.
+
 Motivazione delle soglie:
-- *soglia accettabile* (#sym.gt.eq 60%): copre i percorsi principali e i principali casi di errore;
-- *soglia ottimale* (#sym.gt.eq 80%): riduce sensibilmente il rischio di bug latenti nelle logiche di smistamento.
+- *soglia accettabile* (#sym.gt.eq 50%): copre i percorsi principali e i principali casi di errore;
+- *soglia ottimale* (#sym.gt.eq 70%): riduce sensibilmente il rischio di bug latenti nelle logiche di smistamento.
 
 === MPD-SC (Statement Coverage)
 MPD-SC quantifica la percentuale di istruzioni eseguibili del codice testato nei test automatizzati, fornendo una verifica di base sull'effettiva attivazione dei componenti.
 
 $ "MPD-SC"(%) = (S_"eseguiti") / S_"tot" dot.op 100 $
 
-Motivazione delle soglie:
+- $S_"eseguiti"$: numero di istruzioni eseguibili raggiunte almeno una volta durante i test (intero non negativo, da report di coverage).
+- $S_"tot"$: numero totale di istruzioni eseguibili strumentate (intero positivo).
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori più alti sono migliori, pur restando una misura necessaria ma non sufficiente rispetto al branch coverage.
+
+Motivazione delle soglie (fonte: report di statement coverage in CI):
 - *soglia accettabile* (#sym.gt.eq 60%): soglia minima per ritenere la base di test non interamente formale;
 - *soglia ottimale* (#sym.gt.eq 80%): copertura solida delle istruzioni del core engine e dell'interfaccia.
 
+=== MPD-DL (Data Loss)
+MPD-DL valuta la percentuale di richieste, allegati o record persi o non correttamente persistiti lungo il flusso di acquisizione, estrazione, validazione e inoltro. Nel contesto AIRA, dove confluiscono e-mail, note vocali e immagini, la perdita di dati ha un impatto economico e amministrativo diretto.
+
+$ "MPD-DL"(%) = (N_"perse") / N_"tot" dot.op 100 $
+
+- $N_"perse"$: numero di richieste, allegati o record non persistiti o persi senza recupero (intero non negativo, da log applicativi e riconciliazione).
+- $N_"tot"$: numero totale di richieste, allegati o record ricevuti nel periodo di osservazione (intero positivo).
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori più bassi sono migliori perché minimizzano l'impatto operativo e contabile.
+
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.lt.eq 1%): margine residuo legato a casi limite esterni o errori transitori di rete/canale gestiti con tracciamento;
+- *soglia ottimale* (0%): perdita nulla, assicurata da persistenza locale, idempotenza e gestione degli errori.
+
+== Usabilità
+L'usabilità del prodotto finale fa riferimento alla facilità e all'intuitività con cui operatori e amministratori interagiscono con il sistema, consentendo di configurare i canali attivi, gestire le regole di notifica e consultare lo storico dei log in modo rapido e con il minor numero di errori possibile.
+
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto, auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Codice*], [*Metrica*], [*Soglia accettabile*], [*Soglia ottimale*]),
+
+      [MPD-UX], [Tasso di completamento task utente], [#sym.gt.eq 80%], [100%],
+    ),
+    caption: [Metriche della qualità di prodotto per l'usabilità]
+  ) <mpd-usabilita>
+]
+
+=== MPD-UX (Tasso di completamento task utente)
+MPD-UX misura la percentuale di attività amministrative (es. attivazione di un canale, definizione di una regola di notifica, ricerca nello storico log) completate correttamente dagli utenti di test senza intervento esterno.
+
+$ "MPD-UX"(%) = (T_"comp") / T_"tot" dot.op 100 $
+
+- $T_"comp"$: numero di task completati correttamente e in autonomia (intero non negativo, da sessioni di usability test).
+- $T_"tot"$: numero totale di task assegnati nelle sessioni di test (intero positivo).
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori più alti sono migliori perché indicano un'interfaccia chiara e riducono il supporto necessario.
+
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.gt.eq 80%): consente l'uso operativo quotidiano tollerando solo frizioni marginali su casi rari;
+- *soglia ottimale* (100%): tutti i flussi amministrativi risultano immediatamente padroneggiabili.
+
+== Efficienza
+L'efficienza del prodotto finale fa riferimento alla capacità del software di erogare le prestazioni richieste contenendo tempi di risposta, latenza e risorse impiegate (CPU, memoria e rete) nell'elaborazione multimodale e nell'inoltro verso i gestionali target.
+
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto, auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Codice*], [*Metrica*], [*Soglia accettabile*], [*Soglia ottimale*]),
+
+      [MPD-RT], [Tempo medio di risposta/elaborazione richiesta], [#sym.lt.eq 15 s], [#sym.lt.eq 5 s],
+    ),
+    caption: [Metriche della qualità di prodotto per l'efficienza]
+  ) <mpd-efficienza>
+]
+
+=== MPD-RT (Tempo medio di risposta/elaborazione richiesta)
+MPD-RT misura il tempo medio trascorso dalla presa in carico di una richiesta fino al completamento del ciclo di elaborazione/inoltro sul campione misurato.
+
+$ "MPD-RT" = (1 / K) sum_(k=1)^K Delta t_k $
+
+- $Delta t_k$: durata in secondi dell'elaborazione della richiesta $k$-esima (reale positivo, da metriche/trace di sistema).
+- $K$: numero totale di richieste misurate nel periodo o benchmark (intero positivo).
+
+Scala e direzione: tempo continuo in secondi ($>= 0$); valori più bassi sono migliori perché riducono code, timeout e latenza verso i sistemi target.
+
+Motivazione delle soglie:
+- *soglia accettabile* (#sym.lt.eq 15 s): compatibile con l'elaborazione asincrona di input multimodali in condizioni standard;
+- *soglia ottimale* (#sym.lt.eq 5 s): garantisce reattività elevata anche durante picchi di traffico.
+
 == Manutenibilità
 La manutenibilità esprime la facilità con cui il prodotto finale può essere modificato, aggiornato, corretto o migliorato nel tempo.
+
 #align(center)[
   #figure(
     table(
@@ -596,39 +732,102 @@ La manutenibilità esprime la facilità con cui il prodotto finale può essere m
 
       [MPD-CYC], [Cyclomatic Complexity], [#sym.lt.eq 15], [#sym.lt.eq 10],
       [MPD-MC], [Module coupling], [#sym.lt.eq 5], [#sym.lt.eq 3],
-      [MPD-CD], [Comment Density], [#sym.gt.eq 15%], [#sym.gt.eq 20%],
+      [MPD-CD], [Comment Density], [#sym.gt.eq 15%], [20%-35%],
     ),
     caption: [Metriche della qualità di prodotto per la manutenibilità]
-  ) <mpd-manutenibilità>
+  ) <mpd-manutenibilita>
 ]
+
 === MPD-CYC (Cyclomatic Complexity)
-MPD-CYC valuta la complessità strutturale media o per metodo tramite il numero di percorsi linearmente indipendenti nel grafo di controllo. Valori contenuti riducono il costo di lettura e di debug.
+MPD-CYC valuta la complessità strutturale del singolo metodo o funzione tramite il numero di percorsi linearmente indipendenti nel grafo di controllo. Valori contenuti riducono il costo di lettura, debug e aggiunta di nuovi connettori.
 
-$ V(G) = E - N + 2P $
+$ "MPD-CYC" = E - N + 2P $
 
-Motivazione delle soglie:
+- $E$: numero di archi diretti nel grafo di controllo del metodo/funzione (intero non negativo, da analisi statica).
+- $N$: numero di nodi (blocchi base) nel grafo di controllo (intero positivo, da analisi statica).
+- $P$: numero di componenti connesse (in genere $P = 1$ per una singola funzione/metodo).
+
+Scala e direzione: intero positivo (applicato al singolo metodo/funzione); valori più bassi sono migliori perché riducono il numero di casi di test necessari e la probabilità di errori logici.
+
+Motivazione delle soglie (fonte: analizzatori statici del codice):
 - *soglia accettabile* (#sym.lt.eq 15): previene funzioni monolitiche difficili da testare;
 - *soglia ottimale* (#sym.lt.eq 10): favorisce metodi coesi e facilmente estendibili.
 
-==== MPD-MC (Module Coupling)
+=== MPD-MC (Module Coupling)
 MPD-MC misura il grado di dipendenza tra moduli. In un'architettura modulare pensata per integrare nuovi canali d'ingresso in futuro, un accoppiamento basso limita l'effetto a catena delle modifiche.
 
+$ "MPD-MC" = | D_"ext"(m) | = sum_(k in M \\ \{m\}) delta(m, k) $
 
+- $D_"ext"(m)$: insieme dei moduli esterni da cui dipende il modulo $m$.
+- $M$: insieme dei moduli del sistema.
+- $delta(m, k)$: indicatore binario ($1$ se $m$ invoca o importa direttamente $k$, $0$ altrimenti, da analisi delle dipendenze/import).
 
-Motivazione delle soglie:
+Scala e direzione: intero non negativo (conteggio delle dipendenze uscenti dirette del modulo); valori più bassi sono migliori perché riducono il rischio di propagazione delle modifiche.
+
+Motivazione delle soglie (fonte: grafo delle dipendenze e revisione architetturale):
 - *soglia accettabile* (#sym.lt.eq 5): consente una certa articolazione nei moduli di orchestrazione senza irrigidire il sistema;
 - *soglia ottimale* (#sym.lt.eq 3): promuove interfacce nette e sostituibilità dei componenti.
 
-==== MPD-CD (Comment Density)
+=== MPD-CD (Comment Density)
 MPD-CD esprime il rapporto tra righe di commento/documentazione inline e righe di codice, utile soprattutto per chiarire scelte non ovvie legate a policy di estrazione, regole di validazione e integrazione.
 
-$ "MPD-CD"(%) = ("Righe di commento") / ("Righe di codice" + "Righe di commento") dot.op 100 $
+$ "MPD-CD"(%) = (C_"comm") / (L_"cod" + C_"comm") dot.op 100 $
+
+- $C_"comm"$: numero di righe di commento/documentazione inline nel perimetro analizzato (intero non negativo, da contatore statico).
+- $L_"cod"$: numero di righe di codice sorgente eseguibile/strutturale (intero positivo, da contatore statico).
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori moderati sono preferibili rispetto agli estremi (valori troppo bassi riducono la comprensibilità, valori eccessivi segnalano commenti ridondanti o codice obsoleto).
 
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.gt.eq 15%): documentazione minima per orientarsi nei punti critici;
-- *soglia ottimale* (#sym.gt.eq 20%): equilibrio tra leggibilità e assenza di commenti ridondanti o obsoleti.
+- *soglia ottimale* (20%-35%): equilibrio tra leggibilità e assenza di commenti ridondanti o obsoleti.
 
-//DECIDERE E AGGIUNGERE IN FUTURO LE METRICHE DI USABILITÀ, EFFICIENZA E SICUREZZA
+== Sicurezza
+La sicurezza del prodotto finale fa riferimento alla capacità del software di proteggere dati, canali e flussi da accessi non autorizzati o manomissioni dei dati, garantendo isolamento dei tenant, integrità dei payload e affidabilità delle credenziali durante l'acquisizione multimodale e l'inoltro verso i gestionali target.
+
+#align(center)[
+  #figure(
+    table(
+      columns: (auto, auto, auto, auto),
+      align: horizon,
+      stroke: deco-line,
+      table.header([*Codice*], [*Metrica*], [*Soglia accettabile*], [*Soglia ottimale*]),
+
+      [MPD-VUL], [Vulnerabilità Critiche/Alte], [0%], [0%],
+      [MPD-RBAC], [Copertura Controllo Accessi (RBAC) e Filtro Sicurezza], [100%], [100%],
+    ),
+    caption: [Metriche della qualità di prodotto per la sicurezza]
+  ) <mpd-sicurezza>
+]
+
+=== MPD-VUL (Vulnerabilità Critiche/Alte)
+MPD-VUL valuta la quota di componenti o dipendenze affette da vulnerabilità di severità critica o alta rispetto al totale dei componenti scansionati.
+
+$ "MPD-VUL"(%) = (V_"ca") / V_"tot" dot.op 100 $
+
+- $V_"ca"$: numero di componenti/dipendenze con vulnerabilità critiche o alte non mitigate (intero non negativo, da scanner SAST/SCA).
+- $V_"tot"$: numero totale di componenti/dipendenze analizzati (intero positivo).
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori più bassi sono migliori perché riducono la superficie di attacco e il rischio di compromissione.
+
+Motivazione delle soglie:
+- *soglia accettabile* (0%): nessuna vulnerabilità critica o alta residua è tollerabile in produzione;
+- *soglia ottimale* (0%): coincide con l'accettabile per mantenere il requisito di sicurezza non negoziabile.
+
+=== MPD-RBAC (Copertura Controllo Accessi (RBAC) e Filtro Sicurezza)
+MPD-RBAC misura la percentuale di endpoint, canali d'ingresso e flussi di isolamento tenant protetti da controlli RBAC e filtri di sicurezza verificati.
+
+$ "MPD-RBAC"(%) = (P_"prot") / P_"tot" dot.op 100 $
+
+- $P_"prot"$: numero di endpoint/canali/flussi con controllo accessi e filtro di sicurezza attivi e testati (intero non negativo, da configurazione e test di sicurezza).
+- $P_"tot"$: numero totale di endpoint/canali/flussi esposti o attivi (intero positivo).
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori più alti sono migliori perché garantiscono segregazione dei dati e prevenzione di accessi non autorizzati.
+
+Motivazione delle soglie:
+- *soglia accettabile* (100%): ogni ingresso e operazione deve essere presidiata prima del rilascio;
+- *soglia ottimale* (100%): coincide con l'accettabile per assicurare conformità completa ai vincoli di sicurezza.
+
 = Metodi di testing
 
 #let tabella-test(start: 101, ..righe) = {
