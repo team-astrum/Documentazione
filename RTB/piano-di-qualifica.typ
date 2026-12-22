@@ -12,7 +12,7 @@
     (ver: "0.6.1", data: "2026-12-22", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Thomas Morettin", desc: "Correzioni suggerite dal verificatore."),
     (ver: "0.6.0", data: "2026-12-21", autore: "Samuele Gobbi", ruolo: "Redattore", verificatore: "", desc: "Stesura TS-1 a TS-100. Aggiunta di paragrafi introduttivi 4, 4.1, 4.2, 4.3, 4.4. Aggiunto header tabella TS e sua relativa label."),
     (ver: "0.5.0", data: "2026-12-21", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Stesura TS-135 - TS-203."),
-    (ver: "0.4.1", data: "2026-12-21", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "", desc: "Correzioni suggerite dal verificatore."),
+    (ver: "0.4.1", data: "2026-12-21", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Thomas Morettin", desc: "Correzioni suggerite dal verificatore."),
     (ver: "0.4.0", data: "2026-12-20", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Thomas Morettin", desc: "Stesura delle metriche di qualità del prodotto, inclusi valori di soglia e annesse descrizioni."),
     (ver: "0.3.0", data: "2026-12-19", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Creazione tabella test di sistema e stesura TS-101 - TS-134."),
     (ver: "0.2.0", data: "2026-12-18", autore: "Thomas Morettin", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Stesura delle descrizioni delle metriche sulla qualità di processo (motivazioni, formula e chiarimenti)."),
