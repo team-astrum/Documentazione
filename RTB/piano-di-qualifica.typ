@@ -9,7 +9,7 @@
   approvazione: "",
   changelog: (
     (ver: "0.6.2", data: "2026-12-22", autore: "Thomas Morettin", ruolo: "Redattore", verificatore: "", desc: "Stesura delle scale con direzione all'interno delle metriche di qualità del processo."),
-    (ver: "0.6.1", data: "2026-12-22", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "", desc: "Correzioni suggerite dal verificatore."),
+    (ver: "0.6.1", data: "2026-12-22", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Thomas Morettin", desc: "Correzioni suggerite dal verificatore."),
     (ver: "0.6.0", data: "2026-12-21", autore: "Samuele Gobbi", ruolo: "Redattore", verificatore: "", desc: "Stesura TS-1 a TS-100. Aggiunta di paragrafi introduttivi 4, 4.1, 4.2, 4.3, 4.4. Aggiunto header tabella TS e sua relativa label."),
     (ver: "0.5.0", data: "2026-12-21", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Stesura TS-135 - TS-203."),
     (ver: "0.4.1", data: "2026-12-21", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "", desc: "Correzioni suggerite dal verificatore."),
