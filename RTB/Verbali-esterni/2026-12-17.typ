@@ -13,7 +13,7 @@
   redattore: "Matteo De Col",
   verificatore: "",
   changelog: (
-    (ver: "0.0.1", data: "2026-12-18", autore: "Matteo De Col", ruolo: "Redattore", verificatore: "", desc: "Creazione e stesura verbale."),
+    (ver: "0.0.1", data: "2026-12-18", autore: "Matteo De Col", ruolo: "Redattore", verificatore: "Thomas Morettin", desc: "Creazione e stesura verbale."),
   )
 )
 
