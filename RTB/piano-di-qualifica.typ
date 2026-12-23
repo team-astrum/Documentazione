@@ -8,6 +8,7 @@
   verifica: ("Matteo De Col", "Corrado Bacco", "Thomas Morettin", "Samuele Gobbi", "Gianluca Bacco"),
   approvazione: "",
   changelog: (
+    (ver: "0.7.0", data: "2026-12-23", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Stesura TA."),
     (ver: "0.6.3", data: "2026-12-23", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Correzioni suggerite dal verificatore."),
     (ver: "0.6.2", data: "2026-12-22", autore: "Thomas Morettin", ruolo: "Redattore", verificatore: "", desc: "Stesura delle scale con direzione all'interno delle metriche di qualità del processo."),
     (ver: "0.6.1", data: "2026-12-22", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Thomas Morettin", desc: "Correzioni suggerite dal verificatore."),
@@ -1161,3 +1162,59 @@ I *test di regressione* hanno lo scopo di verificare che le modifiche apportate 
 
 A livello operativo, i test di regressione consistono con la riesecuzione periodica e automatizzata dei test di unità, di integrazione e di sistema già implementati ad ogni integrazione nella pipeline di #G("CI (Continuous Integration)") (in particolare prima di ogni merge verso i rami principali e ad ogni rilascio). Il loro esito contribuisce direttamente al monitoraggio delle metriche di processo MPC-CI e MPC-TSR.
 == Test di Accettazione
+I *test di accettazione* sono finalizzati a verificare in modo oggettivo e riproducibile la conformità del prodotto finito alle aspettative del proponente *Sanmarco Informatica S.p.A.* presenti nel capitolato (#underline[https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C0-AIRA.pdf]) e ai requisiti formalizzati nell'#G("Analisi dei Requisiti").
+
+
+#let tabella-accettazione(start: 1, ..righe) = {
+  let celle = ()
+
+  for (i, riga) in righe.pos().enumerate() {
+    let num = start + i
+    let id-str = "TA-" + (if num < 10 { "00" } else if num < 100 { "0" } else { "" }) + str(num)
+
+    let desc = if type(riga) == dictionary { riga.desc } else { riga }
+    let rif = if type(riga) == dictionary and "rif" in riga { riga.rif } else { [-] }
+    let stato = if type(riga) == dictionary and "stato" in riga { riga.stato } else { "NI" }
+
+    celle.push(strong(id-str))
+    celle.push(align(left, desc))
+    celle.push(align(left, strong(rif)))
+    celle.push(strong(stato))
+  }
+
+  table(
+    columns: (1.2fr, 4.3fr, 1.8fr, 0.8fr),
+    align: center + horizon,
+    inset: 8pt,
+    stroke: deco-line + 0.5pt,
+    table.header(
+      repeat: true,
+      [*ID*],
+      [*Scenario di accettazione*],
+      [*Requisiti di qualità*],
+      [*Stato*],
+    ),
+    ..celle,
+  )
+}
+
+#show figure.where(kind: table): set block(breakable: true)
+
+#figure(
+  tabella-accettazione(
+    (desc: [Verificare l'affidabilità della pipeline di elaborazione tramite test di unità e integrazione su tutte le fasi e la persistenza senza perdita di richieste in caso di errore applicativo], rif: [RNF-001, RNF-016], stato: "NI"),
+    (desc: [Verificare la resilienza a guasti e timeout esterni (LLM, STT, OCR, API REST target) con isolamento degli errori e assenza di blocco sulle altre richieste], rif: [RNF-015, RNF-017], stato: "NI"),
+    (desc: [Verificare il raggiungimento di una code coverage automatica >= 80% sul codice sorgente e l'assenza di regressioni], rif: [RNF-001, RNF-002], stato: "NI"),
+    (desc: [Verificare la quantificazione empirica dell'accuratezza di estrazione dati su campione concordato con report comparativo output atteso/estratto], rif: [RNF-014], stato: "NI"),
+    (desc: [Verificare la modularità architetturale e la sostituibilità dei servizi AI (LLM, OCR, STT) senza modificare la pipeline di elaborazione], rif: [RNF-004, RNF-005, RV-009], stato: "NI"),
+    (desc: [Verificare la scalabilità e l'elaborazione concorrente di elevati volumi di richieste parallele e dati sensibili], rif: [RNF-003, RNF-015, RD-001, RD-002, RD-003], stato: "NI"),
+    (desc: [Verificare la configurabilità esternalizzata di parametri, canali e regole d'azione senza modificare il codice sorgente], rif: [RNF-006, RV-009], stato: "NI"),
+    (desc: [Verificare l'autenticazione tramite token di sessione con scadenza configurabile e invalidazione immediata al logout], rif: [RNF-011], stato: "NI"),
+    (desc: [Verificare l'isolamento logico multi-tenant su dati, canali, allegati, elaborazioni e identificazione mittente per tenant], rif: [RNF-012, RD-006, RD-007, RD-008], stato: "NI"),
+    (desc: [Verificare la cifratura in transito e a riposo, l'hashing non reversibile delle password, il mascheramento dei segreti nei log/errori e i principi GDPR / Privacy & Security by Design], rif: [RNF-007..RNF-010, RNF-013, RD-009], stato: "NI"),
+    (desc: [Verificare l'usabilità dell'interfaccia web, la resa grafica, la lingua italiana (UI e richieste in ingresso DE) e la conformità opzionale a WCAG 2.2 AA], rif: [RNF-018..RNF-020, RD-004, RD-005, RD-010], stato: "NI"),
+    (desc: [Verificare la conformità allo stack e ai protocolli (PostgreSQL, Spring Boot, Angular/TypeScript, LangChain4j, Whisper/Google Speech, Tesseract, JSON, IMAP/webhook), LLM open-weight in regioni EU e container Docker opzionale], rif: [RNF-021, RV-001..RV-013], stato: "NI"),
+    (desc: [Verificare la completezza dei deliverable e del repository GitHub (UML use case, schema ER, documentazione API, piano/risultati test, registro bug, build/deploy, tag, manuale utente e documentazione tecnica)], rif: [RNF-022..RNF-027], stato: "NI"),
+  ),
+  caption: [Test di accettazione],
+) <test-accettazione>
