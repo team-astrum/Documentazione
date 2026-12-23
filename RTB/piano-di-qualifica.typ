@@ -184,6 +184,8 @@ La metrica viene calcolata come somma dei budget preventivati ($"BP"_s$) per cia
 $ "MPC-PV"(k) = sum_(s=1)^k "BP"_s quad "con" quad "BP"_s = sum_(r in R) ("Ore Pianificate"_(s,r) dot.op "Costo Orario"_r) $
 dove $R$ rappresenta l'insieme dei sei ruoli di progetto definiti da regolamento (riportati in @costi-ruoli).\
 Poiché il valore è cumulativo, il controllo per sprint si effettua sul budget preventivato del singolo sprint $"BP"_s$.\
+
+Scala e direzione: valore monetario non negativo in $[0, "BAC"]$ (euro); funge da curva di riferimento crescente nel tempo, dovendo coincidere con il piano dei costi fino a raggiungere il parametro BAC (12.775€) al termine del progetto.\
  
 Motivazione delle soglie:
 - *soglia accettabile* ($"BP"_s$ > 0€ in ogni sprint): impone che in ogni sprint pianificato sia prevista una quota minima di lavoro produttivo, escludendo periodi di totale inattività;
@@ -194,6 +196,8 @@ MPC-EV quantifica il valore economico del lavoro effettivamente completato e ver
 Per garantire oggettività nella misurazione, il gruppo adotta la regola 0/100: ogni task  contribuisce al 100% del proprio valore preventivato nel MPC-EV solo al soddisfacimento della #G("DoD (Definition of Done)"):
 $ "MPC-EV"(k) = sum_(j in "Task completati"(k)) "Valore Pianificato"(j) $
 Affinché MPC-SV e MPC-SPI non risultino distorti, la somma dei valori pianificati di tutti i task è mantenuta pari al parametro BAC e coerente con i budget preventivati $"BP"_s$ dei singoli sprint.\
+
+Scala e direzione: valore monetario non negativo in $[0, "BAC"]$ (euro); a parità di sprint, valori più alti (almeno pari al MPC-PV) sono migliori perché attestano un maggiore avanzamento del lavoro effettivamente completato.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.gt.eq 0,85 #sym.dot.op MPC-PV): una tolleranza fino al 15% rispetto al MPC-PV assorbe rallentamenti fisiologici di breve periodo dovuti alla sessione d'esami invernale o a difficoltà esplorative sulle tecnologie del capitolato;
@@ -203,6 +207,8 @@ Motivazione delle soglie:
 MPC-AC misura la spesa reale cumulativa sostenuta dal gruppo dall'avvio del progetto fino allo sprint $k$, calcolata a partire dalle ore effettivamente rendicontate.\
 La formula somma i costi consuntivati ($"BC"_s$) per ogni sprint completato:
 $ "MPC-AC"(k) = sum_(s=1)^k "BC"_s quad "con" quad "BC"_s = sum_(r in R) ("Ore Effettive"_(s,r) dot.op "Costo Orario"_r) $
+
+Scala e direzione: valore monetario non negativo in $[0, +infinity)$ espresso in euro (con l'obiettivo AC #sym.lt.eq BAC a fine progetto); a parità di valore conseguito (MPC-EV), valori più bassi sono migliori perché indicano un minor dispendio economico.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.lt.eq 1,10 #sym.dot.op MPC-PV & #sym.lt.eq BAC): ammette un sovraconsumo temporaneo fino al 10% rispetto al pianificato per fronteggiare imprevisti tecnici di sprint, fermo restando che il totale finale non può mai superare 12.775€ (parametro BAC);
@@ -214,7 +220,8 @@ Questa soglia è un tetto di spesa e va letta insieme al MPC-CPI: ad esempio, un
 MPC-SV misura lo scostamento temporale, espresso in termini economici, tra il valore del lavoro effettivamente conseguito (MPC-EV) e quello pianificato (MPC-PV) allo sprint corrente.\
 La metrica si calcola come differenza tra valore prodotto e valore pianificato:
 $ "MPC-SV" = "MPC-EV" - "MPC-PV" $
-Valori positivi indicano un avanzamento in anticipo sul calendario, mentre valori negativi segnalano un ritardo rispetto alle previsioni.\
+
+Scala e direzione: valore monetario in $[-"BAC", +"BAC"]$ (euro); valori positivi o nulli (#sym.gt.eq 0) sono migliori perché indicano puntualità o anticipo rispetto alla pianificazione, mentre valori negativi segnalano un ritardo.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.gt.eq -0,15 #sym.dot.op MPC-PV): definire la tolleranza in percentuale sul MPC-PV (massimo 15% di ritardo) anziché in euro fissi permette di valutare in modo equo sia gli sprint ridotti della sessione d'esami sia gli sprint di sviluppo intensivo;
@@ -224,7 +231,8 @@ Motivazione delle soglie:
 MPC-CV esprime lo scostamento finanziario tra il valore del lavoro effettivamente prodotto (MPC-EV) e il costo reale sostenuto per realizzarlo (MPC-AC).\
 La formula è data dalla differenza:
 $ "MPC-CV" = "MPC-EV" - "MPC-AC" $
-Un risultato positivo segnala un risparmio di risorse rispetto alle stime; un risultato negativo indica invece uno sforamento dei costi rispetto al valore generato.\
+
+Scala e direzione: valore monetario in $[-infinity, +"BAC"]$ (euro, considerando il limite superiore contrattuale); valori positivi o nulli (#sym.gt.eq 0) sono migliori perché segnalano efficienza e risparmio di risorse, mentre valori negativi indicano uno sforamento rispetto al valore generato.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.gt.eq -0,10 #sym.dot.op MPC-AC): un disavanzo contenuto entro il 10% della spesa sostenuta risulta gestibile mediante riallocazione delle risorse negli sprint successivi; equivale a una soglia di MPC-CPI #sym.gt.eq 0,90;
@@ -234,6 +242,8 @@ Motivazione delle soglie:
 MPC-SPI è l'indice normalizzato che valuta l'efficienza temporale del team nel rispettare la pianificazione, rendendo confrontabili periodi di lavoro con durate e carichi differenti.\
 Si ottiene dal rapporto tra valore conseguito e valore pianificato:
 $ "MPC-SPI" = "MPC-EV" / "MPC-PV" $
+
+Scala e direzione: rapporto adimensionale non negativo in $[0, +infinity)$; valori #sym.gt.eq 1,00 sono migliori perché attestano rispetto pieno o anticipo in confronto alla tabella di marcia.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.gt.eq 0,85): rispecchia direttamente il limite di tolleranza del 15% fissato per MPC-SV, consentendo di assorbire piccoli slittamenti temporali; la corrispondente soglia di MPC-TEAC (#sym.lt.eq 1,20 #sym.dot.op DP) è definita in modo da risultare coerente con questo valore;
@@ -243,6 +253,8 @@ Motivazione delle soglie:
 MPC-CPI misura in modo adimensionale l'efficienza economica del processo di fornitura, quantificando il valore reale prodotto per ogni euro speso.\
 Si calcola come segue:
 $ "MPC-CPI" = "MPC-EV" / "MPC-AC" $
+
+Scala e direzione: rapporto adimensionale non negativo in $[0, +infinity)$; valori #sym.gt.eq 1,00 sono migliori sul piano dell'efficienza economica perché indicano che ogni euro speso produce valore guadagnato (ferma restando la necessità di ripianificare se il MPC-EAC scende sotto i 12.000€).\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.gt.eq 0,90): mantiene il margine di inefficienza economica entro il 10%, valore indispensabile per evitare l'esaurimento precoce del monte ore prima della #G("PB (Product Baseline)")\;
@@ -255,7 +267,8 @@ MPC-ETC stima il costo residuo necessario per completare le attività mancanti f
 La formula è quindi la seguente:
 $ "MPC-ETC" = ("BAC" - "MPC-EV") / "MPC-CPI" $
 In alternativa, a valle di interventi correttivi, coincide con la somma analitica delle ore residue ripianificate.\
-Per costruzione la metrica non assume valori negativi e si annulla esattamente al completamento del progetto.\
+
+Scala e direzione: valore monetario non negativo in euro ($>= 0$); sono migliori i valori per cui AC + ETC #sym.in [0,95 #sym.dot.op BAC, BAC]; l'ETC decresce fino ad annullarsi a fine progetto.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.gt.eq 12.000€ - MPC-AC & #sym.lt.eq BAC - MPC-AC): la stima residua, sommata ai costi già sostenuti, deve ricadere nell'intervallo ammesso per MPC-EAC, ovvero non scendere sotto il minimo di 12.000€ previsto dal regolamento né superare il parametro BAC;
@@ -265,6 +278,8 @@ Motivazione delle soglie:
 MPC-EAC rappresenta la proiezione aggiornata del costo finale complessivo del progetto al termine dello stesso, combinando la spesa già sostenuta (MPC-AC) con la stima residua (MPC-ETC).\
 La formula di calcolo è:
 $ "MPC-EAC" = "MPC-AC" + "MPC-ETC" $
+
+Scala e direzione: valore monetario non negativo in euro ($>= 0$); valori compresi nell'intervallo $[0,95 dot.op "BAC", "BAC"]$ (12.136€-12.775€) sono migliori perché garantiscono sia il rispetto del tetto massimo contrattuale sia l'assenza di sottoutilizzo rispetto al minimo regolamentare.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.gt.eq 12.000€ & #sym.lt.eq BAC): il regolamento didattico impone 12.000€ come importo minimo ammesso per un gruppo di sette componenti e rende 12.775€ (parametro BAC) un limite superiore invalicabile;
@@ -276,6 +291,8 @@ Un MPC-EAC inferiore al 95% del parametro BAC non indica un problema di efficien
 MPC-TEAC proietta la durata temporale complessiva del progetto in giorni di calendario sulla base dell'efficienza temporale corrente (MPC-SPI), permettendo di stimare con anticipo eventuali slittamenti della data di consegna.\
 La formula mette in relazione la durata pianificata (DP, pari a 164 giorni di calendario) con l'indice MPC-SPI:
 $ "MPC-TEAC" = "DP" / "MPC-SPI" $
+
+Scala e direzione: durata continua espressa in giorni di calendario ($>= 0$); valori più bassi (al più pari a DP, cioè 164 giorni) sono migliori perché indicano il rispetto o l'anticipo della scadenza finale prevista.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.lt.eq 1,20 #sym.dot.op DP): tollera un ritardo massimo del 20% (circa 33 giorni sulla durata totale), valore coerente con la soglia accettabile di MPC-SPI: con MPC-SPI = 0,85 si ottiene infatti un MPC-TEAC di circa 193 giorni, ovvero 1,18 #sym.dot.op DP. Un ritardo di questa entità sposterebbe la consegna stimata dal 2027-04-16 a non oltre il 2027-05-19;
@@ -285,6 +302,8 @@ Motivazione delle soglie:
 MPC-VO misura lo scostamento percentuale tra le ore di lavoro effettivamente consuntivate ($"OC"_s$) e le ore preventivate ($"OP"_s$) nel singolo sprint $s$. Affianca gli indicatori economici per controllare direttamente il consumo del monte ore individuale e di gruppo (665 ore totali), indipendentemente dalle differenti tariffe orarie dei ruoli.\
 La formula di calcolo è:
 $ "MPC-VO"(%) = ("OC"_s - "OP"_s) / "OP"_s dot.op 100 $
+
+Scala e direzione: variazione percentuale continua in $[-100, +infinity)$; valori più vicini allo zero (entro #sym.plus.minus 5%) sono migliori perché attestano un'elevata accuratezza nella stima del carico orario per sprint.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.plus.minus 10%, estesa a #sym.plus.minus 15% negli sprint in sessione d'esami): assorbe naturali imprecisioni di stima dei task e offre la flessibilità necessaria a bilanciare l'impegno del team durante la sessione invernale, evitando sia sovraccarichi sia forti sottostime;
@@ -313,6 +332,8 @@ La metrica calcola il rapporto percentuale tra il numero di issue chiuse nello s
 $ "MPC-TCR"(%) = ("Issue pianificate chiuse nello sprint"_s) / ("Issue pianificate nello sprint"_s) dot.op 100 $
 Se nello sprint non è stata pianificata alcuna issue (denominatore nullo), la metrica non è definita per quello sprint.\
 Il complemento a 100 di questa metrica rappresenta il *task slippage* (percentuale di task slittati allo sprint successivo).\
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori più alti sono migliori perché indicano una maggiore capacità di completare entro i termini le attività pianificate nello sprint.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.gt.eq 80%): in un contesto accademico con sprint bisettimanali e impegni d'esame paralleli, è fisiologico che fino a un quinto dei task pianificati possa slittare allo sprint successivo per blocchi tecnici o revisioni prolungate;
@@ -320,9 +341,11 @@ Motivazione delle soglie:
  
 ==== MPC-RSI (Requirements Stability Index)
 MPC-RSI quantifica la stabilità dell'insieme dei requisiti nel tempo, misurando quante variazioni (aggiunte, modifiche o rimozioni) subisce il documento #link("https://team-astrum.github.io/Documentazione/RTB/analisi-dei-requisiti.pdf")[_Analisi dei Requisiti_] da uno sprint all'altro.\
-La metrica si calcola a partire dal numero totale di requisiti presenti allo sprint precedente ($N_"totali"$) e dal numero di requisiti aggiunti, modificati o rimossi nello sprint corrente (limitato inferiormente a 0%):
+La metrica si calcola a partire dal numero totale di requisiti presenti allo sprint precedente ($N_"totali"$) e dal numero di requisiti aggiunti, modificati o rimossi nello sprint corrente:
 $ "MPC-RSI"(%) = max(0, 1 - (N_"aggiunti" + N_"modificati" + N_"rimossi") / N_"totali") dot.op 100 $
 Negli sprint iniziali, dedicati alla prima stesura dell'#link("https://team-astrum.github.io/Documentazione/RTB/analisi-dei-requisiti.pdf")[_Analisi dei Requisiti_], la metrica non è considerata vincolante; il monitoraggio diventa operativo a partire dal consolidamento dei requisiti verso la #G("RTB (Requirements and Technology Baseline)").\
+
+Scala e direzione: percentuale continua in $[0, 100]$ (limitata inferiormente a 0%); valori più alti sono migliori perché indicano una maggiore stabilità dei requisiti nel tempo.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (*RTB*: #sym.gt.eq 75%; *PB*: #sym.gt.eq 90%): durante la fase RTB, lo sviluppo del #G("PoC (Proof of Concept)") e i confronti con l'azienda proponente possono far emergere nuovi dettagli o affinamenti sui requisiti (tolleranza fino al 25%); dopo il superamento della RTB i requisiti rappresentano un accordo consolidato e sono ammesse solo variazioni marginali entro il 10%;
@@ -350,9 +373,10 @@ Per il compito di redazione della documentazione il gruppo _Astrum_ fa riferimen
 
 ==== MPC-IG (Indice di Gulpease)
 MPC-IG è una metrica calibrata sulla lingua italiana che valuta il grado di leggibilità dei documenti prodotti dal gruppo, basandosi sulla lunghezza media delle parole e delle frasi.\
-La metrica è calcolata automaticamente tramite script sui sorgenti testuali (escludendo comandi di formattazione, formule matematiche, tabelle e URL) secondo la formula standard (normalizzata nell'intervallo 0-100):
+La metrica è calcolata automaticamente tramite script sui sorgenti testuali (escludendo comandi di formattazione, formule matematiche, tabelle e URL) secondo la formula standard:
 $ "MPC-IG" = 89 + (300 dot.op "Numero di frasi" - 10 dot.op "Numero di lettere") / ("Numero di parole") $
-Valori più alti indicano un testo più semplice e scorrevole.\
+
+Scala e direzione: indice continuo in $[0, 100]$; valori più alti sono migliori perché indicano una maggiore leggibilità e scorrevolezza del testo in lingua italiana.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.gt.eq 40): nella scala ufficiale dell'indice, valori inferiori a 40 risultano di difficile comprensione anche per lettori con istruzione superiore; questa soglia garantisce una leggibilità adeguata pur in presenza di lessico tecnico specialistico;
@@ -362,6 +386,8 @@ Motivazione delle soglie:
 MPC-EO contabilizza il numero di errori ortografici e refusi di battitura presenti nei documenti ufficiali al momento in cui vengono sottoposti ad approvazione. Gli errori grammaticali non rientrano nel conteggio e restano affidati alla revisione manuale dei verificatori.\
 Il valore viene rilevato sulla versione del documento candidata al rilascio, alla prima verifica successiva all'apertura della #G("PR (Pull Request)"), combinando i controlli automatici di verifica ortografica integrati nella pipeline CI con il controllo manuale effettuato dai verificatori (escludendo i termini tecnici e i nomi propri censiti nel dizionario di progetto):
 $ "MPC-EO" = "Numero di errori ortografici rilevati in approvazione" $
+
+Scala e direzione: intero non negativo ($>= 0$); valori più bassi sono migliori perché attestano un minor quantitativo di refusi ortografici nei documenti sottoposti ad approvazione.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (0): la qualità formale dei documenti esterni e interni rappresenta un requisito imprescindibile del corso; poiché i controlli automatici in CI consentono all'autore di individuare gli errori prima di richiedere la revisione, nessun errore ortografico è tollerato nella versione sottoposta ad approvazione;
@@ -390,6 +416,8 @@ Viene calcolata nello sprint considerando i workflow di compilazione automatica 
 $ "MPC-CI"(%) = ("Build CI superate con successo") / ("Build CI totali eseguite") dot.op 100 $
 La percentuale è calcolata sulle esecuzioni della pipeline dello sprint, e il valore confrontato con la soglia di #sym.gt.eq 90% è quello relativo ai branch temporanei di lavoro. Il requisito del 100% al merge non è invece una misura statistica ma un controllo di tipo bloccante (gate): una pull request con pipeline fallita non può essere integrata su `develop` o `main`, quindi la condizione è verificata come esito binario (pipeline superata o meno) sull'ultima esecuzione precedente al merge.\
 Se nello sprint non è stata eseguita alcuna build (denominatore nullo), la metrica non è definita per quello sprint.\
+
+Scala e direzione: percentuale continua in $[0, 100]$ sui branch temporanei (affiancata da un gate binario bloccante al merge); valori più alti sono migliori perché indicano integrazioni pulite e assenza di errori di build o compilazione.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.gt.eq 90%, 100% al merge): sui branch temporanei di lavoro è fisiologico che fino al 10% dei push intermedi possa fallire durante il debug o la correzione sintattica; prima dell'integrazione su `develop` e `main`, tuttavia, i controlli automatici impongono il 100% di successo;
@@ -401,6 +429,8 @@ Viene calcolato ad ogni esecuzione della suite di test:
 $ "MPC-TSR"(%) = ("Test superati con esito positivo") / ("Totale test eseguiti") dot.op 100 $
 Ai fini del confronto con le soglie si considera, per i test in sviluppo, il valore dell'ultima esecuzione completa della suite nello sprint; per i test relativi a requisiti obbligatori, il valore dell'esecuzione precedente a ogni merge verso i rami principali o a ogni rilascio ufficiale.\
 Durante la fase RTB, in assenza del prodotto #G("MVP (Minimum Viable Product)"), questa metrica non è valutata sul codice applicativo definitivo, ma entra a regime nella fase di sviluppo PB.\
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori più alti sono migliori perché dimostrano la conformità del software ai casi di test eseguiti e l'assenza di regressioni.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (*obbligatori*: 100%; *in sviluppo*: #sym.gt.eq 90%): sui test relativi a requisiti obbligatori e prima di qualsiasi rilascio ufficiale (o merge verso i rami principali), nessun fallimento è ammesso (100%); durante gli sprint di sviluppo intermedio su componenti in lavorazione è tollerato fino al 10% di test temporaneamente non superati;
@@ -433,6 +463,8 @@ Per evitare di penalizzare i singoli sprint in cui alcuni componenti riducono te
 $ "MPC-WD"(%) = sigma / mu dot.op 100 quad "con" quad mu = 1/N sum_(i=1)^N H_i , quad sigma = sqrt(1/N sum_(i=1)^N (H_i - mu)^2) $
 dove $N = 7$ è il numero di componenti e $H_i$ rappresenta le ore produttive cumulative erogate dal componente $i$-esimo fino allo sprint corrente.\
 Nei primi sprint, quando le ore cumulate sono ancora poche, anche piccole differenze tra i componenti producono valori elevati del coefficiente di variazione senza una reale criticità; per questo la metrica viene monitorata fin dall'inizio, ma diventa vincolante (con obbligo di misura correttiva in caso di superamento della soglia accettabile) solo a partire dal terzo sprint.\
+
+Scala e direzione: percentuale continua non negativa ($>= 0$); valori più bassi (prossimi allo zero) sono migliori perché indicano una distribuzione equa del carico orario cumulato tra i membri del gruppo.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.lt.eq 10%): consente una flessibilità temporanea di bilanciamento tra i componenti durante i picchi della sessione invernale, prevenendo tuttavia squilibri strutturali che violerebbero il principio di partecipazione paritaria;
@@ -442,6 +474,8 @@ Motivazione delle soglie:
 MPC-RISK quantifica l'efficacia dell'attività preventiva di analisi dei rischi, contando il numero di eventi problematici non previsti nel #link("https://team-astrum.github.io/Documentazione/piano-di-progetto.pdf")[_Piano di Progetto_] che si manifestano durante lo sprint.\
 Il calcolo consiste nel conteggio diretto per periodo:
 $ "MPC-RISK" = "Numero di rischi non preventivati manifestatisi nello sprint" $
+
+Scala e direzione: intero non negativo ($>= 0$); valori minimi sono migliori perché attestano la capacità del gruppo di anticipare efficacemente le criticità nell'analisi dei rischi.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.lt.eq 1 per sprint): considerando la natura esplorativa di alcune tecnologie del capitolato, è tollerabile la comparsa occasionale di un singolo imprevisto per sprint, da censire subito nel registro dei rischi;
@@ -451,6 +485,8 @@ Motivazione delle soglie:
 MPC-MIT valuta l'efficacia reale delle contromisure pianificate nel #link("https://team-astrum.github.io/Documentazione/piano-di-progetto.pdf")[_Piano di Progetto_], contando quante volte un rischio già identificato si è concretizzato producendo comunque un impatto negativo nonostante l'attivazione della strategia di mitigazione prevista.\
 La rilevazione avviene a consuntivo di ciascuno sprint:
 $ "MPC-MIT" = "Numero di rischi previsti la cui mitigazione non ha evitato l'impatto" $
+
+Scala e direzione: intero non negativo ($>= 0$); valori minimi sono migliori perché dimostrano l'efficacia delle contromisure preventive predisposte dal team.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.lt.eq 1 per sprint): ammette che al più una strategia preventiva per periodo possa rivelarsi parzialmente inefficace, imponendo il rafforzamento immediato della contromisura in sede di retrospettiva;
@@ -461,6 +497,8 @@ MPC-ACT verifica la concreta capacità di automiglioramento del gruppo lungo il 
 Viene calcolata periodicamente:
 $ "MPC-ACT"(%) = ("Azioni correttive chiuse entro la scadenza") / ("Totale azioni correttive pianificate") dot.op 100 $
 Se nel periodo considerato non sono state pianificate azioni correttive (denominatore nullo), la metrica non è definita per quel periodo.\
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori più alti sono migliori perché indicano la capacità del gruppo di tradurre le retrospettive in miglioramenti concreti entro le scadenze fissate.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.gt.eq 80%): garantisce che almeno quattro azioni correttive su cinque vengano risolte puntualmente, lasciando un margine del 20% solo per interventi organizzativi non bloccanti eventualmente rinviati durante la sessione d'esami;
@@ -471,6 +509,8 @@ MPC-QMS funge da indicatore sintetico globale dello stato di salute del progetto
 La formula mette in rapporto le metriche conformi con il totale delle metriche applicabili nello sprint $s$, escludendo MPC-QMS stessa per evitare una definizione circolare:
 $ "MPC-QMS"(%) = ("Metriche attive con valore conforme alla soglia accettabile") / ("Totale metriche attive nello sprint (esclusa MPC-QMS)") dot.op 100 $
 Vengono conteggiate esclusivamente le metriche applicabili alla fase corrente (escludendo, durante la fase RTB, le metriche di test del codice definitivo non ancora avviato, MPC-RSI e MPC-WD nei primi sprint e le metriche non definite per denominatore nullo nello sprint).\
+
+Scala e direzione: percentuale continua in $[0, 100]$; valori più alti sono migliori perché certificano la conformità complessiva dei processi di progetto agli obiettivi quantitativi stabiliti.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.gt.eq 75%): garantisce che almeno tre quarti del cruscotto di controllo rimangano stabilmente conformi anche nei momenti di maggiore criticità (esami o picchi di sviluppo);
