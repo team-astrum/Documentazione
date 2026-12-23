@@ -8,6 +8,7 @@
   verifica: ("Matteo De Col", "Corrado Bacco", "Thomas Morettin", "Samuele Gobbi", "Gianluca Bacco"),
   approvazione: "",
   changelog: (
+    (ver: "0.6.4", data: "2026-12-23", autore: "Thomas Morettin", ruolo: "Redattore", verificatore: "", desc: "Correzioni suggerite dal verificatore."),
     (ver: "0.6.3", data: "2026-12-23", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Correzioni suggerite dal verificatore."),
     (ver: "0.6.2", data: "2026-12-22", autore: "Thomas Morettin", ruolo: "Redattore", verificatore: "", desc: "Stesura delle scale con direzione all'interno delle metriche di qualità del processo."),
     (ver: "0.6.1", data: "2026-12-22", autore: "Corrado Bacco", ruolo: "Redattore", verificatore: "Thomas Morettin", desc: "Correzioni suggerite dal verificatore."),
@@ -244,7 +245,7 @@ MPC-SPI è l'indice normalizzato che valuta l'efficienza temporale del team nel 
 Si ottiene dal rapporto tra valore conseguito e valore pianificato:
 $ "MPC-SPI" = "MPC-EV" / "MPC-PV" $
 
-Scala e direzione: rapporto adimensionale non negativo in $[0, +infinity)$; valori #sym.gt.eq 1,00 sono migliori perché attestano rispetto pieno o anticipo in confronto alla tabella di marcia.\
+Scala e direzione: rapporto adimensionale non negativo in $[0, +infinity)$; valori #sym.gt.eq 1,00 sono migliori perché attestano allineamento o anticipo in confronto alla tabella di marcia.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.gt.eq 0,85): rispecchia direttamente il limite di tolleranza del 15% fissato per MPC-SV, consentendo di assorbire piccoli slittamenti temporali; la corrispondente soglia di MPC-TEAC (#sym.lt.eq 1,20 #sym.dot.op DP) è definita in modo da risultare coerente con questo valore;
@@ -293,7 +294,7 @@ MPC-TEAC proietta la durata temporale complessiva del progetto in giorni di cale
 La formula mette in relazione la durata pianificata (DP, pari a 164 giorni di calendario) con l'indice MPC-SPI:
 $ "MPC-TEAC" = "DP" / "MPC-SPI" $
 
-Scala e direzione: durata continua espressa in giorni di calendario ($>= 0$); valori più bassi (al più pari a DP, cioè 164 giorni) sono migliori perché indicano il rispetto o l'anticipo della scadenza finale prevista.\
+Scala e direzione: durata continua espressa in giorni di calendario ($>= 0$); valori più bassi (al più pari a DP, cioè 164 giorni) sono migliori perché indicano l'allineamento o l'anticipo della scadenza finale prevista.\
  
 Motivazione delle soglie:
 - *soglia accettabile* (#sym.lt.eq 1,20 #sym.dot.op DP): tollera un ritardo massimo del 20% (circa 33 giorni sulla durata totale), valore coerente con la soglia accettabile di MPC-SPI: con MPC-SPI = 0,85 si ottiene infatti un MPC-TEAC di circa 193 giorni, ovvero 1,18 #sym.dot.op DP. Un ritardo di questa entità sposterebbe la consegna stimata dal 2027-04-16 a non oltre il 2027-05-19;
