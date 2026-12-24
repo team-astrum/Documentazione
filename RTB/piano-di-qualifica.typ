@@ -8,7 +8,8 @@
   verifica: ("Matteo De Col", "Corrado Bacco", "Thomas Morettin", "Samuele Gobbi", "Gianluca Bacco"),
   approvazione: "",
   changelog: (
-    (ver: "0.7.0", data: "2026-12-23", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Stesura paragrafo introduttivo e relativi test di accettazione."),
+    (ver: "0.7.1", data: "2026-12-24", autore: "Samuele Gobbi", ruolo: "Redattore", verificatore: "", desc: "Aggiunta firma verificatore 0.7.0 e correzione di alcuni refusi."),
+    (ver: "0.7.0", data: "2026-12-23", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Samuele Gobbi", desc: "Stesura paragrafo introduttivo e relativi test di accettazione."),
     (ver: "0.6.4", data: "2026-12-23", autore: "Thomas Morettin", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Correzioni suggerite dal verificatore."),
     (ver: "0.6.3", data: "2026-12-23", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Correzioni suggerite dal verificatore."),
     (ver: "0.6.2", data: "2026-12-22", autore: "Thomas Morettin", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Stesura delle scale con direzione all'interno delle metriche di qualità del processo."),
@@ -884,7 +885,7 @@ Le tipologie di test previste sono:
 - Test di Regressione;
 - Test di Accettazione. 
 Per garantire tracciabilità e uniformità di lettura, tutte le tabelle dei test riportate nelle sottosezioni seguenti adottano la medesima struttura a quattro colonne:
-- *Codice test:* identificativo univoco del caso di test nel formato `[Prefisso]-N`, dove il prefisso distingue la tipologia (`TS` per i test di sistema, `TI` per i test di integrazione, `TU` per i test di unità) e `N` è un numero progressivo;
+- *Codice test:* identificativo univoco del caso di test nel formato `[Prefisso]-N`, dove il prefisso distingue la tipologia (`TS` per i test di sistema, `TI` per i test di integrazione, `TU` per i test di unità e `TA` per i test di accettazione) e `N` è un numero progressivo;
 - *Descrizione:* verifica puntuale dell'azione, dell'interazione o del comportamento atteso;
 - *Requisito / Riferimento:* tracciamento verso il requisito funzionale (`F-N-P`, dove `P` indica la priorità: `OB` obbligatorio, `DE` desiderabile, `OP` opzionale) oppure verso il componente/modulo verificato;
 - *Stato:* esito corrente dell'esecuzione del test, espresso tramite le seguenti sigle:
@@ -1161,7 +1162,7 @@ I *test di sistema* verificano il comportamento dell'applicativo *AIRA* nel suo 
 == Test di regressione
 I *test di regressione* hanno lo scopo di verificare che le modifiche apportate al codice sorgente non compromettano il corretto funzionamento delle parti del sistema precedentemente realizzate e già validate. In un progetto modulare ed evolutivo come *AIRA*, in cui ogni intervento può ripercuotersi sui diversi stadi della pipeline di elaborazione, questi test garantiscono il mantenimento della stabilità complessiva del prodotto nel tempo.
 
-A livello operativo, i test di regressione consistono con la riesecuzione periodica e automatizzata dei test di unità, di integrazione e di sistema già implementati ad ogni integrazione nella pipeline di #G("CI (Continuous Integration)") (in particolare prima di ogni merge verso i rami principali e ad ogni rilascio). Il loro esito contribuisce direttamente al monitoraggio delle metriche di processo MPC-CI e MPC-TSR.
+A livello operativo, i test di regressione consistono nella riesecuzione periodica e automatizzata dei test di unità, di integrazione e di sistema già implementati ad ogni integrazione nella pipeline di #G("CI (Continuous Integration)") (in particolare prima di ogni merge verso i rami principali e ad ogni rilascio). Il loro esito contribuisce direttamente al monitoraggio delle metriche di processo MPC-CI e MPC-TSR.
 == Test di Accettazione
 I *test di accettazione* sono finalizzati a verificare in modo oggettivo e riproducibile la conformità del prodotto finito alle aspettative del proponente *Sanmarco Informatica S.p.A.* presenti nel capitolato (#underline[https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C0-AIRA.pdf]) e ai requisiti formalizzati nell'#G("Analisi dei Requisiti").
 
