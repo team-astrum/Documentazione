@@ -31,16 +31,16 @@ L'incontro è stato indetto per discutere i seguenti punti:
 = Resoconto
 
 == Anagrafica dei mittenti
-È stato stabilito che AIRA dovrà mantenere un'anagrafica interna dei mittenti, aggiornata per differenza a partire dal #G("CRM (Customer Relationship Management)"), che resta l'unica fonte di verità dei dati. In questo modo AIRA può operare nel modo più indipendente possibile dai servizi esterni, e il CRM non viene sovraccaricato da una richiesta per ogni messaggio ricevuto. Questa scelta aggiorna quanto riportato nel verbale del 27 novembre 2026, secondo cui non era richiesta un'anagrafica parallela interna ad AIRA.
+È stato stabilito che AIRA dovrà mantenere un'anagrafica interna dei mittenti, aggiornata per differenza a partire dal #G("CRM (Customer Relationship Management)"), che resta l'unica fonte aggiornata dei dati. In questo modo l'applicativo può operare nel modo più indipendente possibile dai servizi esterni e il CRM non viene sovraccaricato da numerose richieste in un lasso di tempo ristretto. Questa scelta aggiorna quanto riportato nel verbale del 27 novembre 2026, secondo cui non era richiesta un'anagrafica parallela interna ad AIRA.
 
 == Avvio automatico di azioni di notifica
-È stato chiarito che, con l'espressione "avvio automatico di azioni di notifica" presente nel capitolato, si intendono le risposte automatiche che AIRA invia al mittente della richiesta.
+È stato chiarito che, con l'espressione "avvio automatico di azioni di notifica" presente nel capitolato, si intendono le risposte automatiche che AIRA invia al mittente della richiesta nel momento in cui l'elaborazione è terminata (sia con esito positivo che negativo).
 
 == Proof of Concept
 È stato concordato che lo sviluppo del PoC partirà dal canale e-mail. La trascrizione dei contenuti audio tramite #G("STT (Speech-to-Text)") verrà verificata utilizzando un file audio allegato all'e-mail.
 
 == Dati analitici
-È stata discussa la possibilità di raccogliere dati analitici sull'elaborazione delle richieste, come i contatori delle elaborazioni concluse con successo e di quelle terminate in errore registrate nei log. Tali dati non dovranno necessariamente essere visualizzati in una #G("dashboard"), ma dovranno almeno essere salvati nel #G("database").
+È stata discussa la possibilità di raccogliere dati analitici sull'elaborazione delle richieste, come i contatori delle elaborazioni concluse con successo e di quelle terminate in errore registrate nei log. Tali dati non dovranno necessariamente essere visualizzati in una #G("dashboard"), ma dovranno almeno essere salvati all'interno del #G("database").
 
 == Scadenze
 Il gruppo ha comunicato alla proponente la data prevista per la conclusione della revisione RTB, fissata al 19 febbraio 2027.
