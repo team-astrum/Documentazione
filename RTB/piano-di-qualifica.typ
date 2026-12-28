@@ -8,8 +8,8 @@
   verifica: ("Matteo De Col", "Corrado Bacco", "Thomas Morettin", "Samuele Gobbi", "Gianluca Bacco"),
   approvazione: "",
   changelog: (
-    (ver: "0.7.5", data: "2026-12-28", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Aggiunti riferimenti al glossario."),
-    (ver: "0.7.4", data: "2026-12-27", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "", desc: "Correzioni suggerite dal verificatore e firma verificatore 0.7.3."),
+    (ver: "0.7.5", data: "2026-12-28", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Samuele Gobbi", desc: "Aggiunti riferimenti al glossario."),
+    (ver: "0.7.4", data: "2026-12-27", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Samuele Gobbi", desc: "Correzioni suggerite dal verificatore e firma verificatore 0.7.3."),
     (ver: "0.7.3", data: "2026-12-26", autore: "Samuele Gobbi", ruolo: "Redattore", verificatore: "Gianluca Bacco", desc: "Correzioni suggerite dal verificatore."),
     (ver: "0.7.2", data: "2026-12-24", autore: "Gianluca Bacco", ruolo: "Redattore", verificatore: "Samuele Gobbi", desc: "Aggiunta firma verificatore 0.6.0."),
     (ver: "0.7.1", data: "2026-12-24", autore: "Samuele Gobbi", ruolo: "Redattore", verificatore: "Gianluca Bacco", desc: "Aggiunta firma verificatore 0.7.0 e correzione di alcuni refusi."),
