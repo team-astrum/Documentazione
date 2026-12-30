@@ -8,6 +8,7 @@
   verifica: ("Samuele Gobbi", "Gianluca Brotto, Corrado Bacco"),
   approvazione: "",
   changelog: (
+    (ver: "0.4.0", data: "2026-12-28", autore: "Matteo De Col", ruolo: "Redattore", verificatore: "", desc: "Stesura Sprint 4."),
     (ver: "0.3.2", data: "2026-12-14", autore: "Gianluca Brotto", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Modifica struttura tabella"),
     (ver: "0.3.1", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Modifiche al documento consigliate dal verificatore"),
     (ver: "0.3.0", data: "2026-12-13", autore: "Gianluca Brotto", ruolo: "Redattore", verificatore: "Corrado Bacco", desc: "Stesura Sprint 3"),
@@ -766,3 +767,136 @@ Durante lo Sprint 3 si sono concretizzati due rischi organizzativi individuati n
 == Sprint 4
 Inizio: 2026-12-14 \
 Fine: 2026-12-23
+
+Questo quarto sprint ha lo scopo di completare la stesura dell'*Analisi dei Requisiti*, avviare la redazione del *Piano di Qualifica* e iniziare la pianificazione del _Proof of Concept_ (PoC).
+
+=== Compiti da svolgere
+Il gruppo ha individuato i seguenti compiti da svolgere:
+- Completamento della specifica dei requisiti funzionali, di qualità, di dominio e di vincolo nel documento *Analisi dei Requisiti*, con suddivisione del lavoro tra gli analisti in parallelo e verifica circolare;
+- Avvio della stesura del *Piano di Qualifica*;
+- Incontro con la proponente in data 2026-12-17 per il chiarimento sulla gestione delle API, con stesura del relativo verbale esterno;
+- Aggiornamento del *Piano di Progetto* con il consuntivo e la retrospettiva dello Sprint 3;
+- Avvio della pianificazione del PoC, con scelta dei casi d'uso e delle tecnologie da verificare.
+
+
+==== Preventivo risorse da utilizzare
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    align: (col, row) => if col == 0 { left } else { center },
+    inset: 4.5pt,
+    stroke: 0.3pt + gray.lighten(50%),
+    
+    table.header(
+      [*Nome*], [*RE*], [*AM*], [*AN*], 
+      [*PG*], [*PM*], [*VE*], [*Totale*]
+    ),
+    
+    "Corrado Bacco", "", "", "", "", "", "3", [*3*],
+    "Gianluca Bacco", "", "", "1", "", "", "2", [*3*],
+    "Gianluca Brotto", "", "", "5", "", "", "", [*5*],
+    "Matteo De Col", "1", "2", "1", "", "", "", [*4*],
+    "Filippo De Guio", "", "", "5", "", "", "", [*5*],
+    "Samuele Gobbi", "", "", "1", "", "", "3", [*4*],
+    "Thomas Morettin", "", "", "1", "", "", "3", [*4*],
+    
+    table.footer([*TOTALE*], [*1*], [*2*], [*14*], [*0*], [*0*], [*11*], [*28*]),
+  ),
+  caption: [Sprint 4 - Risorse da utilizzare]
+)
+\
+=== Compiti svolti
+- Stesura dei requisiti funzionali, di qualità e di dominio nel documento *Analisi dei Requisiti*;
+- Incontro con la proponente in data 2026-12-17, con stesura del verbale esterno e del verbale interno relativi all'incontro;
+- Avvio della stesura del *Piano di Qualifica*;
+- Aggiornamento del *Piano di Progetto* da parte del responsabile;
+- Definizione del piano a sviluppo verticale del PoC, con individuazione dei casi d'uso da dimostrare e delle tecnologie da verificare.
+
+==== Consuntivo di periodo
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    align: (col, row) => if col == 0 { left } else { center },
+    inset: 4.5pt,
+    stroke: 0.3pt + gray.lighten(50%),
+    
+    table.header(
+      [*Nome*], [*RE*], [*AM*], [*AN*], 
+      [*PG*], [*PM*], [*VE*], [*Totale*]
+    ),
+    
+    "Corrado Bacco", "-", "-", "-", "-", "-", "3", [*3*],
+    "Gianluca Bacco", "-", "-", "1", "-", "-", "2", [*3*],
+    "Gianluca Brotto", "-", "-", "6", "-", "-", "-", [*6*],
+    "Matteo De Col", "1", "2", "1", "-", "-", "2", [*6*],
+    "Filippo De Guio", "-", "-", "4", "-", "-", "-", [*4*],
+    "Samuele Gobbi", "-", "-", "1", "-", "-", "3", [*4*],
+    "Thomas Morettin", "-", "-", "1", "-", "-", "3", [*4*],
+    
+    table.footer([*TOTALE*], [*1*], [*2*], [*14*], [*0*], [*0*], [*13*], [*30*]),
+  ),
+  caption: [Sprint 4 - Risorse utilizzate]
+)
+\
+\
+==== Consuntivo cumulativo e ore rimanenti
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, auto),
+    align: (col, row) => if col == 0 { left } else { center },
+    inset: 4.5pt,
+    stroke: 0.3pt + gray.lighten(50%),
+    
+    table.header(
+      [*Nome*], [*RE*], [*AM*], [*AN*], 
+      [*PG*], [*PM*], [*VE*], [*Ore rimanenti*]
+    ),
+    
+    "Corrado Bacco", "2", "-", "8", "-", "-", "8", [*77*],
+    "Gianluca Bacco", "1", "-", "4", "-", "-", "2", [*88*],
+    "Gianluca Brotto", "1", "3", "15", "-", "-", "2", [*74*],
+    "Matteo De Col", "1", "4", "7", "-", "-", "5", [*78*],
+    "Filippo De Guio", "-", "-", "12", "-", "-", "3", [*80*],
+    "Samuele Gobbi", "-", "4", "7", "-", "-", "4", [*80*],
+    "Thomas Morettin", "-", "5", "9", "-", "-", "7", [*74*],
+    
+    table.footer([*TOTALE*], [*5*], [*16*], [*62*], [*0*], [*0*], [*31*], [*551*]),
+  ),
+  caption: [Sprint 4 - Consuntivo cumulativo e ore rimanenti]
+)
+==== Aggiornamento costi
+Nella tabella di aggiornamento dei costi i valori indicati tra parentesi fanno riferimento alle risorse utilizzate nello sprint analizzato.
+
+#figure(
+  table(
+    columns: (1fr, 1fr, 1fr),
+    inset: 10pt,
+    stroke: 0.5pt + deco-line,
+    align: (col, _) => if col == 0 { left } else { center },
+    table.header(
+      [*Ruolo*], [*Ore rimanenti*], [*Budget rimanente*]
+    ),
+    [Responsabile], [50 (-1)], [1.500€ (-30€)],
+    [Amministratore], [39 (-2)], [780€ (-40€)],
+    [Analista], [8 (-14)], [200€ (-350€)],
+    [Progettista], [100], [2.500€],
+    [Programmatore], [195], [2.925€],
+    [Verificatore], [159 (-13)], [2.385€ (-195€)],
+    table.footer(
+      table.cell(align: right)[*TOTALE*], [*551 (-30)*], [*10.290€ (-615€)*]
+    ),
+  ),
+  caption: [Sprint 4 - Aggiornamento costi]
+)
+
+=== Retrospettiva
+Il gruppo ha svolto la *Sprint Retrospective* in data 2026-12-23. Durante lo sprint è stata completata la stesura dei requisiti funzionali, di qualità e di dominio ed è stata avviata la redazione del *Piano di Qualifica*. L'incontro con la proponente del 2026-12-17 ha permesso di fissare alcune decisioni rilevanti per il prodotto e per il PoC. Sulla base di queste decisioni il gruppo ha definito il piano a sviluppo verticale del PoC.
+
+Tuttavia, il gruppo non è riuscito a portare il documento *Analisi dei Requisiti* alla versione 1.0.0 entro la fine dello sprint: la conclusione, inizialmente prevista per il 2026-12-20 e poi riprogrammata al 2026-12-23, è slittata allo Sprint 5. Le principali cause sono riconducibili ai seguenti fattori:
+- *Decisioni emerse dall'incontro con la proponente:* le scelte del 2026-12-17 hanno reso necessario rivedere casi d'uso già redatti, a questo si aggiunge la revisione dei casi d'uso per gli scenari di errore richiesta dal committente;
+- *Informazioni sulle API non ancora disponibili:* il gruppo si aspettava di discutere durante l'incontro le API degli applicativi da integrare, ma la proponente sta ancora lavorando alle relative mock API. Il confronto è stato quindi rimandato e, nel frattempo, il gruppo prevede di simulare tali API nel PoC, per adattarsi alle specifiche appena saranno disponibili;
+- *Ricevimento con il committente posticipato:* la richiesta di ricevimento al prof. Cardin è finita nella posta indesiderata, il gruppo sperava di incontrarlo prima delle vacanze natalizie, ma il primo appuntamento disponibile è il 2027-01-04. Il confronto è quindi rimandato a tale data.
+
+==== Rischi occorsi
+Durante lo Sprint 4 si è concretizzato il seguente rischio organizzativo individuato nella sezione di analisi dei rischi:
+- *Rischio 2.2.1 (Mancato rispetto delle scadenze prefissate):* la versione 1.0.0 dell'*Analisi dei Requisiti*, prevista per il 2026-12-20 e poi per il 2026-12-23, è slittata allo Sprint 5 e, di conseguenza, la scadenza per la versione 1.0.0 di tutti i documenti è stata spostata dal 2027-02-06 al 2027-02-13, insieme alla revisione del PoC, ora prevista intorno al 2027-02-13. La data della revisione RTB, fissata al 2027-02-19, resta invariata. Il rischio ha avuto un impatto medio; per mitigarlo il gruppo ha previsto di avviare la realizzazione del PoC in parallelo all'ultimazione dell'*Analisi dei Requisiti* e alla stesura del *Piano di Qualifica*.
